@@ -17,22 +17,20 @@ import dcmri as dc
 # rifampicin <https://zenodo.org/records/20210596>`_, we'll configure 
 # the model with the following options:
 
-aol = dc.InverseAortaLiver(
-    heartlung='pfcomp',         # Smoother first pass data
-    organs='2cxm',              # Long acquisition times reveal extravasation
-    liver='1I-IC',              # Intracellular agent
-    baseline='measured',        # Data are available on precontrast T1
-    sequence='ZTE-3D-SPGR-SS',  # Echo times are assumed to be zero
-    t2s_relaxation_ao=None,     # No T2* relaxation with TE=0
-    t2s_relaxation_li=None,     # No T2* relaxation with TE=0
-    calibrate=True,             # Derive signal scaling factor from data
-    estimate_bat='custom',      # Use the dedicated BAT estimator
-)
+aol = dc.InverseAortaLiver().set({
+    'heartlung':'pfcomp',         # Smoother first pass data
+    'organs':'2cxm',              # Long acquisition times reveal extravasation
+    'liver':'1I-IC',              # Intracellular agent
+    'baseline':'measured',        # Data are available on precontrast T1
+    'sequence':'ZTE-3D-SPGR-SS',  # Echo times are assumed to be zero
+    'calibrate':True,             # Derive signal scaling factor from data
+    'estimate_bat':'custom',      # Use the dedicated BAT estimator
+})
 
 # %%
 # Let's see what input parameters are needed for this model:
 
-aol.print_inputs()
+dc.print_quantities(aol.inputs)
 
 # %%
 # Fitting the model
@@ -45,8 +43,8 @@ visit_1_data = dc.load_tristan_humans(study, subj, visits=['control'], scans=[1]
 visit_2_data = dc.load_tristan_humans(study, subj, visits=['drug'], scans=[1])
 
 # --- Fit the models
-visit_1_result = aol(visit_1_data, verbose=0)
-visit_2_result = aol(visit_2_data, verbose=0)
+visit_1_result = aol.run(visit_1_data, verbose=0)
+visit_2_result = aol.run(visit_2_data, verbose=0)
 
 # %%
 # Before we interpret the results, let's verify the optimization has 

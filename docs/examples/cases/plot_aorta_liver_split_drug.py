@@ -19,25 +19,23 @@ import dcmri as dc
 # rifampicin <https://zenodo.org/records/20210596>`_, we'll configure 
 # the model with the following options:
 
-model = dc.InverseAortaLiverSplitDrug(
-    heartlung='pfcomp',         # Smoother first pass data
-    organs='2cxm',              # Long acquisition times reveal extravasation
-    liver='1I-IC',              # Intracellular agent
-    non_stationary='U',         # Uptake rate changes during the course of the experiment
-    baseline='measured',        # Data are available on precontrast T1
-    sequence='ZTE-3D-SPGR-SS',  # Echo times are assumed to be zero
-    t2s_relaxation_ao=None,     # No T2* relaxation with TE=0
-    t2s_relaxation_li=None,     # No T2* relaxation with TE=0
-    calibrate=True,             # Derive signal scaling factor from data
-    trigger=True,               # Signals are retrospectively triggered
-    bolus='dual',               # Two independent injections performed
-    estimate_bat='ttp',         # Use the dedicated BAT estimator
-)
+model = dc.InverseAortaLiverSplitDrug().set({
+    'heartlung':'pfcomp',         # Smoother first pass data
+    'organs':'2cxm',              # Long acquisition times reveal extravasation
+    'liver':'1I-IC',              # Intracellular agent
+    'non_stationary':'U',         # Uptake rate changes during the course of the experiment
+    'baseline':'measured',        # Data are available on precontrast T1
+    'sequence':'ZTE-3D-SPGR-SS',  # Echo times are assumed to be zero
+    'calibrate':True,             # Derive signal scaling factor from data
+    'trigger':True,               # Signals are retrospectively triggered
+    'bolus':'dual',               # Two independent injections performed
+    'estimate_bat':'ttp',         # Use the dedicated BAT estimator
+})
 
 # %%
 # Let's see what input parameters are needed for this model:
 
-model.print_inputs()
+dc.print_quantities(model.inputs)
 
 # %%
 # Fitting the model
@@ -56,7 +54,7 @@ subj = 'LDS-002' # no increase
 
 # --- Fit the data of subject LDS-002
 #' dict_keys([' 'LDS-010', 'LDS-009'])
-result = model(data[subj], verbose=2)
+result = model.run(data[subj], verbose=2)
 
 # %%
 # Verify that the optimization has converged to a solution:

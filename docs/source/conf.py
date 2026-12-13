@@ -47,6 +47,7 @@ extensions = [
     'sphinx_gallery.gen_gallery', # thumbnail galleries
     'matplotlib.sphinxext.plot_directive', # to show plots in docstrings
     'sphinx_exec_code', # To execute code in rst files.
+    "jupyter_sphinx", # Jupyter notebook style rst files executed at every build
 ]
 
 # Due to the case insensitivity of the file system, functions 
@@ -179,10 +180,22 @@ html_logo = '_static/dcmri-logo.png'
 # Instruction to autoclass: do NOT document __init__
 autodoc_default_flags = ['members', 'private-members', 'special-members','show-inheritance']
 
+# Turn on figure numbering
+numfig = True
+numfig_format = {'figure': 'Figure %s'}   # the default is "Fig. %s"
+
 # Latex engine - this works better with unicode symbols than pdflatex
 latex_engine = "xelatex"
 
 latex_table_style = ['booktabs', 'grid']
+
+
+# Creat sphinx STOP directive for convenience during development
+def stop_marker(app, docname, source):
+    # Drop everything from a line containing only ".. STOP" to the end of the file
+    m = re.search(r'^\.\. STOP[ \t]*$', source[0], flags=re.M)
+    if m:
+        source[0] = source[0][:m.start()]
 
 
 def autodoc_skip_member(app, what, name, obj, skip, options):
@@ -228,3 +241,5 @@ def setup(app):
     app.add_css_file("custom.css")
     app.connect("source-read", strip_emoji)
     app.connect("doctree-resolved", strip_emoji_doctree)
+    app.connect('source-read', stop_marker)
+    return {'parallel_read_safe': True}

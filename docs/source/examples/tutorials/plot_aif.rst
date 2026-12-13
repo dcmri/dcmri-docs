@@ -26,7 +26,7 @@ This tutorial will explore the role of the arterial input function (AIF) in
 DC-MRI analysis, including the effect of using population-average AIFs versus 
 subject-specific AIFs. 
 
-.. GENERATED FROM PYTHON SOURCE LINES 12-20
+.. GENERATED FROM PYTHON SOURCE LINES 12-18
 
 .. code-block:: Python
 
@@ -43,9 +43,7 @@ subject-specific AIFs.
 
 
 
-
-
-.. GENERATED FROM PYTHON SOURCE LINES 21-27
+.. GENERATED FROM PYTHON SOURCE LINES 19-25
 
 Why do we measure AIFs?
 -----------------------
@@ -54,11 +52,11 @@ that are identical, except that A has a higher cardiac output (9 litres per
 minute or 150 mL/sec) than B (6 litres per minute or 100 mL/sec). Let's 
 simulate the signal-time curves that we would measure in grey matter. 
 
-.. GENERATED FROM PYTHON SOURCE LINES 29-30
+.. GENERATED FROM PYTHON SOURCE LINES 27-28
 
 We first generate the input functions for A and B:
 
-.. GENERATED FROM PYTHON SOURCE LINES 30-41
+.. GENERATED FROM PYTHON SOURCE LINES 28-39
 
 .. code-block:: Python
 
@@ -80,11 +78,11 @@ We first generate the input functions for A and B:
 
 
 
-.. GENERATED FROM PYTHON SOURCE LINES 42-43
+.. GENERATED FROM PYTHON SOURCE LINES 40-41
 
 Now we generate the signals and plot them:
 
-.. GENERATED FROM PYTHON SOURCE LINES 43-79
+.. GENERATED FROM PYTHON SOURCE LINES 41-76
 
 .. code-block:: Python
 
@@ -100,21 +98,20 @@ Now we generate the signals and plot them:
                         # or 0.01 in standard units of mL/sec/cm3.
         'T_ar': 0,
     }
-    config = {
+    state = {
         'kinetics': 'NX',
         'sequence': 'ZTE-3D-SPGR-SS',
-        't2s_relaxation': None,
     }
 
     # Generate tissue signals
     # NX = No-Exchange of contrast agent is appropriate 
     # for brain tissue with intact blood-brain barrier.
-    signal = dc.TissueX(**config)
-    tissue = dc.InverseTissueX(**config)
+    signal = dc.TissueX().set(state)
+    tissue = dc.InverseTissueX().set(state)
 
     # Generate the signal
-    sig_A = signal(grey_matter | aif_A)
-    sig_B = signal(grey_matter | aif_B)
+    sig_A = signal.run(grey_matter | aif_A)
+    sig_B = signal.run(grey_matter | aif_B)
 
     # Compare the two signals:
     plt.plot(sig_A['tS'], sig_A['S'][0,0,:], 'r-', label='Grey matter (subject A)')
@@ -136,7 +133,7 @@ Now we generate the signals and plot them:
 
 
 
-.. GENERATED FROM PYTHON SOURCE LINES 80-90
+.. GENERATED FROM PYTHON SOURCE LINES 77-87
 
 The signals are very different, even though the grey matter of A and B is 
 identical. The difference reflects the cardiac output, which is a confounder 
@@ -149,7 +146,7 @@ that the grey matter of subject B is more perfused than that of subject A.
 The AIF avoids this pitfall, and ensures that any systemic differences 
 between subjects are not misinterpreted as differences in tissue properties.
 
-.. GENERATED FROM PYTHON SOURCE LINES 92-98
+.. GENERATED FROM PYTHON SOURCE LINES 89-95
 
 How is the AIF used?
 --------------------
@@ -158,7 +155,7 @@ measurements and use them to determine the unknown perfusion and
 vascularity of the grey matter of subjects A and B. We assume that the 
 AIF is measured so the data consist of the signal and AIF:
 
-.. GENERATED FROM PYTHON SOURCE LINES 98-106
+.. GENERATED FROM PYTHON SOURCE LINES 95-103
 
 .. code-block:: Python
 
@@ -167,8 +164,8 @@ AIF is measured so the data consist of the signal and AIF:
     data_B = sig_B | aif_B
 
     # Now fit
-    A = tissue(data_A)
-    B = tissue(data_B)
+    A = tissue.run(data_A)
+    B = tissue.run(data_B)
 
 
 
@@ -177,11 +174,11 @@ AIF is measured so the data consist of the signal and AIF:
 
 
 
-.. GENERATED FROM PYTHON SOURCE LINES 107-108
+.. GENERATED FROM PYTHON SOURCE LINES 104-105
 
 Helper function
 
-.. GENERATED FROM PYTHON SOURCE LINES 108-128
+.. GENERATED FROM PYTHON SOURCE LINES 105-125
 
 .. code-block:: Python
 
@@ -225,18 +222,18 @@ Helper function
 
 
 
-.. GENERATED FROM PYTHON SOURCE LINES 129-133
+.. GENERATED FROM PYTHON SOURCE LINES 126-130
 
 Thanks to the AIF, we correctly conclude 
 from these data that the blood flow and the blood volume of the grey matter 
 of A and B are the same, despite the very different appearance of the 
 signals measured in the grey matter of both subjects. 
 
-.. GENERATED FROM PYTHON SOURCE LINES 135-136
+.. GENERATED FROM PYTHON SOURCE LINES 132-133
 
 Let's check the fit to the data for completeness:
 
-.. GENERATED FROM PYTHON SOURCE LINES 136-139
+.. GENERATED FROM PYTHON SOURCE LINES 133-136
 
 .. code-block:: Python
 
@@ -255,7 +252,7 @@ Let's check the fit to the data for completeness:
 
 
 
-.. GENERATED FROM PYTHON SOURCE LINES 140-142
+.. GENERATED FROM PYTHON SOURCE LINES 137-139
 
 .. code-block:: Python
 
@@ -273,7 +270,7 @@ Let's check the fit to the data for completeness:
 
 
 
-.. GENERATED FROM PYTHON SOURCE LINES 143-159
+.. GENERATED FROM PYTHON SOURCE LINES 140-156
 
 The case for population AIFs
 ----------------------------
@@ -292,7 +289,7 @@ measured parameters. To illustrate this, let's assume there is a partial
 volume error in the AIF of patient A, causing its arterial blood 
 concentration to be underestimated by a factor 2:
 
-.. GENERATED FROM PYTHON SOURCE LINES 159-170
+.. GENERATED FROM PYTHON SOURCE LINES 156-167
 
 .. code-block:: Python
 
@@ -301,8 +298,8 @@ concentration to be underestimated by a factor 2:
     data_B['c_ar'] = ca_B / 2
 
     # Now fit train the model again :
-    A = tissue(data_A)
-    B = tissue(data_B)
+    A = tissue.run(data_A)
+    B = tissue.run(data_B)
 
     # And check the impact on the measured parameters:
     print_params('Inaccurate AIF', grey_matter, A, B)
@@ -327,7 +324,7 @@ concentration to be underestimated by a factor 2:
 
 
 
-.. GENERATED FROM PYTHON SOURCE LINES 171-191
+.. GENERATED FROM PYTHON SOURCE LINES 168-188
 
 The tissue perfusion is now overestimated with the same factor 2, which 
 obviously could lead to entirely wrong conclusions as regards the grey 
@@ -350,7 +347,7 @@ A popular choice is the AIF derived by
 `Parker et al (2006) <https://onlinelibrary.wiley.com/doi/full/10.1002/mrm.21066>`_, 
 which is implemented in ``dcmri`` as the function `~dcmri.aif_parker`.
 
-.. GENERATED FROM PYTHON SOURCE LINES 193-198
+.. GENERATED FROM PYTHON SOURCE LINES 190-195
 
 Example using a population AIF
 ------------------------------
@@ -358,7 +355,7 @@ To illustrate the implications of using a population-based AIF, lets
 analyse the data from our subjects A and B again, this time using a 
 popular population-based AIF:
 
-.. GENERATED FROM PYTHON SOURCE LINES 198-209
+.. GENERATED FROM PYTHON SOURCE LINES 195-206
 
 .. code-block:: Python
 
@@ -367,8 +364,8 @@ popular population-based AIF:
     data_B['c_ar'] = dc.aif_parker(t, BAT=0)
 
     # Now fit
-    A = tissue(data_A)
-    B = tissue(data_B)
+    A = tissue.run(data_A)
+    B = tissue.run(data_B)
 
     # Check the parameter values
     print_params('Population AIF', grey_matter, A, B)
@@ -393,12 +390,12 @@ popular population-based AIF:
 
 
 
-.. GENERATED FROM PYTHON SOURCE LINES 210-212
+.. GENERATED FROM PYTHON SOURCE LINES 207-209
 
 The parameter values are now inaccurate though the fits to the data 
 are reasonable:
 
-.. GENERATED FROM PYTHON SOURCE LINES 212-215
+.. GENERATED FROM PYTHON SOURCE LINES 209-212
 
 .. code-block:: Python
 
@@ -417,7 +414,7 @@ are reasonable:
 
 
 
-.. GENERATED FROM PYTHON SOURCE LINES 216-218
+.. GENERATED FROM PYTHON SOURCE LINES 213-215
 
 .. code-block:: Python
 
@@ -435,7 +432,7 @@ are reasonable:
 
 
 
-.. GENERATED FROM PYTHON SOURCE LINES 219-225
+.. GENERATED FROM PYTHON SOURCE LINES 216-222
 
 Hence, while a suitable chosen population AIF may produce values in the 
 correct order of magnitude, it suffers from the same fundamental problem as 
@@ -447,7 +444,7 @@ properties, even if in reality they are due to systemic differences
 
 .. rst-class:: sphx-glr-timing
 
-   **Total running time of the script:** (0 minutes 0.498 seconds)
+   **Total running time of the script:** (0 minutes 0.786 seconds)
 
 
 .. _sphx_glr_download_examples_tutorials_plot_aif.py:

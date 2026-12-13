@@ -79,23 +79,6 @@ Analyses of single subjects with end-to-end models.
 
 .. raw:: html
 
-    <div class="sphx-glr-thumbcontainer" tooltip="These example shows the use of the AortaLiver model to  fit signals measured in aorta and liver simultaneously. ">
-
-.. only:: html
-
-  .. image:: /examples/cases/images/thumb/sphx_glr_plot_aorta_liver_thumb.png
-    :alt:
-
-  :doc:`/examples/cases/plot_aorta_liver`
-
-.. raw:: html
-
-      <div class="sphx-glr-thumbnail-title">Aorta and Liver</div>
-    </div>
-
-
-.. raw:: html
-
     <div class="sphx-glr-thumbcontainer" tooltip="These example shows the use of the AortaKidneys model to  fit signals measured in aorta and both kidneys simultaneously. ">
 
 .. only:: html
@@ -108,6 +91,23 @@ Analyses of single subjects with end-to-end models.
 .. raw:: html
 
       <div class="sphx-glr-thumbnail-title">AortaKidneys</div>
+    </div>
+
+
+.. raw:: html
+
+    <div class="sphx-glr-thumbcontainer" tooltip="These example shows the use of the AortaLiver model to  fit signals measured in aorta and liver simultaneously. ">
+
+.. only:: html
+
+  .. image:: /examples/cases/images/thumb/sphx_glr_plot_aorta_liver_thumb.png
+    :alt:
+
+  :doc:`/examples/cases/plot_aorta_liver`
+
+.. raw:: html
+
+      <div class="sphx-glr-thumbnail-title">Aorta and Liver</div>
     </div>
 
 

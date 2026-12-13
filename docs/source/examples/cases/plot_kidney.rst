@@ -53,17 +53,16 @@ Identify a configuration
 We'll use a 2-compartment filtration model for the kidney and 
 assume acquisition with a 3D-SPGR-SS sequence:
 
-.. GENERATED FROM PYTHON SOURCE LINES 23-31
+.. GENERATED FROM PYTHON SOURCE LINES 23-30
 
 .. code-block:: Python
 
 
-    kidney = dc.InverseKidney(
-        kinetics='2CFU',
-        sequence='ZTE-3D-SPGR-SS', 
-        t2s_relaxation=None,
-        aif='measured',
-    )
+    kidney = dc.InverseKidney().set({
+        'kinetics':'2CFU',
+        'sequence':'ZTE-3D-SPGR-SS', 
+        'aif':'measured',
+    })
 
 
 
@@ -72,11 +71,11 @@ assume acquisition with a 3D-SPGR-SS sequence:
 
 
 
-.. GENERATED FROM PYTHON SOURCE LINES 32-33
+.. GENERATED FROM PYTHON SOURCE LINES 31-32
 
 Let's see what input parameters are needed for this model:
 
-.. GENERATED FROM PYTHON SOURCE LINES 33-41
+.. GENERATED FROM PYTHON SOURCE LINES 32-40
 
 .. code-block:: Python
 
@@ -128,17 +127,17 @@ Let's see what input parameters are needed for this model:
 
 
 
-.. GENERATED FROM PYTHON SOURCE LINES 42-45
+.. GENERATED FROM PYTHON SOURCE LINES 41-44
 
 Train the Kidney model
 ----------------------
 --- Train the kidney model on the data
 
-.. GENERATED FROM PYTHON SOURCE LINES 45-50
+.. GENERATED FROM PYTHON SOURCE LINES 44-49
 
 .. code-block:: Python
 
-    result = kidney(data)
+    result = kidney.run(data)
 
     # --- Check that the model has fitted the data
     kidney.plot(data, result)
@@ -155,13 +154,13 @@ Train the Kidney model
 
 
 
-.. GENERATED FROM PYTHON SOURCE LINES 51-54
+.. GENERATED FROM PYTHON SOURCE LINES 50-53
 
 Numerical results
 -----------------
 Print the measured model parameters:
 
-.. GENERATED FROM PYTHON SOURCE LINES 54-56
+.. GENERATED FROM PYTHON SOURCE LINES 53-55
 
 .. code-block:: Python
 
@@ -175,28 +174,30 @@ Print the measured model parameters:
 
  .. code-block:: none
 
-    +-------------------------------------------------------------------------------------------------------------------------+
-    |                                                        Quantities                                                       |
-    +-------+--------------+------+------------------------------------------------+-----------------+--------+-------+-------+
-    | Key   | Value        | Unit | Name                                           | Group           | Bounds | DICOM | OSIPI |
-    +-------+--------------+------+------------------------------------------------+-----------------+--------+-------+-------+
-    | loss  | 38.0         | a.u. | loss value of optimized model                  | inverse problem |        |       |       |
-    | pars  | dict (6)     | a.u. | dictionary with source- and derived parameters | inverse problem |        |       |       |
-    | pcov  | array (4, 4) | a.u. | dictionary with covariances of free parameters | inverse problem |        |       |       |
-    | popt  | dict (4)     | a.u. | dictionary of optimized free parameter values  | inverse problem |        |       |       |
-    | psdev | dict (4)     | a.u. | dictionary with parameter standard deviations  | inverse problem |        |       |       |
-    +-------------------------------------------------------------------------------------------------------------------------+
+    +----------------------------------------------------------------------------------------------------------------------------+
+    |                                                         Quantities                                                         |
+    +-------+--------------+---------+------------------------------------------------+-----------------+--------+-------+-------+
+    | Key   | Value        | Unit    | Name                                           | Group           | Bounds | DICOM | OSIPI |
+    +-------+--------------+---------+------------------------------------------------+-----------------+--------+-------+-------+
+    | c_ar  | array (541,) | mmol/mL | concentration in the artery                    | indicator       | (0, 1) |       |       |
+    +-------+--------------+---------+------------------------------------------------+-----------------+--------+-------+-------+
+    | loss  | 38.0         | a.u.    | loss value of optimized model                  | inverse problem |        |       |       |
+    | pars  | dict (7)     | a.u.    | dictionary with source- and derived parameters | inverse problem |        |       |       |
+    | pcov  | array (4, 4) | a.u.    | dictionary with covariances of free parameters | inverse problem |        |       |       |
+    | popt  | dict (4)     | a.u.    | dictionary of optimized free parameter values  | inverse problem |        |       |       |
+    | psdev | dict (4)     | a.u.    | dictionary with parameter standard deviations  | inverse problem |        |       |       |
+    +----------------------------------------------------------------------------------------------------------------------------+
 
 
 
 
 
-.. GENERATED FROM PYTHON SOURCE LINES 57-59
+.. GENERATED FROM PYTHON SOURCE LINES 56-58
 
 Compare the measured SK-GFR to the 
 radio-isotope reference value:
 
-.. GENERATED FROM PYTHON SOURCE LINES 59-67
+.. GENERATED FROM PYTHON SOURCE LINES 58-66
 
 .. code-block:: Python
 
@@ -225,7 +226,7 @@ radio-isotope reference value:
 
 .. rst-class:: sphx-glr-timing
 
-   **Total running time of the script:** (0 minutes 0.197 seconds)
+   **Total running time of the script:** (0 minutes 0.210 seconds)
 
 
 .. _sphx_glr_download_examples_cases_plot_kidney.py:

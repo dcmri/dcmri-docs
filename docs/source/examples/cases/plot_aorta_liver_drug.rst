@@ -32,10 +32,9 @@ of these data allows us to exploit the fact that the majority of
 systemic parameters are not affected by the drug, and can therefore 
 be assumed constant between both visits. 
 
-.. GENERATED FROM PYTHON SOURCE LINES 17-21
+.. GENERATED FROM PYTHON SOURCE LINES 17-19
 
 .. code-block:: Python
-
 
     import dcmri as dc
 
@@ -46,8 +45,7 @@ be assumed constant between both visits.
 
 
 
-
-.. GENERATED FROM PYTHON SOURCE LINES 22-27
+.. GENERATED FROM PYTHON SOURCE LINES 20-25
 
 Model setup
 -----------
@@ -55,24 +53,22 @@ Since we are using data from the `TRISTAN healthy volunteer study with
 rifampicin <https://zenodo.org/records/20210596>`_, we'll configure 
 the model with the following options:
 
-.. GENERATED FROM PYTHON SOURCE LINES 27-42
+.. GENERATED FROM PYTHON SOURCE LINES 25-38
 
 .. code-block:: Python
 
 
 
-    model = dc.InverseAortaLiverDrug(
-        heartlung='chain',         # Smoother first pass data
-        organs='2cxm',              # Long acquisition times reveal extravasation
-        liver='1I-IC',              # Intracellular agent
-        baseline='measured',        # Data are available on precontrast T1
-        sequence='ZTE-3D-SPGR-SS',  # Echo times are assumed to be zero
-        t2s_relaxation_ao=None,     # No T2* relaxation with TE=0
-        t2s_relaxation_li=None,     # No T2* relaxation with TE=0
-        calibrate=True,             # Derive signal scaling factor from data
-        trigger=True,               # Signals are retrospectively triggered
-        estimate_bat='custom',      # Use the dedicated BAT estimator
-    )
+    model = dc.InverseAortaLiverDrug().set({
+        'heartlung':'chain',         # Smoother first pass data
+        'organs':'2cxm',              # Long acquisition times reveal extravasation
+        'liver':'1I-IC',              # Intracellular agent
+        'baseline':'measured',        # Data are available on precontrast T1
+        'sequence':'ZTE-3D-SPGR-SS',  # Echo times are assumed to be zero
+        'calibrate':True,             # Derive signal scaling factor from data
+        'trigger':True,               # Signals are retrospectively triggered
+        'estimate_bat':'custom',      # Use the dedicated BAT estimator
+    })
 
 
 
@@ -81,16 +77,16 @@ the model with the following options:
 
 
 
-.. GENERATED FROM PYTHON SOURCE LINES 43-44
+.. GENERATED FROM PYTHON SOURCE LINES 39-40
 
 Let's see what input parameters are needed for this model:
 
-.. GENERATED FROM PYTHON SOURCE LINES 44-48
+.. GENERATED FROM PYTHON SOURCE LINES 40-44
 
 .. code-block:: Python
 
 
-    model.print_inputs()
+    dc.print_quantities(model.inputs, 'Input parameters', digits=2)
 
 
 
@@ -102,17 +98,21 @@ Let's see what input parameters are needed for this model:
  .. code-block:: none
 
     +----------------------------------------------------------------------------------------------------------------------------------------------------------------------------+
-    |                                                              InverseAortaLiverDrug instance - inputs (n = 63)                                                              |
+    |                                                                              Input parameters                                                                              |
     +----------------+------------+----------+-------------------------------------------------------------+-----------------+---------------+-----------------------+-----------+
     | Key            | Value      | Unit     | Name                                                        | Group           | Bounds        | DICOM                 | OSIPI     |
     +----------------+------------+----------+-------------------------------------------------------------+-----------------+---------------+-----------------------+-----------+
-    | B1corr_1_ao    | 1          |          | 1st B1-correction factor in the aorta                       | electromagnetic | (0, 5)        |                       |           |
-    | B1corr_1_li    | 1          |          | 1st B1-correction factor in the liver                       | electromagnetic | (0, 5)        |                       |           |
-    | B1corr_2_ao    | 1          |          | 2nd B1-correction factor in the aorta                       | electromagnetic | (0, 5)        |                       |           |
-    | B1corr_2_li    | 1          |          | 2nd B1-correction factor in the liver                       | electromagnetic | (0, 5)        |                       |           |
-    | me             | 1          | A cm2/mL | equilibrium magnetization                                   | electromagnetic | (0, 5)        |                       |           |
+    | B1corr_1_ao    | 1.0        |          | 1st B1-correction factor in the aorta                       | electromagnetic | (0, 5)        |                       |           |
+    | B1corr_1_li    | 1.0        |          | 1st B1-correction factor in the liver                       | electromagnetic | (0, 5)        |                       |           |
+    | B1corr_2_ao    | 1.0        |          | 2nd B1-correction factor in the aorta                       | electromagnetic | (0, 5)        |                       |           |
+    | B1corr_2_li    | 1.0        |          | 2nd B1-correction factor in the liver                       | electromagnetic | (0, 5)        |                       |           |
+    | me             | 1.0        | A cm2/mL | equilibrium magnetization                                   | electromagnetic | (0, 5)        |                       |           |
     | R1_b           | 0.65       | Hz       | tissue R1 in the blood                                      | electromagnetic | (0, 5)        |                       | Q.EL1.001 |
     | R1_li          | 0.65       | Hz       | tissue R1 in the liver                                      | electromagnetic | (0, 5)        |                       | Q.EL1.001 |
+    | r2             | 4000.0     | Hz/M     | transverse contrast agent relaxivity                        | electromagnetic | (0, 10000.0)  |                       | Q.EL1.016 |
+    | R2b            | 20.0       | Hz       | precontrast tissue R2                                       | electromagnetic | (0, 100)      |                       | Q.EL1.005 |
+    | r2s            | 20000.0    | Hz/M     | transverse contrast agent relaxivity                        | electromagnetic | (0, 100000.0) |                       | Q.EL1.017 |
+    | R2sb           | 20.0       | Hz       | precontrast tissue R2*                                      | electromagnetic | (0, 100)      |                       | Q.EL1.008 |
     +----------------+------------+----------+-------------------------------------------------------------+-----------------+---------------+-----------------------+-----------+
     | dose_tolerance | 0.1        |          | dose tolerance                                              | hyperparameters |               |                       |           |
     | dt             | 0.5        | sec      | pseudo-continuous time step                                 | hyperparameters |               |                       |           |
@@ -120,12 +120,12 @@ Let's see what input parameters are needed for this model:
     | agent          | gadoterate |          | contrast agent generic name                                 | indicator       |               |                       |           |
     | dose_1         | 0.1        | mL/kg    | 1st contrast agent dose                                     | indicator       | (0, 0.2)      |                       |           |
     | dose_2         | 0.1        | mL/kg    | 2nd contrast agent dose                                     | indicator       | (0, 0.2)      |                       |           |
-    | rate_1         | 1          | mL/sec   | 1st injection rate                                          | indicator       | (0, 10)       |                       |           |
-    | rate_2         | 1          | mL/sec   | 2nd injection rate                                          | indicator       | (0, 10)       |                       |           |
+    | rate_1         | 1.0        | mL/sec   | 1st injection rate                                          | indicator       | (0, 10)       |                       |           |
+    | rate_2         | 1.0        | mL/sec   | 2nd injection rate                                          | indicator       | (0, 10)       |                       |           |
     +----------------+------------+----------+-------------------------------------------------------------+-----------------+---------------+-----------------------+-----------+
     | pfree          | None       | a.u.     | set of free parameters                                      | inverse problem |               |                       |           |
     +----------------+------------+----------+-------------------------------------------------------------+-----------------+---------------+-----------------------+-----------+
-    | CO             | 100        | mL/sec   | cardiac output                                              | physiological   | (0, 500)      |                       |           |
+    | CO             | 100.0      | mL/sec   | cardiac output                                              | physiological   | (0, 500)      |                       |           |
     | D_hl           | 0.2        |          | transit time dispersion in the heart and Lungs              | physiological   | (0.01, 0.99)  |                       |           |
     | E_1_li         | 0.1        |          | 1st extraction fraction in the liver                        | physiological   | (0.0, 1.0)    |                       | Q.PH1.005 |
     | E_2_li         | 0.1        |          | 2nd extraction fraction in the liver                        | physiological   | (0.0, 1.0)    |                       | Q.PH1.005 |
@@ -133,22 +133,22 @@ Let's see what input parameters are needed for this model:
     | E_or           | 0.15       |          | extraction fraction in the organs                           | physiological   | (0, 0.5)      |                       | Q.PH1.005 |
     | fCO_li         | 0.1        |          | fraction of the cardiac output in the liver                 | physiological   | (0, 0.5)      |                       |           |
     | H              | 0.45       |          | hematocrit                                                  | physiological   | (0, 1)        |                       | Q.PH1.012 |
-    | T_1_h          | 14400      | sec      | 1st mean transit time in hepatocytes                        | physiological   | (600, 21600)  |                       | Q.PH1.006 |
-    | T_2_h          | 14400      | sec      | 2nd mean transit time in hepatocytes                        | physiological   | (600, 21600)  |                       | Q.PH1.006 |
-    | T_b_or         | 20         | sec      | mean transit time in blood of the organs                    | physiological   | (0, 60)       |                       | Q.PH1.006 |
-    | T_e_or         | 120        | sec      | mean transit time in extracellular space of the organs      | physiological   | (0, 800)      |                       | Q.PH1.006 |
-    | T_hl           | 10         | sec      | mean transit time in the heart and Lungs                    | physiological   | (0, 30)       |                       | Q.PH1.006 |
-    | T_lag          | 30         | sec      | mean transit time in the liver artery and gut               | physiological   | (0.0, 60)     |                       | Q.PH1.006 |
+    | T_1_h          | 14000.0    | sec      | 1st mean transit time in hepatocytes                        | physiological   | (600, 21600)  |                       | Q.PH1.006 |
+    | T_2_h          | 14000.0    | sec      | 2nd mean transit time in hepatocytes                        | physiological   | (600, 21600)  |                       | Q.PH1.006 |
+    | T_b_or         | 20.0       | sec      | mean transit time in blood of the organs                    | physiological   | (0, 60)       |                       | Q.PH1.006 |
+    | T_e_or         | 120.0      | sec      | mean transit time in extracellular space of the organs      | physiological   | (0, 800)      |                       | Q.PH1.006 |
+    | T_hl           | 10.0       | sec      | mean transit time in the heart and Lungs                    | physiological   | (0, 30)       |                       | Q.PH1.006 |
+    | T_lag          | 30.0       | sec      | mean transit time in the liver artery and gut               | physiological   | (0.0, 60)     |                       | Q.PH1.006 |
     | v_e_li         | 0.25       | mL/cm3   | volume fraction in extracellular space of the liver         | physiological   | (0.01, 0.5)   |                       | Q.PH1.001 |
-    | v_li           | 1          | mL/cm3   | volume fraction in the liver                                | physiological   | (0, 1)        |                       | Q.PH1.001 |
+    | v_li           | 1.0        | mL/cm3   | volume fraction in the liver                                | physiological   | (0, 1)        |                       | Q.PH1.001 |
     +----------------+------------+----------+-------------------------------------------------------------+-----------------+---------------+-----------------------+-----------+
-    | FA_1           | 15         | deg      | 1st flip angle                                              | sequence        | (0, 180)      | FlipAngle             | Q.MS1.007 |
-    | FA_2           | 15         | deg      | 2nd flip angle                                              | sequence        | (0, 180)      | FlipAngle             | Q.MS1.007 |
-    | field_strength | 3          | T        | magnetic field strength                                     | sequence        | (0, 20)       | MagneticFieldStrength |           |
-    | Nk0_1          | 64         |          | 1st number of acquired phase lines to the center of k-space | sequence        | (0, 1000)     |                       | Q.MS1.011 |
-    | Nk0_2          | 64         |          | 2nd number of acquired phase lines to the center of k-space | sequence        | (0, 1000)     |                       | Q.MS1.011 |
-    | Nph_1          | 128        |          | 1st number of acquired phase lines in k-space               | sequence        | (0, 1000)     |                       | Q.MS1.012 |
-    | Nph_2          | 128        |          | 2nd number of acquired phase lines in k-space               | sequence        | (0, 1000)     |                       | Q.MS1.012 |
+    | FA_1           | 15.0       | deg      | 1st flip angle                                              | sequence        | (0, 180)      | FlipAngle             | Q.MS1.007 |
+    | FA_2           | 15.0       | deg      | 2nd flip angle                                              | sequence        | (0, 180)      | FlipAngle             | Q.MS1.007 |
+    | field_strength | 3.0        | T        | magnetic field strength                                     | sequence        | (0, 20)       | MagneticFieldStrength |           |
+    | Nk0_1          | 64.0       |          | 1st number of acquired phase lines to the center of k-space | sequence        | (0, 1000)     |                       | Q.MS1.011 |
+    | Nk0_2          | 64.0       |          | 2nd number of acquired phase lines to the center of k-space | sequence        | (0, 1000)     |                       | Q.MS1.011 |
+    | Nph_1          | 130.0      |          | 1st number of acquired phase lines in k-space               | sequence        | (0, 1000)     |                       | Q.MS1.012 |
+    | Nph_2          | 130.0      |          | 2nd number of acquired phase lines in k-space               | sequence        | (0, 1000)     |                       | Q.MS1.012 |
     | TR_1           | 0.005      | sec      | 1st repetition time                                         | sequence        | (0, 1)        | RepetitionTime        | Q.MS1.006 |
     | TR_2           | 0.005      | sec      | 2nd repetition time                                         | sequence        | (0, 1)        | RepetitionTime        | Q.MS1.006 |
     +----------------+------------+----------+-------------------------------------------------------------+-----------------+---------------+-----------------------+-----------+
@@ -156,8 +156,8 @@ Let's see what input parameters are needed for this model:
     | iStrig_1_li    | None       |          | 1st indices of the signal trigger in the liver              | signal          |               |                       |           |
     | iStrig_2_ao    | None       |          | 2nd indices of the signal trigger in the aorta              | signal          |               |                       |           |
     | iStrig_2_li    | None       |          | 2nd indices of the signal trigger in the liver              | signal          |               |                       |           |
-    | nb_1           | 1          | a.u.     | 1st number of baseline time points                          | signal          |               |                       |           |
-    | nb_2           | 1          | a.u.     | 2nd number of baseline time points                          | signal          |               |                       |           |
+    | nb_1           | 1.0        | a.u.     | 1st number of baseline time points                          | signal          |               |                       |           |
+    | nb_2           | 1.0        | a.u.     | 2nd number of baseline time points                          | signal          |               |                       |           |
     | NSR_1_ao       | 0.0        |          | 1st noise-to-signal ratio in the aorta                      | signal          | (0, 100000.0) |                       |           |
     | NSR_1_li       | 0.0        |          | 1st noise-to-signal ratio in the liver                      | signal          | (0, 100000.0) |                       |           |
     | NSR_2_ao       | 0.0        |          | 2nd noise-to-signal ratio in the aorta                      | signal          | (0, 100000.0) |                       |           |
@@ -171,23 +171,23 @@ Let's see what input parameters are needed for this model:
     | tS_2_ao        | 0.0        | sec      | 2nd signal time points in the aorta                         | signal          |               |                       |           |
     | tS_2_li        | 0.0        | sec      | 2nd signal time points in the liver                         | signal          |               |                       |           |
     +----------------+------------+----------+-------------------------------------------------------------+-----------------+---------------+-----------------------+-----------+
-    | vol_1_ao       | 1          | cm3      | 1st ROI volume in the aorta                                 | whole-body      | (0.0, 1000)   |                       |           |
-    | vol_1_li       | 1000       | cm3      | 1st ROI volume in the liver                                 | whole-body      | (0, 10000)    |                       |           |
-    | vol_2_ao       | 1          | cm3      | 2nd ROI volume in the aorta                                 | whole-body      | (0.0, 1000)   |                       |           |
-    | vol_2_li       | 1000       | cm3      | 2nd ROI volume in the liver                                 | whole-body      | (0, 10000)    |                       |           |
-    | weight         | 70         | kg       | body weight                                                 | whole-body      | (0, 300)      | PatientWeight         |           |
+    | vol_1_ao       | 1.0        | cm3      | 1st ROI volume in the aorta                                 | whole-body      | (0.0, 1000)   |                       |           |
+    | vol_1_li       | 1000.0     | cm3      | 1st ROI volume in the liver                                 | whole-body      | (0, 10000)    |                       |           |
+    | vol_2_ao       | 1.0        | cm3      | 2nd ROI volume in the aorta                                 | whole-body      | (0.0, 1000)   |                       |           |
+    | vol_2_li       | 1000.0     | cm3      | 2nd ROI volume in the liver                                 | whole-body      | (0, 10000)    |                       |           |
+    | weight         | 70.0       | kg       | body weight                                                 | whole-body      | (0, 300)      | PatientWeight         |           |
     +----------------------------------------------------------------------------------------------------------------------------------------------------------------------------+
 
 
 
 
 
-.. GENERATED FROM PYTHON SOURCE LINES 49-51
+.. GENERATED FROM PYTHON SOURCE LINES 45-47
 
 Fitting the model
 -----------------
 
-.. GENERATED FROM PYTHON SOURCE LINES 51-61
+.. GENERATED FROM PYTHON SOURCE LINES 47-57
 
 .. code-block:: Python
 
@@ -199,7 +199,7 @@ Fitting the model
     data = dc.load_tristan_humans(study, 'LDS-002', scans=[1])
 
     # --- Fit the model
-    result = model(data, verbose=2)
+    result = model.run(data, verbose=2)
 
 
 
@@ -210,40 +210,40 @@ Fitting the model
  .. code-block:: none
 
        Iteration     Total nfev        Cost      Cost reduction    Step norm     Optimality   
-           0              1         3.4301e+04                                    3.36e+05    
-           1              2         4.9388e+03      2.94e+04       2.83e-01       3.19e+04    
-           2              3         1.3322e+03      3.61e+03       3.18e-01       2.91e+03    
-           3              4         5.6961e+02      7.63e+02       4.33e-01       3.53e+02    
-           4              6         5.1182e+02      5.78e+01       1.43e-01       5.36e+03    
-           5              7         4.5419e+02      5.76e+01       2.77e-01       2.02e+02    
-           6              8         4.3296e+02      2.12e+01       3.77e-01       2.25e+03    
-           7              9         4.1128e+02      2.17e+01       6.16e-02       1.63e+02    
-           8             11         4.1086e+02      4.27e-01       4.31e-02       9.35e+02    
-           9             13         4.1025e+02      6.10e-01       1.81e-02       2.67e+02    
-          10             14         4.0999e+02      2.60e-01       3.60e-02       8.93e+02    
-          11             15         4.0936e+02      6.32e-01       3.56e-02       2.32e+03    
-          12             20         4.0893e+02      4.27e-01       3.14e-04       1.86e+02    
-          13             22         4.0891e+02      1.74e-02       1.42e-04       2.71e+01    
-          14             24         4.0891e+02      1.43e-03       3.72e-05       3.48e+00    
-          15             26         4.0891e+02      5.43e-04       1.58e-05       3.38e+00    
-          16             28         4.0891e+02      2.63e-04       7.86e-06       3.36e+00    
-          17             30         4.0891e+02      1.30e-04       3.93e-06       3.35e+00    
-          18             32         4.0891e+02      6.46e-05       1.97e-06       3.34e+00    
-          19             33         4.0891e+02      1.29e-04       3.94e-06       3.33e+00    
-          20             36         4.0891e+02      1.60e-05       4.93e-07       3.33e+00    
-          21             37         4.0891e+02      3.20e-05       9.86e-07       3.33e+00    
-          22             40         4.0891e+02      4.00e-06       1.23e-07       3.33e+00    
+           0              1         3.5552e+04                                    3.38e+05    
+           1              2         5.8143e+03      2.97e+04       3.14e-01       3.17e+04    
+           2              3         2.0115e+03      3.80e+03       6.00e-01       3.04e+03    
+           3              4         1.0563e+03      9.55e+02       6.19e-01       9.21e+03    
+           4              5         8.0838e+02      2.48e+02       3.21e-01       9.17e+02    
+           5              6         6.2423e+02      1.84e+02       5.43e-01       6.18e+03    
+           6              7         5.1236e+02      1.12e+02       3.21e-01       4.35e+02    
+           7              8         4.5017e+02      6.22e+01       2.67e-01       2.36e+03    
+           8              9         4.2018e+02      3.00e+01       1.40e-01       1.24e+03    
+           9             10         4.1880e+02      1.39e+00       8.71e-02       1.74e+03    
+          10             11         4.1419e+02      4.61e+00       1.25e-01       2.81e+03    
+          11             12         4.0958e+02      4.61e+00       2.22e-02       5.76e+02    
+          12             15         4.0913e+02      4.47e-01       8.12e-03       3.82e+00    
+          13             18         4.0912e+02      1.42e-02       9.03e-04       3.06e+00    
+          14             20         4.0911e+02      5.91e-03       4.56e-04       2.77e+00    
+          15             21         4.0910e+02      1.06e-02       9.00e-04       2.32e+00    
+          16             24         4.0910e+02      1.24e-03       1.12e-04       2.26e+00    
+          17             26         4.0910e+02      6.10e-04       5.61e-05       2.23e+00    
+          18             28         4.0910e+02      3.03e-04       2.80e-05       2.21e+00    
+          19             30         4.0910e+02      1.51e-04       1.40e-05       2.21e+00    
+          20             31         4.0910e+02      3.01e-04       2.80e-05       2.19e+00    
+          21             35         4.0910e+02      9.40e-06       8.74e-07       2.19e+00    
+          22             38         4.0910e+02      1.18e-06       1.09e-07       2.19e+00    
     `ftol` termination condition is satisfied.
-    Function evaluations 40, initial cost 3.4301e+04, final cost 4.0891e+02, first-order optimality 3.33e+00.
+    Function evaluations 38, initial cost 3.5552e+04, final cost 4.0910e+02, first-order optimality 2.19e+00.
 
 
 
 
-.. GENERATED FROM PYTHON SOURCE LINES 62-63
+.. GENERATED FROM PYTHON SOURCE LINES 58-59
 
 Verify that the optimization has converged to a solution:
 
-.. GENERATED FROM PYTHON SOURCE LINES 63-67
+.. GENERATED FROM PYTHON SOURCE LINES 59-63
 
 .. code-block:: Python
 
@@ -263,12 +263,12 @@ Verify that the optimization has converged to a solution:
 
 
 
-.. GENERATED FROM PYTHON SOURCE LINES 68-70
+.. GENERATED FROM PYTHON SOURCE LINES 64-66
 
 The model first the data well, so we can now consider the 
 values for the derived parameters
 
-.. GENERATED FROM PYTHON SOURCE LINES 70-72
+.. GENERATED FROM PYTHON SOURCE LINES 66-68
 
 .. code-block:: Python
 
@@ -287,45 +287,45 @@ values for the derived parameters
     +-------------+----------+------------+----------------------------------------------------------------------------------+-----------------+--------------+---------------+-----------+
     | Key         | Value    | Unit       | Name                                                                             | Group           | Bounds       | DICOM         | OSIPI     |
     +-------------+----------+------------+----------------------------------------------------------------------------------+-----------------+--------------+---------------+-----------+
-    | BAT_1       | 81.0     | sec        | 1st bolus arrival time                                                           | indicator       | (-30, 30)    |               | Q.BA1.001 |
+    | BAT_1       | 82.0     | sec        | 1st bolus arrival time                                                           | indicator       | (-30, 30)    |               | Q.BA1.001 |
     | BAT_2       | 77.0     | sec        | 2nd bolus arrival time                                                           | indicator       | (-30, 30)    |               | Q.BA1.001 |
     +-------------+----------+------------+----------------------------------------------------------------------------------+-----------------+--------------+---------------+-----------+
-    | CL_1_p      | 0.84     | mL/sec     | 1st Contrast agent clearance in plasma                                           | physiological   | (0.0, 100)   |               |           |
-    | CL_2_p      | 0.075    | mL/sec     | 2nd Contrast agent clearance in plasma                                           | physiological   | (0.0, 100)   |               |           |
+    | CL_1_p      | 0.83     | mL/sec     | 1st Contrast agent clearance in plasma                                           | physiological   | (0.0, 100)   |               |           |
+    | CL_2_p      | 0.074    | mL/sec     | 2nd Contrast agent clearance in plasma                                           | physiological   | (0.0, 100)   |               |           |
     | CO          | 83.0     | mL/sec     | cardiac output                                                                   | physiological   | (0, 500)     |               |           |
     | D_hl        | 0.22     |            | transit time dispersion in the heart and Lungs                                   | physiological   | (0.01, 0.99) |               |           |
-    | E_1_li      | 0.25     |            | 1st extraction fraction in the liver                                             | physiological   | (0.0, 1.0)   |               | Q.PH1.005 |
-    | E_2_li      | 0.029    |            | 2nd extraction fraction in the liver                                             | physiological   | (0.0, 1.0)   |               | Q.PH1.005 |
-    | E_ki        | 0.0091   |            | extraction fraction in the kidney                                                | physiological   | (0, 1)       |               | Q.PH1.005 |
-    | E_or        | 0.22     |            | extraction fraction in the organs                                                | physiological   | (0, 0.5)     |               | Q.PH1.005 |
-    | F_1_b_li    | 0.0067   | mL/sec/cm3 | 1st flow per unit tissue in blood of the liver                                   | physiological   | (0, 0.1)     |               |           |
-    | F_1_p_li    | 0.0037   | mL/sec/cm3 | 1st flow per unit tissue in plasma of the liver                                  | physiological   | (0, 0.05)    |               |           |
-    | F_2_b_li    | 0.0057   | mL/sec/cm3 | 2nd flow per unit tissue in blood of the liver                                   | physiological   | (0, 0.1)     |               |           |
-    | F_2_p_li    | 0.0031   | mL/sec/cm3 | 2nd flow per unit tissue in plasma of the liver                                  | physiological   | (0, 0.05)    |               |           |
-    | fCO_li      | 0.055    |            | fraction of the cardiac output in the liver                                      | physiological   | (0, 0.5)     |               |           |
+    | E_1_li      | 0.23     |            | 1st extraction fraction in the liver                                             | physiological   | (0.0, 1.0)   |               | Q.PH1.005 |
+    | E_2_li      | 0.026    |            | 2nd extraction fraction in the liver                                             | physiological   | (0.0, 1.0)   |               | Q.PH1.005 |
+    | E_ki        | 0.0096   |            | extraction fraction in the kidney                                                | physiological   | (0, 1)       |               | Q.PH1.005 |
+    | E_or        | 0.23     |            | extraction fraction in the organs                                                | physiological   | (0, 0.5)     |               | Q.PH1.005 |
+    | F_1_b_li    | 0.0073   | mL/sec/cm3 | 1st flow per unit tissue in blood of the liver                                   | physiological   | (0, 0.1)     |               |           |
+    | F_1_p_li    | 0.004    | mL/sec/cm3 | 1st flow per unit tissue in plasma of the liver                                  | physiological   | (0, 0.05)    |               |           |
+    | F_2_b_li    | 0.0062   | mL/sec/cm3 | 2nd flow per unit tissue in blood of the liver                                   | physiological   | (0, 0.1)     |               |           |
+    | F_2_p_li    | 0.0034   | mL/sec/cm3 | 2nd flow per unit tissue in plasma of the liver                                  | physiological   | (0, 0.05)    |               |           |
+    | fCO_li      | 0.06     |            | fraction of the cardiac output in the liver                                      | physiological   | (0, 0.5)     |               |           |
     | H           | 0.45     |            | hematocrit                                                                       | physiological   | (0, 1)       |               | Q.PH1.012 |
     | k_1_e2h     | 0.0012   | mL/sec/cm3 | 1st tissue transfer rate from extracellular space to hepatocytes                 | physiological   | (0, 0.006)   |               |           |
-    | K_1_e2h     | 0.0064   | 1/sec      | 1st transfer rate from extracellular space to hepatocytes                        | physiological   | (0.0, 0.1)   |               | Q.PH1.009 |
-    | k_1_h2b     | 0.00012  | mL/sec/cm3 | 1st tissue transfer rate from hepatocytes to blood                               | physiological   | (0.0, 0.1)   |               |           |
+    | K_1_e2h     | 0.0063   | 1/sec      | 1st transfer rate from extracellular space to hepatocytes                        | physiological   | (0.0, 0.1)   |               | Q.PH1.009 |
+    | k_1_h2b     | 0.00013  | mL/sec/cm3 | 1st tissue transfer rate from hepatocytes to blood                               | physiological   | (0.0, 0.1)   |               |           |
     | K_1_h2b     | 0.00019  | 1/sec      | 1st transfer rate from hepatocytes to blood                                      | physiological   | (0.0, 0.1)   |               | Q.PH1.009 |
-    | k_2_e2h     | 9.3e-05  | mL/sec/cm3 | 2nd tissue transfer rate from extracellular space to hepatocytes                 | physiological   | (0, 0.006)   |               |           |
+    | k_2_e2h     | 9.2e-05  | mL/sec/cm3 | 2nd tissue transfer rate from extracellular space to hepatocytes                 | physiological   | (0, 0.006)   |               |           |
     | K_2_e2h     | 0.00048  | 1/sec      | 2nd transfer rate from extracellular space to hepatocytes                        | physiological   | (0.0, 0.1)   |               | Q.PH1.009 |
-    | k_2_h2b     | 3.1e-05  | mL/sec/cm3 | 2nd tissue transfer rate from hepatocytes to blood                               | physiological   | (0.0, 0.1)   |               |           |
-    | K_2_h2b     | 4.8e-05  | 1/sec      | 2nd transfer rate from hepatocytes to blood                                      | physiological   | (0.0, 0.1)   |               | Q.PH1.009 |
+    | k_2_h2b     | 3.2e-05  | mL/sec/cm3 | 2nd tissue transfer rate from hepatocytes to blood                               | physiological   | (0.0, 0.1)   |               |           |
+    | K_2_h2b     | 4.9e-05  | 1/sec      | 2nd transfer rate from hepatocytes to blood                                      | physiological   | (0.0, 0.1)   |               | Q.PH1.009 |
     | kd_e2h      | -0.0011  | mL/sec/cm3 | drug effect on tissue transfer rate from extracellular space to hepatocytes      | physiological   | (0.0, 0.1)   |               |           |
-    | kd_h2b      | -9.2e-05 | mL/sec/cm3 | drug effect on tissue transfer rate from hepatocytes to blood                    | physiological   | (0.0, 0.1)   |               |           |
+    | kd_h2b      | -9.4e-05 | mL/sec/cm3 | drug effect on tissue transfer rate from hepatocytes to blood                    | physiological   | (0.0, 0.1)   |               |           |
     | ke_e2h      | -0.92    |            | drug effect size on tissue transfer rate from extracellular space to hepatocytes | physiological   | (-100, 100)  |               |           |
     | ke_h2b      | -0.75    |            | drug effect size on tissue transfer rate from hepatocytes to blood               | physiological   | (-100, 100)  |               |           |
-    | Ktrans_1_li | 0.00092  | mL/sec/cm3 | 1st plasma clearance in the liver                                                | physiological   | (0.0, 0.1)   |               | Q.PH1.008 |
+    | Ktrans_1_li | 0.00093  | mL/sec/cm3 | 1st plasma clearance in the liver                                                | physiological   | (0.0, 0.1)   |               | Q.PH1.008 |
     | Ktrans_2_li | 9e-05    | mL/sec/cm3 | 2nd plasma clearance in the liver                                                | physiological   | (0.0, 0.1)   |               | Q.PH1.008 |
-    | T_1_e_li    | 39.0     | sec        | 1st mean transit time in extracellular space of the liver                        | physiological   | (0.1, 60)    |               | Q.PH1.006 |
-    | T_1_h       | 5300.0   | sec        | 1st mean transit time in hepatocytes                                             | physiological   | (600, 21600) |               | Q.PH1.006 |
-    | T_2_e_li    | 60.0     | sec        | 2nd mean transit time in extracellular space of the liver                        | physiological   | (0.1, 60)    |               | Q.PH1.006 |
-    | T_2_h       | 21000.0  | sec        | 2nd mean transit time in hepatocytes                                             | physiological   | (600, 21600) |               | Q.PH1.006 |
+    | T_1_e_li    | 37.0     | sec        | 1st mean transit time in extracellular space of the liver                        | physiological   | (0.1, 60)    |               | Q.PH1.006 |
+    | T_1_h       | 5100.0   | sec        | 1st mean transit time in hepatocytes                                             | physiological   | (600, 21600) |               | Q.PH1.006 |
+    | T_2_e_li    | 55.0     | sec        | 2nd mean transit time in extracellular space of the liver                        | physiological   | (0.1, 60)    |               | Q.PH1.006 |
+    | T_2_h       | 20000.0  | sec        | 2nd mean transit time in hepatocytes                                             | physiological   | (600, 21600) |               | Q.PH1.006 |
     | T_b_or      | 32.0     | sec        | mean transit time in blood of the organs                                         | physiological   | (0, 60)      |               | Q.PH1.006 |
-    | T_e_or      | 670.0    | sec        | mean transit time in extracellular space of the organs                           | physiological   | (0, 800)     |               | Q.PH1.006 |
+    | T_e_or      | 630.0    | sec        | mean transit time in extracellular space of the organs                           | physiological   | (0, 800)     |               | Q.PH1.006 |
     | T_hl        | 11.0     | sec        | mean transit time in the heart and Lungs                                         | physiological   | (0, 30)      |               | Q.PH1.006 |
-    | T_lag       | 19.0     | sec        | mean transit time in the liver artery and gut                                    | physiological   | (0.0, 60)    |               | Q.PH1.006 |
+    | T_lag       | 21.0     | sec        | mean transit time in the liver artery and gut                                    | physiological   | (0.0, 60)    |               | Q.PH1.006 |
     | v_e_li      | 0.19     | mL/cm3     | volume fraction in extracellular space of the liver                              | physiological   | (0.01, 0.5)  |               | Q.PH1.001 |
     | v_li        | 1.0      | mL/cm3     | volume fraction in the liver                                                     | physiological   | (0, 1)       |               | Q.PH1.001 |
     +-------------+----------+------------+----------------------------------------------------------------------------------+-----------------+--------------+---------------+-----------+
@@ -343,7 +343,7 @@ values for the derived parameters
 
 .. rst-class:: sphx-glr-timing
 
-   **Total running time of the script:** (0 minutes 17.180 seconds)
+   **Total running time of the script:** (0 minutes 16.730 seconds)
 
 
 .. _sphx_glr_download_examples_cases_plot_aorta_liver_drug.py:

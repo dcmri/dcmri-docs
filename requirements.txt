@@ -18,3 +18,4 @@ sphinx-gallery
 sphinx-exec-code
 pydmr
 changelist
+jupyter-sphinx

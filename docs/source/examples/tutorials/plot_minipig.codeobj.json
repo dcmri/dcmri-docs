@@ -3,15 +3,15 @@
   {
    "is_class": false,
    "is_explicit": false,
-   "module": "dcmri.inverse.aorta",
-   "module_short": "dcmri.inverse.aorta",
+   "module": "dcmri.modules_inverse.aorta",
+   "module_short": "dcmri.modules_inverse.aorta",
    "name": "InverseAorta"
   },
   {
    "is_class": false,
    "is_explicit": false,
-   "module": "dcmri.inverse",
-   "module_short": "dcmri.inverse",
+   "module": "dcmri.modules_inverse",
+   "module_short": "dcmri.modules_inverse",
    "name": "InverseAorta"
   },
   {
@@ -26,15 +26,15 @@
   {
    "is_class": false,
    "is_explicit": false,
-   "module": "dcmri.inverse.aorta",
-   "module_short": "dcmri.inverse.aorta",
+   "module": "dcmri.modules_inverse.aorta",
+   "module_short": "dcmri.modules_inverse.aorta",
    "name": "InverseAorta.plot"
   },
   {
    "is_class": false,
    "is_explicit": false,
-   "module": "dcmri.inverse",
-   "module_short": "dcmri.inverse",
+   "module": "dcmri.modules_inverse",
+   "module_short": "dcmri.modules_inverse",
    "name": "InverseAorta.plot"
   },
   {
@@ -66,63 +66,107 @@
    "name": "Module.plot"
   }
  ],
- "aorta.predict": [
+ "aorta.recon": [
   {
    "is_class": false,
    "is_explicit": false,
-   "module": "dcmri.inverse.aorta",
-   "module_short": "dcmri.inverse.aorta",
-   "name": "InverseAorta.predict"
+   "module": "dcmri.modules_inverse.aorta",
+   "module_short": "dcmri.modules_inverse.aorta",
+   "name": "InverseAorta.recon"
   },
   {
    "is_class": false,
    "is_explicit": false,
-   "module": "dcmri.inverse",
-   "module_short": "dcmri.inverse",
-   "name": "InverseAorta.predict"
+   "module": "dcmri.modules_inverse",
+   "module_short": "dcmri.modules_inverse",
+   "name": "InverseAorta.recon"
   },
   {
    "is_class": false,
    "is_explicit": false,
    "module": "dcmri",
    "module_short": "dcmri",
-   "name": "InverseAorta.predict"
+   "name": "InverseAorta.recon"
   },
   {
    "is_class": false,
    "is_explicit": false,
    "module": "dcmri.core.module",
    "module_short": "dcmri.core.module",
-   "name": "Module.predict"
+   "name": "Module.recon"
   },
   {
    "is_class": false,
    "is_explicit": false,
    "module": "dcmri.core",
    "module_short": "dcmri.core",
-   "name": "Module.predict"
+   "name": "Module.recon"
   },
   {
    "is_class": false,
    "is_explicit": false,
    "module": "dcmri",
    "module_short": "dcmri",
-   "name": "Module.predict"
+   "name": "Module.recon"
+  }
+ ],
+ "aorta.run": [
+  {
+   "is_class": false,
+   "is_explicit": false,
+   "module": "dcmri.modules_inverse.aorta",
+   "module_short": "dcmri.modules_inverse.aorta",
+   "name": "InverseAorta.run"
+  },
+  {
+   "is_class": false,
+   "is_explicit": false,
+   "module": "dcmri.modules_inverse",
+   "module_short": "dcmri.modules_inverse",
+   "name": "InverseAorta.run"
+  },
+  {
+   "is_class": false,
+   "is_explicit": false,
+   "module": "dcmri",
+   "module_short": "dcmri",
+   "name": "InverseAorta.run"
+  },
+  {
+   "is_class": false,
+   "is_explicit": false,
+   "module": "dcmri.core.module",
+   "module_short": "dcmri.core.module",
+   "name": "Module.run"
+  },
+  {
+   "is_class": false,
+   "is_explicit": false,
+   "module": "dcmri.core",
+   "module_short": "dcmri.core",
+   "name": "Module.run"
+  },
+  {
+   "is_class": false,
+   "is_explicit": false,
+   "module": "dcmri",
+   "module_short": "dcmri",
+   "name": "Module.run"
   }
  ],
  "aorta_kidneys": [
   {
    "is_class": false,
    "is_explicit": false,
-   "module": "dcmri.inverse.aorta_kidneys",
-   "module_short": "dcmri.inverse.aorta_kidneys",
+   "module": "dcmri.modules_inverse.aorta_kidneys",
+   "module_short": "dcmri.modules_inverse.aorta_kidneys",
    "name": "InverseAortaKidneys"
   },
   {
    "is_class": false,
    "is_explicit": false,
-   "module": "dcmri.inverse",
-   "module_short": "dcmri.inverse",
+   "module": "dcmri.modules_inverse",
+   "module_short": "dcmri.modules_inverse",
    "name": "InverseAortaKidneys"
   },
   {
@@ -137,15 +181,15 @@
   {
    "is_class": false,
    "is_explicit": false,
-   "module": "dcmri.inverse.aorta_kidneys",
-   "module_short": "dcmri.inverse.aorta_kidneys",
+   "module": "dcmri.modules_inverse.aorta_kidneys",
+   "module_short": "dcmri.modules_inverse.aorta_kidneys",
    "name": "InverseAortaKidneys.plot"
   },
   {
    "is_class": false,
    "is_explicit": false,
-   "module": "dcmri.inverse",
-   "module_short": "dcmri.inverse",
+   "module": "dcmri.modules_inverse",
+   "module_short": "dcmri.modules_inverse",
    "name": "InverseAortaKidneys.plot"
   },
   {
@@ -175,6 +219,50 @@
    "module": "dcmri",
    "module_short": "dcmri",
    "name": "Module.plot"
+  }
+ ],
+ "aorta_kidneys.run": [
+  {
+   "is_class": false,
+   "is_explicit": false,
+   "module": "dcmri.modules_inverse.aorta_kidneys",
+   "module_short": "dcmri.modules_inverse.aorta_kidneys",
+   "name": "InverseAortaKidneys.run"
+  },
+  {
+   "is_class": false,
+   "is_explicit": false,
+   "module": "dcmri.modules_inverse",
+   "module_short": "dcmri.modules_inverse",
+   "name": "InverseAortaKidneys.run"
+  },
+  {
+   "is_class": false,
+   "is_explicit": false,
+   "module": "dcmri",
+   "module_short": "dcmri",
+   "name": "InverseAortaKidneys.run"
+  },
+  {
+   "is_class": false,
+   "is_explicit": false,
+   "module": "dcmri.core.module",
+   "module_short": "dcmri.core.module",
+   "name": "Module.run"
+  },
+  {
+   "is_class": false,
+   "is_explicit": false,
+   "module": "dcmri.core",
+   "module_short": "dcmri.core",
+   "name": "Module.run"
+  },
+  {
+   "is_class": false,
+   "is_explicit": false,
+   "module": "dcmri",
+   "module_short": "dcmri",
+   "name": "Module.run"
   }
  ],
  "ca": [
@@ -208,15 +296,15 @@
   {
    "is_class": true,
    "is_explicit": false,
-   "module": "dcmri.inverse.aorta",
-   "module_short": "dcmri.inverse.aorta",
+   "module": "dcmri.modules_inverse.aorta",
+   "module_short": "dcmri.modules_inverse.aorta",
    "name": "InverseAorta"
   },
   {
    "is_class": true,
    "is_explicit": false,
-   "module": "dcmri.inverse",
-   "module_short": "dcmri.inverse",
+   "module": "dcmri.modules_inverse",
+   "module_short": "dcmri.modules_inverse",
    "name": "InverseAorta"
   },
   {
@@ -259,15 +347,15 @@
   {
    "is_class": true,
    "is_explicit": false,
-   "module": "dcmri.inverse.aorta_kidneys",
-   "module_short": "dcmri.inverse.aorta_kidneys",
+   "module": "dcmri.modules_inverse.aorta_kidneys",
+   "module_short": "dcmri.modules_inverse.aorta_kidneys",
    "name": "InverseAortaKidneys"
   },
   {
    "is_class": true,
    "is_explicit": false,
-   "module": "dcmri.inverse",
-   "module_short": "dcmri.inverse",
+   "module": "dcmri.modules_inverse",
+   "module_short": "dcmri.modules_inverse",
    "name": "InverseAortaKidneys"
   },
   {
@@ -310,15 +398,15 @@
   {
    "is_class": true,
    "is_explicit": false,
-   "module": "dcmri.inverse.kidney",
-   "module_short": "dcmri.inverse.kidney",
+   "module": "dcmri.modules_inverse.kidney",
+   "module_short": "dcmri.modules_inverse.kidney",
    "name": "InverseKidney"
   },
   {
    "is_class": true,
    "is_explicit": false,
-   "module": "dcmri.inverse",
-   "module_short": "dcmri.inverse",
+   "module": "dcmri.modules_inverse",
+   "module_short": "dcmri.modules_inverse",
    "name": "InverseKidney"
   },
   {
@@ -432,28 +520,19 @@
    "name": "float"
   }
  ],
- "img": [
-  {
-   "is_class": false,
-   "is_explicit": false,
-   "module": "numpy",
-   "module_short": "numpy",
-   "name": "ndarray"
-  }
- ],
  "kidney": [
   {
    "is_class": false,
    "is_explicit": false,
-   "module": "dcmri.inverse.kidney",
-   "module_short": "dcmri.inverse.kidney",
+   "module": "dcmri.modules_inverse.kidney",
+   "module_short": "dcmri.modules_inverse.kidney",
    "name": "InverseKidney"
   },
   {
    "is_class": false,
    "is_explicit": false,
-   "module": "dcmri.inverse",
-   "module_short": "dcmri.inverse",
+   "module": "dcmri.modules_inverse",
+   "module_short": "dcmri.modules_inverse",
    "name": "InverseKidney"
   },
   {
@@ -468,15 +547,15 @@
   {
    "is_class": false,
    "is_explicit": false,
-   "module": "dcmri.inverse.kidney",
-   "module_short": "dcmri.inverse.kidney",
+   "module": "dcmri.modules_inverse.kidney",
+   "module_short": "dcmri.modules_inverse.kidney",
    "name": "InverseKidney.pfree"
   },
   {
    "is_class": false,
    "is_explicit": false,
-   "module": "dcmri.inverse",
-   "module_short": "dcmri.inverse",
+   "module": "dcmri.modules_inverse",
+   "module_short": "dcmri.modules_inverse",
    "name": "InverseKidney.pfree"
   },
   {
@@ -512,15 +591,15 @@
   {
    "is_class": false,
    "is_explicit": false,
-   "module": "dcmri.inverse.kidney",
-   "module_short": "dcmri.inverse.kidney",
+   "module": "dcmri.modules_inverse.kidney",
+   "module_short": "dcmri.modules_inverse.kidney",
    "name": "InverseKidney.plot"
   },
   {
    "is_class": false,
    "is_explicit": false,
-   "module": "dcmri.inverse",
-   "module_short": "dcmri.inverse",
+   "module": "dcmri.modules_inverse",
+   "module_short": "dcmri.modules_inverse",
    "name": "InverseKidney.plot"
   },
   {
@@ -552,20 +631,48 @@
    "name": "Module.plot"
   }
  ],
- "mpimg.imread": [
+ "kidney.run": [
   {
    "is_class": false,
    "is_explicit": false,
-   "module": "builtins",
-   "module_short": "builtins",
-   "name": "function"
+   "module": "dcmri.modules_inverse.kidney",
+   "module_short": "dcmri.modules_inverse.kidney",
+   "name": "InverseKidney.run"
   },
   {
    "is_class": false,
    "is_explicit": false,
-   "module": "matplotlib.image",
-   "module_short": "matplotlib.image",
-   "name": "imread"
+   "module": "dcmri.modules_inverse",
+   "module_short": "dcmri.modules_inverse",
+   "name": "InverseKidney.run"
+  },
+  {
+   "is_class": false,
+   "is_explicit": false,
+   "module": "dcmri",
+   "module_short": "dcmri",
+   "name": "InverseKidney.run"
+  },
+  {
+   "is_class": false,
+   "is_explicit": false,
+   "module": "dcmri.core.module",
+   "module_short": "dcmri.core.module",
+   "name": "Module.run"
+  },
+  {
+   "is_class": false,
+   "is_explicit": false,
+   "module": "dcmri.core",
+   "module_short": "dcmri.core",
+   "name": "Module.run"
+  },
+  {
+   "is_class": false,
+   "is_explicit": false,
+   "module": "dcmri",
+   "module_short": "dcmri",
+   "name": "Module.run"
   }
  ],
  "np.amax": [
@@ -616,54 +723,6 @@
    "name": "argmax"
   }
  ],
- "plt.axis": [
-  {
-   "is_class": false,
-   "is_explicit": false,
-   "module": "builtins",
-   "module_short": "builtins",
-   "name": "function"
-  },
-  {
-   "is_class": false,
-   "is_explicit": false,
-   "module": "matplotlib.pyplot",
-   "module_short": "matplotlib.pyplot",
-   "name": "axis"
-  }
- ],
- "plt.figure": [
-  {
-   "is_class": false,
-   "is_explicit": false,
-   "module": "builtins",
-   "module_short": "builtins",
-   "name": "function"
-  },
-  {
-   "is_class": false,
-   "is_explicit": false,
-   "module": "matplotlib.pyplot",
-   "module_short": "matplotlib.pyplot",
-   "name": "figure"
-  }
- ],
- "plt.imshow": [
-  {
-   "is_class": false,
-   "is_explicit": false,
-   "module": "builtins",
-   "module_short": "builtins",
-   "name": "function"
-  },
-  {
-   "is_class": false,
-   "is_explicit": false,
-   "module": "matplotlib.pyplot",
-   "module_short": "matplotlib.pyplot",
-   "name": "imshow"
-  }
- ],
  "plt.legend": [
   {
    "is_class": false,
@@ -710,22 +769,6 @@
    "module": "matplotlib.pyplot",
    "module_short": "matplotlib.pyplot",
    "name": "show"
-  }
- ],
- "plt.title": [
-  {
-   "is_class": false,
-   "is_explicit": false,
-   "module": "builtins",
-   "module_short": "builtins",
-   "name": "function"
-  },
-  {
-   "is_class": false,
-   "is_explicit": false,
-   "module": "matplotlib.pyplot",
-   "module_short": "matplotlib.pyplot",
-   "name": "title"
   }
  ],
  "plt.xlabel": [

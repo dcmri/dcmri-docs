@@ -48,29 +48,25 @@ Import packages
 Set up the model
 ----------------
 
-.. GENERATED FROM PYTHON SOURCE LINES 18-38
+.. GENERATED FROM PYTHON SOURCE LINES 18-34
 
 .. code-block:: Python
 
-    aok = dc.InverseAortaKidneys(
-        heartlung='chain',          # Smoother first pass data
-        organs='2cxm',              # Long acquisition times reveal extravasation # TODO to upper case 2CX for consistency
-        kidneys='2CF',              # Intracellular agent
-        # veins='plug',
-        baseline='measured',        # Data are available on precontrast T1
-        sequence='ZTE-3D-SPGR-SS',
-        t2s_relaxation_ao=None,     # No T2* relaxation with TE=0
-        t2s_relaxation_lk=None,     # No T2* relaxation with TE=0
-        t2s_relaxation_rk=None,     # No T2* relaxation with TE=0 # TODO relaxation models are always the same for left and right. Needs just on t2s_relaxation_ki
-        estimate_bat='custom',      # Use the dedicated BAT estimator
-    )
+    aok = dc.InverseAortaKidneys().set({
+        'heartlung':'chain',          # Smoother first pass data
+        'organs':'2cxm',              # Long acquisition times reveal extravasation # TODO to upper case 2CX for consistency
+        'kidneys':'2CF',              # Intracellular agent
+        'baseline':'measured',        # Data are available on precontrast T1
+        'sequence':'ZTE-3D-SPGR-SS',
+        'estimate_bat':'custom',      # Use the dedicated BAT estimator
+    })
 
     #aok.print_inputs()
 
     #data = dc.load_kruk('061', 'pre')
     data = dc.load_kruk('008', 'pre')
 
-    result = aok(data, verbose=2)
+    result = aok.run(data, verbose=2)
 
 
 
@@ -91,25 +87,19 @@ Set up the model
            7              8         1.9948e+01      2.16e-02       5.11e-02       1.97e+00    
            8              9         1.9940e+01      8.73e-03       3.16e-02       1.22e+00    
            9             13         1.9938e+01      1.44e-03       1.40e-03       3.87e-01    
-          10             16         1.9938e+01      1.49e-04       1.88e-04       2.43e+00    
-          11             19         1.9938e+01      6.79e-07       2.52e-05       3.55e-01    
-          12             20         1.9938e+01      5.66e-06       5.51e-06       3.39e-01    
-          13             21         1.9938e+01      1.10e-05       1.11e-05       3.27e-01    
-          14             22         1.9938e+01      5.52e-06       2.26e-05       2.30e+00    
-          15             24         1.9938e+01      1.18e-05       6.30e-06       3.25e-01    
-          16             25         1.9938e+01      1.17e-06       5.58e-06       2.26e+00    
-          17             26         1.9938e+01      3.18e-06       1.57e-06       3.26e-01    
-          18             28         1.9938e+01      3.38e-07       3.47e-07       3.26e-01    
-          19             29         1.9938e+01      2.95e-07       6.95e-07       2.24e+00    
-          20             31         1.9938e+01      2.48e-07       1.97e-07       3.26e-01    
-          21             32         1.9938e+01      1.37e-07       1.74e-07       8.44e-01    
+          10             16         1.9938e+01      1.52e-04       1.88e-04       2.43e+00    
+          11             20         1.9938e+01      9.53e-06       6.30e-06       3.75e-01    
+          12             21         1.9938e+01      5.10e-06       5.77e-06       3.78e-01    
+          13             24         1.9938e+01      6.36e-07       7.22e-07       3.78e-01    
+          14             26         1.9938e+01      3.18e-07       3.61e-07       3.78e-01    
+          15             28         1.9938e+01      1.59e-07       1.80e-07       3.78e-01    
     `ftol` termination condition is satisfied.
-    Function evaluations 32, initial cost 2.7438e+02, final cost 1.9938e+01, first-order optimality 8.44e-01.
+    Function evaluations 28, initial cost 2.7438e+02, final cost 1.9938e+01, first-order optimality 3.78e-01.
 
 
 
 
-.. GENERATED FROM PYTHON SOURCE LINES 39-42
+.. GENERATED FROM PYTHON SOURCE LINES 35-38
 
 .. code-block:: Python
 
@@ -135,13 +125,13 @@ Set up the model
     | D_hl   | 0.13   |            | transit time dispersion in the heart and Lungs         | physiological   | (0.01, 0.99) |               |           |
     | DRF    | 0.363  |            | Differential renal function                            | physiological   | (0, 1)       |               |           |
     | DRPF   | 0.458  |            | Differential renal plasma flow                         | physiological   | (0, 1)       |               |           |
-    | E_li   | 0.0    |            | extraction fraction in liver                           | physiological   | (0.0, 1.0)   |               |           |
+    | E_li   | 0.0    |            | extraction fraction in the liver                       | physiological   | (0.0, 1.0)   |               | Q.PH1.005 |
     | E_lk   | 0.134  |            | extraction fraction in the left kidney                 | physiological   | (0, 1)       |               | Q.PH1.005 |
     | E_or   | 0.212  |            | extraction fraction in the organs                      | physiological   | (0, 0.5)     |               | Q.PH1.005 |
     | E_rk   | 0.187  |            | extraction fraction in the right kidney                | physiological   | (0, 1)       |               | Q.PH1.005 |
     | F_p_lk | 0.0184 | mL/sec/cm3 | flow per unit tissue in plasma of the left kidney      | physiological   | (0, 0.1)     |               |           |
     | F_p_rk | 0.0212 | mL/sec/cm3 | flow per unit tissue in plasma of the right kidney     | physiological   | (0, 0.1)     |               |           |
-    | fCO_ki | 0.0764 |            | fraction of the cardiac output in the kidney           | physiological   | (0, 0.5)     |               |           |
+    | fCO_ki | 0.0763 |            | fraction of the cardiac output in the kidney           | physiological   | (0, 0.5)     |               |           |
     | FF_lk  | 0.155  |            | filtration fraction in the left kidney                 | physiological   | (0, 0.5)     |               |           |
     | FF_rk  | 0.23   |            | filtration fraction in the right kidney                | physiological   | (0, 0.5)     |               |           |
     | GFR    | 1.29   | mL/sec     | glomerular filtration rate                             | physiological   | (0, 10)      |               |           |
@@ -174,7 +164,7 @@ Set up the model
 
 
 
-.. GENERATED FROM PYTHON SOURCE LINES 43-52
+.. GENERATED FROM PYTHON SOURCE LINES 39-48
 
 .. code-block:: Python
 
@@ -203,7 +193,7 @@ Set up the model
 
 
 
-.. GENERATED FROM PYTHON SOURCE LINES 53-55
+.. GENERATED FROM PYTHON SOURCE LINES 49-51
 
 .. code-block:: Python
 
@@ -224,7 +214,7 @@ Set up the model
 
 .. rst-class:: sphx-glr-timing
 
-   **Total running time of the script:** (0 minutes 1.817 seconds)
+   **Total running time of the script:** (0 minutes 2.890 seconds)
 
 
 .. _sphx_glr_download_examples_cases_plot_aorta_kidneys.py:

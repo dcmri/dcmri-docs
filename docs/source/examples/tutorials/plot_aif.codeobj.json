@@ -53,15 +53,6 @@
    "name": "ndarray"
   }
  ],
- "config": [
-  {
-   "is_class": false,
-   "is_explicit": false,
-   "module": "builtins",
-   "module_short": "builtins",
-   "name": "dict"
-  }
- ],
  "data_A": [
   {
    "is_class": false,
@@ -84,15 +75,15 @@
   {
    "is_class": true,
    "is_explicit": false,
-   "module": "dcmri.inverse.tissue_x",
-   "module_short": "dcmri.inverse.tissue_x",
+   "module": "dcmri.modules_inverse.tissue_x",
+   "module_short": "dcmri.modules_inverse.tissue_x",
    "name": "InverseTissueX"
   },
   {
    "is_class": true,
    "is_explicit": false,
-   "module": "dcmri.inverse",
-   "module_short": "dcmri.inverse",
+   "module": "dcmri.modules_inverse",
+   "module_short": "dcmri.modules_inverse",
    "name": "InverseTissueX"
   },
   {
@@ -135,15 +126,15 @@
   {
    "is_class": true,
    "is_explicit": false,
-   "module": "dcmri.forward.tissue_x",
-   "module_short": "dcmri.forward.tissue_x",
+   "module": "dcmri.modules_forward.tissue_x",
+   "module_short": "dcmri.modules_forward.tissue_x",
    "name": "TissueX"
   },
   {
    "is_class": true,
    "is_explicit": false,
-   "module": "dcmri.forward",
-   "module_short": "dcmri.forward",
+   "module": "dcmri.modules_forward",
+   "module_short": "dcmri.modules_forward",
    "name": "TissueX"
   },
   {
@@ -377,15 +368,15 @@
   {
    "is_class": false,
    "is_explicit": false,
-   "module": "dcmri.forward.tissue_x",
-   "module_short": "dcmri.forward.tissue_x",
+   "module": "dcmri.modules_forward.tissue_x",
+   "module_short": "dcmri.modules_forward.tissue_x",
    "name": "TissueX"
   },
   {
    "is_class": false,
    "is_explicit": false,
-   "module": "dcmri.forward",
-   "module_short": "dcmri.forward",
+   "module": "dcmri.modules_forward",
+   "module_short": "dcmri.modules_forward",
    "name": "TissueX"
   },
   {
@@ -394,6 +385,59 @@
    "module": "dcmri",
    "module_short": "dcmri",
    "name": "TissueX"
+  }
+ ],
+ "signal.run": [
+  {
+   "is_class": false,
+   "is_explicit": false,
+   "module": "dcmri.modules_forward.tissue_x",
+   "module_short": "dcmri.modules_forward.tissue_x",
+   "name": "TissueX.run"
+  },
+  {
+   "is_class": false,
+   "is_explicit": false,
+   "module": "dcmri.modules_forward",
+   "module_short": "dcmri.modules_forward",
+   "name": "TissueX.run"
+  },
+  {
+   "is_class": false,
+   "is_explicit": false,
+   "module": "dcmri",
+   "module_short": "dcmri",
+   "name": "TissueX.run"
+  },
+  {
+   "is_class": false,
+   "is_explicit": false,
+   "module": "dcmri.core.module",
+   "module_short": "dcmri.core.module",
+   "name": "Module.run"
+  },
+  {
+   "is_class": false,
+   "is_explicit": false,
+   "module": "dcmri.core",
+   "module_short": "dcmri.core",
+   "name": "Module.run"
+  },
+  {
+   "is_class": false,
+   "is_explicit": false,
+   "module": "dcmri",
+   "module_short": "dcmri",
+   "name": "Module.run"
+  }
+ ],
+ "state": [
+  {
+   "is_class": false,
+   "is_explicit": false,
+   "module": "builtins",
+   "module_short": "builtins",
+   "name": "dict"
   }
  ],
  "t": [
@@ -409,15 +453,15 @@
   {
    "is_class": false,
    "is_explicit": false,
-   "module": "dcmri.inverse.tissue_x",
-   "module_short": "dcmri.inverse.tissue_x",
+   "module": "dcmri.modules_inverse.tissue_x",
+   "module_short": "dcmri.modules_inverse.tissue_x",
    "name": "InverseTissueX"
   },
   {
    "is_class": false,
    "is_explicit": false,
-   "module": "dcmri.inverse",
-   "module_short": "dcmri.inverse",
+   "module": "dcmri.modules_inverse",
+   "module_short": "dcmri.modules_inverse",
    "name": "InverseTissueX"
   },
   {
@@ -432,15 +476,15 @@
   {
    "is_class": false,
    "is_explicit": false,
-   "module": "dcmri.inverse.tissue_x",
-   "module_short": "dcmri.inverse.tissue_x",
+   "module": "dcmri.modules_inverse.tissue_x",
+   "module_short": "dcmri.modules_inverse.tissue_x",
    "name": "InverseTissueX.plot"
   },
   {
    "is_class": false,
    "is_explicit": false,
-   "module": "dcmri.inverse",
-   "module_short": "dcmri.inverse",
+   "module": "dcmri.modules_inverse",
+   "module_short": "dcmri.modules_inverse",
    "name": "InverseTissueX.plot"
   },
   {
@@ -470,6 +514,50 @@
    "module": "dcmri",
    "module_short": "dcmri",
    "name": "Module.plot"
+  }
+ ],
+ "tissue.run": [
+  {
+   "is_class": false,
+   "is_explicit": false,
+   "module": "dcmri.modules_inverse.tissue_x",
+   "module_short": "dcmri.modules_inverse.tissue_x",
+   "name": "InverseTissueX.run"
+  },
+  {
+   "is_class": false,
+   "is_explicit": false,
+   "module": "dcmri.modules_inverse",
+   "module_short": "dcmri.modules_inverse",
+   "name": "InverseTissueX.run"
+  },
+  {
+   "is_class": false,
+   "is_explicit": false,
+   "module": "dcmri",
+   "module_short": "dcmri",
+   "name": "InverseTissueX.run"
+  },
+  {
+   "is_class": false,
+   "is_explicit": false,
+   "module": "dcmri.core.module",
+   "module_short": "dcmri.core.module",
+   "name": "Module.run"
+  },
+  {
+   "is_class": false,
+   "is_explicit": false,
+   "module": "dcmri.core",
+   "module_short": "dcmri.core",
+   "name": "Module.run"
+  },
+  {
+   "is_class": false,
+   "is_explicit": false,
+   "module": "dcmri",
+   "module_short": "dcmri",
+   "name": "Module.run"
   }
  ],
  "tmax": [

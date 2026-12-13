@@ -11,5 +11,6 @@ Core classes
    :toctree: ../api/
    :template: custom-class-template.rst
 
+   Qty
    Module
-   InvalidConfig
+   

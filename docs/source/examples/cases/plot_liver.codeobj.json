@@ -39,15 +39,15 @@
   {
    "is_class": true,
    "is_explicit": false,
-   "module": "dcmri.inverse.liver",
-   "module_short": "dcmri.inverse.liver",
+   "module": "dcmri.modules_inverse.liver",
+   "module_short": "dcmri.modules_inverse.liver",
    "name": "InverseLiver"
   },
   {
    "is_class": true,
    "is_explicit": false,
-   "module": "dcmri.inverse",
-   "module_short": "dcmri.inverse",
+   "module": "dcmri.modules_inverse",
+   "module_short": "dcmri.modules_inverse",
    "name": "InverseLiver"
   },
   {
@@ -163,15 +163,15 @@
   {
    "is_class": false,
    "is_explicit": false,
-   "module": "dcmri.inverse.liver",
-   "module_short": "dcmri.inverse.liver",
+   "module": "dcmri.modules_inverse.liver",
+   "module_short": "dcmri.modules_inverse.liver",
    "name": "InverseLiver"
   },
   {
    "is_class": false,
    "is_explicit": false,
-   "module": "dcmri.inverse",
-   "module_short": "dcmri.inverse",
+   "module": "dcmri.modules_inverse",
+   "module_short": "dcmri.modules_inverse",
    "name": "InverseLiver"
   },
   {
@@ -180,21 +180,65 @@
    "module": "dcmri",
    "module_short": "dcmri",
    "name": "InverseLiver"
+  }
+ ],
+ "liver.inputs": [
+  {
+   "is_class": false,
+   "is_explicit": false,
+   "module": "dcmri.modules_inverse.liver",
+   "module_short": "dcmri.modules_inverse.liver",
+   "name": "InverseLiver.inputs"
+  },
+  {
+   "is_class": false,
+   "is_explicit": false,
+   "module": "dcmri.modules_inverse",
+   "module_short": "dcmri.modules_inverse",
+   "name": "InverseLiver.inputs"
+  },
+  {
+   "is_class": false,
+   "is_explicit": false,
+   "module": "dcmri",
+   "module_short": "dcmri",
+   "name": "InverseLiver.inputs"
+  },
+  {
+   "is_class": false,
+   "is_explicit": false,
+   "module": "dcmri.core.module",
+   "module_short": "dcmri.core.module",
+   "name": "Module.inputs"
+  },
+  {
+   "is_class": false,
+   "is_explicit": false,
+   "module": "dcmri.core",
+   "module_short": "dcmri.core",
+   "name": "Module.inputs"
+  },
+  {
+   "is_class": false,
+   "is_explicit": false,
+   "module": "dcmri",
+   "module_short": "dcmri",
+   "name": "Module.inputs"
   }
  ],
  "liver.plot": [
   {
    "is_class": false,
    "is_explicit": false,
-   "module": "dcmri.inverse.liver",
-   "module_short": "dcmri.inverse.liver",
+   "module": "dcmri.modules_inverse.liver",
+   "module_short": "dcmri.modules_inverse.liver",
    "name": "InverseLiver.plot"
   },
   {
    "is_class": false,
    "is_explicit": false,
-   "module": "dcmri.inverse",
-   "module_short": "dcmri.inverse",
+   "module": "dcmri.modules_inverse",
+   "module_short": "dcmri.modules_inverse",
    "name": "InverseLiver.plot"
   },
   {
@@ -226,48 +270,48 @@
    "name": "Module.plot"
   }
  ],
- "liver.print_inputs": [
+ "liver.run": [
   {
    "is_class": false,
    "is_explicit": false,
-   "module": "dcmri.inverse.liver",
-   "module_short": "dcmri.inverse.liver",
-   "name": "InverseLiver.print_inputs"
+   "module": "dcmri.modules_inverse.liver",
+   "module_short": "dcmri.modules_inverse.liver",
+   "name": "InverseLiver.run"
   },
   {
    "is_class": false,
    "is_explicit": false,
-   "module": "dcmri.inverse",
-   "module_short": "dcmri.inverse",
-   "name": "InverseLiver.print_inputs"
+   "module": "dcmri.modules_inverse",
+   "module_short": "dcmri.modules_inverse",
+   "name": "InverseLiver.run"
   },
   {
    "is_class": false,
    "is_explicit": false,
    "module": "dcmri",
    "module_short": "dcmri",
-   "name": "InverseLiver.print_inputs"
+   "name": "InverseLiver.run"
   },
   {
    "is_class": false,
    "is_explicit": false,
    "module": "dcmri.core.module",
    "module_short": "dcmri.core.module",
-   "name": "Module.print_inputs"
+   "name": "Module.run"
   },
   {
    "is_class": false,
    "is_explicit": false,
    "module": "dcmri.core",
    "module_short": "dcmri.core",
-   "name": "Module.print_inputs"
+   "name": "Module.run"
   },
   {
    "is_class": false,
    "is_explicit": false,
    "module": "dcmri",
    "module_short": "dcmri",
-   "name": "Module.print_inputs"
+   "name": "Module.run"
   }
  ],
  "np.amax": [

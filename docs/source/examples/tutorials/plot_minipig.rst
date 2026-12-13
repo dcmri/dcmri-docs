@@ -159,21 +159,16 @@ sign of inflow artefacts.
 .. code-block:: Python
 
 
-    img = mpimg.imread('../../source/_static/tutorial-inflow.png')
-    plt.figure(figsize=(6, 4))
-    plt.imshow(img)
-    plt.axis("off")
-    plt.title("Baseline image")
-    plt.show()
+    # img = mpimg.imread('../../source/_static/tutorial-inflow.png')
+    # plt.figure(figsize=(6, 4))
+    # plt.imshow(img)
+    # plt.axis("off")
+    # plt.title("Baseline image")
+    # plt.show()
 
 
 
 
-
-.. image-sg:: /examples/tutorials/images/sphx_glr_plot_minipig_002.png
-   :alt: Baseline image
-   :srcset: /examples/tutorials/images/sphx_glr_plot_minipig_002.png
-   :class: sphx-glr-single-img
 
 
 
@@ -188,30 +183,92 @@ results. For the kidney
 the most common modelling approach is implemented in the function 
 `dcmri.Kidney`. Let's run it on the left kidney and see what we get:
 
-.. GENERATED FROM PYTHON SOURCE LINES 122-144
+.. GENERATED FROM PYTHON SOURCE LINES 122-138
 
 .. code-block:: Python
 
 
-    kidney = dc.InverseKidney(
+    kidney = dc.InverseKidney().set({
         # TODO: imap does not work here because popt is not mapped in return
         # Need to map popt everywhere before returning
         # TODO: pfree need mapping to if provided at input
-        kinetics='2CF',
-        sequence='ZTE-3D-SPGR-SS', 
-        t2s_relaxation=None, # TODO: This is pointless. Ignor T2s-relaxation instead
-        aif='measured',
-    )
+        'kinetics':'2CF',
+        'sequence':'ZTE-3D-SPGR-SS', 
+        'aif':'measured',
+    })
     data |= {
         'tS_ki': data['tS_lk'], 
         'S_ki': data['S_lk']
     }
-    result = kidney(data) 
-    # # TODO: Remove **kwargs option in call for data in __call__ - kwargs 
-    # # for genuine kwargs that are not input parameters
-    # # Calling this with kwargs would cause plot to fail.
-    # # One way of calling better than allowing two ways
+    result = kidney.run(data) 
+    kidney.plot(data, result)
 
+
+
+
+.. image-sg:: /examples/tutorials/images/sphx_glr_plot_minipig_002.png
+   :alt: Prediction of the MRI signals., Reconstruction of concentrations
+   :srcset: /examples/tutorials/images/sphx_glr_plot_minipig_002.png
+   :class: sphx-glr-single-img
+
+
+
+
+
+.. GENERATED FROM PYTHON SOURCE LINES 139-141
+
+.. code-block:: Python
+
+    dc.print_quantities(result['popt'], digits=2)
+
+
+
+
+
+.. rst-class:: sphx-glr-script-out
+
+ .. code-block:: none
+
+    +--------------------------------------------------------------------------------------------------------------------------------+
+    |                                                           Quantities                                                           |
+    +--------+---------+------------+----------------------------------------------+-----------------+-----------+-------+-----------+
+    | Key    | Value   | Unit       | Name                                         | Group           | Bounds    | DICOM | OSIPI     |
+    +--------+---------+------------+----------------------------------------------+-----------------+-----------+-------+-----------+
+    | F_p_ki | 0.1     | mL/sec/cm3 | flow per unit tissue in plasma of the kidney | physiological   | (0, 0.1)  |       |           |
+    | FF     | 0.5     |            | filtration fraction                          | physiological   | (0, 0.5)  |       |           |
+    | T_ar   | 2.3e-27 | sec        | arterial mean transit time                   | physiological   | (0.0, 10) |       |           |
+    | T_u    | 65.0    | sec        | mean transit time in tubuli                  | physiological   | (30, 600) |       | Q.PH1.006 |
+    | v_p_ki | 0.3     | mL/cm3     | volume fraction in plasma of the kidney      | physiological   | (0, 0.3)  |       | Q.PH1.001 |
+    +--------------------------------------------------------------------------------------------------------------------------------+
+
+
+
+
+
+.. GENERATED FROM PYTHON SOURCE LINES 142-147
+
+The model is not fitting the data because by default the model 
+parameters are not allowed to enter into unphysical regimes. So 
+the model stops converging when they hit their bounds, as 
+can be seen from the plasma flow which converged to its upper 
+bound of 1.0 mL/sec/cm3. 
+
+.. GENERATED FROM PYTHON SOURCE LINES 149-151
+
+If we free up the parameters then the model will fit a lot better, albeit
+with unphysical values for the parameters:
+
+.. GENERATED FROM PYTHON SOURCE LINES 151-160
+
+.. code-block:: Python
+
+
+    data['pfree'] = kidney.pfree() | {
+        'F_p_ki':[0, 1],  
+        'v_p_ki': [0, 1], 
+    }
+
+    result = kidney.run(data)
     kidney.plot(data, result)
 
 
@@ -226,75 +283,7 @@ the most common modelling approach is implemented in the function
 
 
 
-.. GENERATED FROM PYTHON SOURCE LINES 145-147
-
-.. code-block:: Python
-
-    dc.print_quantities(result['popt'], digits=2)
-
-
-
-
-
-.. rst-class:: sphx-glr-script-out
-
- .. code-block:: none
-
-    +------------------------------------------------------------------------------------------------------------------------------+
-    |                                                          Quantities                                                          |
-    +--------+-------+------------+----------------------------------------------+-----------------+-----------+-------+-----------+
-    | Key    | Value | Unit       | Name                                         | Group           | Bounds    | DICOM | OSIPI     |
-    +--------+-------+------------+----------------------------------------------+-----------------+-----------+-------+-----------+
-    | F_p_ki | 0.1   | mL/sec/cm3 | flow per unit tissue in plasma of the kidney | physiological   | (0, 0.1)  |       |           |
-    | FF     | 0.5   |            | filtration fraction                          | physiological   | (0, 0.5)  |       |           |
-    | T_ar   | 3e-27 | sec        | arterial mean transit time                   | physiological   | (0.0, 10) |       |           |
-    | T_u    | 65.0  | sec        | mean transit time in tubuli                  | physiological   | (30, 600) |       | Q.PH1.006 |
-    | v_p_ki | 0.3   | mL/cm3     | volume fraction in plasma of the kidney      | physiological   | (0, 0.3)  |       | Q.PH1.001 |
-    +------------------------------------------------------------------------------------------------------------------------------+
-
-
-
-
-
-.. GENERATED FROM PYTHON SOURCE LINES 148-153
-
-The model is not fitting the data because by default the model 
-parameters are not allowed to enter into unphysical regimes. So 
-the model stops converging when they hit their bounds, as 
-can be seen from the plasma flow which converged to its upper 
-bound of 1.0 mL/sec/cm3. 
-
-.. GENERATED FROM PYTHON SOURCE LINES 155-157
-
-If we free up the parameters then the model will fit a lot better, albeit
-with unphysical values for the parameters:
-
-.. GENERATED FROM PYTHON SOURCE LINES 157-166
-
-.. code-block:: Python
-
-
-    data['pfree'] = kidney.pfree() | {
-        'F_p_ki':[0, 1],  
-        'v_p_ki': [0, 1], 
-    }
-
-    result = kidney(data)
-    kidney.plot(data, result)
-
-
-
-
-.. image-sg:: /examples/tutorials/images/sphx_glr_plot_minipig_004.png
-   :alt: Prediction of the MRI signals., Reconstruction of concentrations
-   :srcset: /examples/tutorials/images/sphx_glr_plot_minipig_004.png
-   :class: sphx-glr-single-img
-
-
-
-
-
-.. GENERATED FROM PYTHON SOURCE LINES 167-169
+.. GENERATED FROM PYTHON SOURCE LINES 161-163
 
 .. code-block:: Python
 
@@ -324,13 +313,13 @@ with unphysical values for the parameters:
 
 
 
-.. GENERATED FROM PYTHON SOURCE LINES 170-173
+.. GENERATED FROM PYTHON SOURCE LINES 164-167
 
 The plasma flow and volume now hit the ceiling of what is allowed,  
 many times higher than typical values in tissue - confirming the 
 massive bias caused by inflow artefacts. 
 
-.. GENERATED FROM PYTHON SOURCE LINES 175-180
+.. GENERATED FROM PYTHON SOURCE LINES 169-174
 
 Using a standard input function
 -------------------------------
@@ -338,17 +327,16 @@ One approach that can always be considered if arterial
 concentrations are not reliable is to use a modelled rather than a 
 measured input function. 
 
-.. GENERATED FROM PYTHON SOURCE LINES 180-188
+.. GENERATED FROM PYTHON SOURCE LINES 174-181
 
 .. code-block:: Python
 
 
-    kidney = dc.InverseKidney(
-        kinetics='2CF',
-        sequence='ZTE-3D-SPGR-SS', 
-        t2s_relaxation=None,
-        aif='fixed',
-    )
+    kidney = dc.InverseKidney().set({
+        'kinetics':'2CF',
+        'sequence':'ZTE-3D-SPGR-SS', 
+        'aif':'fixed',
+    })
 
 
 
@@ -357,7 +345,7 @@ measured input function.
 
 
 
-.. GENERATED FROM PYTHON SOURCE LINES 189-201
+.. GENERATED FROM PYTHON SOURCE LINES 182-194
 
 There are no input function models available for minipigs so 
 our best option is to use one derived for humans and adjust the 
@@ -372,7 +360,7 @@ peak of the aorta concentration - it does not have to be exact as the
 value is optimized in the fit. All other parameters are left at 
 default values as no data exist for the minipig:
 
-.. GENERATED FROM PYTHON SOURCE LINES 201-213
+.. GENERATED FROM PYTHON SOURCE LINES 194-206
 
 .. code-block:: Python
 
@@ -395,12 +383,12 @@ default values as no data exist for the minipig:
 
 
 
-.. GENERATED FROM PYTHON SOURCE LINES 214-216
+.. GENERATED FROM PYTHON SOURCE LINES 207-209
 
 Now we can use this fixed concentration as input in the kidney 
 model instead of the measured aorta signal.
 
-.. GENERATED FROM PYTHON SOURCE LINES 216-223
+.. GENERATED FROM PYTHON SOURCE LINES 209-216
 
 .. code-block:: Python
 
@@ -408,22 +396,22 @@ model instead of the measured aorta signal.
     data['dt'] = dt
     data['c_ar'] = ca / (1 - 0.45) # TODO: Blood vs plasma needs a consistent approach. Should be always blood at this level
 
-    result = kidney(data)
+    result = kidney.run(data)
     kidney.plot(data, result)
 
 
 
 
-.. image-sg:: /examples/tutorials/images/sphx_glr_plot_minipig_005.png
+.. image-sg:: /examples/tutorials/images/sphx_glr_plot_minipig_004.png
    :alt: Prediction of the MRI signals., Reconstruction of concentrations
-   :srcset: /examples/tutorials/images/sphx_glr_plot_minipig_005.png
+   :srcset: /examples/tutorials/images/sphx_glr_plot_minipig_004.png
    :class: sphx-glr-single-img
 
 
 
 
 
-.. GENERATED FROM PYTHON SOURCE LINES 224-226
+.. GENERATED FROM PYTHON SOURCE LINES 217-219
 
 .. code-block:: Python
 
@@ -453,13 +441,13 @@ model instead of the measured aorta signal.
 
 
 
-.. GENERATED FROM PYTHON SOURCE LINES 227-230
+.. GENERATED FROM PYTHON SOURCE LINES 220-223
 
 This now fits a lot better without unphysical parameter values, 
 but the fit remains poor - indicating the input function does not 
 represent reality very well even after adapting the parameters.
 
-.. GENERATED FROM PYTHON SOURCE LINES 232-241
+.. GENERATED FROM PYTHON SOURCE LINES 225-234
 
 Model-based inflow correction
 -----------------------------
@@ -471,19 +459,18 @@ The CO is set to the same values as for the modelled AIF above,
 but here this serves as initial guess rather than a fixed 
 parameter:
 
-.. GENERATED FROM PYTHON SOURCE LINES 241-261
+.. GENERATED FROM PYTHON SOURCE LINES 234-253
 
 .. code-block:: Python
 
 
-    aorta = dc.InverseAorta(
-        heartlung='chain', 
-        organs='2cxm', 
-        baseline='measured',
-        tof_corr=False,
-        sequence='ZTE-3D-SPGR-SS', 
-        t2s_relaxation=None,
-    )
+    aorta = dc.InverseAorta().set({
+        'heartlung':'chain', 
+        'organs': '2cxm', 
+        'baseline': 'measured',
+        'tof_corr': False,
+        'sequence': 'ZTE-3D-SPGR-SS', 
+    })
 
     # missing_data = aorta.inputs() - data.keys()
     # dc.print_quantities(missing_data)
@@ -492,22 +479,22 @@ parameter:
     data['tS'] = data['tS_ao'] # TODO not consistent - aorta should take named inputs like the others
     data['S'] = data['S_ao']
 
-    result = aorta(data)
+    result = aorta.run(data) 
     aorta.plot(data, result)
 
 
 
 
-.. image-sg:: /examples/tutorials/images/sphx_glr_plot_minipig_006.png
+.. image-sg:: /examples/tutorials/images/sphx_glr_plot_minipig_005.png
    :alt: MRI Signal Prediction, Concentration Reconstruction
-   :srcset: /examples/tutorials/images/sphx_glr_plot_minipig_006.png
+   :srcset: /examples/tutorials/images/sphx_glr_plot_minipig_005.png
    :class: sphx-glr-single-img
 
 
 
 
 
-.. GENERATED FROM PYTHON SOURCE LINES 262-264
+.. GENERATED FROM PYTHON SOURCE LINES 254-256
 
 .. code-block:: Python
 
@@ -526,56 +513,55 @@ parameter:
     +--------+-----------------------+--------+--------------------------------------------------------+-----------------+--------------+-------+-----------+
     | Key    | Value                 | Unit   | Name                                                   | Group           | Bounds       | DICOM | OSIPI     |
     +--------+-----------------------+--------+--------------------------------------------------------+-----------------+--------------+-------+-----------+
-    | BAT    | 15.249999323784976    | sec    | bolus arrival time                                     | indicator       | (-30, 30)    |       | Q.BA1.001 |
+    | BAT    | 15.249996515776385    | sec    | bolus arrival time                                     | indicator       | (-30, 30)    |       | Q.BA1.001 |
     +--------+-----------------------+--------+--------------------------------------------------------+-----------------+--------------+-------+-----------+
     | CO     | 499.99999999999994    | mL/sec | cardiac output                                         | physiological   | (0, 500)     |       |           |
-    | D_hl   | 0.09846522101538935   |        | transit time dispersion in the heart and Lungs         | physiological   | (0.01, 0.99) |       |           |
-    | E_or   | 4.053560857888913e-14 |        | extraction fraction in the organs                      | physiological   | (0, 0.5)     |       | Q.PH1.005 |
-    | T_b_or | 9.352078301127676     | sec    | mean transit time in blood of the organs               | physiological   | (0, 60)      |       | Q.PH1.006 |
-    | T_e_or | 510.53186547084647    | sec    | mean transit time in extracellular space of the organs | physiological   | (0, 800)     |       | Q.PH1.006 |
-    | T_hl   | 19.857882417426993    | sec    | mean transit time in the heart and Lungs               | physiological   | (0, 30)      |       | Q.PH1.006 |
-    | vr_or  | 0.9412042374294769    |        | Venous return in the organs                            | physiological   | (0, 1)       |       |           |
+    | D_hl   | 0.09845866986841051   |        | transit time dispersion in the heart and Lungs         | physiological   | (0.01, 0.99) |       |           |
+    | E_or   | 4.984053332026205e-10 |        | extraction fraction in the organs                      | physiological   | (0, 0.5)     |       | Q.PH1.005 |
+    | T_ao   | 59.47161651024517     | sec    | mean transit time in the aorta                         | physiological   | (0.0, 60)    |       | Q.PH1.006 |
+    | T_b_or | 9.351972425897422     | sec    | mean transit time in blood of the organs               | physiological   | (0, 60)      |       | Q.PH1.006 |
+    | T_e_or | 798.3402302516498     | sec    | mean transit time in extracellular space of the organs | physiological   | (0, 800)     |       | Q.PH1.006 |
+    | T_hl   | 19.856605234101625    | sec    | mean transit time in the heart and Lungs               | physiological   | (0, 30)      |       | Q.PH1.006 |
+    | vr_or  | 0.9411953487015344    |        | Venous return in the organs                            | physiological   | (0, 1)       |       |           |
     +-------------------------------------------------------------------------------------------------------------------------------------------------------+
 
 
 
 
 
-.. GENERATED FROM PYTHON SOURCE LINES 265-267
+.. GENERATED FROM PYTHON SOURCE LINES 257-259
 
 This fits the signals well but produces unphysical CO at the ceiling of 500 mL/sec. 
 Let's try this again, but this time with inflow correction:
 
-.. GENERATED FROM PYTHON SOURCE LINES 267-280
+.. GENERATED FROM PYTHON SOURCE LINES 259-270
 
 .. code-block:: Python
 
 
-    aorta = dc.InverseAorta(
-        heartlung='chain', 
-        organs='comp', 
-        baseline='measured',
-        tof_corr=True,
-        sequence='ZTE-3D-SPGR-SS', 
-        t2s_relaxation=None,
-    )
-    result = aorta(data)
-
+    aorta = dc.InverseAorta().set({
+        'heartlung': 'chain', 
+        'organs': 'comp', 
+        'baseline': 'measured',
+        'tof_corr': True,
+        'sequence': 'ZTE-3D-SPGR-SS', 
+    })
+    result = aorta.run(data)
     aorta.plot(data, result)
 
 
 
 
-.. image-sg:: /examples/tutorials/images/sphx_glr_plot_minipig_007.png
+.. image-sg:: /examples/tutorials/images/sphx_glr_plot_minipig_006.png
    :alt: MRI Signal Prediction, Concentration Reconstruction
-   :srcset: /examples/tutorials/images/sphx_glr_plot_minipig_007.png
+   :srcset: /examples/tutorials/images/sphx_glr_plot_minipig_006.png
    :class: sphx-glr-single-img
 
 
 
 
 
-.. GENERATED FROM PYTHON SOURCE LINES 281-283
+.. GENERATED FROM PYTHON SOURCE LINES 271-273
 
 .. code-block:: Python
 
@@ -594,21 +580,22 @@ Let's try this again, but this time with inflow correction:
     +--------+---------------------+--------+------------------------------------------------+-----------------+--------------+-------+-----------+
     | Key    | Value               | Unit   | Name                                           | Group           | Bounds       | DICOM | OSIPI     |
     +--------+---------------------+--------+------------------------------------------------+-----------------+--------------+-------+-----------+
-    | BAT    | 21.961060806292352  | sec    | bolus arrival time                             | indicator       | (-30, 30)    |       | Q.BA1.001 |
+    | BAT    | 18.28757374956187   | sec    | bolus arrival time                             | indicator       | (-30, 30)    |       | Q.BA1.001 |
     +--------+---------------------+--------+------------------------------------------------+-----------------+--------------+-------+-----------+
-    | CO     | 68.19154508153622   | mL/sec | cardiac output                                 | physiological   | (0, 500)     |       |           |
-    | D_hl   | 0.18909603150797755 |        | transit time dispersion in the heart and Lungs | physiological   | (0.01, 0.99) |       |           |
-    | T_b_or | 17.67482299542622   | sec    | mean transit time in blood of the organs       | physiological   | (0, 60)      |       | Q.PH1.006 |
-    | T_hl   | 10.405609530056877  | sec    | mean transit time in the heart and Lungs       | physiological   | (0, 30)      |       | Q.PH1.006 |
-    | TF     | 0.2540399999299807  | sec    | inflow time                                    | physiological   | (0, 1)       |       |           |
-    | vr_or  | 0.9288668186837254  |        | Venous return in the organs                    | physiological   | (0, 1)       |       |           |
+    | CO     | 66.32629428358817   | mL/sec | cardiac output                                 | physiological   | (0, 500)     |       |           |
+    | D_hl   | 0.09150788167292088 |        | transit time dispersion in the heart and Lungs | physiological   | (0.01, 0.99) |       |           |
+    | T_ao   | 30.0                | sec    | mean transit time in the aorta                 | physiological   | (0.0, 60)    |       | Q.PH1.006 |
+    | T_b_or | 18.418164685469474  | sec    | mean transit time in blood of the organs       | physiological   | (0, 60)      |       | Q.PH1.006 |
+    | T_hl   | 14.343672199008216  | sec    | mean transit time in the heart and Lungs       | physiological   | (0, 30)      |       | Q.PH1.006 |
+    | TF     | 0.26100000005064056 | sec    | inflow time                                    | physiological   | (0, 1)       |       |           |
+    | vr_or  | 0.9204612821069481  |        | Venous return in the organs                    | physiological   | (0, 1)       |       |           |
     +---------------------------------------------------------------------------------------------------------------------------------------------+
 
 
 
 
 
-.. GENERATED FROM PYTHON SOURCE LINES 284-290
+.. GENERATED FROM PYTHON SOURCE LINES 274-280
 
 This produces a good fit to the data and also reasonable 
 values for the parameters. A cardiac output of 74 mL/sec 
@@ -617,7 +604,7 @@ Also a travel time of 280 msec (Inflow time) from heart to renal arteries
 seems reasonable. The peak concentrations (right) are also in the 
 expected range for a standard injection (6mM). 
 
-.. GENERATED FROM PYTHON SOURCE LINES 292-297
+.. GENERATED FROM PYTHON SOURCE LINES 282-287
 
 Kidney model
 ------------
@@ -625,36 +612,34 @@ We can now use the output from the aorta model to generate
 concentrations and use those as input for the kidney model, 
 instead of the modelled concentration:
 
-.. GENERATED FROM PYTHON SOURCE LINES 297-304
+.. GENERATED FROM PYTHON SOURCE LINES 287-294
 
 .. code-block:: Python
 
 
-    pred = aorta.predict(data, result)
-    data['c_ar'] = pred['C'][0,:] / (1 - 0.45)
+    pred = aorta.recon(result, data)
+    data['c_ar'] = pred['C'][0,:] / (1 - 0.45) # TODO not consistent - aorta should return named ouputs C_ao like the others
 
-    result = kidney(data)
+    result = kidney.run(data)
     kidney.plot(data, result)
 
 
 
 
-.. image-sg:: /examples/tutorials/images/sphx_glr_plot_minipig_008.png
+.. image-sg:: /examples/tutorials/images/sphx_glr_plot_minipig_007.png
    :alt: Prediction of the MRI signals., Reconstruction of concentrations
-   :srcset: /examples/tutorials/images/sphx_glr_plot_minipig_008.png
+   :srcset: /examples/tutorials/images/sphx_glr_plot_minipig_007.png
    :class: sphx-glr-single-img
 
 
 
 
 
-.. GENERATED FROM PYTHON SOURCE LINES 305-309
+.. GENERATED FROM PYTHON SOURCE LINES 295-297
 
 .. code-block:: Python
 
     dc.print_quantities(result['pars'], digits=2, title='Functional kidney (left)')
-
-
 
 
 
@@ -669,11 +654,12 @@ instead of the modelled concentration:
     +--------+--------+------------+----------------------------------------------+-----------------+-----------+-------+-----------+
     | Key    | Value  | Unit       | Name                                         | Group           | Bounds    | DICOM | OSIPI     |
     +--------+--------+------------+----------------------------------------------+-----------------+-----------+-------+-----------+
-    | F_p_ki | 0.032  | mL/sec/cm3 | flow per unit tissue in plasma of the kidney | physiological   | (0, 0.1)  |       |           |
-    | F_u_ki | 0.0019 | mL/sec/cm3 | flow per unit tissue in tubuli of the kidney | physiological   | (0, 0.05) |       |           |
-    | FF     | 0.058  |            | filtration fraction                          | physiological   | (0, 0.5)  |       |           |
-    | T_ar   | 2.5    | sec        | arterial mean transit time                   | physiological   | (0.0, 10) |       |           |
-    | T_u    | 55.0   | sec        | mean transit time in tubuli                  | physiological   | (30, 600) |       | Q.PH1.006 |
+    | E_ki   | 0.087  |            | extraction fraction in the kidney            | physiological   | (0, 1)    |       | Q.PH1.005 |
+    | F_p_ki | 0.027  | mL/sec/cm3 | flow per unit tissue in plasma of the kidney | physiological   | (0, 0.1)  |       |           |
+    | F_u_ki | 0.0026 | mL/sec/cm3 | flow per unit tissue in tubuli of the kidney | physiological   | (0, 0.05) |       |           |
+    | FF     | 0.095  |            | filtration fraction                          | physiological   | (0, 0.5)  |       |           |
+    | T_ar   | 1.9    | sec        | arterial mean transit time                   | physiological   | (0.0, 10) |       |           |
+    | T_u    | 50.0   | sec        | mean transit time in tubuli                  | physiological   | (30, 600) |       | Q.PH1.006 |
     | v_ki   | 1.0    | mL/cm3     | volume fraction in the kidney                | physiological   | (0, 1)    |       | Q.PH1.001 |
     | v_p_ki | 0.074  | mL/cm3     | volume fraction in plasma of the kidney      | physiological   | (0, 0.3)  |       | Q.PH1.001 |
     +-------------------------------------------------------------------------------------------------------------------------------+
@@ -682,13 +668,13 @@ instead of the modelled concentration:
 
 
 
-.. GENERATED FROM PYTHON SOURCE LINES 310-313
+.. GENERATED FROM PYTHON SOURCE LINES 298-301
 
 This now gives a good fit with reasonable values for all parameters. 
 Let's run it on the right kidney as well so we can compare 
 parameters:
 
-.. GENERATED FROM PYTHON SOURCE LINES 313-322
+.. GENERATED FROM PYTHON SOURCE LINES 301-309
 
 .. code-block:: Python
 
@@ -697,23 +683,22 @@ parameters:
         'tS_ki': data['tS_rk'], 
         'S_ki': data['S_rk']
     }
-
-    result = kidney(data)
+    result = kidney.run(data)
     kidney.plot(data, result)
 
 
 
 
-.. image-sg:: /examples/tutorials/images/sphx_glr_plot_minipig_009.png
+.. image-sg:: /examples/tutorials/images/sphx_glr_plot_minipig_008.png
    :alt: Prediction of the MRI signals., Reconstruction of concentrations
-   :srcset: /examples/tutorials/images/sphx_glr_plot_minipig_009.png
+   :srcset: /examples/tutorials/images/sphx_glr_plot_minipig_008.png
    :class: sphx-glr-single-img
 
 
 
 
 
-.. GENERATED FROM PYTHON SOURCE LINES 323-325
+.. GENERATED FROM PYTHON SOURCE LINES 310-312
 
 .. code-block:: Python
 
@@ -727,25 +712,26 @@ parameters:
 
  .. code-block:: none
 
-    +--------------------------------------------------------------------------------------------------------------------------------+
-    |                                                    Fibrotic kidney (right)                                                     |
-    +--------+---------+------------+----------------------------------------------+-----------------+-----------+-------+-----------+
-    | Key    | Value   | Unit       | Name                                         | Group           | Bounds    | DICOM | OSIPI     |
-    +--------+---------+------------+----------------------------------------------+-----------------+-----------+-------+-----------+
-    | F_p_ki | 0.0058  | mL/sec/cm3 | flow per unit tissue in plasma of the kidney | physiological   | (0, 0.1)  |       |           |
-    | F_u_ki | 0.00037 | mL/sec/cm3 | flow per unit tissue in tubuli of the kidney | physiological   | (0, 0.05) |       |           |
-    | FF     | 0.065   |            | filtration fraction                          | physiological   | (0, 0.5)  |       |           |
-    | T_ar   | 2.7     | sec        | arterial mean transit time                   | physiological   | (0.0, 10) |       |           |
-    | T_u    | 280.0   | sec        | mean transit time in tubuli                  | physiological   | (30, 600) |       | Q.PH1.006 |
-    | v_ki   | 1.0     | mL/cm3     | volume fraction in the kidney                | physiological   | (0, 1)    |       | Q.PH1.001 |
-    | v_p_ki | 0.091   | mL/cm3     | volume fraction in plasma of the kidney      | physiological   | (0, 0.3)  |       | Q.PH1.001 |
-    +--------------------------------------------------------------------------------------------------------------------------------+
+    +-------------------------------------------------------------------------------------------------------------------------------+
+    |                                                    Fibrotic kidney (right)                                                    |
+    +--------+--------+------------+----------------------------------------------+-----------------+-----------+-------+-----------+
+    | Key    | Value  | Unit       | Name                                         | Group           | Bounds    | DICOM | OSIPI     |
+    +--------+--------+------------+----------------------------------------------+-----------------+-----------+-------+-----------+
+    | E_ki   | 0.053  |            | extraction fraction in the kidney            | physiological   | (0, 1)    |       | Q.PH1.005 |
+    | F_p_ki | 0.0055 | mL/sec/cm3 | flow per unit tissue in plasma of the kidney | physiological   | (0, 0.1)  |       |           |
+    | F_u_ki | 0.0003 | mL/sec/cm3 | flow per unit tissue in tubuli of the kidney | physiological   | (0, 0.05) |       |           |
+    | FF     | 0.056  |            | filtration fraction                          | physiological   | (0, 0.5)  |       |           |
+    | T_ar   | 2.4    | sec        | arterial mean transit time                   | physiological   | (0.0, 10) |       |           |
+    | T_u    | 600.0  | sec        | mean transit time in tubuli                  | physiological   | (30, 600) |       | Q.PH1.006 |
+    | v_ki   | 1.0    | mL/cm3     | volume fraction in the kidney                | physiological   | (0, 1)    |       | Q.PH1.001 |
+    | v_p_ki | 0.11   | mL/cm3     | volume fraction in plasma of the kidney      | physiological   | (0, 0.3)  |       | Q.PH1.001 |
+    +-------------------------------------------------------------------------------------------------------------------------------+
 
 
 
 
 
-.. GENERATED FROM PYTHON SOURCE LINES 326-332
+.. GENERATED FROM PYTHON SOURCE LINES 313-319
 
 The right (fibrotic) kidney now shows a substantially lower 
 perfusion and function than the left. The perfusion of the left 
@@ -754,7 +740,7 @@ kidney has not hit the maximum value. It is still relatively high
 that it is overcompensating to some extent for the damage on the 
 right kidney.
 
-.. GENERATED FROM PYTHON SOURCE LINES 335-347
+.. GENERATED FROM PYTHON SOURCE LINES 322-334
 
 Joint aorta-kidneys fit
 -----------------------
@@ -769,41 +755,38 @@ so for the purpose of illustration we use a typical value of
 85mL (note the kidneys are unlikely to be symmetric so this causes a 
 bias in the left-right comparison of parameters such as GFR): 
 
-.. GENERATED FROM PYTHON SOURCE LINES 347-365
+.. GENERATED FROM PYTHON SOURCE LINES 334-349
 
 .. code-block:: Python
 
 
     data |= {'vol_lk': 85, 'vol_rk': 85}
 
-    aorta_kidneys = dc.InverseAortaKidneys(
-        heartlung='chain',          # Smoother first pass data
-        organs='2cxm',              # Long acquisition times reveal extravasation # TODO to upper case 2CX for consistency
-        kidneys='2CF',              # Intracellular agent
-        baseline='measured',        # Data are available on precontrast T1
-        tof_corr=True,
-        sequence='ZTE-3D-SPGR-SS',
-        t2s_relaxation_ao=None,     # No T2* relaxation with TE=0
-        t2s_relaxation_lk=None,     # No T2* relaxation with TE=0
-        t2s_relaxation_rk=None,     # No T2* relaxation with TE=0 # TODO relaxation models are always the same for left and right. Needs just on t2s_relaxation_ki
-    )
+    aorta_kidneys = dc.InverseAortaKidneys().set({
+        'heartlung': 'chain',          # Smoother first pass data
+        'organs': '2cxm',              # Long acquisition times reveal extravasation # TODO to upper case 2CX for consistency
+        'kidneys': '2CF',              # Intracellular agent
+        'baseline': 'measured',        # Data are available on precontrast T1
+        'tof_corr': True,
+        'sequence': 'ZTE-3D-SPGR-SS',
+    })
 
-    result = aorta_kidneys(data)
+    result = aorta_kidneys.run(data)
     aorta_kidneys.plot(data, result)
 
 
 
 
-.. image-sg:: /examples/tutorials/images/sphx_glr_plot_minipig_010.png
+.. image-sg:: /examples/tutorials/images/sphx_glr_plot_minipig_009.png
    :alt: MRI Signal Prediction, Concentration
-   :srcset: /examples/tutorials/images/sphx_glr_plot_minipig_010.png
+   :srcset: /examples/tutorials/images/sphx_glr_plot_minipig_009.png
    :class: sphx-glr-single-img
 
 
 
 
 
-.. GENERATED FROM PYTHON SOURCE LINES 366-368
+.. GENERATED FROM PYTHON SOURCE LINES 350-352
 
 .. code-block:: Python
 
@@ -828,7 +811,7 @@ bias in the left-right comparison of parameters such as GFR):
     | D_hl   | 0.0858  |            | transit time dispersion in the heart and Lungs         | physiological   | (0.01, 0.99) |               |           |
     | DRF    | 0.757   |            | Differential renal function                            | physiological   | (0, 1)       |               |           |
     | DRPF   | 0.747   |            | Differential renal plasma flow                         | physiological   | (0, 1)       |               |           |
-    | E_li   | 0.0     |            | extraction fraction in liver                           | physiological   | (0.0, 1.0)   |               |           |
+    | E_li   | 0.0     |            | extraction fraction in the liver                       | physiological   | (0.0, 1.0)   |               | Q.PH1.005 |
     | E_lk   | 0.0933  |            | extraction fraction in the left kidney                 | physiological   | (0, 1)       |               | Q.PH1.005 |
     | E_or   | 0.105   |            | extraction fraction in the organs                      | physiological   | (0, 0.5)     |               | Q.PH1.005 |
     | E_rk   | 0.0886  |            | extraction fraction in the right kidney                | physiological   | (0, 1)       |               | Q.PH1.005 |
@@ -868,7 +851,7 @@ bias in the left-right comparison of parameters such as GFR):
 
 
 
-.. GENERATED FROM PYTHON SOURCE LINES 369-376
+.. GENERATED FROM PYTHON SOURCE LINES 353-360
 
 This produces all results for aorta and kidneys in one go, which 
 also allows to derive some secondary parameters such as 
@@ -881,7 +864,7 @@ identical - to those produced from a separate Aorta and Kidneys fit.
 
 .. rst-class:: sphx-glr-timing
 
-   **Total running time of the script:** (0 minutes 4.938 seconds)
+   **Total running time of the script:** (0 minutes 24.982 seconds)
 
 
 .. _sphx_glr_download_examples_tutorials_plot_minipig.py:

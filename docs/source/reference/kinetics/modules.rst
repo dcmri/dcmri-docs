@@ -35,12 +35,3 @@ Flux
    FluxAorta
    FluxTissueX
 
-**********
-Parameters
-**********
-
-.. autosummary::
-   :toctree: ../../api/
-   :template: autosummary.rst
-
-   ParsTissueX

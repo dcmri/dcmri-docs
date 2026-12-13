@@ -7,8 +7,6 @@ These example shows the use of the `~dcmri.AortaLiverSplit` model to
 simultaneously fit signals measured in aorta and liver over two 
 different scans on the same day. 
 """
-
-import numpy as np
 import dcmri as dc
 
 
@@ -19,25 +17,23 @@ import dcmri as dc
 # rifampicin <https://zenodo.org/records/20210596>`_, we'll configure 
 # the model with the following options:
 
-model = dc.InverseAortaLiverSplit(
-    heartlung='pfcomp',         # Smoother first pass data
-    organs='2cxm',              # Long acquisition times reveal extravasation
-    liver='1I-IC',              # Intracellular agent
-    non_stationary='U',         # Uptake rate changes during the course of the experiment
-    baseline='measured',        # Data are available on precontrast T1
-    sequence='ZTE-3D-SPGR-SS',  # Echo times are assumed to be zero
-    t2s_relaxation_ao=None,     # No T2* relaxation with TE=0
-    t2s_relaxation_li=None,     # No T2* relaxation with TE=0
-    calibrate=True,             # Derive signal scaling factor from data
-    trigger=True,               # Signals are retrospectively triggered
-    bolus='dual',               # Two independent injections performed
-    estimate_bat='custom',      # Use the dedicated BAT estimator
-)
+model = dc.InverseAortaLiverSplit().set({
+    'heartlung':'pfcomp',         # Smoother first pass data
+    'organs':'2cxm',              # Long acquisition times reveal extravasation
+    'liver':'1I-IC',              # Intracellular agent
+    'non_stationary':'U',         # Uptake rate changes during the course of the experiment
+    'baseline':'measured',        # Data are available on precontrast T1
+    'sequence':'ZTE-3D-SPGR-SS',  # Echo times are assumed to be zero
+    'calibrate':True,             # Derive signal scaling factor from data
+    'trigger':True,               # Signals are retrospectively triggered
+    'bolus':'dual',               # Two independent injections performed
+    'estimate_bat':'custom',      # Use the dedicated BAT estimator
+})
 
 # %%
 # Let's see what input parameters are needed for this model:
 
-model.print_inputs()
+dc.print_quantities(model.inputs)
 
 # %%
 # Fitting the model
@@ -51,8 +47,8 @@ visit_1_data = dc.load_tristan_humans(study, 'LDS-002', visits=['control'])
 visit_2_data = dc.load_tristan_humans(study, 'LDS-002', visits=['drug'])
 
 # --- Fit the model
-visit_1_result = model(visit_1_data, verbose=2)
-visit_2_result = model(visit_2_data, verbose=2)
+visit_1_result = model.run(visit_1_data, verbose=2)
+visit_2_result = model.run(visit_2_data, verbose=2)
 
 # %%
 # Verify that the optimization has converged to a solution:

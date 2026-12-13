@@ -3,15 +3,15 @@
   {
    "is_class": false,
    "is_explicit": false,
-   "module": "dcmri.inverse.aorta_liver",
-   "module_short": "dcmri.inverse.aorta_liver",
+   "module": "dcmri.modules_inverse.aorta_liver",
+   "module_short": "dcmri.modules_inverse.aorta_liver",
    "name": "InverseAortaLiver"
   },
   {
    "is_class": false,
    "is_explicit": false,
-   "module": "dcmri.inverse",
-   "module_short": "dcmri.inverse",
+   "module": "dcmri.modules_inverse",
+   "module_short": "dcmri.modules_inverse",
    "name": "InverseAortaLiver"
   },
   {
@@ -20,21 +20,65 @@
    "module": "dcmri",
    "module_short": "dcmri",
    "name": "InverseAortaLiver"
+  }
+ ],
+ "aol.inputs": [
+  {
+   "is_class": false,
+   "is_explicit": false,
+   "module": "dcmri.modules_inverse.aorta_liver",
+   "module_short": "dcmri.modules_inverse.aorta_liver",
+   "name": "InverseAortaLiver.inputs"
+  },
+  {
+   "is_class": false,
+   "is_explicit": false,
+   "module": "dcmri.modules_inverse",
+   "module_short": "dcmri.modules_inverse",
+   "name": "InverseAortaLiver.inputs"
+  },
+  {
+   "is_class": false,
+   "is_explicit": false,
+   "module": "dcmri",
+   "module_short": "dcmri",
+   "name": "InverseAortaLiver.inputs"
+  },
+  {
+   "is_class": false,
+   "is_explicit": false,
+   "module": "dcmri.core.module",
+   "module_short": "dcmri.core.module",
+   "name": "Module.inputs"
+  },
+  {
+   "is_class": false,
+   "is_explicit": false,
+   "module": "dcmri.core",
+   "module_short": "dcmri.core",
+   "name": "Module.inputs"
+  },
+  {
+   "is_class": false,
+   "is_explicit": false,
+   "module": "dcmri",
+   "module_short": "dcmri",
+   "name": "Module.inputs"
   }
  ],
  "aol.plot": [
   {
    "is_class": false,
    "is_explicit": false,
-   "module": "dcmri.inverse.aorta_liver",
-   "module_short": "dcmri.inverse.aorta_liver",
+   "module": "dcmri.modules_inverse.aorta_liver",
+   "module_short": "dcmri.modules_inverse.aorta_liver",
    "name": "InverseAortaLiver.plot"
   },
   {
    "is_class": false,
    "is_explicit": false,
-   "module": "dcmri.inverse",
-   "module_short": "dcmri.inverse",
+   "module": "dcmri.modules_inverse",
+   "module_short": "dcmri.modules_inverse",
    "name": "InverseAortaLiver.plot"
   },
   {
@@ -66,63 +110,63 @@
    "name": "Module.plot"
   }
  ],
- "aol.print_inputs": [
+ "aol.run": [
   {
    "is_class": false,
    "is_explicit": false,
-   "module": "dcmri.inverse.aorta_liver",
-   "module_short": "dcmri.inverse.aorta_liver",
-   "name": "InverseAortaLiver.print_inputs"
+   "module": "dcmri.modules_inverse.aorta_liver",
+   "module_short": "dcmri.modules_inverse.aorta_liver",
+   "name": "InverseAortaLiver.run"
   },
   {
    "is_class": false,
    "is_explicit": false,
-   "module": "dcmri.inverse",
-   "module_short": "dcmri.inverse",
-   "name": "InverseAortaLiver.print_inputs"
+   "module": "dcmri.modules_inverse",
+   "module_short": "dcmri.modules_inverse",
+   "name": "InverseAortaLiver.run"
   },
   {
    "is_class": false,
    "is_explicit": false,
    "module": "dcmri",
    "module_short": "dcmri",
-   "name": "InverseAortaLiver.print_inputs"
+   "name": "InverseAortaLiver.run"
   },
   {
    "is_class": false,
    "is_explicit": false,
    "module": "dcmri.core.module",
    "module_short": "dcmri.core.module",
-   "name": "Module.print_inputs"
+   "name": "Module.run"
   },
   {
    "is_class": false,
    "is_explicit": false,
    "module": "dcmri.core",
    "module_short": "dcmri.core",
-   "name": "Module.print_inputs"
+   "name": "Module.run"
   },
   {
    "is_class": false,
    "is_explicit": false,
    "module": "dcmri",
    "module_short": "dcmri",
-   "name": "Module.print_inputs"
+   "name": "Module.run"
   }
  ],
  "dc.InverseAortaLiver": [
   {
    "is_class": true,
    "is_explicit": false,
-   "module": "dcmri.inverse.aorta_liver",
-   "module_short": "dcmri.inverse.aorta_liver",
+   "module": "dcmri.modules_inverse.aorta_liver",
+   "module_short": "dcmri.modules_inverse.aorta_liver",
    "name": "InverseAortaLiver"
   },
   {
    "is_class": true,
    "is_explicit": false,
-   "module": "dcmri.inverse",
-   "module_short": "dcmri.inverse",
+   "module": "dcmri.modules_inverse",
+   "module_short": "dcmri.modules_inverse",
    "name": "InverseAortaLiver"
   },
   {

@@ -104,12 +104,12 @@ plt.show()
 # darker as we move further down into the slab - this is the signature 
 # sign of inflow artefacts. 
 
-img = mpimg.imread('../../source/_static/tutorial-inflow.png')
-plt.figure(figsize=(6, 4))
-plt.imshow(img)
-plt.axis("off")
-plt.title("Baseline image")
-plt.show()
+# img = mpimg.imread('../../source/_static/tutorial-inflow.png')
+# plt.figure(figsize=(6, 4))
+# plt.imshow(img)
+# plt.axis("off")
+# plt.title("Baseline image")
+# plt.show()
 
 
 # %%
@@ -120,25 +120,19 @@ plt.show()
 # the most common modelling approach is implemented in the function 
 # `dcmri.Kidney`. Let's run it on the left kidney and see what we get:
 
-kidney = dc.InverseKidney(
+kidney = dc.InverseKidney().set({
     # TODO: imap does not work here because popt is not mapped in return
     # Need to map popt everywhere before returning
     # TODO: pfree need mapping to if provided at input
-    kinetics='2CF',
-    sequence='ZTE-3D-SPGR-SS', 
-    t2s_relaxation=None, # TODO: This is pointless. Ignor T2s-relaxation instead
-    aif='measured',
-)
+    'kinetics':'2CF',
+    'sequence':'ZTE-3D-SPGR-SS', 
+    'aif':'measured',
+})
 data |= {
     'tS_ki': data['tS_lk'], 
     'S_ki': data['S_lk']
 }
-result = kidney(data) 
-# # TODO: Remove **kwargs option in call for data in __call__ - kwargs 
-# # for genuine kwargs that are not input parameters
-# # Calling this with kwargs would cause plot to fail.
-# # One way of calling better than allowing two ways
-
+result = kidney.run(data) 
 kidney.plot(data, result)
 
 # %%
@@ -160,7 +154,7 @@ data['pfree'] = kidney.pfree() | {
     'v_p_ki': [0, 1], 
 }
 
-result = kidney(data)
+result = kidney.run(data)
 kidney.plot(data, result)
 
 # %%
@@ -178,12 +172,11 @@ dc.print_quantities(result['popt'], digits=2)
 # concentrations are not reliable is to use a modelled rather than a 
 # measured input function. 
 
-kidney = dc.InverseKidney(
-    kinetics='2CF',
-    sequence='ZTE-3D-SPGR-SS', 
-    t2s_relaxation=None,
-    aif='fixed',
-)
+kidney = dc.InverseKidney().set({
+    'kinetics':'2CF',
+    'sequence':'ZTE-3D-SPGR-SS', 
+    'aif':'fixed',
+})
 
 # %%
 # There are no input function models available for minipigs so 
@@ -217,7 +210,7 @@ ca = dc.aif_tristan(t, # TODO Build dc.AifTristan() and rename dc.Parker() to dc
 data['dt'] = dt
 data['c_ar'] = ca / (1 - 0.45) # TODO: Blood vs plasma needs a consistent approach. Should be always blood at this level
 
-result = kidney(data)
+result = kidney.run(data)
 kidney.plot(data, result)
 
 # %%
@@ -239,14 +232,13 @@ dc.print_quantities(result['popt'], digits=2)
 # but here this serves as initial guess rather than a fixed 
 # parameter:
 
-aorta = dc.InverseAorta(
-    heartlung='chain', 
-    organs='2cxm', 
-    baseline='measured',
-    tof_corr=False,
-    sequence='ZTE-3D-SPGR-SS', 
-    t2s_relaxation=None,
-)
+aorta = dc.InverseAorta().set({
+    'heartlung':'chain', 
+    'organs': '2cxm', 
+    'baseline': 'measured',
+    'tof_corr': False,
+    'sequence': 'ZTE-3D-SPGR-SS', 
+})
 
 # missing_data = aorta.inputs() - data.keys()
 # dc.print_quantities(missing_data)
@@ -255,7 +247,7 @@ data.pop('pfree') # TODO fails because some pfree not model params - not consist
 data['tS'] = data['tS_ao'] # TODO not consistent - aorta should take named inputs like the others
 data['S'] = data['S_ao']
 
-result = aorta(data)
+result = aorta.run(data) 
 aorta.plot(data, result)
 
 # %%
@@ -265,16 +257,14 @@ dc.print_quantities(result['popt'])
 # This fits the signals well but produces unphysical CO at the ceiling of 500 mL/sec. 
 # Let's try this again, but this time with inflow correction:
 
-aorta = dc.InverseAorta(
-    heartlung='chain', 
-    organs='comp', 
-    baseline='measured',
-    tof_corr=True,
-    sequence='ZTE-3D-SPGR-SS', 
-    t2s_relaxation=None,
-)
-result = aorta(data)
-
+aorta = dc.InverseAorta().set({
+    'heartlung': 'chain', 
+    'organs': 'comp', 
+    'baseline': 'measured',
+    'tof_corr': True,
+    'sequence': 'ZTE-3D-SPGR-SS', 
+})
+result = aorta.run(data)
 aorta.plot(data, result)
 
 # %%
@@ -295,16 +285,14 @@ dc.print_quantities(result['popt'])
 # concentrations and use those as input for the kidney model, 
 # instead of the modelled concentration:
 
-pred = aorta.predict(data, result)
-data['c_ar'] = pred['C'][0,:] / (1 - 0.45)
+pred = aorta.recon(result, data)
+data['c_ar'] = pred['C'][0,:] / (1 - 0.45) # TODO not consistent - aorta should return named ouputs C_ao like the others
 
-result = kidney(data)
+result = kidney.run(data)
 kidney.plot(data, result)
 
 # %%
 dc.print_quantities(result['pars'], digits=2, title='Functional kidney (left)')
-
-
 
 # %%
 # This now gives a good fit with reasonable values for all parameters. 
@@ -315,8 +303,7 @@ data |= {
     'tS_ki': data['tS_rk'], 
     'S_ki': data['S_rk']
 }
-
-result = kidney(data)
+result = kidney.run(data)
 kidney.plot(data, result)
 
 # %%
@@ -347,19 +334,16 @@ dc.print_quantities(result['pars'], digits=2, title='Fibrotic kidney (right)')
 
 data |= {'vol_lk': 85, 'vol_rk': 85}
 
-aorta_kidneys = dc.InverseAortaKidneys(
-    heartlung='chain',          # Smoother first pass data
-    organs='2cxm',              # Long acquisition times reveal extravasation # TODO to upper case 2CX for consistency
-    kidneys='2CF',              # Intracellular agent
-    baseline='measured',        # Data are available on precontrast T1
-    tof_corr=True,
-    sequence='ZTE-3D-SPGR-SS',
-    t2s_relaxation_ao=None,     # No T2* relaxation with TE=0
-    t2s_relaxation_lk=None,     # No T2* relaxation with TE=0
-    t2s_relaxation_rk=None,     # No T2* relaxation with TE=0 # TODO relaxation models are always the same for left and right. Needs just on t2s_relaxation_ki
-)
+aorta_kidneys = dc.InverseAortaKidneys().set({
+    'heartlung': 'chain',          # Smoother first pass data
+    'organs': '2cxm',              # Long acquisition times reveal extravasation # TODO to upper case 2CX for consistency
+    'kidneys': '2CF',              # Intracellular agent
+    'baseline': 'measured',        # Data are available on precontrast T1
+    'tof_corr': True,
+    'sequence': 'ZTE-3D-SPGR-SS',
+})
 
-result = aorta_kidneys(data)
+result = aorta_kidneys.run(data)
 aorta_kidneys.plot(data, result)
 
 # %%

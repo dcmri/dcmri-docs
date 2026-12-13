@@ -41,10 +41,10 @@ import matplotlib.pyplot as plt
 import dcmri as dc
 
 # Generate a synthetic AIF with default settings
-aif = dc.Parker()()
+aif = dc.Parker().run()
 
 # Store input concentration as c_ar
-aif['c_ar'] = aif['C'] # TODO rename 'C' - to'C_ao' in Parker()?
+aif['c_ar'] = aif['C'] # TODO: Parker() should return C_ao
 
 # %% 
 # The role of water exchange
@@ -55,7 +55,7 @@ aif['c_ar'] = aif['C'] # TODO rename 'C' - to'C_ao' in Parker()?
 # 
 # Let's first generate a tissue without water exchange across either barrier:
 
-tissue_nn = dc.TissueX(water_exchange='NN') # TODO remove Forward from name, keep only inverse
+tissue_nn = dc.TissueX().set({'water_exchange':'NN'}) 
 tissue_nn.plot(aif)
 
 # %%
@@ -73,7 +73,7 @@ tissue_nn.plot(aif)
 # this illustration it is more instructive to use RR with very high values 
 # for the water permeabilities): 
 
-tissue_ff = dc.TissueX(water_exchange='FF')
+tissue_ff = dc.TissueX().set({'water_exchange':'FF'})
 tissue_ff.plot(aif)
 
 
@@ -94,7 +94,7 @@ tissue_ff.plot(aif)
 # for water, and the other is impermeable. First let's look at the case of 
 # high transendothelial water exchange and no transcytolemmal water exchange:
 
-tissue_fn = dc.TissueX(water_exchange='FN')
+tissue_fn = dc.TissueX().set({'water_exchange':'FN'})
 tissue_fn.plot(aif)
 
 # %%
@@ -102,7 +102,7 @@ tissue_fn.plot(aif)
 # and the magnetization of tissue cells is not altered at all. The opposite 
 # case is similar:
 
-tissue_nf = dc.TissueX(water_exchange='NF')
+tissue_nf = dc.TissueX().set({'water_exchange':'NF'})
 tissue_nf.plot(aif)
 
 
@@ -124,14 +124,14 @@ tissue_nf.plot(aif)
 # reference we also include a tissue with intermediate water exchange: 
 
 # Build a tissue in an intermediate water exchange regime
-tissue_rr = dc.TissueX(water_exchange='RR')
-rr = tissue_rr(aif | {'PSe': 1, 'PSc': 2})
+tissue_rr = dc.TissueX().set({'water_exchange':'RR'})
+rr = tissue_rr.run(aif | {'PSe': 1, 'PSc': 2})
 
 # Generate signals in all regimes
-ff = tissue_ff(aif)
-nn = tissue_nn(aif)
-fn = tissue_fn(aif)
-nf = tissue_nf(aif)
+ff = tissue_ff.run(aif)
+nn = tissue_nn.run(aif)
+fn = tissue_fn.run(aif)
+nf = tissue_nf.run(aif)
 
 # Plot signals against extremes
 fig, ax = plt.subplots(1,3, figsize=(15,5))
@@ -168,9 +168,9 @@ plt.show()
 # the indicator between its extremes of no- and infinite indicator exchange 
 # has a more significant impact on the signal:
 
-nx = tissue_rr(aif | {'PS': 0})
-ix = tissue_rr(aif | {'PS': 1e-3})
-fx = tissue_rr(aif | {'PS': 1e3})
+nx = tissue_rr.run(aif | {'PS': 0})
+ix = tissue_rr.run(aif | {'PS': 1e-3})
+fx = tissue_rr.run(aif | {'PS': 1e3})
 
 # Plot signals 
 fig, ax = plt.subplots(1,1,figsize=(6,5))
@@ -199,7 +199,7 @@ plt.show()
 # fast water exchange:
 
 # Train a NN tissue on the fast-exchange signal and plot results
-inverse_nn = dc.InverseTissueX(water_exchange='NN')
+inverse_nn = dc.InverseTissueX().set({'water_exchange':'NN'})
 inverse_nn.plot(aif | ff)
 
 # %%
@@ -207,8 +207,8 @@ inverse_nn.plot(aif | ff)
 # accuracy. However, the reconstructed magnetization is incorrect for fast 
 # exchange tissue, and the reconstructed parameters are biased:
 
-recon = inverse_nn(aif | ff)
-truth = tissue_ff.init()
+recon = inverse_nn.run(aif | ff)
+truth = tissue_ff.data()
 inverse_nn.print(recon, truth)
 
 # %% 
@@ -220,7 +220,7 @@ inverse_nn.print(recon, truth)
 # exchange. Let's try this and look at the results again:
 
 # Train an RR tissue and plot again
-inverse_rr = dc.InverseTissueX(water_exchange='RR')
+inverse_rr = dc.InverseTissueX().set({'water_exchange':'RR'})
 inverse_rr.plot(aif | ff)
 
 #%%
@@ -228,8 +228,8 @@ inverse_rr.plot(aif | ff)
 # magnetization is correctly transferred to the tissue cells. 
 # Also the measurements of the kinetic parameters are more accurate:
 
-recon = inverse_rr(aif | ff)
-truth = tissue_ff.init() | {'PSe': np.inf, 'PSc': np.inf}
+recon = inverse_rr.run(aif | ff)
+truth = tissue_ff.data() | {'PSe': np.inf, 'PSc': np.inf}
 inverse_rr.print(recon, truth)
 
 # %%
@@ -259,7 +259,7 @@ inverse_rr.print(recon, truth)
 # extremes of fast and no exchange:
 
 # Generate tissue
-rr = tissue_rr(aif | {'PSe': 0.05, 'PSc': 1.5})
+rr = tissue_rr.run(aif | {'PSe': 0.05, 'PSc': 1.5})
 
 # Plot signals 
 fig, ax = plt.subplots(1,1,figsize=(6,5))

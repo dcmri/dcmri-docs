@@ -3,15 +3,15 @@
   {
    "is_class": true,
    "is_explicit": false,
-   "module": "dcmri.inverse.aorta_liver_split",
-   "module_short": "dcmri.inverse.aorta_liver_split",
+   "module": "dcmri.modules_inverse.aorta_liver_split",
+   "module_short": "dcmri.modules_inverse.aorta_liver_split",
    "name": "InverseAortaLiverSplit"
   },
   {
    "is_class": true,
    "is_explicit": false,
-   "module": "dcmri.inverse",
-   "module_short": "dcmri.inverse",
+   "module": "dcmri.modules_inverse",
+   "module_short": "dcmri.modules_inverse",
    "name": "InverseAortaLiverSplit"
   },
   {
@@ -104,15 +104,15 @@
   {
    "is_class": false,
    "is_explicit": false,
-   "module": "dcmri.inverse.aorta_liver_split",
-   "module_short": "dcmri.inverse.aorta_liver_split",
+   "module": "dcmri.modules_inverse.aorta_liver_split",
+   "module_short": "dcmri.modules_inverse.aorta_liver_split",
    "name": "InverseAortaLiverSplit"
   },
   {
    "is_class": false,
    "is_explicit": false,
-   "module": "dcmri.inverse",
-   "module_short": "dcmri.inverse",
+   "module": "dcmri.modules_inverse",
+   "module_short": "dcmri.modules_inverse",
    "name": "InverseAortaLiverSplit"
   },
   {
@@ -121,21 +121,65 @@
    "module": "dcmri",
    "module_short": "dcmri",
    "name": "InverseAortaLiverSplit"
+  }
+ ],
+ "model.inputs": [
+  {
+   "is_class": false,
+   "is_explicit": false,
+   "module": "dcmri.modules_inverse.aorta_liver_split",
+   "module_short": "dcmri.modules_inverse.aorta_liver_split",
+   "name": "InverseAortaLiverSplit.inputs"
+  },
+  {
+   "is_class": false,
+   "is_explicit": false,
+   "module": "dcmri.modules_inverse",
+   "module_short": "dcmri.modules_inverse",
+   "name": "InverseAortaLiverSplit.inputs"
+  },
+  {
+   "is_class": false,
+   "is_explicit": false,
+   "module": "dcmri",
+   "module_short": "dcmri",
+   "name": "InverseAortaLiverSplit.inputs"
+  },
+  {
+   "is_class": false,
+   "is_explicit": false,
+   "module": "dcmri.core.module",
+   "module_short": "dcmri.core.module",
+   "name": "Module.inputs"
+  },
+  {
+   "is_class": false,
+   "is_explicit": false,
+   "module": "dcmri.core",
+   "module_short": "dcmri.core",
+   "name": "Module.inputs"
+  },
+  {
+   "is_class": false,
+   "is_explicit": false,
+   "module": "dcmri",
+   "module_short": "dcmri",
+   "name": "Module.inputs"
   }
  ],
  "model.plot": [
   {
    "is_class": false,
    "is_explicit": false,
-   "module": "dcmri.inverse.aorta_liver_split",
-   "module_short": "dcmri.inverse.aorta_liver_split",
+   "module": "dcmri.modules_inverse.aorta_liver_split",
+   "module_short": "dcmri.modules_inverse.aorta_liver_split",
    "name": "InverseAortaLiverSplit.plot"
   },
   {
    "is_class": false,
    "is_explicit": false,
-   "module": "dcmri.inverse",
-   "module_short": "dcmri.inverse",
+   "module": "dcmri.modules_inverse",
+   "module_short": "dcmri.modules_inverse",
    "name": "InverseAortaLiverSplit.plot"
   },
   {
@@ -167,48 +211,48 @@
    "name": "Module.plot"
   }
  ],
- "model.print_inputs": [
+ "model.run": [
   {
    "is_class": false,
    "is_explicit": false,
-   "module": "dcmri.inverse.aorta_liver_split",
-   "module_short": "dcmri.inverse.aorta_liver_split",
-   "name": "InverseAortaLiverSplit.print_inputs"
+   "module": "dcmri.modules_inverse.aorta_liver_split",
+   "module_short": "dcmri.modules_inverse.aorta_liver_split",
+   "name": "InverseAortaLiverSplit.run"
   },
   {
    "is_class": false,
    "is_explicit": false,
-   "module": "dcmri.inverse",
-   "module_short": "dcmri.inverse",
-   "name": "InverseAortaLiverSplit.print_inputs"
+   "module": "dcmri.modules_inverse",
+   "module_short": "dcmri.modules_inverse",
+   "name": "InverseAortaLiverSplit.run"
   },
   {
    "is_class": false,
    "is_explicit": false,
    "module": "dcmri",
    "module_short": "dcmri",
-   "name": "InverseAortaLiverSplit.print_inputs"
+   "name": "InverseAortaLiverSplit.run"
   },
   {
    "is_class": false,
    "is_explicit": false,
    "module": "dcmri.core.module",
    "module_short": "dcmri.core.module",
-   "name": "Module.print_inputs"
+   "name": "Module.run"
   },
   {
    "is_class": false,
    "is_explicit": false,
    "module": "dcmri.core",
    "module_short": "dcmri.core",
-   "name": "Module.print_inputs"
+   "name": "Module.run"
   },
   {
    "is_class": false,
    "is_explicit": false,
    "module": "dcmri",
    "module_short": "dcmri",
-   "name": "Module.print_inputs"
+   "name": "Module.run"
   }
  ],
  "study": [

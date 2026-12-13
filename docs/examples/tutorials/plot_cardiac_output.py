@@ -26,7 +26,7 @@ import dcmri as dc
 # %%
 # ... and generating the population-average AIF. We use the default 
 # settings from the original paper, so no need to provide arguments:
-aif = dc.Parker()()
+aif = dc.Parker().run()
 
 # %%
 # In order to apply the module `~dcmri.InverseAorta`, we need to 
@@ -38,17 +38,17 @@ aif = dc.Parker()()
 # the organs, and we will also allow measured values for the blood 
 # relaxation so we don't have to rely on preset literature values:
 
-aorta = dc.InverseAorta(
-    heartlung='chain', 
-    organs='2cxm', 
-    baseline='measured',
-)
+aorta = dc.InverseAorta().set({
+    'heartlung': 'chain', 
+    'organs': '2cxm', 
+    'baseline': 'measured',
+})
 
 # %%
 # Most inputs, such as sequence parameters, are already returned as 
 # part of the aif, so we only need to provide values for the missing 
 # inputs. Let's see what they are:
-missing_data = aorta.inputs() - aif.keys()
+missing_data = aorta.inputs - aif.keys()
 dc.print_quantities(missing_data)
 
 # %%
@@ -58,7 +58,7 @@ dc.print_quantities(missing_data)
 
 # %%
 # We can now fit the model to the data:
-result = aorta(aif, verbose=2)
+result = aorta.run(aif, verbose=0)
 
 # %%
 # Before we look at the results, let's check that the fit has 

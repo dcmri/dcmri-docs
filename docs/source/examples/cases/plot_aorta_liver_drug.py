@@ -14,9 +14,7 @@ systemic parameters are not affected by the drug, and can therefore
 be assumed constant between both visits. 
 
 """
-
 import dcmri as dc
-
 
 # %%
 # Model setup
@@ -26,23 +24,21 @@ import dcmri as dc
 # the model with the following options:
 
 
-model = dc.InverseAortaLiverDrug(
-    heartlung='chain',         # Smoother first pass data
-    organs='2cxm',              # Long acquisition times reveal extravasation
-    liver='1I-IC',              # Intracellular agent
-    baseline='measured',        # Data are available on precontrast T1
-    sequence='ZTE-3D-SPGR-SS',  # Echo times are assumed to be zero
-    t2s_relaxation_ao=None,     # No T2* relaxation with TE=0
-    t2s_relaxation_li=None,     # No T2* relaxation with TE=0
-    calibrate=True,             # Derive signal scaling factor from data
-    trigger=True,               # Signals are retrospectively triggered
-    estimate_bat='custom',      # Use the dedicated BAT estimator
-)
+model = dc.InverseAortaLiverDrug().set({
+    'heartlung':'chain',         # Smoother first pass data
+    'organs':'2cxm',              # Long acquisition times reveal extravasation
+    'liver':'1I-IC',              # Intracellular agent
+    'baseline':'measured',        # Data are available on precontrast T1
+    'sequence':'ZTE-3D-SPGR-SS',  # Echo times are assumed to be zero
+    'calibrate':True,             # Derive signal scaling factor from data
+    'trigger':True,               # Signals are retrospectively triggered
+    'estimate_bat':'custom',      # Use the dedicated BAT estimator
+})
 
 # %%
 # Let's see what input parameters are needed for this model:
 
-model.print_inputs()
+dc.print_quantities(model.inputs, 'Input parameters', digits=2)
 
 
 # %%
@@ -56,7 +52,7 @@ study = 'tristan_humans_healthy_rifampicin'
 data = dc.load_tristan_humans(study, 'LDS-002', scans=[1])
 
 # --- Fit the model
-result = model(data, verbose=2)
+result = model.run(data, verbose=2)
 
 # %%
 # Verify that the optimization has converged to a solution:

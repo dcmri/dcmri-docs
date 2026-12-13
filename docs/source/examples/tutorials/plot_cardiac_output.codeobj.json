@@ -21,15 +21,15 @@
   {
    "is_class": false,
    "is_explicit": false,
-   "module": "dcmri.inverse.aorta",
-   "module_short": "dcmri.inverse.aorta",
+   "module": "dcmri.modules_inverse.aorta",
+   "module_short": "dcmri.modules_inverse.aorta",
    "name": "InverseAorta"
   },
   {
    "is_class": false,
    "is_explicit": false,
-   "module": "dcmri.inverse",
-   "module_short": "dcmri.inverse",
+   "module": "dcmri.modules_inverse",
+   "module_short": "dcmri.modules_inverse",
    "name": "InverseAorta"
   },
   {
@@ -44,15 +44,15 @@
   {
    "is_class": false,
    "is_explicit": false,
-   "module": "dcmri.inverse.aorta",
-   "module_short": "dcmri.inverse.aorta",
+   "module": "dcmri.modules_inverse.aorta",
+   "module_short": "dcmri.modules_inverse.aorta",
    "name": "InverseAorta.inputs"
   },
   {
    "is_class": false,
    "is_explicit": false,
-   "module": "dcmri.inverse",
-   "module_short": "dcmri.inverse",
+   "module": "dcmri.modules_inverse",
+   "module_short": "dcmri.modules_inverse",
    "name": "InverseAorta.inputs"
   },
   {
@@ -88,15 +88,15 @@
   {
    "is_class": false,
    "is_explicit": false,
-   "module": "dcmri.inverse.aorta",
-   "module_short": "dcmri.inverse.aorta",
+   "module": "dcmri.modules_inverse.aorta",
+   "module_short": "dcmri.modules_inverse.aorta",
    "name": "InverseAorta.plot"
   },
   {
    "is_class": false,
    "is_explicit": false,
-   "module": "dcmri.inverse",
-   "module_short": "dcmri.inverse",
+   "module": "dcmri.modules_inverse",
+   "module_short": "dcmri.modules_inverse",
    "name": "InverseAorta.plot"
   },
   {
@@ -128,19 +128,63 @@
    "name": "Module.plot"
   }
  ],
+ "aorta.run": [
+  {
+   "is_class": false,
+   "is_explicit": false,
+   "module": "dcmri.modules_inverse.aorta",
+   "module_short": "dcmri.modules_inverse.aorta",
+   "name": "InverseAorta.run"
+  },
+  {
+   "is_class": false,
+   "is_explicit": false,
+   "module": "dcmri.modules_inverse",
+   "module_short": "dcmri.modules_inverse",
+   "name": "InverseAorta.run"
+  },
+  {
+   "is_class": false,
+   "is_explicit": false,
+   "module": "dcmri",
+   "module_short": "dcmri",
+   "name": "InverseAorta.run"
+  },
+  {
+   "is_class": false,
+   "is_explicit": false,
+   "module": "dcmri.core.module",
+   "module_short": "dcmri.core.module",
+   "name": "Module.run"
+  },
+  {
+   "is_class": false,
+   "is_explicit": false,
+   "module": "dcmri.core",
+   "module_short": "dcmri.core",
+   "name": "Module.run"
+  },
+  {
+   "is_class": false,
+   "is_explicit": false,
+   "module": "dcmri",
+   "module_short": "dcmri",
+   "name": "Module.run"
+  }
+ ],
  "dc.InverseAorta": [
   {
    "is_class": true,
    "is_explicit": false,
-   "module": "dcmri.inverse.aorta",
-   "module_short": "dcmri.inverse.aorta",
+   "module": "dcmri.modules_inverse.aorta",
+   "module_short": "dcmri.modules_inverse.aorta",
    "name": "InverseAorta"
   },
   {
    "is_class": true,
    "is_explicit": false,
-   "module": "dcmri.inverse",
-   "module_short": "dcmri.inverse",
+   "module": "dcmri.modules_inverse",
+   "module_short": "dcmri.modules_inverse",
    "name": "InverseAorta"
   },
   {
@@ -183,15 +227,8 @@
   {
    "is_class": true,
    "is_explicit": false,
-   "module": "dcmri.dro.modules",
-   "module_short": "dcmri.dro.modules",
-   "name": "Parker"
-  },
-  {
-   "is_class": true,
-   "is_explicit": false,
-   "module": "dcmri.dro",
-   "module_short": "dcmri.dro",
+   "module": "dcmri.modules_dro",
+   "module_short": "dcmri",
    "name": "Parker"
   },
   {

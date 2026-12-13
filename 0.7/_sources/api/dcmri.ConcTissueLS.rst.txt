@@ -1,20 +1,15 @@
 ﻿dcmri.ConcTissueLS
 ==================
 
-
 .. currentmodule:: dcmri
-
 
 
 .. autoclass:: ConcTissueLS
     :show-inheritance:
-    :special-members: __call__
-
 
 
 
 
 .. minigallery:: dcmri.ConcTissueLS
    :add-heading:
-
 

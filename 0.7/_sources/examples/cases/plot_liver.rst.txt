@@ -35,14 +35,13 @@ administration of an inhibitor drug).
 Setup
 -----
 
-.. GENERATED FROM PYTHON SOURCE LINES 18-25
+.. GENERATED FROM PYTHON SOURCE LINES 18-24
 
 .. code-block:: Python
 
 
     # --- Import packages
     import numpy as np
-    import pydmr
     import dcmri as dc
 
 
@@ -53,7 +52,7 @@ Setup
 
 
 
-.. GENERATED FROM PYTHON SOURCE LINES 26-34
+.. GENERATED FROM PYTHON SOURCE LINES 25-33
 
 Modelling
 ---------
@@ -64,11 +63,11 @@ a calibrated model so S0 is derived from the data. All other
 default configurations are fine so don't need to be specified 
 explicitly:
 
-.. GENERATED FROM PYTHON SOURCE LINES 34-36
+.. GENERATED FROM PYTHON SOURCE LINES 33-35
 
 .. code-block:: Python
 
-    liver = dc.InverseLiver(kinetics='1I-IC-HF', calibrate=True)
+    liver = dc.InverseLiver().set({'kinetics':'1I-IC-HF', 'calibrate':True})
 
 
 
@@ -77,16 +76,16 @@ explicitly:
 
 
 
-.. GENERATED FROM PYTHON SOURCE LINES 37-38
+.. GENERATED FROM PYTHON SOURCE LINES 36-37
 
 Let's see what input parameters are needed for this model:
 
-.. GENERATED FROM PYTHON SOURCE LINES 38-41
+.. GENERATED FROM PYTHON SOURCE LINES 37-40
 
 .. code-block:: Python
 
 
-    liver.print_inputs()
+    dc.print_quantities(liver.inputs, 'Inputs')
 
 
 
@@ -97,12 +96,14 @@ Let's see what input parameters are needed for this model:
  .. code-block:: none
 
     +-------------------------------------------------------------------------------------------------------------------------------------------------------------------------------+
-    |                                                                    InverseLiver instance - inputs (n = 21)                                                                    |
+    |                                                                                     Inputs                                                                                    |
     +----------------+------------+------------+--------------------------------------------------------------+-----------------+---------------+-----------------------+-----------+
     | Key            | Value      | Unit       | Name                                                         | Group           | Bounds        | DICOM                 | OSIPI     |
     +----------------+------------+------------+--------------------------------------------------------------+-----------------+---------------+-----------------------+-----------+
     | B1corr_li      | 1          |            | B1-correction factor in the liver                            | electromagnetic | (0, 5)        |                       |           |
     | me             | 1          | A cm2/mL   | equilibrium magnetization                                    | electromagnetic | (0, 5)        |                       |           |
+    | r2             | 4000       | Hz/M       | transverse contrast agent relaxivity                         | electromagnetic | (0, 10000.0)  |                       | Q.EL1.016 |
+    | R2b            | 20         | Hz         | precontrast tissue R2                                        | electromagnetic | (0, 100)      |                       | Q.EL1.005 |
     +----------------+------------+------------+--------------------------------------------------------------+-----------------+---------------+-----------------------+-----------+
     | dt             | 0.5        | sec        | pseudo-continuous time step                                  | hyperparameters |               |                       |           |
     +----------------+------------+------------+--------------------------------------------------------------+-----------------+---------------+-----------------------+-----------+
@@ -134,13 +135,13 @@ Let's see what input parameters are needed for this model:
 
 
 
-.. GENERATED FROM PYTHON SOURCE LINES 42-45
+.. GENERATED FROM PYTHON SOURCE LINES 41-44
 
 Since we will be running this on different datasets, we first 
 define a function which returns the data dictionary for a given 
 dataset:
 
-.. GENERATED FROM PYTHON SOURCE LINES 45-71
+.. GENERATED FROM PYTHON SOURCE LINES 44-70
 
 .. code-block:: Python
 
@@ -177,7 +178,7 @@ dataset:
 
 
 
-.. GENERATED FROM PYTHON SOURCE LINES 72-78
+.. GENERATED FROM PYTHON SOURCE LINES 71-77
 
 Case study 1 - strong inhibition
 --------------------------------
@@ -186,7 +187,7 @@ where all rats received a standard dose of cyclosporine
 on the second day. The study showed this to be a strong inhibitor 
 of uptake and excretion:
 
-.. GENERATED FROM PYTHON SOURCE LINES 78-89
+.. GENERATED FROM PYTHON SOURCE LINES 77-88
 
 .. code-block:: Python
 
@@ -198,8 +199,8 @@ of uptake and excretion:
     day_2_data = get_data(study, 'S08-02', 'Day_2')
 
     # --- Fit the models
-    day_1_result = liver(day_1_data)
-    day_2_result = liver(day_2_data)
+    day_1_result = liver.run(day_1_data)
+    day_2_result = liver.run(day_2_data)
 
 
 
@@ -208,12 +209,12 @@ of uptake and excretion:
 
 
 
-.. GENERATED FROM PYTHON SOURCE LINES 90-92
+.. GENERATED FROM PYTHON SOURCE LINES 89-91
 
 Before we interpret the results, let's verify the optimization has 
 converged to a solution:
 
-.. GENERATED FROM PYTHON SOURCE LINES 92-95
+.. GENERATED FROM PYTHON SOURCE LINES 91-94
 
 .. code-block:: Python
 
@@ -244,12 +245,12 @@ converged to a solution:
 
 
 
-.. GENERATED FROM PYTHON SOURCE LINES 96-98
+.. GENERATED FROM PYTHON SOURCE LINES 95-97
 
 The model first the data well, so we can now consider the 
 values for the derived parameters
 
-.. GENERATED FROM PYTHON SOURCE LINES 98-101
+.. GENERATED FROM PYTHON SOURCE LINES 97-100
 
 .. code-block:: Python
 
@@ -298,14 +299,14 @@ values for the derived parameters
 
 
 
-.. GENERATED FROM PYTHON SOURCE LINES 102-106
+.. GENERATED FROM PYTHON SOURCE LINES 101-105
 
 The values confirm the strong inhibition of liver function by the 
 drug. The hepatocellular uptake rate (k_e2h) has dropped from 0.030 
 to 0.0039 mL/sec/cm3, and the biliary excretion rate (k_h2b) from 
 0.0022 to 0.00098 mL/sec/cm3.
 
-.. GENERATED FROM PYTHON SOURCE LINES 108-114
+.. GENERATED FROM PYTHON SOURCE LINES 107-113
 
 Case study 2 - weak inhibition
 ------------------------------
@@ -314,7 +315,7 @@ rats received a dose of pioglitazone of the second day. The study
 showed this to be a weak inhibitor of excretion with no effect on 
 uptake:
 
-.. GENERATED FROM PYTHON SOURCE LINES 114-125
+.. GENERATED FROM PYTHON SOURCE LINES 113-124
 
 .. code-block:: Python
 
@@ -326,8 +327,8 @@ uptake:
     day_2_data = get_data(study, 'S06-02', 'Day_2')
 
     # --- Fit the models
-    day_1_result = liver(day_1_data)
-    day_2_result = liver(day_2_data)
+    day_1_result = liver.run(day_1_data)
+    day_2_result = liver.run(day_2_data)
 
 
 
@@ -336,12 +337,12 @@ uptake:
 
 
 
-.. GENERATED FROM PYTHON SOURCE LINES 126-128
+.. GENERATED FROM PYTHON SOURCE LINES 125-127
 
 As before, always good to check the fit before interpreting the 
 results:
 
-.. GENERATED FROM PYTHON SOURCE LINES 128-137
+.. GENERATED FROM PYTHON SOURCE LINES 127-136
 
 .. code-block:: Python
 
@@ -378,12 +379,12 @@ results:
 
 
 
-.. GENERATED FROM PYTHON SOURCE LINES 138-140
+.. GENERATED FROM PYTHON SOURCE LINES 137-139
 
 Again we can verify the model fits the data well. Let's have 
 a look at the values for the derived parameters:
 
-.. GENERATED FROM PYTHON SOURCE LINES 140-143
+.. GENERATED FROM PYTHON SOURCE LINES 139-142
 
 .. code-block:: Python
 
@@ -432,7 +433,7 @@ a look at the values for the derived parameters:
 
 
 
-.. GENERATED FROM PYTHON SOURCE LINES 144-148
+.. GENERATED FROM PYTHON SOURCE LINES 143-147
 
 The values confirm the very weak effect of the drug on liver 
 function. The hepatocellular uptake rate (k_e2h) has dropped from 
@@ -442,7 +443,7 @@ from 0.0029 to 0.0024 mL/sec/cm3.
 
 .. rst-class:: sphx-glr-timing
 
-   **Total running time of the script:** (0 minutes 0.390 seconds)
+   **Total running time of the script:** (0 minutes 0.573 seconds)
 
 
 .. _sphx_glr_download_examples_cases_plot_liver.py:

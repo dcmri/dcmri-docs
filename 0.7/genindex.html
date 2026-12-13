@@ -25,12 +25,14 @@
   </noscript>
   
   <!-- Loaded before other Sphinx assets -->
-  <link href="_static/styles/theme.css?digest=75c7c72ae941e8b558d8" rel="stylesheet" />
-<link href="_static/styles/pydata-sphinx-theme.css?digest=75c7c72ae941e8b558d8" rel="stylesheet" />
+  <link href="_static/styles/theme.css?digest=635c5482e65e7b04ff08" rel="stylesheet" />
+<link href="_static/styles/pydata-sphinx-theme.css?digest=635c5482e65e7b04ff08" rel="stylesheet" />
 
     <link rel="stylesheet" type="text/css" href="_static/pygments.css?v=8f2a1f02" />
     <link rel="stylesheet" type="text/css" href="_static/copybutton.css?v=76b2166b" />
     <link rel="stylesheet" type="text/css" href="_static/plot_directive.css" />
+    <link rel="stylesheet" type="text/css" href="_static/jupyter-sphinx.css" />
+    <link rel="stylesheet" type="text/css" href="_static/thebelab.css" />
     <link rel="stylesheet" type="text/css" href="_static/custom.css?v=c7a6860f" />
     <link rel="stylesheet" type="text/css" href="_static/sg_gallery.css?v=c83e6b79" />
     <link rel="stylesheet" type="text/css" href="_static/sg_gallery-binder.css?v=f4aeca0c" />
@@ -39,10 +41,10 @@
     <link rel="stylesheet" type="text/css" href="_static/sphinx-design.min.css?v=6a604523" />
   
   <!-- So that users can add custom icons -->
-  <script defer src="_static/scripts/fontawesome.js?digest=75c7c72ae941e8b558d8"></script>
+  <script defer src="_static/scripts/fontawesome.js?digest=635c5482e65e7b04ff08"></script>
   <!-- Pre-loaded scripts that we'll load fully later -->
-  <link rel="preload" as="script" href="_static/scripts/bootstrap.js?digest=75c7c72ae941e8b558d8" />
-<link rel="preload" as="script" href="_static/scripts/pydata-sphinx-theme.js?digest=75c7c72ae941e8b558d8" />
+  <link rel="preload" as="script" href="_static/scripts/bootstrap.js?digest=635c5482e65e7b04ff08" />
+<link rel="preload" as="script" href="_static/scripts/pydata-sphinx-theme.js?digest=635c5482e65e7b04ff08" />
 
     <script src="_static/documentation_options.js?v=fe7df9b0"></script>
     <script src="_static/doctools.js?v=fd6eb6e6"></script>
@@ -50,7 +52,10 @@
     <script src="_static/clipboard.min.js?v=a7894cd8"></script>
     <script src="_static/copybutton.js?v=f281be69"></script>
     <script src="_static/sg-tags.js?v=d80f6fa4"></script>
+    <script src="_static/thebelab-helper.js"></script>
     <script data-sd-tabs-storage-prefix="sphinx-design-tab-id-" src="_static/design-tabs.js?v=fcb327ea"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/require.js/2.3.4/require.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/@jupyter-widgets/html-manager@^1.0.1/dist/embed-amd.js"></script>
     <script>
                 window.dataLayer = window.dataLayer || [];
                 function gtag(){ dataLayer.push(arguments); }
@@ -70,7 +75,7 @@
             </script>
     <script>DOCUMENTATION_OPTIONS.pagename = 'genindex';</script>
     <script>
-        DOCUMENTATION_OPTIONS.theme_version = '0.24.0';
+        DOCUMENTATION_OPTIONS.theme_version = '0.25.0';
         DOCUMENTATION_OPTIONS.theme_switcher_json_url = 'https://dcmri.org/switcher.json';
         DOCUMENTATION_OPTIONS.theme_switcher_version_match = '0.7';
         DOCUMENTATION_OPTIONS.show_version_warning_banner =
@@ -447,8 +452,7 @@
 <h1 id="index">Index</h1>
 
 <div class="genindex-jumpbox">
- <a href="#_"><strong>_</strong></a>
- | <a href="#A"><strong>A</strong></a>
+ <a href="#A"><strong>A</strong></a>
  | <a href="#B"><strong>B</strong></a>
  | <a href="#C"><strong>C</strong></a>
  | <a href="#D"><strong>D</strong></a>
@@ -471,140 +475,6 @@
  | <a href="#W"><strong>W</strong></a>
  
 </div>
-<h2 id="_">_</h2>
-<table style="width: 100%" class="indextable genindextable"><tr>
-  <td style="width: 33%; vertical-align: top;"><ul>
-      <li><a href="api/dcmri.Aorta.html#dcmri.Aorta.__call__">__call__() (Aorta method)</a>
-
-      <ul>
-        <li><a href="api/dcmri.AortaKidneys.html#dcmri.AortaKidneys.__call__">(AortaKidneys method)</a>
-</li>
-        <li><a href="api/dcmri.AortaLiver.html#dcmri.AortaLiver.__call__">(AortaLiver method)</a>
-</li>
-        <li><a href="api/dcmri.AortaLiverDrug.html#dcmri.AortaLiverDrug.__call__">(AortaLiverDrug method)</a>
-</li>
-        <li><a href="api/dcmri.AortaLiverSplit.html#dcmri.AortaLiverSplit.__call__">(AortaLiverSplit method)</a>
-</li>
-        <li><a href="api/dcmri.AortaLiverSplitDrug.html#dcmri.AortaLiverSplitDrug.__call__">(AortaLiverSplitDrug method)</a>
-</li>
-        <li><a href="api/dcmri.AortaPortalLiver.html#dcmri.AortaPortalLiver.__call__">(AortaPortalLiver method)</a>
-</li>
-        <li><a href="api/dcmri.Conc.html#dcmri.Conc.__call__">(Conc method)</a>
-</li>
-        <li><a href="api/dcmri.ConcAorta.html#dcmri.ConcAorta.__call__">(ConcAorta method)</a>
-</li>
-        <li><a href="api/dcmri.ConcAortaKidneys.html#dcmri.ConcAortaKidneys.__call__">(ConcAortaKidneys method)</a>
-</li>
-        <li><a href="api/dcmri.ConcAortaLiver.html#dcmri.ConcAortaLiver.__call__">(ConcAortaLiver method)</a>
-</li>
-        <li><a href="api/dcmri.ConcAortaPortalLiver.html#dcmri.ConcAortaPortalLiver.__call__">(ConcAortaPortalLiver method)</a>
-</li>
-        <li><a href="api/dcmri.ConcCortMed.html#dcmri.ConcCortMed.__call__">(ConcCortMed method)</a>
-</li>
-        <li><a href="api/dcmri.ConcKidney.html#dcmri.ConcKidney.__call__">(ConcKidney method)</a>
-</li>
-        <li><a href="api/dcmri.ConcLiver.html#dcmri.ConcLiver.__call__">(ConcLiver method)</a>
-</li>
-        <li><a href="api/dcmri.ConcTissueLS.html#dcmri.ConcTissueLS.__call__">(ConcTissueLS method)</a>
-</li>
-        <li><a href="api/dcmri.ConcTissueX.html#dcmri.ConcTissueX.__call__">(ConcTissueX method)</a>
-</li>
-        <li><a href="api/dcmri.ConcToRelax.html#dcmri.ConcToRelax.__call__">(ConcToRelax method)</a>
-</li>
-        <li><a href="api/dcmri.ConcToSignal.html#dcmri.ConcToSignal.__call__">(ConcToSignal method)</a>
-</li>
-        <li><a href="api/dcmri.CortMed.html#dcmri.CortMed.__call__">(CortMed method)</a>
-</li>
-        <li><a href="api/dcmri.Flux.html#dcmri.Flux.__call__">(Flux method)</a>
-</li>
-        <li><a href="api/dcmri.FluxAorta.html#dcmri.FluxAorta.__call__">(FluxAorta method)</a>
-</li>
-        <li><a href="api/dcmri.FluxInjection.html#dcmri.FluxInjection.__call__">(FluxInjection method)</a>
-</li>
-        <li><a href="api/dcmri.FluxTissueX.html#dcmri.FluxTissueX.__call__">(FluxTissueX method)</a>
-</li>
-        <li><a href="api/dcmri.InverseAorta.html#dcmri.InverseAorta.__call__">(InverseAorta method)</a>
-</li>
-        <li><a href="api/dcmri.InverseAortaKidneys.html#dcmri.InverseAortaKidneys.__call__">(InverseAortaKidneys method)</a>
-</li>
-        <li><a href="api/dcmri.InverseAortaLiver.html#dcmri.InverseAortaLiver.__call__">(InverseAortaLiver method)</a>
-</li>
-        <li><a href="api/dcmri.InverseAortaLiverDrug.html#dcmri.InverseAortaLiverDrug.__call__">(InverseAortaLiverDrug method)</a>
-</li>
-        <li><a href="api/dcmri.InverseAortaLiverSplit.html#dcmri.InverseAortaLiverSplit.__call__">(InverseAortaLiverSplit method)</a>
-</li>
-        <li><a href="api/dcmri.InverseAortaLiverSplitDrug.html#dcmri.InverseAortaLiverSplitDrug.__call__">(InverseAortaLiverSplitDrug method)</a>
-</li>
-        <li><a href="api/dcmri.InverseAortaPortalLiver.html#dcmri.InverseAortaPortalLiver.__call__">(InverseAortaPortalLiver method)</a>
-</li>
-        <li><a href="api/dcmri.InverseCortMed.html#dcmri.InverseCortMed.__call__">(InverseCortMed method)</a>
-</li>
-        <li><a href="api/dcmri.InverseKidney.html#dcmri.InverseKidney.__call__">(InverseKidney method)</a>
-</li>
-        <li><a href="api/dcmri.InverseLiver.html#dcmri.InverseLiver.__call__">(InverseLiver method)</a>
-</li>
-        <li><a href="api/dcmri.InverseTissueLS.html#dcmri.InverseTissueLS.__call__">(InverseTissueLS method)</a>
-</li>
-        <li><a href="api/dcmri.InverseTissueX.html#dcmri.InverseTissueX.__call__">(InverseTissueX method)</a>
-</li>
-        <li><a href="api/dcmri.kidney_upper.html#dcmri.Kidney.__call__">(Kidney method)</a>
-</li>
-        <li><a href="api/dcmri.liver_upper.html#dcmri.Liver.__call__">(Liver method)</a>
-</li>
-        <li><a href="api/dcmri.Magnetization.html#dcmri.Magnetization.__call__">(Magnetization method)</a>
-</li>
-        <li><a href="api/dcmri.MxyReadMz.html#dcmri.MxyReadMz.__call__">(MxyReadMz method)</a>
-</li>
-        <li><a href="api/dcmri.MzInflowPrep.html#dcmri.MzInflowPrep.__call__">(MzInflowPrep method)</a>
-</li>
-        <li><a href="api/dcmri.MzPrep.html#dcmri.MzPrep.__call__">(MzPrep method)</a>
-</li>
-        <li><a href="api/dcmri.aif_parker_upper.html#dcmri.Parker.__call__">(Parker method)</a>
-</li>
-        <li><a href="api/dcmri.ParsTissueX.html#dcmri.ParsTissueX.__call__">(ParsTissueX method)</a>
-</li>
-        <li><a href="api/dcmri.r1_upper.html#dcmri.R1.__call__">(R1 method)</a>
-</li>
-        <li><a href="api/dcmri.R2.html#dcmri.R2.__call__">(R2 method)</a>
-</li>
-        <li><a href="api/dcmri.R2s.html#dcmri.R2s.__call__">(R2s method)</a>
-</li>
-        <li><a href="api/dcmri.Relax.html#dcmri.Relax.__call__">(Relax method)</a>
-</li>
-        <li><a href="api/dcmri.RelaxivityArtery.html#dcmri.RelaxivityArtery.__call__">(RelaxivityArtery method)</a>
-</li>
-        <li><a href="api/dcmri.RelaxivityGeneric.html#dcmri.RelaxivityGeneric.__call__">(RelaxivityGeneric method)</a>
-</li>
-        <li><a href="api/dcmri.RelaxivityKidney.html#dcmri.RelaxivityKidney.__call__">(RelaxivityKidney method)</a>
-</li>
-        <li><a href="api/dcmri.RelaxivityLiver.html#dcmri.RelaxivityLiver.__call__">(RelaxivityLiver method)</a>
-</li>
-        <li><a href="api/dcmri.RelaxivityTissueX.html#dcmri.RelaxivityTissueX.__call__">(RelaxivityTissueX method)</a>
-</li>
-        <li><a href="api/dcmri.RelaxToSignal.html#dcmri.RelaxToSignal.__call__">(RelaxToSignal method)</a>
-</li>
-        <li><a href="api/dcmri.Signal.html#dcmri.Signal.__call__">(Signal method)</a>
-</li>
-        <li><a href="api/dcmri.SignalToConc.html#dcmri.SignalToConc.__call__">(SignalToConc method)</a>
-</li>
-        <li><a href="api/dcmri.TissueLS.html#dcmri.TissueLS.__call__">(TissueLS method)</a>
-</li>
-        <li><a href="api/dcmri.TissueX.html#dcmri.TissueX.__call__">(TissueX method)</a>
-</li>
-        <li><a href="api/dcmri.WaterExchangeArtery.html#dcmri.WaterExchangeArtery.__call__">(WaterExchangeArtery method)</a>
-</li>
-        <li><a href="api/dcmri.WaterExchangeGeneric.html#dcmri.WaterExchangeGeneric.__call__">(WaterExchangeGeneric method)</a>
-</li>
-        <li><a href="api/dcmri.WaterExchangeKidney.html#dcmri.WaterExchangeKidney.__call__">(WaterExchangeKidney method)</a>
-</li>
-        <li><a href="api/dcmri.WaterExchangeLiver.html#dcmri.WaterExchangeLiver.__call__">(WaterExchangeLiver method)</a>
-</li>
-        <li><a href="api/dcmri.WaterExchangeTissueX.html#dcmri.WaterExchangeTissueX.__call__">(WaterExchangeTissueX method)</a>
-</li>
-      </ul></li>
-  </ul></td>
-</tr></table>
-
 <h2 id="A">A</h2>
 <table style="width: 100%" class="indextable genindextable"><tr>
   <td style="width: 33%; vertical-align: top;"><ul>
@@ -618,23 +488,19 @@
 </li>
       <li><a href="api/dcmri.all_compartments.html#dcmri.all_compartments">all_compartments() (in module dcmri)</a>
 </li>
-      <li><a href="api/dcmri.Module.html#dcmri.Module.all_configs">all_configs() (Module class method)</a>
-</li>
       <li><a href="api/dcmri.all_contrast_agents.html#dcmri.all_contrast_agents">all_contrast_agents() (in module dcmri)</a>
 </li>
       <li><a href="api/dcmri.all_groups.html#dcmri.all_groups">all_groups() (in module dcmri)</a>
 </li>
-      <li><a href="api/dcmri.Module.html#dcmri.Module.all_inputs">all_inputs() (Module class method)</a>
-</li>
       <li><a href="api/dcmri.Module.html#dcmri.Module.all_io">all_io() (Module class method)</a>
-</li>
-  </ul></td>
-  <td style="width: 33%; vertical-align: top;"><ul>
-      <li><a href="api/dcmri.Module.html#dcmri.Module.all_outputs">all_outputs() (Module class method)</a>
 </li>
       <li><a href="api/dcmri.all_quantities.html#dcmri.all_quantities">all_quantities() (in module dcmri)</a>
 </li>
+  </ul></td>
+  <td style="width: 33%; vertical-align: top;"><ul>
       <li><a href="api/dcmri.all_sequences.html#dcmri.all_sequences">all_sequences() (in module dcmri)</a>
+</li>
+      <li><a href="api/dcmri.Module.html#dcmri.Module.all_states">all_states() (Module class method)</a>
 </li>
       <li><a href="api/dcmri.all_tissues.html#dcmri.all_tissues">all_tissues() (in module dcmri)</a>
 </li>
@@ -754,10 +620,10 @@
 </li>
       <li><a href="api/dcmri.conc_liver_2i_ic.html#dcmri.conc_liver_2i_ic">conc_liver_2i_ic() (in module dcmri)</a>
 </li>
-      <li><a href="api/dcmri.conc_liver_2i_ic_hf.html#dcmri.conc_liver_2i_ic_hf">conc_liver_2i_ic_hf() (in module dcmri)</a>
-</li>
   </ul></td>
   <td style="width: 33%; vertical-align: top;"><ul>
+      <li><a href="api/dcmri.conc_liver_2i_ic_hf.html#dcmri.conc_liver_2i_ic_hf">conc_liver_2i_ic_hf() (in module dcmri)</a>
+</li>
       <li><a href="api/dcmri.conc_liver_2i_ic_hf_nse.html#dcmri.conc_liver_2i_ic_hf_nse">conc_liver_2i_ic_hf_nse() (in module dcmri)</a>
 </li>
       <li><a href="api/dcmri.conc_liver_2i_ic_hf_nsu.html#dcmri.conc_liver_2i_ic_hf_nsu">conc_liver_2i_ic_hf_nsu() (in module dcmri)</a>
@@ -834,10 +700,6 @@
 </li>
       <li><a href="api/dcmri.ConcToSignal.html#dcmri.ConcToSignal">ConcToSignal (class in dcmri)</a>
 </li>
-      <li><a href="api/dcmri.Module.html#dcmri.Module.config">config (Module attribute)</a>
-</li>
-      <li><a href="api/dcmri.Module.html#dcmri.Module.configs">configs (Module attribute)</a>
-</li>
       <li><a href="api/dcmri.conv.html#dcmri.conv">conv() (in module dcmri)</a>
 </li>
       <li><a href="api/dcmri.convmat.html#dcmri.convmat">convmat() (in module dcmri)</a>
@@ -850,9 +712,11 @@
 <h2 id="D">D</h2>
 <table style="width: 100%" class="indextable genindextable"><tr>
   <td style="width: 33%; vertical-align: top;"><ul>
+      <li><a href="api/dcmri.Module.html#dcmri.Module.data">data() (Module method)</a>
+</li>
       <li><a href="api/dcmri.deconv.html#dcmri.deconv">deconv() (in module dcmri)</a>
 </li>
-      <li><a href="api/dcmri.Module.html#dcmri.Module.defaults">defaults (Module attribute)</a>
+      <li><a href="api/dcmri.Module.html#dcmri.Module.default_state">default_state (Module attribute)</a>
 </li>
   </ul></td>
   <td style="width: 33%; vertical-align: top;"><ul>
@@ -861,6 +725,8 @@
       <li><a href="api/dcmri.describe.html#dcmri.describe">describe() (in module dcmri)</a>
 </li>
       <li><a href="api/dcmri.Qty.html#dcmri.Qty.dicom">dicom (Qty attribute)</a>
+</li>
+      <li><a href="api/dcmri.Module.html#dcmri.Module.dummy_data">dummy_data() (Module method)</a>
 </li>
   </ul></td>
 </tr></table>
@@ -881,8 +747,6 @@
 <table style="width: 100%" class="indextable genindextable"><tr>
   <td style="width: 33%; vertical-align: top;"><ul>
       <li><a href="api/dcmri.fetch.html#dcmri.fetch">fetch() (in module dcmri)</a>
-</li>
-      <li><a href="api/dcmri.Module.html#dcmri.Module.filter_data">filter_data() (Module method)</a>
 </li>
       <li><a href="api/dcmri.Flux.html#dcmri.Flux">Flux (class in dcmri)</a>
 </li>
@@ -958,15 +822,7 @@
   <td style="width: 33%; vertical-align: top;"><ul>
       <li><a href="api/dcmri.Qty.html#dcmri.Qty.increment">increment() (Qty method)</a>
 </li>
-      <li><a href="api/dcmri.Module.html#dcmri.Module.init">init() (Module method)</a>
-</li>
-      <li><a href="api/dcmri.Module.html#dcmri.Module.input_data">input_data() (Module method)</a>
-</li>
-      <li><a href="api/dcmri.Module.html#dcmri.Module.input_quantities">input_quantities() (Module method)</a>
-</li>
-      <li><a href="api/dcmri.Module.html#dcmri.Module.inputs">inputs() (Module method)</a>
-</li>
-      <li><a href="api/dcmri.InvalidConfig.html#dcmri.InvalidConfig">InvalidConfig (class in dcmri)</a>
+      <li><a href="api/dcmri.Module.html#dcmri.Module.inputs">inputs (Module attribute)</a>
 </li>
       <li><a href="api/dcmri.invconvmat.html#dcmri.invconvmat">invconvmat() (in module dcmri)</a>
 </li>
@@ -974,12 +830,12 @@
 </li>
       <li><a href="api/dcmri.InverseAortaKidneys.html#dcmri.InverseAortaKidneys">InverseAortaKidneys (class in dcmri)</a>
 </li>
-  </ul></td>
-  <td style="width: 33%; vertical-align: top;"><ul>
       <li><a href="api/dcmri.InverseAortaLiver.html#dcmri.InverseAortaLiver">InverseAortaLiver (class in dcmri)</a>
 </li>
       <li><a href="api/dcmri.InverseAortaLiverDrug.html#dcmri.InverseAortaLiverDrug">InverseAortaLiverDrug (class in dcmri)</a>
 </li>
+  </ul></td>
+  <td style="width: 33%; vertical-align: top;"><ul>
       <li><a href="api/dcmri.InverseAortaLiverSplit.html#dcmri.InverseAortaLiverSplit">InverseAortaLiverSplit (class in dcmri)</a>
 </li>
       <li><a href="api/dcmri.InverseAortaLiverSplitDrug.html#dcmri.InverseAortaLiverSplitDrug">InverseAortaLiverSplitDrug (class in dcmri)</a>
@@ -1007,6 +863,8 @@
   </ul></td>
   <td style="width: 33%; vertical-align: top;"><ul>
       <li><a href="api/dcmri.kidney_upper.html#dcmri.Kidney">Kidney (class in dcmri)</a>
+</li>
+      <li><a href="api/dcmri.KineticsTissueX.html#dcmri.KineticsTissueX">KineticsTissueX (class in dcmri)</a>
 </li>
   </ul></td>
 </tr></table>
@@ -1036,21 +894,7 @@
   <td style="width: 33%; vertical-align: top;"><ul>
       <li><a href="api/dcmri.Magnetization.html#dcmri.Magnetization">Magnetization (class in dcmri)</a>
 </li>
-      <li><a href="api/dcmri.Module.html#dcmri.Module.map_configs">map_configs() (Module class method)</a>
-</li>
-      <li><a href="api/dcmri.Module.html#dcmri.Module.map_data">map_data() (Module method)</a>
-</li>
-      <li><a href="api/dcmri.Module.html#dcmri.Module.map_inputs">map_inputs() (Module method)</a>
-</li>
-      <li><a href="api/dcmri.Module.html#dcmri.Module.map_io">map_io() (Module method)</a>
-</li>
-      <li><a href="api/dcmri.Module.html#dcmri.Module.map_outputs">map_outputs() (Module method)</a>
-</li>
-      <li><a href="api/dcmri.Module.html#dcmri.Module.map_results">map_results() (Module method)</a>
-</li>
-      <li><a href="api/dcmri.Module.html#dcmri.Module.mapped_inputs">mapped_inputs() (Module method)</a>
-</li>
-      <li><a href="api/dcmri.Module.html#dcmri.Module.mapped_outputs">mapped_outputs() (Module method)</a>
+      <li><a href="api/dcmri.Module.html#dcmri.Module.map">map() (Module method)</a>
 </li>
       <li><a href="api/dcmri.mle_rice.html#dcmri.mle_rice">mle_rice() (in module dcmri)</a>
 </li>
@@ -1074,14 +918,14 @@
 </li>
       <li><a href="api/dcmri.Mz_dyn_spgr.html#dcmri.Mz_dyn_spgr">Mz_dyn_spgr() (in module dcmri)</a>
 </li>
-  </ul></td>
-  <td style="width: 33%; vertical-align: top;"><ul>
       <li><a href="api/dcmri.Mz_dyn_ss.html#dcmri.Mz_dyn_ss">Mz_dyn_ss() (in module dcmri)</a>
 </li>
       <li><a href="api/dcmri.Mz_dyn_ss_k0.html#dcmri.Mz_dyn_ss_k0">Mz_dyn_ss_k0() (in module dcmri)</a>
 </li>
       <li><a href="api/dcmri.Mz_dyn_ss_k0_pr_spgr.html#dcmri.Mz_dyn_ss_k0_pr_spgr">Mz_dyn_ss_k0_pr_spgr() (in module dcmri)</a>
 </li>
+  </ul></td>
+  <td style="width: 33%; vertical-align: top;"><ul>
       <li><a href="api/dcmri.Mz_dyn_ss_k0_spgr.html#dcmri.Mz_dyn_ss_k0_spgr">Mz_dyn_ss_k0_spgr() (in module dcmri)</a>
 </li>
       <li><a href="api/dcmri.Mz_dyn_ss_k0_spgri.html#dcmri.Mz_dyn_ss_k0_spgri">Mz_dyn_ss_k0_spgri() (in module dcmri)</a>
@@ -1122,10 +966,6 @@
 <h2 id="N">N</h2>
 <table style="width: 100%" class="indextable genindextable"><tr>
   <td style="width: 33%; vertical-align: top;"><ul>
-      <li><a href="api/dcmri.Module.html#dcmri.Module.new_mapped_outputs">new_mapped_outputs() (Module method)</a>
-</li>
-  </ul></td>
-  <td style="width: 33%; vertical-align: top;"><ul>
       <li><a href="api/dcmri.nexpconv.html#dcmri.nexpconv">nexpconv() (in module dcmri)</a>
 </li>
   </ul></td>
@@ -1134,13 +974,13 @@
 <h2 id="O">O</h2>
 <table style="width: 100%" class="indextable genindextable"><tr>
   <td style="width: 33%; vertical-align: top;"><ul>
-      <li><a href="api/dcmri.Qty.html#dcmri.Qty.osipi">osipi (Qty attribute)</a>
+      <li><a href="api/dcmri.Module.html#dcmri.Module.options">options (Module attribute)</a>
 </li>
   </ul></td>
   <td style="width: 33%; vertical-align: top;"><ul>
-      <li><a href="api/dcmri.Module.html#dcmri.Module.output_quantities">output_quantities() (Module method)</a>
+      <li><a href="api/dcmri.Qty.html#dcmri.Qty.osipi">osipi (Qty attribute)</a>
 </li>
-      <li><a href="api/dcmri.Module.html#dcmri.Module.outputs">outputs() (Module method)</a>
+      <li><a href="api/dcmri.Module.html#dcmri.Module.outputs">outputs (Module attribute)</a>
 </li>
   </ul></td>
 </tr></table>
@@ -1150,30 +990,20 @@
   <td style="width: 33%; vertical-align: top;"><ul>
       <li><a href="api/dcmri.aif_parker_upper.html#dcmri.Parker">Parker (class in dcmri)</a>
 </li>
-      <li><a href="api/dcmri.ParsTissueX.html#dcmri.ParsTissueX">ParsTissueX (class in dcmri)</a>
-</li>
       <li><a href="api/dcmri.PD.html#dcmri.PD">PD() (in module dcmri)</a>
 </li>
       <li><a href="api/dcmri.perfusion.html#dcmri.perfusion">perfusion() (in module dcmri)</a>
 </li>
+      <li><a href="api/dcmri.Module.html#dcmri.Module.plot">plot() (Module method)</a>
+</li>
       <li><a href="api/dcmri.Qty.html#dcmri.Qty.popindex">popindex() (Qty method)</a>
 </li>
-      <li><a href="api/dcmri.Module.html#dcmri.Module.print_all_inputs">print_all_inputs() (Module class method)</a>
-</li>
-      <li><a href="api/dcmri.Module.html#dcmri.Module.print_all_io">print_all_io() (Module class method)</a>
-</li>
-      <li><a href="api/dcmri.Module.html#dcmri.Module.print_all_outputs">print_all_outputs() (Module class method)</a>
-</li>
-      <li><a href="api/dcmri.Module.html#dcmri.Module.print_configs">print_configs() (Module class method)</a>
-</li>
-      <li><a href="api/dcmri.Module.html#dcmri.Module.print_inputs">print_inputs() (Module method)</a>
-</li>
-  </ul></td>
-  <td style="width: 33%; vertical-align: top;"><ul>
-      <li><a href="api/dcmri.Module.html#dcmri.Module.print_outputs">print_outputs() (Module method)</a>
+      <li><a href="api/dcmri.Module.html#dcmri.Module.print_options">print_options() (Module class method)</a>
 </li>
       <li><a href="api/dcmri.print_quantities.html#dcmri.print_quantities">print_quantities() (in module dcmri)</a>
 </li>
+  </ul></td>
+  <td style="width: 33%; vertical-align: top;"><ul>
       <li><a href="api/dcmri.prop_chain.html#dcmri.prop_chain">prop_chain() (in module dcmri)</a>
 </li>
       <li><a href="api/dcmri.prop_comp.html#dcmri.prop_comp">prop_comp() (in module dcmri)</a>
@@ -1197,10 +1027,6 @@
 <table style="width: 100%" class="indextable genindextable"><tr>
   <td style="width: 33%; vertical-align: top;"><ul>
       <li><a href="api/dcmri.Qty.html#dcmri.Qty">Qty (class in dcmri)</a>
-</li>
-  </ul></td>
-  <td style="width: 33%; vertical-align: top;"><ul>
-      <li><a href="api/dcmri.Module.html#dcmri.Module.quantities">quantities (Module attribute)</a>
 </li>
   </ul></td>
 </tr></table>
@@ -1232,15 +1058,17 @@
 </li>
       <li><a href="api/dcmri.RelaxivityGeneric.html#dcmri.RelaxivityGeneric">RelaxivityGeneric (class in dcmri)</a>
 </li>
-  </ul></td>
-  <td style="width: 33%; vertical-align: top;"><ul>
       <li><a href="api/dcmri.RelaxivityKidney.html#dcmri.RelaxivityKidney">RelaxivityKidney (class in dcmri)</a>
 </li>
+  </ul></td>
+  <td style="width: 33%; vertical-align: top;"><ul>
       <li><a href="api/dcmri.RelaxivityLiver.html#dcmri.RelaxivityLiver">RelaxivityLiver (class in dcmri)</a>
 </li>
       <li><a href="api/dcmri.RelaxivityTissueX.html#dcmri.RelaxivityTissueX">RelaxivityTissueX (class in dcmri)</a>
 </li>
       <li><a href="api/dcmri.RelaxToSignal.html#dcmri.RelaxToSignal">RelaxToSignal (class in dcmri)</a>
+</li>
+      <li><a href="api/dcmri.Module.html#dcmri.Module.remap">remap() (Module method)</a>
 </li>
       <li><a href="api/dcmri.res_chain.html#dcmri.res_chain">res_chain() (in module dcmri)</a>
 </li>
@@ -1257,6 +1085,10 @@
       <li><a href="api/dcmri.res_step.html#dcmri.res_step">res_step() (in module dcmri)</a>
 </li>
       <li><a href="api/dcmri.res_trap.html#dcmri.res_trap">res_trap() (in module dcmri)</a>
+</li>
+      <li><a href="api/dcmri.Module.html#dcmri.Module.reset">reset() (Module method)</a>
+</li>
+      <li><a href="api/dcmri.Module.html#dcmri.Module.run">run() (Module method)</a>
 </li>
   </ul></td>
 </tr></table>
@@ -1276,11 +1108,15 @@
 </li>
       <li><a href="api/dcmri.sequence_repetition_time.html#dcmri.sequence_repetition_time">sequence_repetition_time() (in module dcmri)</a>
 </li>
+      <li><a href="api/dcmri.Module.html#dcmri.Module.set">set() (Module method)</a>
+
+      <ul>
+        <li><a href="api/dcmri.Qty.html#dcmri.Qty.set">(Qty method)</a>
+</li>
+      </ul></li>
   </ul></td>
   <td style="width: 33%; vertical-align: top;"><ul>
-      <li><a href="api/dcmri.Qty.html#dcmri.Qty.set">set() (Qty method)</a>
-</li>
-      <li><a href="api/dcmri.Module.html#dcmri.Module.set_config">set_config() (Module method)</a>
+      <li><a href="api/dcmri.Module.html#dcmri.Module.settings">settings (Module attribute)</a>
 </li>
       <li><a href="api/dcmri.shepp_logan.html#dcmri.shepp_logan">shepp_logan() (in module dcmri)</a>
 </li>
@@ -1289,6 +1125,8 @@
       <li><a href="api/dcmri.signal_rice.html#dcmri.signal_rice">signal_rice() (in module dcmri)</a>
 </li>
       <li><a href="api/dcmri.SignalToConc.html#dcmri.SignalToConc">SignalToConc (class in dcmri)</a>
+</li>
+      <li><a href="api/dcmri.Module.html#dcmri.Module.state">state (Module attribute)</a>
 </li>
       <li><a href="api/dcmri.stepconv.html#dcmri.stepconv">stepconv() (in module dcmri)</a>
 </li>
@@ -1302,11 +1140,9 @@
 </li>
       <li><a href="api/dcmri.T2.html#dcmri.T2">T2() (in module dcmri)</a>
 </li>
-      <li><a href="api/dcmri.T2s.html#dcmri.T2s">T2s() (in module dcmri)</a>
-</li>
   </ul></td>
   <td style="width: 33%; vertical-align: top;"><ul>
-      <li><a href="api/dcmri.Module.html#dcmri.Module.test_data">test_data() (Module method)</a>
+      <li><a href="api/dcmri.T2s.html#dcmri.T2s">T2s() (in module dcmri)</a>
 </li>
       <li><a href="api/dcmri.TissueLS.html#dcmri.TissueLS">TissueLS (class in dcmri)</a>
 </li>
@@ -1319,10 +1155,6 @@
 <table style="width: 100%" class="indextable genindextable"><tr>
   <td style="width: 33%; vertical-align: top;"><ul>
       <li><a href="api/dcmri.Qty.html#dcmri.Qty.unit">unit (Qty attribute)</a>
-</li>
-  </ul></td>
-  <td style="width: 33%; vertical-align: top;"><ul>
-      <li><a href="api/dcmri.Module.html#dcmri.Module.update_data">update_data() (Module method)</a>
 </li>
   </ul></td>
 </tr></table>
@@ -1388,8 +1220,8 @@
   </div>
   
   <!-- Scripts loaded after <body> so the DOM is not blocked -->
-  <script defer src="_static/scripts/bootstrap.js?digest=75c7c72ae941e8b558d8"></script>
-<script defer src="_static/scripts/pydata-sphinx-theme.js?digest=75c7c72ae941e8b558d8"></script>
+  <script defer src="_static/scripts/bootstrap.js?digest=635c5482e65e7b04ff08"></script>
+<script defer src="_static/scripts/pydata-sphinx-theme.js?digest=635c5482e65e7b04ff08"></script>
 
   <footer class="bd-footer">
 <div class="bd-footer__inner bd-page-width">
@@ -1422,7 +1254,7 @@
         <div class="footer-item">
 <p class="theme-version">
   <!-- # L10n: Setting the PST URL as an argument as this does not need to be localized -->
-  Built with the <a href="https://pydata-sphinx-theme.readthedocs.io/en/stable/index.html">PyData Sphinx Theme</a> 0.24.0.
+  Built with the <a href="https://pydata-sphinx-theme.readthedocs.io/en/stable/index.html">PyData Sphinx Theme</a> 0.25.0.
 </p></div>
       
     </div>

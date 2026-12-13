@@ -26,12 +26,14 @@
   </noscript>
   
   <!-- Loaded before other Sphinx assets -->
-  <link href="../_static/styles/theme.css?digest=75c7c72ae941e8b558d8" rel="stylesheet" />
-<link href="../_static/styles/pydata-sphinx-theme.css?digest=75c7c72ae941e8b558d8" rel="stylesheet" />
+  <link href="../_static/styles/theme.css?digest=635c5482e65e7b04ff08" rel="stylesheet" />
+<link href="../_static/styles/pydata-sphinx-theme.css?digest=635c5482e65e7b04ff08" rel="stylesheet" />
 
     <link rel="stylesheet" type="text/css" href="../_static/pygments.css?v=8f2a1f02" />
     <link rel="stylesheet" type="text/css" href="../_static/copybutton.css?v=76b2166b" />
     <link rel="stylesheet" type="text/css" href="../_static/plot_directive.css" />
+    <link rel="stylesheet" type="text/css" href="../_static/jupyter-sphinx.css" />
+    <link rel="stylesheet" type="text/css" href="../_static/thebelab.css" />
     <link rel="stylesheet" type="text/css" href="../_static/custom.css?v=c7a6860f" />
     <link rel="stylesheet" type="text/css" href="../_static/sg_gallery.css?v=c83e6b79" />
     <link rel="stylesheet" type="text/css" href="../_static/sg_gallery-binder.css?v=f4aeca0c" />
@@ -40,10 +42,10 @@
     <link rel="stylesheet" type="text/css" href="../_static/sphinx-design.min.css?v=6a604523" />
   
   <!-- So that users can add custom icons -->
-  <script defer src="../_static/scripts/fontawesome.js?digest=75c7c72ae941e8b558d8"></script>
+  <script defer src="../_static/scripts/fontawesome.js?digest=635c5482e65e7b04ff08"></script>
   <!-- Pre-loaded scripts that we'll load fully later -->
-  <link rel="preload" as="script" href="../_static/scripts/bootstrap.js?digest=75c7c72ae941e8b558d8" />
-<link rel="preload" as="script" href="../_static/scripts/pydata-sphinx-theme.js?digest=75c7c72ae941e8b558d8" />
+  <link rel="preload" as="script" href="../_static/scripts/bootstrap.js?digest=635c5482e65e7b04ff08" />
+<link rel="preload" as="script" href="../_static/scripts/pydata-sphinx-theme.js?digest=635c5482e65e7b04ff08" />
 
     <script src="../_static/documentation_options.js?v=fe7df9b0"></script>
     <script src="../_static/doctools.js?v=fd6eb6e6"></script>
@@ -51,7 +53,10 @@
     <script src="../_static/clipboard.min.js?v=a7894cd8"></script>
     <script src="../_static/copybutton.js?v=f281be69"></script>
     <script src="../_static/sg-tags.js?v=d80f6fa4"></script>
+    <script src="../_static/thebelab-helper.js"></script>
     <script data-sd-tabs-storage-prefix="sphinx-design-tab-id-" src="../_static/design-tabs.js?v=fcb327ea"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/require.js/2.3.4/require.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/@jupyter-widgets/html-manager@^1.0.1/dist/embed-amd.js"></script>
     <script>
                 window.dataLayer = window.dataLayer || [];
                 function gtag(){ dataLayer.push(arguments); }
@@ -71,7 +76,7 @@
             </script>
     <script>DOCUMENTATION_OPTIONS.pagename = 'user_guide/modules';</script>
     <script>
-        DOCUMENTATION_OPTIONS.theme_version = '0.24.0';
+        DOCUMENTATION_OPTIONS.theme_version = '0.25.0';
         DOCUMENTATION_OPTIONS.theme_switcher_json_url = 'https://dcmri.org/switcher.json';
         DOCUMENTATION_OPTIONS.theme_switcher_version_match = '0.7';
         DOCUMENTATION_OPTIONS.show_version_warning_banner =
@@ -505,486 +510,889 @@
 <h1>🧩 Modules<a class="headerlink" href="#modules" title="Link to this heading">#</a></h1>
 <p>A <strong>module</strong> is the basic building block of more complex models in <code class="docutils literal notranslate"><span class="pre">dcmri</span></code>.
 It is a <em>configurable function with named inputs and outputs</em>: you choose a
-configuration once, and
-then call it with a dictionary of inputs to get a dictionary of outputs.</p>
-<p>Modules are useful because:</p>
-<ul class="simple">
-<li><p><strong>Names, not positions.</strong> Inputs and outputs are identified by name, so a
-module can be called with just the data it needs and ignores everything else.</p></li>
-<li><p><strong>One class, many variants.</strong> A single module class can describe a whole
-family of models. The configuration decides which variant you get, and with
-it which inputs and outputs are needed.</p></li>
-<li><p><strong>They connect.</strong> The outputs of one module can be renamed to match the
-inputs of another, and several modules can be wrapped in a new module to
-build a more complex one.</p></li>
-<li><p><strong>They describe themselves.</strong> A module can list its configurations, inputs
-and outputs without being run.</p></li>
-</ul>
-<p>The examples below use toy modules to illustrate these points.</p>
+configuration once, and then call it with a dictionary of inputs to
+get a dictionary of outputs. The inputs and outputs depend on the configuration,
+and the module can be examined with built-in tools.</p>
+<p>The examples below use toy modules to illustrate how modules work, and
+how they can be used and built.</p>
 <nav class="contents local" id="on-this-page">
 <p class="topic-title">On this page</p>
 <ul class="simple">
-<li><p><a class="reference internal" href="#defining-a-module" id="id1">Defining a module</a></p></li>
+<li><p><a class="reference internal" href="#a-simple-module" id="id1">A simple module</a></p></li>
 <li><p><a class="reference internal" href="#configuring-a-module" id="id2">Configuring a module</a></p></li>
-<li><p><a class="reference internal" href="#exploring-a-module" id="id3">Exploring a module</a></p></li>
-<li><p><a class="reference internal" href="#renaming-inputs-and-outputs" id="id4">Renaming inputs and outputs</a></p></li>
-<li><p><a class="reference internal" href="#building-a-larger-module" id="id5">Building a larger module</a></p></li>
-<li><p><a class="reference internal" href="#default-values-and-quantities" id="id6">Default values and quantities</a></p></li>
-<li><p><a class="reference internal" href="#summary" id="id7">Summary</a></p></li>
+<li><p><a class="reference internal" href="#mapping-connections" id="id3">Mapping connections</a></p></li>
+<li><p><a class="reference internal" href="#combining-modules" id="id4">Combining modules</a></p></li>
+<li><p><a class="reference internal" href="#module-hierarchies" id="id5">Module hierarchies</a></p></li>
+<li><p><a class="reference internal" href="#dynamic-configurations" id="id6">Dynamic configurations</a></p></li>
+<li><p><a class="reference internal" href="#examining-a-module" id="id7">Examining a module</a></p></li>
 </ul>
 </nav>
-<a class="reference internal image-reference" href="../_images/module_diagram.svg"><img alt="A module with inputs, outputs and configuration slots" class="align-center" src="../_images/module_diagram.svg" style="width: 600px;" />
+<section id="a-simple-module">
+<h2><a class="toc-backref" href="#id1" role="doc-backlink">A simple module</a><a class="headerlink" href="#a-simple-module" title="Link to this heading">#</a></h2>
+<p>In its simplest form a module is a function that converts
+inputs into outputs. <a class="reference internal" href="#fig-gain-basic"><span class="std std-numref">Figure 1</span></a> shows a toy module
+<code class="docutils literal notranslate"><span class="pre">Gain</span></code> that multiplies a signal <code class="docutils literal notranslate"><span class="pre">x</span></code> by a <code class="docutils literal notranslate"><span class="pre">gain</span></code>. It returns the
+amplified signal <code class="docutils literal notranslate"><span class="pre">y</span></code> and its maximum <code class="docutils literal notranslate"><span class="pre">peak</span></code>:</p>
+<figure class="align-center" id="fig-gain-basic">
+<a class="reference internal image-reference" href="../_images/module_diagram_basic_gain.svg"><img alt="The simplest type of module, with inputs and outputs." src="../_images/module_diagram_basic_gain.svg" style="width: 300px;" />
 </a>
-<section id="defining-a-module">
-<h2><a class="toc-backref" href="#id1" role="doc-backlink">Defining a module</a><a class="headerlink" href="#defining-a-module" title="Link to this heading">#</a></h2>
-<p>A module is a subclass of <a class="reference internal" href="../api/dcmri.Module.html#dcmri.Module" title="dcmri.Module"><code class="xref py py-class docutils literal notranslate"><span class="pre">dcmri.Module</span></code></a>. At minimum it implements three
-methods:</p>
+<figcaption>
+<p><span class="caption-number">Figure 1 </span><span class="caption-text">The simplest type of module, with inputs (bottom) and outputs (top).</span><a class="headerlink" href="#fig-gain-basic" title="Link to this image">#</a></p>
+</figcaption>
+</figure>
+<p>Formally, a module is a subclass of <a class="reference internal" href="../api/dcmri.Module.html#dcmri.Module" title="dcmri.Module"><code class="xref py py-class docutils literal notranslate"><span class="pre">dcmri.Module</span></code></a>. At minimum
+it implements three methods:</p>
 <ul class="simple">
-<li><p><code class="docutils literal notranslate"><span class="pre">inputs()</span></code> returns the set of input names,</p></li>
-<li><p><code class="docutils literal notranslate"><span class="pre">outputs()</span></code> returns the set of output names,</p></li>
-<li><p><code class="docutils literal notranslate"><span class="pre">_call(p)</span></code> does the computation. It receives a dictionary <code class="docutils literal notranslate"><span class="pre">p</span></code> with a value
+<li><p><code class="docutils literal notranslate"><span class="pre">_inputs()</span></code> returns the set of input names,</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">_outputs()</span></code> returns the set of output names,</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">_run()</span></code> does the computation. It receives a dictionary <code class="docutils literal notranslate"><span class="pre">p</span></code> with a value
 for each input and returns a dictionary with a value for each output.</p></li>
 </ul>
-<p>Here is a toy module that multiplies a signal <code class="docutils literal notranslate"><span class="pre">x</span></code> by a <code class="docutils literal notranslate"><span class="pre">gain</span></code>. It returns
-the amplified signal <code class="docutils literal notranslate"><span class="pre">y</span></code> and its maximum <code class="docutils literal notranslate"><span class="pre">peak</span></code>:</p>
-<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="kn">import</span><span class="w"> </span><span class="nn">numpy</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">np</span>
-<span class="kn">import</span><span class="w"> </span><span class="nn">dcmri</span>
+<p>Addionally an optional <code class="docutils literal notranslate"><span class="pre">_data()</span></code> method can be defined to specify
+default values for some or all inputs. This is not required to run the module
+but it is convenient for large modules with large numbers of inputs:</p>
+<p>The <code class="docutils literal notranslate"><span class="pre">Gain</span></code> module in <a class="reference internal" href="#fig-gain-basic"><span class="std std-numref">Figure 1</span></a> therefore can be
+built like this:</p>
+<div class="jupyter_cell jupyter_container docutils container">
+<div class="cell_input code_cell docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="kn">import</span><span class="w"> </span><span class="nn">numpy</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">np</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">dcmri</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">dc</span>
 
-<span class="k">class</span><span class="w"> </span><span class="nc">Gain</span><span class="p">(</span><span class="n">dcmri</span><span class="o">.</span><span class="n">Module</span><span class="p">):</span>
+<span class="k">class</span><span class="w"> </span><span class="nc">Gain</span><span class="p">(</span><span class="n">dc</span><span class="o">.</span><span class="n">Module</span><span class="p">):</span>
 
-    <span class="k">def</span><span class="w"> </span><span class="nf">inputs</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
-        <span class="k">return</span> <span class="p">{</span><span class="s1">'x'</span><span class="p">,</span> <span class="s1">'gain'</span><span class="p">}</span>
+   <span class="k">def</span><span class="w"> </span><span class="nf">_inputs</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
+      <span class="k">return</span> <span class="p">{</span><span class="s1">'x'</span><span class="p">,</span> <span class="s1">'gain'</span><span class="p">}</span>
 
-    <span class="k">def</span><span class="w"> </span><span class="nf">outputs</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
-        <span class="k">return</span> <span class="p">{</span><span class="s1">'y'</span><span class="p">,</span> <span class="s1">'peak'</span><span class="p">}</span>
+   <span class="k">def</span><span class="w"> </span><span class="nf">_outputs</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
+      <span class="k">return</span> <span class="p">{</span><span class="s1">'y'</span><span class="p">,</span> <span class="s1">'peak'</span><span class="p">}</span>
 
-    <span class="k">def</span><span class="w"> </span><span class="nf">_call</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">p</span><span class="p">):</span>
-        <span class="n">y</span> <span class="o">=</span> <span class="n">p</span><span class="p">[</span><span class="s1">'gain'</span><span class="p">]</span> <span class="o">*</span> <span class="n">p</span><span class="p">[</span><span class="s1">'x'</span><span class="p">]</span>
-        <span class="k">return</span> <span class="p">{</span><span class="s1">'y'</span><span class="p">:</span> <span class="n">y</span><span class="p">,</span> <span class="s1">'peak'</span><span class="p">:</span> <span class="nb">float</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">max</span><span class="p">(</span><span class="n">y</span><span class="p">))}</span>
+   <span class="k">def</span><span class="w"> </span><span class="nf">_run</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">p</span><span class="p">):</span>
+      <span class="n">y</span> <span class="o">=</span> <span class="n">p</span><span class="p">[</span><span class="s1">'gain'</span><span class="p">]</span> <span class="o">*</span> <span class="n">p</span><span class="p">[</span><span class="s1">'x'</span><span class="p">]</span>
+      <span class="k">return</span> <span class="p">{</span><span class="s1">'y'</span><span class="p">:</span> <span class="n">y</span><span class="p">,</span> <span class="s1">'peak'</span><span class="p">:</span> <span class="n">np</span><span class="o">.</span><span class="n">max</span><span class="p">(</span><span class="n">y</span><span class="p">)}</span>
+
+   <span class="k">def</span><span class="w"> </span><span class="nf">_data</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
+      <span class="k">return</span> <span class="p">{</span><span class="s1">'x'</span><span class="p">:</span> <span class="mf">1.0</span><span class="p">,</span> <span class="s1">'gain'</span><span class="p">:</span> <span class="mf">2.0</span><span class="p">,</span> <span class="s1">'ymax'</span><span class="p">:</span><span class="mf">5.0</span><span class="p">}</span>
 </pre></div>
 </div>
-<p>Calling the module is then a matter of passing a dictionary:</p>
-<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">x</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">array</span><span class="p">([</span><span class="mf">1.0</span><span class="p">,</span> <span class="mf">2.0</span><span class="p">,</span> <span class="mf">3.0</span><span class="p">])</span>
+</div>
+<div class="cell_output docutils container">
+</div>
+</div>
+<p>Running the module is then a matter of passing a dictionary of input
+<code class="docutils literal notranslate"><span class="pre">data</span></code> to a <code class="docutils literal notranslate"><span class="pre">run()</span></code> method:</p>
+<div class="jupyter_cell jupyter_container docutils container">
+<div class="cell_input code_cell docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">x</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">array</span><span class="p">([</span><span class="mf">1.0</span><span class="p">,</span> <span class="mf">2.0</span><span class="p">,</span> <span class="mf">3.0</span><span class="p">])</span>
+<span class="n">data</span> <span class="o">=</span> <span class="p">{</span><span class="s1">'x'</span><span class="p">:</span> <span class="n">x</span><span class="p">,</span> <span class="s1">'gain'</span><span class="p">:</span> <span class="mf">2.0</span><span class="p">}</span>
 
-<span class="n">model</span> <span class="o">=</span> <span class="n">Gain</span><span class="p">()</span>
-<span class="n">model</span><span class="p">({</span><span class="s1">'x'</span><span class="p">:</span> <span class="n">x</span><span class="p">,</span> <span class="s1">'gain'</span><span class="p">:</span> <span class="mf">2.0</span><span class="p">})</span>
-<span class="c1"># {'y': array([2., 4., 6.]), 'peak': 6.0}</span>
+<span class="n">Gain</span><span class="p">()</span><span class="o">.</span><span class="n">run</span><span class="p">(</span><span class="n">data</span><span class="p">)</span>
 </pre></div>
 </div>
-<p>Extra entries in the dictionary are ignored, so the same dictionary can be
-passed to many different modules.</p>
+</div>
+<div class="cell_output docutils container">
+<div class="output text_plain highlight-none notranslate"><div class="highlight"><pre><span></span>{'peak': np.float64(6.0), 'y': array([2., 4., 6.])}
+</pre></div>
+</div>
+</div>
+</div>
+<p>Modules follow the convention that methods and attributes that start with an
+underscore are only used to define the module and never accessed directly
+by a user. Conversely, methods and attributes which are visible
+to the module user never start with an underscore.</p>
+<p>Since we have chosen to provide a default <code class="docutils literal notranslate"><span class="pre">_data()</span></code> method in the definition,
+we only need to provide values for the inputs that differ from the default.
+So this produces the same result:</p>
+<div class="jupyter_cell jupyter_container docutils container">
+<div class="cell_input code_cell docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">data</span> <span class="o">=</span> <span class="p">{</span><span class="s1">'x'</span><span class="p">:</span> <span class="n">x</span><span class="p">}</span>
+<span class="n">Gain</span><span class="p">()</span><span class="o">.</span><span class="n">run</span><span class="p">(</span><span class="n">data</span><span class="p">)</span>
+</pre></div>
+</div>
+</div>
+<div class="cell_output docutils container">
+<div class="output text_plain highlight-none notranslate"><div class="highlight"><pre><span></span>{'peak': np.float64(6.0), 'y': array([2., 4., 6.])}
+</pre></div>
+</div>
+</div>
+</div>
+<p>Of course, if this is all you need, it would be much simpler to write a function.
+This has exactly the same functionality and is much simpler to write
+and understand:</p>
+<div class="jupyter_cell jupyter_container docutils container">
+<div class="cell_input code_cell docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="k">def</span><span class="w"> </span><span class="nf">amplify</span><span class="p">(</span><span class="n">x</span><span class="o">=</span><span class="mf">1.0</span><span class="p">,</span> <span class="n">gain</span><span class="o">=</span><span class="mf">2.0</span><span class="p">):</span>
+   <span class="n">y</span> <span class="o">=</span> <span class="n">gain</span> <span class="o">*</span> <span class="n">x</span>
+   <span class="k">return</span> <span class="p">{</span><span class="s1">'y'</span><span class="p">:</span> <span class="n">y</span><span class="p">,</span> <span class="s1">'peak'</span><span class="p">:</span> <span class="n">y</span><span class="o">.</span><span class="n">max</span><span class="p">()}</span>
+
+<span class="n">amplify</span><span class="p">(</span><span class="o">**</span><span class="n">data</span><span class="p">)</span>
+</pre></div>
+</div>
+</div>
+<div class="cell_output docutils container">
+<div class="output text_plain highlight-none notranslate"><div class="highlight"><pre><span></span>{'y': array([2., 4., 6.]), 'peak': np.float64(6.0)}
+</pre></div>
+</div>
+</div>
+</div>
+<p>A key feature of modules is that they can be <em>configured</em> to run many
+different functions with different in- and outputs, as the next section shows.</p>
 </section>
 <section id="configuring-a-module">
 <h2><a class="toc-backref" href="#id2" role="doc-backlink">Configuring a module</a><a class="headerlink" href="#configuring-a-module" title="Link to this heading">#</a></h2>
-<p>Many models come in several variants. Instead of writing a separate class for
-each, a module declares its options in the class attribute <code class="docutils literal notranslate"><span class="pre">configs</span></code>, which
-maps each option to its allowed values, and the default choices in
-<code class="docutils literal notranslate"><span class="pre">defaults</span></code>. The methods <code class="docutils literal notranslate"><span class="pre">inputs()</span></code>, <code class="docutils literal notranslate"><span class="pre">outputs()</span></code> and <code class="docutils literal notranslate"><span class="pre">_call()</span></code> can then
-depend on the chosen configuration, which is stored in <code class="docutils literal notranslate"><span class="pre">self._config</span></code>.</p>
-<p>Let us extend the toy module with two options:</p>
+<p>As an example of how a module can be configured, let us extend the
+toy module <code class="docutils literal notranslate"><span class="pre">Gain</span></code> with three optional <em>settings</em> (<a class="reference internal" href="#fig-gain-config"><span class="std std-numref">Figure 2</span></a>):</p>
 <ul class="simple">
+<li><p><code class="docutils literal notranslate"><span class="pre">offset</span></code> decides whether or not a constant offset <code class="docutils literal notranslate"><span class="pre">c</span></code> is added to
+the signal output.</p></li>
 <li><p><code class="docutils literal notranslate"><span class="pre">kind</span></code> chooses between a <code class="docutils literal notranslate"><span class="pre">'linear'</span></code> and a <code class="docutils literal notranslate"><span class="pre">'saturating'</span></code> gain. The
 saturating variant caps the output at a maximum value, which it needs as an
-extra input <code class="docutils literal notranslate"><span class="pre">xmax</span></code>.</p></li>
+extra input <code class="docutils literal notranslate"><span class="pre">ymax</span></code>.</p></li>
 <li><p><code class="docutils literal notranslate"><span class="pre">mode</span></code> chooses whether the module also returns the <code class="docutils literal notranslate"><span class="pre">peak</span></code> of the output
 (<code class="docutils literal notranslate"><span class="pre">'with_peak'</span></code>) or only the signal itself (<code class="docutils literal notranslate"><span class="pre">'plain'</span></code>).</p></li>
 </ul>
-<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="k">class</span><span class="w"> </span><span class="nc">Gain</span><span class="p">(</span><span class="n">dcmri</span><span class="o">.</span><span class="n">Module</span><span class="p">):</span>
-
-    <span class="n">configs</span> <span class="o">=</span> <span class="p">{</span>
-        <span class="s1">'kind'</span><span class="p">:</span> <span class="p">{</span><span class="s1">'linear'</span><span class="p">,</span> <span class="s1">'saturating'</span><span class="p">},</span>
-        <span class="s1">'mode'</span><span class="p">:</span> <span class="p">{</span><span class="s1">'plain'</span><span class="p">,</span> <span class="s1">'with_peak'</span><span class="p">},</span>
-    <span class="p">}</span>
-    <span class="n">defaults</span> <span class="o">=</span> <span class="p">{</span><span class="s1">'kind'</span><span class="p">:</span> <span class="s1">'linear'</span><span class="p">,</span> <span class="s1">'mode'</span><span class="p">:</span> <span class="s1">'with_peak'</span><span class="p">}</span>
-
-    <span class="k">def</span><span class="w"> </span><span class="nf">inputs</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
-        <span class="k">if</span> <span class="bp">self</span><span class="o">.</span><span class="n">_config</span><span class="p">[</span><span class="s1">'kind'</span><span class="p">]</span> <span class="o">==</span> <span class="s1">'linear'</span><span class="p">:</span>
-            <span class="k">return</span> <span class="p">{</span><span class="s1">'x'</span><span class="p">,</span> <span class="s1">'gain'</span><span class="p">}</span>
-        <span class="k">return</span> <span class="p">{</span><span class="s1">'x'</span><span class="p">,</span> <span class="s1">'gain'</span><span class="p">,</span> <span class="s1">'xmax'</span><span class="p">}</span>
-
-    <span class="k">def</span><span class="w"> </span><span class="nf">outputs</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
-        <span class="k">if</span> <span class="bp">self</span><span class="o">.</span><span class="n">_config</span><span class="p">[</span><span class="s1">'mode'</span><span class="p">]</span> <span class="o">==</span> <span class="s1">'plain'</span><span class="p">:</span>
-            <span class="k">return</span> <span class="p">{</span><span class="s1">'y'</span><span class="p">}</span>
-        <span class="k">return</span> <span class="p">{</span><span class="s1">'y'</span><span class="p">,</span> <span class="s1">'peak'</span><span class="p">}</span>
-
-    <span class="k">def</span><span class="w"> </span><span class="nf">_call</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">p</span><span class="p">):</span>
-        <span class="n">y</span> <span class="o">=</span> <span class="n">p</span><span class="p">[</span><span class="s1">'gain'</span><span class="p">]</span> <span class="o">*</span> <span class="n">p</span><span class="p">[</span><span class="s1">'x'</span><span class="p">]</span>
-        <span class="k">if</span> <span class="bp">self</span><span class="o">.</span><span class="n">_config</span><span class="p">[</span><span class="s1">'kind'</span><span class="p">]</span> <span class="o">==</span> <span class="s1">'saturating'</span><span class="p">:</span>
-            <span class="n">y</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">minimum</span><span class="p">(</span><span class="n">y</span><span class="p">,</span> <span class="n">p</span><span class="p">[</span><span class="s1">'xmax'</span><span class="p">])</span>
-        <span class="k">if</span> <span class="bp">self</span><span class="o">.</span><span class="n">_config</span><span class="p">[</span><span class="s1">'mode'</span><span class="p">]</span> <span class="o">==</span> <span class="s1">'plain'</span><span class="p">:</span>
-            <span class="k">return</span> <span class="p">{</span><span class="s1">'y'</span><span class="p">:</span> <span class="n">y</span><span class="p">}</span>
-        <span class="k">return</span> <span class="p">{</span><span class="s1">'y'</span><span class="p">:</span> <span class="n">y</span><span class="p">,</span> <span class="s1">'peak'</span><span class="p">:</span> <span class="nb">float</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">max</span><span class="p">(</span><span class="n">y</span><span class="p">))}</span>
-</pre></div>
-</div>
-<p>The configuration is chosen with keyword arguments when the module is created.
-Note that the choice changes which inputs and outputs the module has:</p>
-<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">Gain</span><span class="p">()({</span><span class="s1">'x'</span><span class="p">:</span> <span class="n">x</span><span class="p">,</span> <span class="s1">'gain'</span><span class="p">:</span> <span class="mf">2.0</span><span class="p">})</span>
-<span class="c1"># {'y': array([2., 4., 6.]), 'peak': 6.0}</span>
-
-<span class="n">sat</span> <span class="o">=</span> <span class="n">Gain</span><span class="p">(</span><span class="n">kind</span><span class="o">=</span><span class="s1">'saturating'</span><span class="p">)</span>
-<span class="n">sat</span><span class="p">({</span><span class="s1">'x'</span><span class="p">:</span> <span class="n">x</span><span class="p">,</span> <span class="s1">'gain'</span><span class="p">:</span> <span class="mf">2.0</span><span class="p">,</span> <span class="s1">'xmax'</span><span class="p">:</span> <span class="mf">5.0</span><span class="p">})</span>
-<span class="c1"># {'y': array([2., 4., 5.]), 'peak': 5.0}</span>
-
-<span class="n">Gain</span><span class="p">(</span><span class="n">mode</span><span class="o">=</span><span class="s1">'plain'</span><span class="p">)({</span><span class="s1">'x'</span><span class="p">:</span> <span class="n">x</span><span class="p">,</span> <span class="s1">'gain'</span><span class="p">:</span> <span class="mf">2.0</span><span class="p">})</span>
-<span class="c1"># {'y': array([2., 4., 6.])}</span>
-
-<span class="n">sat</span><span class="o">.</span><span class="n">config</span>
-<span class="c1"># {'kind': 'saturating', 'mode': 'with_peak'}</span>
-</pre></div>
-</div>
-<p>Values that are not listed in <code class="docutils literal notranslate"><span class="pre">configs</span></code> are rejected when the module is
-created:</p>
-<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">Gain</span><span class="p">(</span><span class="n">kind</span><span class="o">=</span><span class="s1">'cubic'</span><span class="p">)</span>    <span class="c1"># raises InvalidConfig</span>
-</pre></div>
-</div>
-<p>The names of the configuration options can also be changed with the argument
-<code class="docutils literal notranslate"><span class="pre">cmap</span></code>, which maps the internal names to the names you want to use:</p>
-<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">Gain</span><span class="p">(</span><span class="n">cmap</span><span class="o">=</span><span class="p">{</span><span class="s1">'kind'</span><span class="p">:</span> <span class="s1">'TYPE'</span><span class="p">},</span> <span class="nb">type</span><span class="o">=</span><span class="s1">'saturating'</span><span class="p">)</span>
-</pre></div>
-</div>
-</section>
-<section id="exploring-a-module">
-<h2><a class="toc-backref" href="#id3" role="doc-backlink">Exploring a module</a><a class="headerlink" href="#exploring-a-module" title="Link to this heading">#</a></h2>
-<p>For a toy module like <code class="docutils literal notranslate"><span class="pre">Gain</span></code> it is easy to see what it needs. For a realistic
-module with many configurations it is not. The inputs and outputs change with
-the configuration, so the same class can need a different set of inputs in
-different situations, and it is impossible to keep track of this by reading the
-source. Instead, ask the module. Because the answers come from the same methods
-that the module uses when it runs, they are always correct.</p>
-<section id="what-does-this-module-need">
-<h3>What does this module need?<a class="headerlink" href="#what-does-this-module-need" title="Link to this heading">#</a></h3>
-<p>The methods <code class="docutils literal notranslate"><span class="pre">inputs()</span></code> and <code class="docutils literal notranslate"><span class="pre">outputs()</span></code> return the names of the inputs and
-outputs of a module <em>with its current configuration</em>:</p>
-<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">model</span> <span class="o">=</span> <span class="n">Gain</span><span class="p">(</span><span class="n">kind</span><span class="o">=</span><span class="s1">'saturating'</span><span class="p">)</span>
-<span class="nb">sorted</span><span class="p">(</span><span class="n">model</span><span class="o">.</span><span class="n">inputs</span><span class="p">())</span>     <span class="c1"># ['gain', 'x', 'xmax']</span>
-<span class="nb">sorted</span><span class="p">(</span><span class="n">model</span><span class="o">.</span><span class="n">outputs</span><span class="p">())</span>    <span class="c1"># ['peak', 'y']</span>
-
-<span class="nb">sorted</span><span class="p">(</span><span class="n">Gain</span><span class="p">()</span><span class="o">.</span><span class="n">inputs</span><span class="p">())</span>    <span class="c1"># ['gain', 'x']</span>
-</pre></div>
-</div>
-<p>These are the <em>internal</em> names. If the module has been created with input or
-output mappings, the names that you actually use when calling it are different.
-These are returned by <code class="docutils literal notranslate"><span class="pre">mapped_inputs()</span></code> and <code class="docutils literal notranslate"><span class="pre">mapped_outputs()</span></code>:</p>
-<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">model</span> <span class="o">=</span> <span class="n">Gain</span><span class="p">(</span>
-    <span class="n">imap</span><span class="o">=</span><span class="p">{</span><span class="s1">'x'</span><span class="p">:</span> <span class="s1">'SIGNAL'</span><span class="p">,</span> <span class="s1">'gain'</span><span class="p">:</span> <span class="s1">'GAIN2'</span><span class="p">},</span>
-    <span class="n">omap</span><span class="o">=</span><span class="p">{</span><span class="s1">'y'</span><span class="p">:</span> <span class="s1">'AMPLIFIED'</span><span class="p">,</span> <span class="s1">'peak'</span><span class="p">:</span> <span class="s1">'MAXIMUM'</span><span class="p">},</span>
-<span class="p">)</span>
-<span class="nb">sorted</span><span class="p">(</span><span class="n">model</span><span class="o">.</span><span class="n">inputs</span><span class="p">())</span>           <span class="c1"># ['gain', 'x']</span>
-<span class="nb">sorted</span><span class="p">(</span><span class="n">model</span><span class="o">.</span><span class="n">mapped_inputs</span><span class="p">())</span>    <span class="c1"># ['GAIN2', 'SIGNAL']</span>
-<span class="nb">sorted</span><span class="p">(</span><span class="n">model</span><span class="o">.</span><span class="n">mapped_outputs</span><span class="p">())</span>   <span class="c1"># ['AMPLIFIED', 'MAXIMUM']</span>
-</pre></div>
-</div>
-<p>The mapped versions are the keys of the dictionaries that you pass in and get
-back, so they are the ones to use when preparing data for a module or when
-checking whether modules fit together.</p>
-<p>They are also the tools for connecting modules. The inputs that a module still
-needs from the outside are the ones that no earlier module provides. For the
-two <code class="docutils literal notranslate"><span class="pre">Gain</span></code> modules from the section below, this is a plain set operation:</p>
-<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">first</span> <span class="o">=</span> <span class="n">Gain</span><span class="p">(</span><span class="n">mode</span><span class="o">=</span><span class="s1">'plain'</span><span class="p">,</span> <span class="n">omap</span><span class="o">=</span><span class="p">{</span><span class="s1">'y'</span><span class="p">:</span> <span class="s1">'signal'</span><span class="p">})</span>
-<span class="n">second</span> <span class="o">=</span> <span class="n">Gain</span><span class="p">(</span><span class="n">mode</span><span class="o">=</span><span class="s1">'plain'</span><span class="p">,</span>
-              <span class="n">imap</span><span class="o">=</span><span class="p">{</span><span class="s1">'x'</span><span class="p">:</span> <span class="s1">'signal'</span><span class="p">,</span> <span class="s1">'gain'</span><span class="p">:</span> <span class="s1">'gain2'</span><span class="p">},</span>
-              <span class="n">omap</span><span class="o">=</span><span class="p">{</span><span class="s1">'y'</span><span class="p">:</span> <span class="s1">'out'</span><span class="p">})</span>
-
-<span class="n">needed</span> <span class="o">=</span> <span class="n">second</span><span class="o">.</span><span class="n">mapped_inputs</span><span class="p">()</span> <span class="o">-</span> <span class="n">first</span><span class="o">.</span><span class="n">mapped_outputs</span><span class="p">()</span>
-<span class="nb">sorted</span><span class="p">(</span><span class="n">needed</span><span class="p">)</span>    <span class="c1"># ['gain2']</span>
-</pre></div>
-</div>
-<p>This is exactly the calculation that the <code class="docutils literal notranslate"><span class="pre">Chain</span></code> module further down uses in
-its own <code class="docutils literal notranslate"><span class="pre">inputs()</span></code>.</p>
-<p>The method <code class="docutils literal notranslate"><span class="pre">new_mapped_outputs()</span></code> returns the outputs that are not also
-inputs, i.e. the quantities that the module adds to the data rather than
-overwrites:</p>
-<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">model</span> <span class="o">=</span> <span class="n">Gain</span><span class="p">(</span><span class="n">omap</span><span class="o">=</span><span class="p">{</span><span class="s1">'y'</span><span class="p">:</span> <span class="s1">'x'</span><span class="p">})</span>    <span class="c1"># the output overwrites the input</span>
-<span class="nb">sorted</span><span class="p">(</span><span class="n">model</span><span class="o">.</span><span class="n">mapped_inputs</span><span class="p">())</span>    <span class="c1"># ['gain', 'x']</span>
-<span class="nb">sorted</span><span class="p">(</span><span class="n">model</span><span class="o">.</span><span class="n">mapped_outputs</span><span class="p">())</span>   <span class="c1"># ['peak', 'x']</span>
-<span class="n">model</span><span class="o">.</span><span class="n">new_mapped_outputs</span><span class="p">()</span>       <span class="c1"># {'peak'}</span>
-</pre></div>
-</div>
-</section>
-<section id="printing-a-summary">
-<h3>Printing a summary<a class="headerlink" href="#printing-a-summary" title="Link to this heading">#</a></h3>
-<p>To see what the quantities are, and not only their names, the module can print
-tables of its inputs and outputs, with the properties of each quantity as
-defined in the quantity registry or in the module’s own <code class="docutils literal notranslate"><span class="pre">quantities</span></code>. The same
-information is available as dictionaries:</p>
-<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">model</span> <span class="o">=</span> <span class="n">Gain</span><span class="p">()</span>
-<span class="n">model</span><span class="o">.</span><span class="n">print_inputs</span><span class="p">()</span>
-<span class="n">model</span><span class="o">.</span><span class="n">print_outputs</span><span class="p">()</span>
-
-<span class="n">model</span><span class="o">.</span><span class="n">input_quantities</span><span class="p">()</span>     <span class="c1"># dictionary instead of a table</span>
-<span class="n">model</span><span class="o">.</span><span class="n">output_quantities</span><span class="p">()</span>
-</pre></div>
-</div>
-<p>The configuration that the module currently uses is stored in <code class="docutils literal notranslate"><span class="pre">config</span></code>, and
-<code class="docutils literal notranslate"><span class="pre">test_data()</span></code> returns a complete set of inputs with their default values,
-which is a quick way to get a dictionary that the module can be called with:</p>
-<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">model</span><span class="o">.</span><span class="n">config</span>        <span class="c1"># {'kind': 'linear', 'mode': 'with_peak'}</span>
-<span class="n">model</span><span class="o">.</span><span class="n">test_data</span><span class="p">()</span>   <span class="c1"># {'x': 1.0, 'gain': 1.0}</span>
-</pre></div>
-</div>
-</section>
-<section id="what-can-the-class-do">
-<h3>What can the class do?<a class="headerlink" href="#what-can-the-class-do" title="Link to this heading">#</a></h3>
-<p>The methods above describe one configured instance. Class methods describe
-everything that a class can do, without creating an instance yourself:</p>
-<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">Gain</span><span class="o">.</span><span class="n">print_configs</span><span class="p">()</span>         <span class="c1"># all options, their values and defaults</span>
-<span class="n">Gain</span><span class="o">.</span><span class="n">all_configs</span><span class="p">()</span>           <span class="c1"># list of all combinations of options</span>
-
-<span class="n">inputs</span><span class="p">,</span> <span class="n">outputs</span> <span class="o">=</span> <span class="n">Gain</span><span class="o">.</span><span class="n">all_io</span><span class="p">()</span>
-<span class="nb">sorted</span><span class="p">(</span><span class="n">inputs</span><span class="p">)</span>               <span class="c1"># ['gain', 'x', 'xmax']</span>
-<span class="nb">sorted</span><span class="p">(</span><span class="n">outputs</span><span class="p">)</span>              <span class="c1"># ['peak', 'y']</span>
-</pre></div>
-</div>
-<p><code class="docutils literal notranslate"><span class="pre">all_inputs()</span></code> and <code class="docutils literal notranslate"><span class="pre">all_outputs()</span></code> return the same as the two halves of
-<code class="docutils literal notranslate"><span class="pre">all_io()</span></code>, which does both in one pass and is therefore faster if you need
-both. <code class="docutils literal notranslate"><span class="pre">print_all_inputs()</span></code>, <code class="docutils literal notranslate"><span class="pre">print_all_outputs()</span></code> and <code class="docutils literal notranslate"><span class="pre">print_all_io()</span></code>
-display them as tables.</p>
-<p>Not every combination of options has to be valid. A module can reject a
-combination when it is created, and <code class="docutils literal notranslate"><span class="pre">all_configs(valid=True)</span></code> only returns the
-ones that are accepted:</p>
-<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="nb">len</span><span class="p">(</span><span class="n">Gain</span><span class="o">.</span><span class="n">all_configs</span><span class="p">())</span>              <span class="c1"># 4</span>
-<span class="nb">len</span><span class="p">(</span><span class="n">Gain</span><span class="o">.</span><span class="n">all_configs</span><span class="p">(</span><span class="n">valid</span><span class="o">=</span><span class="kc">True</span><span class="p">))</span>    <span class="c1"># 4, every combination is allowed here</span>
-</pre></div>
-</div>
-<div class="admonition note">
-<p class="admonition-title">Note</p>
-<p>These class methods work by creating every valid configuration, so they can
-be slow for a module with many options. Use <code class="docutils literal notranslate"><span class="pre">verbose=1</span></code> to show a progress
-bar. If you only need an impression, <code class="docutils literal notranslate"><span class="pre">all_configs</span></code> and <code class="docutils literal notranslate"><span class="pre">all_io</span></code> accept
-<code class="docutils literal notranslate"><span class="pre">sample</span></code> (the number of random combinations to try) and <code class="docutils literal notranslate"><span class="pre">seed</span></code>, at the
-price that a sampled answer may be incomplete:</p>
-<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">Gain</span><span class="o">.</span><span class="n">all_configs</span><span class="p">(</span><span class="n">sample</span><span class="o">=</span><span class="mi">2</span><span class="p">,</span> <span class="n">seed</span><span class="o">=</span><span class="mi">0</span><span class="p">)</span>    <span class="c1"># two random combinations</span>
-</pre></div>
-</div>
-<p>A module with a very large number of configurations can avoid the
-enumeration altogether by listing its inputs and outputs in the class
-attributes <code class="docutils literal notranslate"><span class="pre">_all_inputs</span></code> and <code class="docutils literal notranslate"><span class="pre">_all_outputs</span></code>. The class methods return
-these directly if they are set.</p>
-</div>
-</section>
-</section>
-<section id="renaming-inputs-and-outputs">
-<h2><a class="toc-backref" href="#id4" role="doc-backlink">Renaming inputs and outputs</a><a class="headerlink" href="#renaming-inputs-and-outputs" title="Link to this heading">#</a></h2>
-<p>Inside a module, inputs and outputs have fixed <em>internal</em> names, such as <code class="docutils literal notranslate"><span class="pre">x</span></code>
-and <code class="docutils literal notranslate"><span class="pre">y</span></code> above. The names used in the data dictionary you pass in and get back
-are the <em>external</em> names. By default they are identical, but they can be mapped
-when the module is created:</p>
-<ul class="simple">
-<li><p><code class="docutils literal notranslate"><span class="pre">imap</span></code> renames inputs,</p></li>
-<li><p><code class="docutils literal notranslate"><span class="pre">omap</span></code> renames outputs,</p></li>
-<li><p><code class="docutils literal notranslate"><span class="pre">iomap</span></code> applies one mapping to both.</p></li>
-</ul>
-<p>Each maps an internal name to an external one. Names that are not mentioned
-keep their own name.</p>
-<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">model</span> <span class="o">=</span> <span class="n">Gain</span><span class="p">(</span><span class="n">imap</span><span class="o">=</span><span class="p">{</span><span class="s1">'x'</span><span class="p">:</span> <span class="s1">'SIGNAL'</span><span class="p">},</span> <span class="n">omap</span><span class="o">=</span><span class="p">{</span><span class="s1">'y'</span><span class="p">:</span> <span class="s1">'AMPLIFIED'</span><span class="p">})</span>
-<span class="n">model</span><span class="p">({</span><span class="s1">'SIGNAL'</span><span class="p">:</span> <span class="n">x</span><span class="p">,</span> <span class="s1">'gain'</span><span class="p">:</span> <span class="mf">2.0</span><span class="p">})</span>
-<span class="c1"># {'AMPLIFIED': array([2., 4., 6.]), 'peak': 6.0}</span>
-</pre></div>
-</div>
-<p>The mappings for inputs, outputs and configuration options can be combined.
-Here is the <code class="docutils literal notranslate"><span class="pre">Gain</span></code> module with all of its names mapped. The figure shows the
-same module: inside the box are the internal names, outside are the external
-names.</p>
-<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">model</span> <span class="o">=</span> <span class="n">Gain</span><span class="p">(</span>
-    <span class="n">imap</span><span class="o">=</span><span class="p">{</span><span class="s1">'x'</span><span class="p">:</span> <span class="s1">'SIGNAL'</span><span class="p">,</span> <span class="s1">'gain'</span><span class="p">:</span> <span class="s1">'GAIN2'</span><span class="p">},</span>
-    <span class="n">omap</span><span class="o">=</span><span class="p">{</span><span class="s1">'y'</span><span class="p">:</span> <span class="s1">'AMPLIFIED'</span><span class="p">,</span> <span class="s1">'peak'</span><span class="p">:</span> <span class="s1">'MAXIMUM'</span><span class="p">},</span>
-    <span class="n">cmap</span><span class="o">=</span><span class="p">{</span><span class="s1">'kind'</span><span class="p">:</span> <span class="s1">'TYPE'</span><span class="p">,</span> <span class="s1">'mode'</span><span class="p">:</span> <span class="s1">'VARIANT'</span><span class="p">},</span>
-<span class="p">)</span>
-<span class="n">model</span><span class="p">({</span><span class="s1">'SIGNAL'</span><span class="p">:</span> <span class="n">x</span><span class="p">,</span> <span class="s1">'GAIN2'</span><span class="p">:</span> <span class="mf">2.0</span><span class="p">})</span>
-<span class="c1"># {'AMPLIFIED': array([2., 4., 6.]), 'MAXIMUM': 6.0}</span>
-
-<span class="n">model</span><span class="o">.</span><span class="n">config</span>
-<span class="c1"># {'kind': 'linear', 'mode': 'with_peak'}</span>
-</pre></div>
-</div>
-<p>Both the figure and the code write the external names in upper case, to make
-them easy to tell apart from the internal ones. This is only a convention, and
-any names can be used.</p>
-<p>Renaming is what makes it possible to connect modules. Suppose we want to
-amplify a signal twice, with a different gain each time. We give the first
-module an output called <code class="docutils literal notranslate"><span class="pre">signal</span></code>, and tell the second module to read its input
-<code class="docutils literal notranslate"><span class="pre">x</span></code> from <code class="docutils literal notranslate"><span class="pre">signal</span></code>, and its <code class="docutils literal notranslate"><span class="pre">gain</span></code> from <code class="docutils literal notranslate"><span class="pre">gain2</span></code>. Both modules produce a
-<code class="docutils literal notranslate"><span class="pre">peak</span></code> by default, so to avoid two outputs with the same name we use
-<code class="docutils literal notranslate"><span class="pre">mode='plain'</span></code> and only keep the signal:</p>
-<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">first</span> <span class="o">=</span> <span class="n">Gain</span><span class="p">(</span><span class="n">mode</span><span class="o">=</span><span class="s1">'plain'</span><span class="p">,</span> <span class="n">omap</span><span class="o">=</span><span class="p">{</span><span class="s1">'y'</span><span class="p">:</span> <span class="s1">'signal'</span><span class="p">})</span>
-<span class="n">second</span> <span class="o">=</span> <span class="n">Gain</span><span class="p">(</span><span class="n">mode</span><span class="o">=</span><span class="s1">'plain'</span><span class="p">,</span>
-              <span class="n">imap</span><span class="o">=</span><span class="p">{</span><span class="s1">'x'</span><span class="p">:</span> <span class="s1">'signal'</span><span class="p">,</span> <span class="s1">'gain'</span><span class="p">:</span> <span class="s1">'gain2'</span><span class="p">},</span>
-              <span class="n">omap</span><span class="o">=</span><span class="p">{</span><span class="s1">'y'</span><span class="p">:</span> <span class="s1">'out'</span><span class="p">})</span>
-
-<span class="n">data</span> <span class="o">=</span> <span class="p">{</span><span class="s1">'x'</span><span class="p">:</span> <span class="n">x</span><span class="p">,</span> <span class="s1">'gain'</span><span class="p">:</span> <span class="mf">2.0</span><span class="p">,</span> <span class="s1">'gain2'</span><span class="p">:</span> <span class="mf">0.5</span><span class="p">}</span>
-<span class="n">data</span><span class="o">.</span><span class="n">update</span><span class="p">(</span><span class="n">first</span><span class="p">(</span><span class="n">data</span><span class="p">))</span>     <span class="c1"># adds 'signal' = [2., 4., 6.]</span>
-<span class="n">data</span><span class="o">.</span><span class="n">update</span><span class="p">(</span><span class="n">second</span><span class="p">(</span><span class="n">data</span><span class="p">))</span>    <span class="c1"># adds 'out' = [1., 2., 3.]</span>
-</pre></div>
-</div>
-<p>The dictionary <code class="docutils literal notranslate"><span class="pre">data</span></code> is passed along the chain and collects the results of
-each step.</p>
-</section>
-<section id="building-a-larger-module">
-<h2><a class="toc-backref" href="#id5" role="doc-backlink">Building a larger module</a><a class="headerlink" href="#building-a-larger-module" title="Link to this heading">#</a></h2>
-<p>Modules can be combined to build more complex modules by linking their
-inputs and outputs, and connecting new configurations.</p>
-<p>The figure below shows the structure of a composite module <code class="docutils literal notranslate"><span class="pre">Chain</span></code>. Names inside a
-box are lower case, names outside the Chain are upper case. Only the
-configuration options that the Chain passes on are shown on the inner boxes, so
-the <code class="docutils literal notranslate"><span class="pre">mode</span></code> that the Chain fixes to <code class="docutils literal notranslate"><span class="pre">'plain'</span></code> has no slot.</p>
-<a class="reference internal image-reference" href="../_images/module_chain_diagram.svg"><img alt="A Chain module built from two Gain modules" class="align-center" src="../_images/module_chain_diagram.svg" style="width: 600px;" />
+<figure class="align-center" id="fig-gain-config">
+<a class="reference internal image-reference" href="../_images/module_diagram_gain_config.svg"><img alt="An extension of the Gain module with three optional settings" src="../_images/module_diagram_gain_config.svg" style="width: 400px;" />
 </a>
-<p>The chain can
-be used like any other module. The helper methods <code class="docutils literal notranslate"><span class="pre">mapped_inputs()</span></code> and
-<code class="docutils literal notranslate"><span class="pre">mapped_outputs()</span></code> return the <em>external</em> names of a module, which is what is
-needed to work out the inputs and outputs of the combination.</p>
-<p>The combination also has a configuration of its own. Here, <code class="docutils literal notranslate"><span class="pre">kind1</span></code> and
-<code class="docutils literal notranslate"><span class="pre">kind2</span></code> choose the <code class="docutils literal notranslate"><span class="pre">kind</span></code> of the first and the second <code class="docutils literal notranslate"><span class="pre">Gain</span></code>, and are
-passed on when the sub-modules are created. The <code class="docutils literal notranslate"><span class="pre">mode</span></code> of both sub-modules is
-fixed to <code class="docutils literal notranslate"><span class="pre">'plain'</span></code> by the Chain, so it is not a configuration option of the
-Chain:</p>
-<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="k">class</span><span class="w"> </span><span class="nc">Chain</span><span class="p">(</span><span class="n">dcmri</span><span class="o">.</span><span class="n">Module</span><span class="p">):</span>
+<figcaption>
+<p><span class="caption-number">Figure 2 </span><span class="caption-text">An extension of the Gain module with three optional settings</span><a class="headerlink" href="#fig-gain-config" title="Link to this image">#</a></p>
+</figcaption>
+</figure>
+<p>A dictionary that associates each setting with a possible value is called
+the <em>state</em> of the module instance. The <em>state</em> determines which function
+is executed when the module is run.</p>
+<p>The different options can be implemented by defining the class attribute
+<code class="docutils literal notranslate"><span class="pre">_options</span></code>, which maps each setting to its allowed values, and the
+default state in <code class="docutils literal notranslate"><span class="pre">_default_state</span></code>.
+The state itself is stored in an internal value <code class="docutils literal notranslate"><span class="pre">self._state</span></code> dictionary when the module is
+instantiated. The methods <code class="docutils literal notranslate"><span class="pre">_inputs()</span></code>, <code class="docutils literal notranslate"><span class="pre">_outputs()</span></code>
+and <code class="docutils literal notranslate"><span class="pre">_run()</span></code> can then depend on the state:</p>
+<div class="jupyter_cell jupyter_container docutils container">
+<div class="cell_input code_cell docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="k">class</span><span class="w"> </span><span class="nc">Gain</span><span class="p">(</span><span class="n">dc</span><span class="o">.</span><span class="n">Module</span><span class="p">):</span>
 
-    <span class="n">configs</span> <span class="o">=</span> <span class="p">{</span>
-        <span class="s1">'kind1'</span><span class="p">:</span> <span class="p">{</span><span class="s1">'linear'</span><span class="p">,</span> <span class="s1">'saturating'</span><span class="p">},</span>
-        <span class="s1">'kind2'</span><span class="p">:</span> <span class="p">{</span><span class="s1">'linear'</span><span class="p">,</span> <span class="s1">'saturating'</span><span class="p">},</span>
-    <span class="p">}</span>
-    <span class="n">defaults</span> <span class="o">=</span> <span class="p">{</span><span class="s1">'kind1'</span><span class="p">:</span> <span class="s1">'linear'</span><span class="p">,</span> <span class="s1">'kind2'</span><span class="p">:</span> <span class="s1">'linear'</span><span class="p">}</span>
+   <span class="n">_options</span> <span class="o">=</span> <span class="p">{</span>
+      <span class="s1">'offset'</span><span class="p">:</span> <span class="p">{</span><span class="kc">True</span><span class="p">,</span> <span class="kc">False</span><span class="p">},</span>
+      <span class="s1">'kind'</span><span class="p">:</span> <span class="p">{</span><span class="s1">'linear'</span><span class="p">,</span> <span class="s1">'saturating'</span><span class="p">},</span>
+      <span class="s1">'mode'</span><span class="p">:</span> <span class="p">{</span><span class="s1">'plain'</span><span class="p">,</span> <span class="s1">'with_peak'</span><span class="p">},</span>
+   <span class="p">}</span>
+   <span class="n">_default_state</span> <span class="o">=</span> <span class="p">{</span>
+      <span class="s1">'offset'</span><span class="p">:</span> <span class="kc">False</span><span class="p">,</span>
+      <span class="s1">'kind'</span><span class="p">:</span> <span class="s1">'linear'</span><span class="p">,</span>
+      <span class="s1">'mode'</span><span class="p">:</span> <span class="s1">'with_peak'</span>
+   <span class="p">}</span>
+   <span class="k">def</span><span class="w"> </span><span class="nf">_inputs</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
+      <span class="n">inputs</span> <span class="o">=</span> <span class="p">{</span><span class="s1">'x'</span><span class="p">,</span> <span class="s1">'gain'</span><span class="p">}</span>
+      <span class="k">if</span> <span class="bp">self</span><span class="o">.</span><span class="n">_state</span><span class="p">[</span><span class="s1">'offset'</span><span class="p">]:</span>
+         <span class="n">inputs</span> <span class="o">|=</span> <span class="p">{</span><span class="s1">'c'</span><span class="p">}</span>
+      <span class="k">if</span> <span class="bp">self</span><span class="o">.</span><span class="n">_state</span><span class="p">[</span><span class="s1">'kind'</span><span class="p">]</span> <span class="o">==</span> <span class="s1">'saturating'</span><span class="p">:</span>
+         <span class="n">inputs</span> <span class="o">|=</span> <span class="p">{</span><span class="s1">'ymax'</span><span class="p">}</span>
+      <span class="k">return</span> <span class="n">inputs</span>
 
-    <span class="k">def</span><span class="w"> </span><span class="nf">set_config</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">config</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span> <span class="n">cmap</span><span class="o">=</span><span class="kc">None</span><span class="p">):</span>
-        <span class="nb">super</span><span class="p">()</span><span class="o">.</span><span class="n">set_config</span><span class="p">(</span><span class="n">config</span><span class="p">,</span> <span class="n">cmap</span><span class="p">)</span>
-        <span class="c1"># Build the sub-modules from the chosen configuration</span>
-        <span class="bp">self</span><span class="o">.</span><span class="n">first</span> <span class="o">=</span> <span class="n">Gain</span><span class="p">(</span><span class="n">kind</span><span class="o">=</span><span class="bp">self</span><span class="o">.</span><span class="n">_config</span><span class="p">[</span><span class="s1">'kind1'</span><span class="p">],</span> <span class="n">mode</span><span class="o">=</span><span class="s1">'plain'</span><span class="p">,</span>
-                          <span class="n">omap</span><span class="o">=</span><span class="p">{</span><span class="s1">'y'</span><span class="p">:</span> <span class="s1">'signal'</span><span class="p">})</span>
-        <span class="bp">self</span><span class="o">.</span><span class="n">second</span> <span class="o">=</span> <span class="n">Gain</span><span class="p">(</span><span class="n">kind</span><span class="o">=</span><span class="bp">self</span><span class="o">.</span><span class="n">_config</span><span class="p">[</span><span class="s1">'kind2'</span><span class="p">],</span> <span class="n">mode</span><span class="o">=</span><span class="s1">'plain'</span><span class="p">,</span>
-                           <span class="n">imap</span><span class="o">=</span><span class="p">{</span><span class="s1">'x'</span><span class="p">:</span> <span class="s1">'signal'</span><span class="p">,</span> <span class="s1">'gain'</span><span class="p">:</span> <span class="s1">'gain2'</span><span class="p">},</span>
-                           <span class="n">omap</span><span class="o">=</span><span class="p">{</span><span class="s1">'y'</span><span class="p">:</span> <span class="s1">'out'</span><span class="p">})</span>
-        <span class="k">return</span> <span class="bp">self</span>
+   <span class="k">def</span><span class="w"> </span><span class="nf">_outputs</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
+      <span class="n">outputs</span> <span class="o">=</span> <span class="p">{</span><span class="s1">'y'</span><span class="p">}</span>
+      <span class="k">if</span> <span class="bp">self</span><span class="o">.</span><span class="n">_state</span><span class="p">[</span><span class="s1">'mode'</span><span class="p">]</span> <span class="o">==</span> <span class="s1">'with_peak'</span><span class="p">:</span>
+         <span class="n">outputs</span> <span class="o">|=</span> <span class="p">{</span><span class="s1">'peak'</span><span class="p">}</span>
+      <span class="k">return</span> <span class="n">outputs</span>
 
-    <span class="k">def</span><span class="w"> </span><span class="nf">inputs</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
-        <span class="c1"># The second module gets 'signal' from the first, so it</span>
-        <span class="c1"># is not an input of the combination.</span>
-        <span class="n">internal</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">first</span><span class="o">.</span><span class="n">mapped_outputs</span><span class="p">()</span>
-        <span class="k">return</span> <span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">first</span><span class="o">.</span><span class="n">mapped_inputs</span><span class="p">()</span>
-                <span class="o">|</span> <span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">second</span><span class="o">.</span><span class="n">mapped_inputs</span><span class="p">()</span> <span class="o">-</span> <span class="n">internal</span><span class="p">))</span>
+   <span class="k">def</span><span class="w"> </span><span class="nf">_run</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">p</span><span class="p">):</span>
+      <span class="n">y</span> <span class="o">=</span> <span class="n">p</span><span class="p">[</span><span class="s1">'gain'</span><span class="p">]</span> <span class="o">*</span> <span class="n">p</span><span class="p">[</span><span class="s1">'x'</span><span class="p">]</span>
+      <span class="k">if</span> <span class="bp">self</span><span class="o">.</span><span class="n">_state</span><span class="p">[</span><span class="s1">'offset'</span><span class="p">]:</span>
+         <span class="n">y</span> <span class="o">+=</span> <span class="n">p</span><span class="p">[</span><span class="s1">'c'</span><span class="p">]</span>
+      <span class="k">if</span> <span class="bp">self</span><span class="o">.</span><span class="n">_state</span><span class="p">[</span><span class="s1">'kind'</span><span class="p">]</span> <span class="o">==</span> <span class="s1">'saturating'</span><span class="p">:</span>
+         <span class="n">y</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">minimum</span><span class="p">(</span><span class="n">y</span><span class="p">,</span> <span class="n">p</span><span class="p">[</span><span class="s1">'ymax'</span><span class="p">])</span>
+      <span class="k">return</span> <span class="p">{</span><span class="s1">'y'</span><span class="p">:</span> <span class="n">y</span><span class="p">,</span> <span class="s1">'peak'</span><span class="p">:</span> <span class="n">np</span><span class="o">.</span><span class="n">max</span><span class="p">(</span><span class="n">y</span><span class="p">)}</span>
 
-    <span class="k">def</span><span class="w"> </span><span class="nf">outputs</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
-        <span class="k">return</span> <span class="bp">self</span><span class="o">.</span><span class="n">first</span><span class="o">.</span><span class="n">mapped_outputs</span><span class="p">()</span> <span class="o">|</span> <span class="bp">self</span><span class="o">.</span><span class="n">second</span><span class="o">.</span><span class="n">mapped_outputs</span><span class="p">()</span>
-
-    <span class="k">def</span><span class="w"> </span><span class="nf">_call</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">p</span><span class="p">):</span>
-        <span class="n">p</span> <span class="o">=</span> <span class="n">p</span> <span class="o">|</span> <span class="bp">self</span><span class="o">.</span><span class="n">first</span><span class="p">(</span><span class="n">p</span><span class="p">)</span>
-        <span class="k">return</span> <span class="n">p</span> <span class="o">|</span> <span class="bp">self</span><span class="o">.</span><span class="n">second</span><span class="p">(</span><span class="n">p</span><span class="p">)</span>
+   <span class="k">def</span><span class="w"> </span><span class="nf">_data</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
+      <span class="k">return</span> <span class="p">{</span><span class="s1">'x'</span><span class="p">:</span> <span class="mf">1.0</span><span class="p">,</span> <span class="s1">'gain'</span><span class="p">:</span> <span class="mf">2.0</span><span class="p">,</span> <span class="s1">'c'</span><span class="p">:</span> <span class="mi">3</span><span class="p">,</span> <span class="s1">'ymax'</span><span class="p">:</span><span class="mi">5</span><span class="p">}</span>
 </pre></div>
 </div>
-<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">chain</span> <span class="o">=</span> <span class="n">Chain</span><span class="p">()</span>
-<span class="nb">sorted</span><span class="p">(</span><span class="n">chain</span><span class="o">.</span><span class="n">inputs</span><span class="p">())</span>     <span class="c1"># ['gain', 'gain2', 'x']</span>
-<span class="nb">sorted</span><span class="p">(</span><span class="n">chain</span><span class="o">.</span><span class="n">outputs</span><span class="p">())</span>    <span class="c1"># ['out', 'signal']</span>
+</div>
+<div class="cell_output docutils container">
+</div>
+</div>
+<p>The settings provide a way of running different
+models with the same interface. The state determines which inputs are used,
+how they are processed, and which outputs are created.</p>
+<p>In this example, we have chosen the default configuration equal to the simple version
+of the <code class="docutils literal notranslate"><span class="pre">Gain</span></code> module defined earlier. Building a <code class="docutils literal notranslate"><span class="pre">Gain</span></code> model
+without setting a configuration therefore behaves as the simple version:</p>
+<div class="jupyter_cell jupyter_container docutils container">
+<div class="cell_input code_cell docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">Gain</span><span class="p">()</span><span class="o">.</span><span class="n">run</span><span class="p">(</span><span class="n">data</span><span class="p">)</span>
+</pre></div>
+</div>
+</div>
+<div class="cell_output docutils container">
+<div class="output text_plain highlight-none notranslate"><div class="highlight"><pre><span></span>{'peak': np.float64(6.0), 'y': array([2., 4., 6.])}
+</pre></div>
+</div>
+</div>
+</div>
+<p>As before, since we have provided defaults for all parameters, we only need
+to define the data that are different from the defaults.</p>
+<p>The state can be modified with the <code class="docutils literal notranslate"><span class="pre">set()</span></code> function after
+the module is created.</p>
+<div class="jupyter_cell jupyter_container docutils container">
+<div class="cell_input code_cell docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">model</span> <span class="o">=</span> <span class="n">Gain</span><span class="p">()</span><span class="o">.</span><span class="n">set</span><span class="p">({</span><span class="s1">'kind'</span><span class="p">:</span><span class="s1">'saturating'</span><span class="p">,</span> <span class="s1">'mode'</span><span class="p">:</span><span class="s1">'plain'</span><span class="p">})</span>
+</pre></div>
+</div>
+</div>
+<div class="cell_output docutils container">
+</div>
+</div>
+<p>Since we changed the state, the module now produces a different result
+on the same data:</p>
+<div class="jupyter_cell jupyter_container docutils container">
+<div class="cell_input code_cell docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">model</span><span class="o">.</span><span class="n">run</span><span class="p">(</span><span class="n">data</span><span class="p">)</span>
+</pre></div>
+</div>
+</div>
+<div class="cell_output docutils container">
+<div class="output text_plain highlight-none notranslate"><div class="highlight"><pre><span></span>{'y': array([2., 4., 5.])}
+</pre></div>
+</div>
+</div>
+</div>
+<p>For complex modules it is sometimes useful to know what the inputs and
+outputs are that are required by a module instance in a given state.
+The <code class="docutils literal notranslate"><span class="pre">inputs</span></code> and <code class="docutils literal notranslate"><span class="pre">outputs</span></code> properties do exactly that:</p>
+<div class="jupyter_cell jupyter_container docutils container">
+<div class="cell_input code_cell docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">model</span><span class="o">.</span><span class="n">inputs</span>
+</pre></div>
+</div>
+</div>
+<div class="cell_output docutils container">
+<div class="output text_plain highlight-none notranslate"><div class="highlight"><pre><span></span>{'gain', 'x', 'ymax'}
+</pre></div>
+</div>
+</div>
+</div>
+<div class="jupyter_cell jupyter_container docutils container">
+<div class="cell_input code_cell docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">model</span><span class="o">.</span><span class="n">outputs</span>
+</pre></div>
+</div>
+</div>
+<div class="cell_output docutils container">
+<div class="output text_plain highlight-none notranslate"><div class="highlight"><pre><span></span>{'y'}
+</pre></div>
+</div>
+</div>
+</div>
+<p>As before, if a state variable is all that is needed it would be simpler
+to extend the function with keyword arguments, and differentiate the
+different options inside the function.</p>
+<div class="jupyter_cell jupyter_container docutils container">
+<div class="cell_input code_cell docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="k">def</span><span class="w"> </span><span class="nf">amplify</span><span class="p">(</span><span class="n">x</span><span class="o">=</span><span class="mf">1.0</span><span class="p">,</span> <span class="n">gain</span><span class="o">=</span><span class="mf">2.0</span><span class="p">,</span> <span class="n">c</span><span class="o">=</span><span class="mf">3.0</span><span class="p">,</span> <span class="n">ymax</span><span class="o">=</span><span class="mf">5.0</span><span class="p">,</span> <span class="n">offset</span><span class="o">=</span><span class="kc">False</span><span class="p">,</span>
+            <span class="n">kind</span><span class="o">=</span><span class="s1">'linear'</span><span class="p">,</span> <span class="n">mode</span><span class="o">=</span><span class="s1">'with_peak'</span><span class="p">):</span>
+   <span class="n">y</span> <span class="o">=</span> <span class="n">gain</span> <span class="o">*</span> <span class="n">x</span>
+   <span class="k">if</span> <span class="n">offset</span><span class="p">:</span>
+      <span class="n">y</span> <span class="o">+=</span> <span class="n">c</span>
+   <span class="k">if</span> <span class="n">kind</span> <span class="o">==</span> <span class="s1">'saturating'</span><span class="p">:</span>
+      <span class="n">y</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">minimum</span><span class="p">(</span><span class="n">y</span><span class="p">,</span> <span class="n">ymax</span><span class="p">)</span>
+   <span class="k">if</span> <span class="n">mode</span> <span class="o">==</span> <span class="s1">'with_peak'</span><span class="p">:</span>
+      <span class="k">return</span> <span class="p">{</span><span class="s1">'y'</span><span class="p">:</span> <span class="n">y</span><span class="p">,</span> <span class="s1">'peak'</span><span class="p">:</span> <span class="n">np</span><span class="o">.</span><span class="n">max</span><span class="p">(</span><span class="n">y</span><span class="p">)}</span>
+   <span class="k">else</span><span class="p">:</span>
+      <span class="k">return</span> <span class="p">{</span><span class="s1">'y'</span><span class="p">:</span> <span class="n">y</span><span class="p">}</span>
 
-<span class="n">data</span> <span class="o">=</span> <span class="p">{</span><span class="s1">'x'</span><span class="p">:</span> <span class="n">x</span><span class="p">,</span> <span class="s1">'gain'</span><span class="p">:</span> <span class="mf">2.0</span><span class="p">,</span> <span class="s1">'gain2'</span><span class="p">:</span> <span class="mf">0.5</span><span class="p">}</span>
-<span class="n">chain</span><span class="p">(</span><span class="n">data</span><span class="p">)</span>
-<span class="c1"># {'signal': array([2., 4., 6.]), 'out': array([1., 2., 3.])}</span>
+<span class="n">amplify</span><span class="p">(</span><span class="o">**</span><span class="n">data</span><span class="p">)</span>
 </pre></div>
 </div>
-<p>Because the configuration decides how the sub-modules are built, it also decides
-the inputs of the combination. If the second <code class="docutils literal notranslate"><span class="pre">Gain</span></code> is made saturating, the
-chain needs the extra input <code class="docutils literal notranslate"><span class="pre">xmax</span></code>:</p>
-<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">sat</span> <span class="o">=</span> <span class="n">Chain</span><span class="p">(</span><span class="n">kind2</span><span class="o">=</span><span class="s1">'saturating'</span><span class="p">)</span>
-<span class="nb">sorted</span><span class="p">(</span><span class="n">sat</span><span class="o">.</span><span class="n">inputs</span><span class="p">())</span>       <span class="c1"># ['gain', 'gain2', 'x', 'xmax']</span>
+</div>
+<div class="cell_output docutils container">
+<div class="output text_plain highlight-none notranslate"><div class="highlight"><pre><span></span>{'y': array([2., 4., 6.]), 'peak': np.float64(6.0)}
+</pre></div>
+</div>
+</div>
+</div>
+<p>However, a function is not aware of the inputs and outputs that are required
+by every individual state, which becomes increasingly difficult to track
+manually whne we move beyond toy models.</p>
+<p>The following sections show how modules can naturally be combined to
+build increasingly complex functionality with the same interface.</p>
+</section>
+<section id="mapping-connections">
+<h2><a class="toc-backref" href="#id3" role="doc-backlink">Mapping connections</a><a class="headerlink" href="#mapping-connections" title="Link to this heading">#</a></h2>
+<p>When a module is defined, the settings, inputs and outputs are
+identified internally with keys. Sometimes, however, it is useful to be
+able to access these variables with different keys.</p>
+<p>This can be done
+by providing a <em>key mapping</em> after the module is created. This
+mapping links <em>internal</em> keys (used in the module definition, starting
+with an underscore) to <em>external</em> keys (used by a caller, never start with
+an underscore).</p>
+<p>Module diagrams show this mapping by listing the external keys at the
+<em>exterior</em> of the module. The diagram below shows a mapping of the
+<code class="docutils literal notranslate"><span class="pre">Gain</span></code> module where some keys have been given an index ‘1’:</p>
+<figure class="align-center" id="fig-gain-mapped">
+<a class="reference internal image-reference" href="../_images/module_diagram_mapped_gain.svg"><img alt="A Gain module with key mappings" src="../_images/module_diagram_mapped_gain.svg" style="width: 400px;" />
+</a>
+<figcaption>
+<p><span class="caption-number">Figure 3 </span><span class="caption-text">A Gain module with key mappings</span><a class="headerlink" href="#fig-gain-mapped" title="Link to this image">#</a></p>
+</figcaption>
+</figure>
+<p>For simplicity, only keys that are mapped are written outside; when
+no key is shown at the exterior, the internal and external keys are the same.</p>
+<p>The mappings are defined by dictionaries <code class="docutils literal notranslate"><span class="pre">smap</span></code> (to map the settings),
+<code class="docutils literal notranslate"><span class="pre">imap</span></code> (to map the inputs) and <code class="docutils literal notranslate"><span class="pre">omap</span></code> (to map the outputs). The
+module in the diagram above is created by providing these maps to the
+<code class="docutils literal notranslate"><span class="pre">map()</span></code> method:</p>
+<div class="jupyter_cell jupyter_container docutils container">
+<div class="cell_input code_cell docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">model</span> <span class="o">=</span> <span class="n">Gain</span><span class="p">()</span><span class="o">.</span><span class="n">map</span><span class="p">(</span>
+   <span class="n">smap</span> <span class="o">=</span> <span class="p">{</span><span class="s1">'offset'</span><span class="p">:</span> <span class="s1">'offset_1'</span><span class="p">,</span> <span class="s1">'mode'</span><span class="p">:</span> <span class="s1">'mode_1'</span><span class="p">},</span>
+   <span class="n">imap</span> <span class="o">=</span> <span class="p">{</span><span class="s1">'x'</span><span class="p">:</span> <span class="s1">'x_1'</span><span class="p">,</span> <span class="s1">'gain'</span><span class="p">:</span> <span class="s1">'gain_1'</span><span class="p">},</span>
+   <span class="n">omap</span> <span class="o">=</span> <span class="p">{</span><span class="s1">'peak'</span><span class="p">:</span> <span class="s1">'peak_1'</span><span class="p">}</span>
+<span class="p">)</span>
+</pre></div>
+</div>
+</div>
+<div class="cell_output docutils container">
+</div>
+</div>
+<p>The internal keys are hidden to the user: the module state needs to be defined
+with the external keys, the data dictionary needs to use the external keys, and
+it produces outputs in the external keys:</p>
+<div class="jupyter_cell jupyter_container docutils container">
+<div class="cell_input code_cell docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">data</span> <span class="o">=</span> <span class="p">{</span><span class="s1">'x_1'</span><span class="p">:</span> <span class="n">x</span><span class="p">,</span> <span class="s1">'gain_1'</span><span class="p">:</span> <span class="mf">2.0</span><span class="p">,</span> <span class="s1">'c'</span><span class="p">:</span> <span class="mi">3</span><span class="p">,</span> <span class="s1">'ymax'</span><span class="p">:</span> <span class="mf">5.0</span><span class="p">}</span>
+<span class="n">model</span><span class="o">.</span><span class="n">set</span><span class="p">({</span><span class="s1">'offset_1'</span><span class="p">:</span><span class="kc">True</span><span class="p">,</span> <span class="s1">'kind'</span><span class="p">:</span><span class="s1">'saturating'</span><span class="p">})</span>
+<span class="n">model</span><span class="o">.</span><span class="n">run</span><span class="p">(</span><span class="n">data</span><span class="p">)</span>
+</pre></div>
+</div>
+</div>
+<div class="cell_output docutils container">
+<div class="output text_plain highlight-none notranslate"><div class="highlight"><pre><span></span>{'peak_1': np.float64(5.0), 'y': array([5., 5., 5.])}
+</pre></div>
+</div>
+</div>
+</div>
+<p>The <code class="docutils literal notranslate"><span class="pre">inputs</span></code> and <code class="docutils literal notranslate"><span class="pre">outputs</span></code> properties also list the external keys:</p>
+<div class="jupyter_cell jupyter_container docutils container">
+<div class="cell_input code_cell docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">model</span><span class="o">.</span><span class="n">inputs</span>
+</pre></div>
+</div>
+</div>
+<div class="cell_output docutils container">
+<div class="output text_plain highlight-none notranslate"><div class="highlight"><pre><span></span>{'c', 'gain_1', 'x_1', 'ymax'}
+</pre></div>
+</div>
+</div>
+</div>
+<div class="jupyter_cell jupyter_container docutils container">
+<div class="cell_input code_cell docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">model</span><span class="o">.</span><span class="n">outputs</span>
+</pre></div>
+</div>
+</div>
+<div class="cell_output docutils container">
+<div class="output text_plain highlight-none notranslate"><div class="highlight"><pre><span></span>{'peak_1', 'y'}
+</pre></div>
+</div>
+</div>
+</div>
+<p>The mapping mechanism is essential for combining modules into new,
+larger modules, as shown in the next section.</p>
+</section>
+<section id="combining-modules">
+<h2><a class="toc-backref" href="#id4" role="doc-backlink">Combining modules</a><a class="headerlink" href="#combining-modules" title="Link to this heading">#</a></h2>
+<p>Modules can be combined to build more complex modules by linking their
+inputs, outputs, and settings.</p>
+<p>The figure below shows an example of a composite module <code class="docutils literal notranslate"><span class="pre">Chain</span></code>, built
+by arranging two <code class="docutils literal notranslate"><span class="pre">Gain</span></code> modules in a series, where the second takes the
+output of the first as input. The <code class="docutils literal notranslate"><span class="pre">Chain</span></code> module outputs the <code class="docutils literal notranslate"><span class="pre">y</span></code> from
+the second, as well as the <code class="docutils literal notranslate"><span class="pre">peak</span></code> of the second.</p>
+<p>The <code class="docutils literal notranslate"><span class="pre">Chain</span></code> model has 4 different settings. Both modules
+are of the same <code class="docutils literal notranslate"><span class="pre">kind</span></code> but the <code class="docutils literal notranslate"><span class="pre">offset</span></code> setting
+is allowed to be different. Since the first <code class="docutils literal notranslate"><span class="pre">Gain</span></code> does not return
+its maximum, it is fixed to <code class="docutils literal notranslate"><span class="pre">plain</span></code> mode.</p>
+<p>The combined <code class="docutils literal notranslate"><span class="pre">Chain</span></code> module has 6 control inputs apart from the
+input signal <code class="docutils literal notranslate"><span class="pre">x</span></code>: <code class="docutils literal notranslate"><span class="pre">gain_1</span></code>, <code class="docutils literal notranslate"><span class="pre">gain_2</span></code>, <code class="docutils literal notranslate"><span class="pre">c_1</span></code>, <code class="docutils literal notranslate"><span class="pre">c_2</span></code>,
+<code class="docutils literal notranslate"><span class="pre">ymax_1</span></code>, <code class="docutils literal notranslate"><span class="pre">y_max_2</span></code>. The inputs of each <code class="docutils literal notranslate"><span class="pre">Gain</span></code> module can
+therefore be defined independently.</p>
+<figure class="align-center" id="fig-chain">
+<a class="reference internal image-reference" href="../_images/module_diagram_chain.svg"><img alt="A Chain module built from two Gain modules" src="../_images/module_diagram_chain.svg" style="width: 600px;" />
+</a>
+<figcaption>
+<p><span class="caption-number">Figure 4 </span><span class="caption-text">A Chain module built from two Gain modules</span><a class="headerlink" href="#fig-chain" title="Link to this image">#</a></p>
+</figcaption>
+</figure>
+<p>To define the combined <code class="docutils literal notranslate"><span class="pre">Chain</span></code> module we instantiate the
+submodules in an <code class="docutils literal notranslate"><span class="pre">_init()</span></code> method, which is run as a very step when the
+module is instantiated. We also need to explicitly implement a
+<code class="docutils literal notranslate"><span class="pre">_set()</span></code> method which specificies how a change in state is propagated to the
+submodules:</p>
+<div class="jupyter_cell jupyter_container docutils container">
+<div class="cell_input code_cell docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="k">class</span><span class="w"> </span><span class="nc">Chain</span><span class="p">(</span><span class="n">dc</span><span class="o">.</span><span class="n">Module</span><span class="p">):</span>
 
-<span class="n">sat</span><span class="p">({</span><span class="o">**</span><span class="n">data</span><span class="p">,</span> <span class="s1">'xmax'</span><span class="p">:</span> <span class="mf">2.0</span><span class="p">})</span>
-<span class="c1"># {'signal': array([2., 4., 6.]), 'out': array([1., 2., 2.])}</span>
+   <span class="n">_options</span> <span class="o">=</span> <span class="p">{</span>
+      <span class="s1">'kind'</span><span class="p">:</span> <span class="n">Gain</span><span class="o">.</span><span class="n">_options</span><span class="p">[</span><span class="s1">'kind'</span><span class="p">],</span>
+      <span class="s1">'mode'</span><span class="p">:</span> <span class="n">Gain</span><span class="o">.</span><span class="n">_options</span><span class="p">[</span><span class="s1">'mode'</span><span class="p">],</span>
+      <span class="s1">'offset_1'</span><span class="p">:</span> <span class="n">Gain</span><span class="o">.</span><span class="n">_options</span><span class="p">[</span><span class="s1">'offset'</span><span class="p">],</span>
+      <span class="s1">'offset_2'</span><span class="p">:</span> <span class="n">Gain</span><span class="o">.</span><span class="n">_options</span><span class="p">[</span><span class="s1">'offset'</span><span class="p">],</span>
+   <span class="p">}</span>
+   <span class="n">_default_state</span> <span class="o">=</span> <span class="p">{</span>
+      <span class="s1">'kind'</span><span class="p">:</span> <span class="n">Gain</span><span class="o">.</span><span class="n">_default_state</span><span class="p">[</span><span class="s1">'kind'</span><span class="p">],</span>
+      <span class="s1">'mode'</span><span class="p">:</span> <span class="n">Gain</span><span class="o">.</span><span class="n">_default_state</span><span class="p">[</span><span class="s1">'mode'</span><span class="p">],</span>
+      <span class="s1">'offset_1'</span><span class="p">:</span> <span class="n">Gain</span><span class="o">.</span><span class="n">_default_state</span><span class="p">[</span><span class="s1">'offset'</span><span class="p">],</span>
+      <span class="s1">'offset_2'</span><span class="p">:</span> <span class="n">Gain</span><span class="o">.</span><span class="n">_default_state</span><span class="p">[</span><span class="s1">'offset'</span><span class="p">],</span>
+   <span class="p">}</span>
+   <span class="k">def</span><span class="w"> </span><span class="nf">_init</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
+      <span class="c1"># Initialise the first Gain</span>
+      <span class="bp">self</span><span class="o">.</span><span class="n">_first</span> <span class="o">=</span> <span class="n">Gain</span><span class="p">()</span><span class="o">.</span><span class="n">map</span><span class="p">(</span>
+            <span class="n">imap</span> <span class="o">=</span> <span class="p">{</span><span class="s1">'gain'</span><span class="p">:</span><span class="s1">'gain_1'</span><span class="p">,</span> <span class="s1">'c'</span><span class="p">:</span><span class="s1">'c_1'</span><span class="p">,</span> <span class="s1">'ymax'</span><span class="p">:</span><span class="s1">'ymax_1'</span><span class="p">},</span>
+            <span class="n">omap</span> <span class="o">=</span> <span class="p">{</span><span class="s1">'y'</span><span class="p">:</span><span class="s1">'y_1'</span><span class="p">},</span>
+            <span class="n">smap</span> <span class="o">=</span> <span class="p">{</span><span class="s1">'offset'</span><span class="p">:</span><span class="s1">'offset_1'</span><span class="p">,</span> <span class="s1">'mode'</span><span class="p">:</span> <span class="s1">'fixed'</span><span class="p">},</span>
+      <span class="p">)</span><span class="o">.</span><span class="n">set</span><span class="p">({</span><span class="s1">'fixed'</span><span class="p">:</span><span class="s1">'plain'</span><span class="p">})</span>
+
+      <span class="c1"># Initialise the second Gain</span>
+      <span class="bp">self</span><span class="o">.</span><span class="n">_second</span> <span class="o">=</span> <span class="n">Gain</span><span class="p">()</span><span class="o">.</span><span class="n">map</span><span class="p">(</span>
+            <span class="n">imap</span> <span class="o">=</span> <span class="p">{</span><span class="s1">'x'</span><span class="p">:</span><span class="s1">'y_1'</span><span class="p">,</span> <span class="s1">'gain'</span><span class="p">:</span><span class="s1">'gain_2'</span><span class="p">,</span> <span class="s1">'c'</span><span class="p">:</span><span class="s1">'c_2'</span><span class="p">,</span> <span class="s1">'ymax'</span><span class="p">:</span><span class="s1">'ymax_2'</span><span class="p">},</span>
+            <span class="n">smap</span> <span class="o">=</span> <span class="p">{</span><span class="s1">'offset'</span><span class="p">:</span> <span class="s1">'offset_2'</span><span class="p">},</span>
+      <span class="p">)</span>
+   <span class="k">def</span><span class="w"> </span><span class="nf">_set</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">state</span><span class="p">):</span>
+      <span class="bp">self</span><span class="o">.</span><span class="n">_first</span><span class="o">.</span><span class="n">set</span><span class="p">(</span><span class="n">state</span><span class="p">)</span>
+      <span class="bp">self</span><span class="o">.</span><span class="n">_second</span><span class="o">.</span><span class="n">set</span><span class="p">(</span><span class="n">state</span><span class="p">)</span>
+
+   <span class="k">def</span><span class="w"> </span><span class="nf">_inputs</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
+      <span class="c1"># Add the inputs from both modules</span>
+      <span class="n">inputs</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">_first</span><span class="o">.</span><span class="n">inputs</span> <span class="o">|</span> <span class="bp">self</span><span class="o">.</span><span class="n">_second</span><span class="o">.</span><span class="n">inputs</span>
+      <span class="c1"># Remove the internal connections</span>
+      <span class="n">inputs</span> <span class="o">-=</span> <span class="bp">self</span><span class="o">.</span><span class="n">_first</span><span class="o">.</span><span class="n">outputs</span>
+      <span class="k">return</span> <span class="n">inputs</span>
+
+   <span class="k">def</span><span class="w"> </span><span class="nf">_outputs</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
+      <span class="k">return</span> <span class="bp">self</span><span class="o">.</span><span class="n">_second</span><span class="o">.</span><span class="n">outputs</span>
+
+   <span class="k">def</span><span class="w"> </span><span class="nf">_run</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">data</span><span class="p">):</span>
+      <span class="c1"># Add the outputs from both modules</span>
+      <span class="n">data</span> <span class="o">|=</span> <span class="bp">self</span><span class="o">.</span><span class="n">_first</span><span class="o">.</span><span class="n">run</span><span class="p">(</span><span class="n">data</span><span class="p">)</span>
+      <span class="n">data</span> <span class="o">|=</span> <span class="bp">self</span><span class="o">.</span><span class="n">_second</span><span class="o">.</span><span class="n">run</span><span class="p">(</span><span class="n">data</span><span class="p">)</span>
+      <span class="c1"># No need to filter outputs, Module handles that</span>
+      <span class="k">return</span> <span class="n">data</span>
+
+   <span class="k">def</span><span class="w"> </span><span class="nf">_data</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
+      <span class="k">return</span> <span class="bp">self</span><span class="o">.</span><span class="n">_first</span><span class="o">.</span><span class="n">data</span><span class="p">()</span> <span class="o">|</span> <span class="bp">self</span><span class="o">.</span><span class="n">_second</span><span class="o">.</span><span class="n">data</span><span class="p">()</span>
 </pre></div>
 </div>
-<p>The configuration options can be renamed with <code class="docutils literal notranslate"><span class="pre">cmap</span></code>, exactly as for any other
-module:</p>
-<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">Chain</span><span class="p">(</span><span class="n">cmap</span><span class="o">=</span><span class="p">{</span><span class="s1">'kind1'</span><span class="p">:</span> <span class="s1">'type1'</span><span class="p">,</span> <span class="s1">'kind2'</span><span class="p">:</span> <span class="s1">'type2'</span><span class="p">},</span> <span class="n">type2</span><span class="o">=</span><span class="s1">'saturating'</span><span class="p">)</span>
+</div>
+<div class="cell_output docutils container">
+</div>
+</div>
+<p>This coonstruction illustrates the main power of modules: we have built a
+more complex new module, without writing any actual functionality. All we need
+to write is the <em>plumbing</em>, i.e. define the connections between modules,
+and with the external interface. Moreover the final product retains all the
+additional functionality: it is aware of its in- and outputs, and can run many
+different states with the same interface.</p>
+<p>To show how this works, let’s run it with the default state:</p>
+<div class="jupyter_cell jupyter_container docutils container">
+<div class="cell_input code_cell docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">Chain</span><span class="p">()</span><span class="o">.</span><span class="n">run</span><span class="p">(</span><span class="n">data</span><span class="p">)</span>
 </pre></div>
 </div>
-<p>The <code class="docutils literal notranslate"><span class="pre">Chain</span></code> is itself a module, so it can also be renamed with <code class="docutils literal notranslate"><span class="pre">imap</span></code> and
-<code class="docutils literal notranslate"><span class="pre">omap</span></code>, and it can in turn be used as a building block of an even larger
-module.</p>
-<div class="admonition note">
-<p class="admonition-title">Note</p>
-<p>The sub-modules are built in <code class="docutils literal notranslate"><span class="pre">set_config</span></code>, which the constructor calls
-before it works out the inputs and outputs. They therefore exist by the time
-<code class="docutils literal notranslate"><span class="pre">inputs()</span></code> and <code class="docutils literal notranslate"><span class="pre">outputs()</span></code> need them. Because they are rebuilt whenever
-the configuration is set, they always match the current configuration.</p>
+</div>
+<div class="cell_output docutils container">
+<div class="output text_plain highlight-none notranslate"><div class="highlight"><pre><span></span>{'peak': np.float64(4.0), 'y': 4.0}
+</pre></div>
+</div>
+</div>
+</div>
+<p>Run it again with both submodules in offset mode:</p>
+<div class="jupyter_cell jupyter_container docutils container">
+<div class="cell_input code_cell docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">model</span> <span class="o">=</span> <span class="n">Chain</span><span class="p">()</span><span class="o">.</span><span class="n">set</span><span class="p">({</span><span class="s1">'offset_1'</span><span class="p">:</span><span class="kc">True</span><span class="p">,</span> <span class="s1">'offset_2'</span><span class="p">:</span><span class="kc">True</span><span class="p">})</span>
+<span class="n">model</span><span class="o">.</span><span class="n">run</span><span class="p">(</span><span class="n">data</span><span class="p">)</span>
+</pre></div>
+</div>
+</div>
+<div class="cell_output docutils container">
+<div class="output text_plain highlight-none notranslate"><div class="highlight"><pre><span></span>{'peak': np.float64(13.0), 'y': 13.0}
+</pre></div>
+</div>
+</div>
+</div>
+<p>All other functionality, such as <code class="docutils literal notranslate"><span class="pre">inputs</span></code>, remains available to
+examine the combined module:</p>
+<div class="jupyter_cell jupyter_container docutils container">
+<div class="cell_input code_cell docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">model</span><span class="o">.</span><span class="n">inputs</span>
+</pre></div>
+</div>
+</div>
+<div class="cell_output docutils container">
+<div class="output text_plain highlight-none notranslate"><div class="highlight"><pre><span></span>{'c_1', 'c_2', 'gain_1', 'gain_2', 'x'}
+</pre></div>
+</div>
+</div>
 </div>
 </section>
-<section id="default-values-and-quantities">
-<h2><a class="toc-backref" href="#id6" role="doc-backlink">Default values and quantities</a><a class="headerlink" href="#default-values-and-quantities" title="Link to this heading">#</a></h2>
-<p>What happens if an input is missing from the data? Rather than failing, a
-module fills in a <strong>default value</strong> for it. Default values come from the
-package-wide registry of <em>quantities</em>, which holds the definition of each
-quantity that <code class="docutils literal notranslate"><span class="pre">dcmri</span></code> knows about, such as its name, unit and default value.</p>
-<p>This means that a module only has to describe quantities that are <strong>not
-already in the registry</strong>. Standard quantities are picked up automatically,
-and a module that uses only those does not need to define anything. If a
-module introduces a new quantity, it declares it in the optional class
-attribute <code class="docutils literal notranslate"><span class="pre">quantities</span></code>. Our toy inputs are not part of the registry, so we
-declare them:</p>
-<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="k">class</span><span class="w"> </span><span class="nc">Gain</span><span class="p">(</span><span class="n">dcmri</span><span class="o">.</span><span class="n">Module</span><span class="p">):</span>
+<section id="module-hierarchies">
+<h2><a class="toc-backref" href="#id5" role="doc-backlink">Module hierarchies</a><a class="headerlink" href="#module-hierarchies" title="Link to this heading">#</a></h2>
+<p>Since the <code class="docutils literal notranslate"><span class="pre">Chain</span></code> module is again just a module with in- and outputs,
+it can be used in its turn to build new models. Let’s do this one more
+time, running a <code class="docutils literal notranslate"><span class="pre">Chain</span></code> and a simple <code class="docutils literal notranslate"><span class="pre">Gain</span></code> model in parallel and
+adding their outputs. The model we will implement is summarised in the
+figure below:</p>
+<figure class="align-center" id="fig-chain-gain">
+<a class="reference internal image-reference" href="../_images/module_diagram_chain_gain.svg"><img alt="Running a Chain and a Gain module in parallel" src="../_images/module_diagram_chain_gain.svg" style="width: 600px;" />
+</a>
+<figcaption>
+<p><span class="caption-number">Figure 5 </span><span class="caption-text">A new module ChainGain built by running a Chain and a Gain in parallel</span><a class="headerlink" href="#fig-chain-gain" title="Link to this image">#</a></p>
+</figcaption>
+</figure>
+<p>Note since <code class="docutils literal notranslate"><span class="pre">Chain</span></code> is now a module we don’t have to worry about its
+internal structure anymore and just map its in- and outputs, and its
+configuration options:</p>
+<div class="jupyter_cell jupyter_container docutils container">
+<div class="cell_input code_cell docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="k">class</span><span class="w"> </span><span class="nc">ChainGain</span><span class="p">(</span><span class="n">dc</span><span class="o">.</span><span class="n">Module</span><span class="p">):</span>
 
-    <span class="n">quantities</span> <span class="o">=</span> <span class="p">{</span>
-        <span class="s1">'x'</span><span class="p">:</span> <span class="p">{</span><span class="s1">'value'</span><span class="p">:</span> <span class="mf">1.0</span><span class="p">},</span>
-        <span class="s1">'gain'</span><span class="p">:</span> <span class="p">{</span><span class="s1">'value'</span><span class="p">:</span> <span class="mf">1.0</span><span class="p">},</span>
-        <span class="s1">'xmax'</span><span class="p">:</span> <span class="p">{</span><span class="s1">'value'</span><span class="p">:</span> <span class="mf">10.0</span><span class="p">},</span>
-    <span class="p">}</span>
+   <span class="n">_options</span> <span class="o">=</span> <span class="p">{</span>
+      <span class="s1">'mode'</span><span class="p">:</span> <span class="n">Gain</span><span class="o">.</span><span class="n">_options</span><span class="p">[</span><span class="s1">'mode'</span><span class="p">],</span>
+      <span class="s1">'kind_1'</span><span class="p">:</span> <span class="n">Gain</span><span class="o">.</span><span class="n">_options</span><span class="p">[</span><span class="s1">'kind'</span><span class="p">],</span>
+      <span class="s1">'kind_2'</span><span class="p">:</span> <span class="n">Gain</span><span class="o">.</span><span class="n">_options</span><span class="p">[</span><span class="s1">'kind'</span><span class="p">],</span>
+      <span class="s1">'offset_1'</span><span class="p">:</span> <span class="n">Gain</span><span class="o">.</span><span class="n">_options</span><span class="p">[</span><span class="s1">'offset'</span><span class="p">],</span>
+      <span class="s1">'offset_2'</span><span class="p">:</span> <span class="n">Gain</span><span class="o">.</span><span class="n">_options</span><span class="p">[</span><span class="s1">'offset'</span><span class="p">],</span>
+   <span class="p">}</span>
+   <span class="n">_default_state</span> <span class="o">=</span> <span class="p">{</span>
+      <span class="s1">'mode'</span><span class="p">:</span> <span class="n">Gain</span><span class="o">.</span><span class="n">_default_state</span><span class="p">[</span><span class="s1">'mode'</span><span class="p">],</span>
+      <span class="s1">'kind_1'</span><span class="p">:</span> <span class="n">Gain</span><span class="o">.</span><span class="n">_default_state</span><span class="p">[</span><span class="s1">'kind'</span><span class="p">],</span>
+      <span class="s1">'kind_2'</span><span class="p">:</span> <span class="n">Gain</span><span class="o">.</span><span class="n">_default_state</span><span class="p">[</span><span class="s1">'kind'</span><span class="p">],</span>
+      <span class="s1">'offset_1'</span><span class="p">:</span> <span class="n">Gain</span><span class="o">.</span><span class="n">_default_state</span><span class="p">[</span><span class="s1">'offset'</span><span class="p">],</span>
+      <span class="s1">'offset_2'</span><span class="p">:</span> <span class="n">Gain</span><span class="o">.</span><span class="n">_default_state</span><span class="p">[</span><span class="s1">'offset'</span><span class="p">],</span>
+   <span class="p">}</span>
+   <span class="k">def</span><span class="w"> </span><span class="nf">_init</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
+      <span class="bp">self</span><span class="o">.</span><span class="n">_gain</span> <span class="o">=</span> <span class="n">Gain</span><span class="p">()</span><span class="o">.</span><span class="n">map</span><span class="p">(</span>
+         <span class="n">imap</span> <span class="o">=</span> <span class="p">{</span><span class="s1">'gain'</span><span class="p">:</span><span class="s1">'gain_2'</span><span class="p">,</span> <span class="s1">'c'</span><span class="p">:</span><span class="s1">'c_2'</span><span class="p">,</span> <span class="s1">'ymax'</span><span class="p">:</span><span class="s1">'ymax_2'</span><span class="p">},</span>
+         <span class="n">omap</span> <span class="o">=</span> <span class="p">{</span><span class="s1">'y'</span><span class="p">:</span><span class="s1">'y_2'</span><span class="p">},</span>
+         <span class="n">smap</span> <span class="o">=</span> <span class="p">{</span><span class="s1">'offset'</span><span class="p">:</span><span class="s1">'offset_2'</span><span class="p">,</span> <span class="s1">'kind'</span><span class="p">:</span> <span class="s1">'kind_2'</span><span class="p">,</span> <span class="s1">'mode'</span><span class="p">:</span> <span class="s1">'fixed'</span><span class="p">},</span>
+      <span class="p">)</span><span class="o">.</span><span class="n">set</span><span class="p">({</span><span class="s1">'fixed'</span><span class="p">:</span><span class="s1">'plain'</span><span class="p">})</span>
 
-    <span class="c1"># configs, defaults, inputs, outputs and _call as before</span>
+      <span class="bp">self</span><span class="o">.</span><span class="n">_chain</span> <span class="o">=</span> <span class="n">Chain</span><span class="p">()</span><span class="o">.</span><span class="n">map</span><span class="p">(</span>
+         <span class="n">imap</span> <span class="o">=</span> <span class="p">{</span><span class="s1">'gain_2'</span><span class="p">:</span><span class="s1">'gain_1'</span><span class="p">,</span> <span class="s1">'c_2'</span><span class="p">:</span><span class="s1">'c_1'</span><span class="p">,</span> <span class="s1">'ymax_2'</span><span class="p">:</span><span class="s1">'ymax_1'</span><span class="p">},</span>
+         <span class="n">omap</span> <span class="o">=</span> <span class="p">{</span><span class="s1">'y'</span><span class="p">:</span><span class="s1">'y_1'</span><span class="p">},</span>
+         <span class="n">smap</span> <span class="o">=</span> <span class="p">{</span><span class="s1">'kind'</span><span class="p">:</span> <span class="s1">'kind_1'</span><span class="p">,</span> <span class="s1">'mode'</span><span class="p">:</span> <span class="s1">'fixed'</span><span class="p">},</span>
+      <span class="p">)</span><span class="o">.</span><span class="n">set</span><span class="p">({</span><span class="s1">'fixed'</span><span class="p">:</span><span class="s1">'plain'</span><span class="p">})</span>
+
+   <span class="k">def</span><span class="w"> </span><span class="nf">_set</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">state</span><span class="p">):</span>
+      <span class="bp">self</span><span class="o">.</span><span class="n">_gain</span><span class="o">.</span><span class="n">set</span><span class="p">(</span><span class="n">state</span><span class="p">)</span>
+      <span class="bp">self</span><span class="o">.</span><span class="n">_chain</span><span class="o">.</span><span class="n">set</span><span class="p">(</span><span class="n">state</span><span class="p">)</span>
+
+   <span class="k">def</span><span class="w"> </span><span class="nf">_inputs</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
+      <span class="k">return</span> <span class="bp">self</span><span class="o">.</span><span class="n">_gain</span><span class="o">.</span><span class="n">inputs</span> <span class="o">|</span> <span class="bp">self</span><span class="o">.</span><span class="n">_chain</span><span class="o">.</span><span class="n">inputs</span>
+
+   <span class="k">def</span><span class="w"> </span><span class="nf">_outputs</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
+      <span class="n">outputs</span> <span class="o">=</span> <span class="p">{</span><span class="s1">'y'</span><span class="p">}</span>
+      <span class="k">if</span> <span class="bp">self</span><span class="o">.</span><span class="n">_state</span><span class="p">[</span><span class="s1">'mode'</span><span class="p">]</span> <span class="o">==</span> <span class="s1">'with_peak'</span><span class="p">:</span>
+         <span class="n">outputs</span> <span class="o">|=</span> <span class="p">{</span><span class="s1">'peak'</span><span class="p">}</span>
+      <span class="k">return</span> <span class="n">outputs</span>
+
+   <span class="k">def</span><span class="w"> </span><span class="nf">_run</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">data</span><span class="p">):</span>
+      <span class="c1"># Add y_1 and y_2 to the data</span>
+      <span class="n">data</span> <span class="o">|=</span> <span class="bp">self</span><span class="o">.</span><span class="n">_gain</span><span class="o">.</span><span class="n">run</span><span class="p">(</span><span class="n">data</span><span class="p">)</span>
+      <span class="n">data</span> <span class="o">|=</span> <span class="bp">self</span><span class="o">.</span><span class="n">_chain</span><span class="o">.</span><span class="n">run</span><span class="p">(</span><span class="n">data</span><span class="p">)</span>
+
+      <span class="c1"># Add the sum and the peak</span>
+      <span class="n">y</span> <span class="o">=</span> <span class="n">data</span><span class="p">[</span><span class="s1">'y_1'</span><span class="p">]</span> <span class="o">+</span> <span class="n">data</span><span class="p">[</span><span class="s1">'y_2'</span><span class="p">]</span>
+      <span class="k">return</span> <span class="p">{</span><span class="s1">'y'</span><span class="p">:</span> <span class="n">y</span><span class="p">,</span> <span class="s1">'peak'</span><span class="p">:</span> <span class="n">np</span><span class="o">.</span><span class="n">max</span><span class="p">(</span><span class="n">y</span><span class="p">)}</span>
+
+   <span class="k">def</span><span class="w"> </span><span class="nf">_data</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
+      <span class="k">return</span> <span class="bp">self</span><span class="o">.</span><span class="n">_gain</span><span class="o">.</span><span class="n">data</span><span class="p">()</span> <span class="o">|</span> <span class="bp">self</span><span class="o">.</span><span class="n">_chain</span><span class="o">.</span><span class="n">data</span><span class="p">()</span>
 </pre></div>
 </div>
-<p>With this in place, inputs can be left out of the data:</p>
-<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">Gain</span><span class="p">()({</span><span class="s1">'x'</span><span class="p">:</span> <span class="mf">2.0</span><span class="p">})</span>    <span class="c1"># {'y': 2.0}, using the default gain of 1.0</span>
+</div>
+<div class="cell_output docutils container">
+</div>
+</div>
+<p>Lets set some configurations and run it on the data:</p>
+<div class="jupyter_cell jupyter_container docutils container">
+<div class="cell_input code_cell docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">state</span> <span class="o">=</span> <span class="p">{</span><span class="s1">'offset_1'</span><span class="p">:</span><span class="kc">True</span><span class="p">,</span> <span class="s1">'offset_2'</span><span class="p">:</span><span class="kc">True</span><span class="p">,</span> <span class="s1">'kind_1'</span><span class="p">:</span><span class="s1">'saturating'</span><span class="p">}</span>
+<span class="n">ChainGain</span><span class="p">()</span><span class="o">.</span><span class="n">set</span><span class="p">(</span><span class="n">state</span><span class="p">)</span><span class="o">.</span><span class="n">run</span><span class="p">(</span><span class="n">data</span><span class="p">)</span>
 </pre></div>
 </div>
-<p>Without a default, a missing input raises a <code class="docutils literal notranslate"><span class="pre">ValueError</span></code>.</p>
-<p>Quantities are looked up by their <em>internal</em> name, so renaming an input with
-<code class="docutils literal notranslate"><span class="pre">imap</span></code> does not change which definition is used.</p>
-<p>The method <code class="docutils literal notranslate"><span class="pre">test_data()</span></code> returns a complete set of inputs filled with default
-values, which is convenient for testing a module:</p>
-<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">Gain</span><span class="p">()</span><span class="o">.</span><span class="n">test_data</span><span class="p">()</span>    <span class="c1"># {'x': 1.0, 'gain': 1.0}</span>
+</div>
+<div class="cell_output docutils container">
+<div class="output text_plain highlight-none notranslate"><div class="highlight"><pre><span></span>{'peak': np.float64(10.0), 'y': np.float64(10.0)}
 </pre></div>
+</div>
+</div>
+</div>
+<p>Note that while we have depicted the adding step in the diagram as a module,
+it is not actually implemented as one in the code. The functionality
+is explcitly written in at the end of the <code class="docutils literal notranslate"><span class="pre">_run()</span></code> method. There is no requirement
+that all the business logic of modules is done by other modules, and
+sometimes implementing each step as a module comes with more overhead than
+is needed.</p>
+<p>That being said, it is often preferable to implement atomic
+functionality as a module too. This means it can be reused in other
+contexts, and it also means the construction of a composite module is reduced
+to a pure plumbing exercise, which helps with clarity and understanding.</p>
+<p>As an example, let’s rewrite the <code class="docutils literal notranslate"><span class="pre">ChainGain</span></code> in this spirit. We first
+define the adding step as a small module on itself:</p>
+<div class="jupyter_cell jupyter_container docutils container">
+<div class="cell_input code_cell docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="k">class</span><span class="w"> </span><span class="nc">Add</span><span class="p">(</span><span class="n">dc</span><span class="o">.</span><span class="n">Module</span><span class="p">):</span>
+   <span class="n">_options</span> <span class="o">=</span> <span class="p">{</span><span class="s1">'mode'</span><span class="p">:</span> <span class="n">Gain</span><span class="o">.</span><span class="n">_options</span><span class="p">[</span><span class="s1">'mode'</span><span class="p">]}</span>
+   <span class="n">_default_state</span> <span class="o">=</span> <span class="p">{</span><span class="s1">'mode'</span><span class="p">:</span> <span class="n">Gain</span><span class="o">.</span><span class="n">_default_state</span><span class="p">[</span><span class="s1">'mode'</span><span class="p">]}</span>
+
+   <span class="k">def</span><span class="w"> </span><span class="nf">_inputs</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
+      <span class="k">return</span> <span class="p">{</span><span class="s1">'x_1'</span><span class="p">,</span> <span class="s1">'x_2'</span><span class="p">}</span>
+
+   <span class="k">def</span><span class="w"> </span><span class="nf">_outputs</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
+      <span class="k">return</span> <span class="p">{</span><span class="s1">'y'</span><span class="p">}</span> <span class="k">if</span> <span class="bp">self</span><span class="o">.</span><span class="n">_state</span><span class="p">[</span><span class="s1">'mode'</span><span class="p">]</span><span class="o">==</span><span class="s1">'plain'</span> <span class="k">else</span> <span class="p">{</span><span class="s1">'y'</span><span class="p">,</span> <span class="s1">'peak'</span><span class="p">}</span>
+
+   <span class="k">def</span><span class="w"> </span><span class="nf">_run</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">data</span><span class="p">):</span>
+      <span class="n">y</span> <span class="o">=</span> <span class="n">data</span><span class="p">[</span><span class="s1">'x_1'</span><span class="p">]</span> <span class="o">+</span> <span class="n">data</span><span class="p">[</span><span class="s1">'x_2'</span><span class="p">]</span>
+      <span class="k">return</span> <span class="p">{</span><span class="s1">'y'</span><span class="p">:</span> <span class="n">y</span><span class="p">,</span> <span class="s1">'peak'</span><span class="p">:</span> <span class="n">np</span><span class="o">.</span><span class="n">max</span><span class="p">(</span><span class="n">y</span><span class="p">)}</span>
+</pre></div>
+</div>
+</div>
+<div class="cell_output docutils container">
+</div>
+</div>
+<p>Now to define the <code class="docutils literal notranslate"><span class="pre">ChainGain</span></code> module we just need to map out the connections:</p>
+<div class="jupyter_cell jupyter_container docutils container">
+<div class="cell_input code_cell docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="k">class</span><span class="w"> </span><span class="nc">ChainGain</span><span class="p">(</span><span class="n">dc</span><span class="o">.</span><span class="n">Module</span><span class="p">):</span>
+
+   <span class="n">_options</span> <span class="o">=</span> <span class="p">{</span>
+      <span class="s1">'mode'</span><span class="p">:</span> <span class="n">Gain</span><span class="o">.</span><span class="n">_options</span><span class="p">[</span><span class="s1">'mode'</span><span class="p">],</span>
+      <span class="s1">'kind_1'</span><span class="p">:</span> <span class="n">Gain</span><span class="o">.</span><span class="n">_options</span><span class="p">[</span><span class="s1">'kind'</span><span class="p">],</span>
+      <span class="s1">'kind_2'</span><span class="p">:</span> <span class="n">Gain</span><span class="o">.</span><span class="n">_options</span><span class="p">[</span><span class="s1">'kind'</span><span class="p">],</span>
+      <span class="s1">'offset_1'</span><span class="p">:</span> <span class="n">Gain</span><span class="o">.</span><span class="n">_options</span><span class="p">[</span><span class="s1">'offset'</span><span class="p">],</span>
+      <span class="s1">'offset_2'</span><span class="p">:</span> <span class="n">Gain</span><span class="o">.</span><span class="n">_options</span><span class="p">[</span><span class="s1">'offset'</span><span class="p">],</span>
+   <span class="p">}</span>
+   <span class="n">_default_state</span> <span class="o">=</span> <span class="p">{</span>
+      <span class="s1">'mode'</span><span class="p">:</span> <span class="n">Gain</span><span class="o">.</span><span class="n">_default_state</span><span class="p">[</span><span class="s1">'mode'</span><span class="p">],</span>
+      <span class="s1">'kind_1'</span><span class="p">:</span> <span class="n">Gain</span><span class="o">.</span><span class="n">_default_state</span><span class="p">[</span><span class="s1">'kind'</span><span class="p">],</span>
+      <span class="s1">'kind_2'</span><span class="p">:</span> <span class="n">Gain</span><span class="o">.</span><span class="n">_default_state</span><span class="p">[</span><span class="s1">'kind'</span><span class="p">],</span>
+      <span class="s1">'offset_1'</span><span class="p">:</span> <span class="n">Gain</span><span class="o">.</span><span class="n">_default_state</span><span class="p">[</span><span class="s1">'offset'</span><span class="p">],</span>
+      <span class="s1">'offset_2'</span><span class="p">:</span> <span class="n">Gain</span><span class="o">.</span><span class="n">_default_state</span><span class="p">[</span><span class="s1">'offset'</span><span class="p">],</span>
+   <span class="p">}</span>
+   <span class="k">def</span><span class="w"> </span><span class="nf">_init</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
+      <span class="bp">self</span><span class="o">.</span><span class="n">_gain</span> <span class="o">=</span> <span class="n">Gain</span><span class="p">()</span><span class="o">.</span><span class="n">map</span><span class="p">(</span>
+         <span class="n">imap</span> <span class="o">=</span> <span class="p">{</span><span class="s1">'gain'</span><span class="p">:</span><span class="s1">'gain_2'</span><span class="p">,</span> <span class="s1">'c'</span><span class="p">:</span><span class="s1">'c_2'</span><span class="p">,</span> <span class="s1">'ymax'</span><span class="p">:</span><span class="s1">'ymax_2'</span><span class="p">},</span>
+         <span class="n">omap</span> <span class="o">=</span> <span class="p">{</span><span class="s1">'y'</span><span class="p">:</span><span class="s1">'y_2'</span><span class="p">},</span>
+         <span class="n">smap</span> <span class="o">=</span> <span class="p">{</span><span class="s1">'offset'</span><span class="p">:</span><span class="s1">'offset_2'</span><span class="p">,</span> <span class="s1">'kind'</span><span class="p">:</span> <span class="s1">'kind_2'</span><span class="p">,</span> <span class="s1">'mode'</span><span class="p">:</span> <span class="s1">'fixed'</span><span class="p">},</span>
+      <span class="p">)</span><span class="o">.</span><span class="n">set</span><span class="p">({</span><span class="s1">'fixed'</span><span class="p">:</span><span class="s1">'plain'</span><span class="p">})</span>
+
+      <span class="bp">self</span><span class="o">.</span><span class="n">_chain</span> <span class="o">=</span> <span class="n">Chain</span><span class="p">()</span><span class="o">.</span><span class="n">map</span><span class="p">(</span>
+         <span class="n">imap</span> <span class="o">=</span> <span class="p">{</span><span class="s1">'gain_2'</span><span class="p">:</span><span class="s1">'gain_1'</span><span class="p">,</span> <span class="s1">'c_2'</span><span class="p">:</span><span class="s1">'c_1'</span><span class="p">,</span> <span class="s1">'ymax_2'</span><span class="p">:</span><span class="s1">'ymax_1'</span><span class="p">},</span>
+         <span class="n">omap</span> <span class="o">=</span> <span class="p">{</span><span class="s1">'y'</span><span class="p">:</span><span class="s1">'y_1'</span><span class="p">},</span>
+         <span class="n">smap</span> <span class="o">=</span> <span class="p">{</span><span class="s1">'kind'</span><span class="p">:</span> <span class="s1">'kind_1'</span><span class="p">,</span> <span class="s1">'mode'</span><span class="p">:</span> <span class="s1">'fixed'</span><span class="p">},</span>
+      <span class="p">)</span><span class="o">.</span><span class="n">set</span><span class="p">({</span><span class="s1">'fixed'</span><span class="p">:</span><span class="s1">'plain'</span><span class="p">})</span>
+
+      <span class="bp">self</span><span class="o">.</span><span class="n">_add</span> <span class="o">=</span> <span class="n">Add</span><span class="p">()</span><span class="o">.</span><span class="n">map</span><span class="p">(</span>
+         <span class="n">imap</span> <span class="o">=</span> <span class="p">{</span><span class="s1">'x_1'</span><span class="p">:</span> <span class="s1">'y_1'</span><span class="p">,</span> <span class="s1">'x_2'</span><span class="p">:</span> <span class="s1">'y_2'</span><span class="p">}</span>
+      <span class="p">)</span>
+   <span class="k">def</span><span class="w"> </span><span class="nf">_set</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">state</span><span class="p">):</span>
+      <span class="bp">self</span><span class="o">.</span><span class="n">_gain</span><span class="o">.</span><span class="n">set</span><span class="p">(</span><span class="n">state</span><span class="p">)</span>
+      <span class="bp">self</span><span class="o">.</span><span class="n">_chain</span><span class="o">.</span><span class="n">set</span><span class="p">(</span><span class="n">state</span><span class="p">)</span>
+      <span class="bp">self</span><span class="o">.</span><span class="n">_add</span><span class="o">.</span><span class="n">set</span><span class="p">(</span><span class="n">state</span><span class="p">)</span>
+
+   <span class="k">def</span><span class="w"> </span><span class="nf">_inputs</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
+      <span class="k">return</span> <span class="bp">self</span><span class="o">.</span><span class="n">_gain</span><span class="o">.</span><span class="n">inputs</span> <span class="o">|</span> <span class="bp">self</span><span class="o">.</span><span class="n">_chain</span><span class="o">.</span><span class="n">inputs</span>
+
+   <span class="k">def</span><span class="w"> </span><span class="nf">_outputs</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
+      <span class="k">return</span> <span class="bp">self</span><span class="o">.</span><span class="n">_add</span><span class="o">.</span><span class="n">outputs</span>
+
+   <span class="k">def</span><span class="w"> </span><span class="nf">_run</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">data</span><span class="p">):</span>
+      <span class="n">data</span> <span class="o">|=</span> <span class="bp">self</span><span class="o">.</span><span class="n">_gain</span><span class="o">.</span><span class="n">run</span><span class="p">(</span><span class="n">data</span><span class="p">)</span>
+      <span class="n">data</span> <span class="o">|=</span> <span class="bp">self</span><span class="o">.</span><span class="n">_chain</span><span class="o">.</span><span class="n">run</span><span class="p">(</span><span class="n">data</span><span class="p">)</span>
+      <span class="k">return</span> <span class="bp">self</span><span class="o">.</span><span class="n">_add</span><span class="o">.</span><span class="n">run</span><span class="p">(</span><span class="n">data</span><span class="p">)</span>
+
+   <span class="k">def</span><span class="w"> </span><span class="nf">_data</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
+      <span class="k">return</span> <span class="bp">self</span><span class="o">.</span><span class="n">_gain</span><span class="o">.</span><span class="n">data</span><span class="p">()</span> <span class="o">|</span> <span class="bp">self</span><span class="o">.</span><span class="n">_chain</span><span class="o">.</span><span class="n">data</span><span class="p">()</span>
+</pre></div>
+</div>
+</div>
+<div class="cell_output docutils container">
+</div>
+</div>
+<p>The result should be the same:</p>
+<div class="jupyter_cell jupyter_container docutils container">
+<div class="cell_input code_cell docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">ChainGain</span><span class="p">()</span><span class="o">.</span><span class="n">set</span><span class="p">(</span><span class="n">state</span><span class="p">)</span><span class="o">.</span><span class="n">run</span><span class="p">(</span><span class="n">data</span><span class="p">)</span>
+</pre></div>
+</div>
+</div>
+<div class="cell_output docutils container">
+<div class="output text_plain highlight-none notranslate"><div class="highlight"><pre><span></span>{'peak': np.float64(10.0), 'y': np.float64(10.0)}
+</pre></div>
+</div>
+</div>
+</div>
+<p>The power of the modular approach is that complexity can be built
+up in layers. In our example, the <code class="docutils literal notranslate"><span class="pre">ChainGain</span></code> module looks like below,
+and can be used in a new module in exactly the same way as the
+simple modules it was built off. All a user
+really needs to know is what the module needs (inputs), what it produces
+(outputs) and what different models it can run (configurations):</p>
+<figure class="align-center" id="fig-chain-gain-box">
+<a class="reference internal image-reference" href="../_images/module_diagram_chain_gain_box.svg"><img alt="An atomic representation of the ChainGain model" src="../_images/module_diagram_chain_gain_box.svg" style="width: 400px;" />
+</a>
+<figcaption>
+<p><span class="caption-number">Figure 6 </span><span class="caption-text">An atomic representation of the ChainGain model</span><a class="headerlink" href="#fig-chain-gain-box" title="Link to this image">#</a></p>
+</figcaption>
+</figure>
+</section>
+<section id="dynamic-configurations">
+<h2><a class="toc-backref" href="#id6" role="doc-backlink">Dynamic configurations</a><a class="headerlink" href="#dynamic-configurations" title="Link to this heading">#</a></h2>
+<p>The combined modules we have looked at so far are <em>static</em> in the sense
+that their configuration does not change. Different states can be set
+through the <code class="docutils literal notranslate"><span class="pre">set()</span></code> function but the basic wiring stays the same: the
+internal modules are always the same, and so are the connections between
+them.</p>
+<p>As an example of a module with a <em>dynamic</em> configuration, consider the
+<em>Toggle</em> module in the figure below. It consists of two <code class="docutils literal notranslate"><span class="pre">ChainGain</span></code> modules
+and has a <code class="docutils literal notranslate"><span class="pre">state</span></code> setting that toggles between a <em>parallel</em> and a <em>serial</em>
+arrangement of the two submodules. The other settings, inputs and outputs are
+the same for both so we will not draw them explicitly for clarity.</p>
+<figure class="align-center" id="fig-toggle">
+<a class="reference internal image-reference" href="../_images/module_diagram_toggle.svg"><img alt="A module that toggles between two states" src="../_images/module_diagram_toggle.svg" style="width: 600px;" />
+</a>
+<figcaption>
+<p><span class="caption-number">Figure 7 </span><span class="caption-text">A module that toggles between two states: parallel (top) and serial (bottom).</span><a class="headerlink" href="#fig-toggle" title="Link to this image">#</a></p>
+</figcaption>
+</figure>
+<div class="jupyter_cell jupyter_container docutils container">
+<div class="cell_input code_cell docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="k">class</span><span class="w"> </span><span class="nc">Toggle</span><span class="p">(</span><span class="n">dc</span><span class="o">.</span><span class="n">Module</span><span class="p">):</span>
+   <span class="n">_options</span> <span class="o">=</span> <span class="n">ChainGain</span><span class="o">.</span><span class="n">_options</span> <span class="o">|</span> <span class="p">{</span><span class="s1">'parallel'</span><span class="p">:</span> <span class="p">{</span><span class="kc">True</span><span class="p">,</span> <span class="kc">False</span><span class="p">}}</span>
+   <span class="n">_default_state</span> <span class="o">=</span> <span class="n">ChainGain</span><span class="o">.</span><span class="n">_default_state</span> <span class="o">|</span> <span class="p">{</span><span class="s1">'parallel'</span><span class="p">:</span> <span class="kc">True</span><span class="p">}</span>
+
+   <span class="k">def</span><span class="w"> </span><span class="nf">_init</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
+      <span class="bp">self</span><span class="o">.</span><span class="n">_first</span> <span class="o">=</span> <span class="n">ChainGain</span><span class="p">()</span><span class="o">.</span><span class="n">map</span><span class="p">(</span><span class="n">omap</span><span class="o">=</span><span class="p">{</span><span class="s1">'y'</span><span class="p">:</span> <span class="s1">'y_1'</span><span class="p">})</span>
+      <span class="bp">self</span><span class="o">.</span><span class="n">_second</span> <span class="o">=</span> <span class="n">ChainGain</span><span class="p">()</span>
+      <span class="bp">self</span><span class="o">.</span><span class="n">_add</span> <span class="o">=</span> <span class="n">Add</span><span class="p">()</span><span class="o">.</span><span class="n">map</span><span class="p">(</span><span class="n">imap</span><span class="o">=</span><span class="p">{</span><span class="s1">'x_1'</span><span class="p">:</span><span class="s1">'y_1'</span><span class="p">,</span> <span class="s1">'x_2'</span><span class="p">:</span><span class="s1">'y_2'</span><span class="p">})</span>
+
+   <span class="k">def</span><span class="w"> </span><span class="nf">_set</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">state</span><span class="p">):</span>
+      <span class="k">if</span> <span class="n">state</span><span class="p">[</span><span class="s1">'parallel'</span><span class="p">]:</span>
+            <span class="bp">self</span><span class="o">.</span><span class="n">_second</span><span class="o">.</span><span class="n">map</span><span class="p">(</span><span class="n">imap</span><span class="o">=</span><span class="p">{</span><span class="s1">'x'</span><span class="p">:</span> <span class="s1">'x'</span><span class="p">},</span> <span class="n">omap</span><span class="o">=</span><span class="p">{</span><span class="s1">'y'</span><span class="p">:</span> <span class="s1">'y_2'</span><span class="p">})</span>
+      <span class="k">else</span><span class="p">:</span>
+            <span class="bp">self</span><span class="o">.</span><span class="n">_second</span><span class="o">.</span><span class="n">map</span><span class="p">(</span><span class="n">imap</span><span class="o">=</span><span class="p">{</span><span class="s1">'x'</span><span class="p">:</span> <span class="s1">'y_1'</span><span class="p">},</span> <span class="n">omap</span><span class="o">=</span><span class="p">{</span><span class="s1">'y'</span><span class="p">:</span> <span class="s1">'y'</span><span class="p">})</span>
+      <span class="bp">self</span><span class="o">.</span><span class="n">_first</span><span class="o">.</span><span class="n">set</span><span class="p">(</span><span class="n">state</span><span class="p">)</span>
+      <span class="bp">self</span><span class="o">.</span><span class="n">_second</span><span class="o">.</span><span class="n">set</span><span class="p">(</span><span class="n">state</span><span class="p">)</span>
+      <span class="bp">self</span><span class="o">.</span><span class="n">_add</span><span class="o">.</span><span class="n">set</span><span class="p">(</span><span class="n">state</span><span class="p">)</span>
+
+   <span class="k">def</span><span class="w"> </span><span class="nf">_inputs</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
+      <span class="k">return</span> <span class="bp">self</span><span class="o">.</span><span class="n">_first</span><span class="o">.</span><span class="n">inputs</span>
+
+   <span class="k">def</span><span class="w"> </span><span class="nf">_outputs</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
+      <span class="k">if</span> <span class="bp">self</span><span class="o">.</span><span class="n">_state</span><span class="p">[</span><span class="s1">'parallel'</span><span class="p">]:</span>
+            <span class="k">return</span> <span class="bp">self</span><span class="o">.</span><span class="n">_add</span><span class="o">.</span><span class="n">outputs</span>
+      <span class="k">else</span><span class="p">:</span>
+            <span class="k">return</span> <span class="bp">self</span><span class="o">.</span><span class="n">_second</span><span class="o">.</span><span class="n">outputs</span>
+
+   <span class="k">def</span><span class="w"> </span><span class="nf">_run</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">data</span><span class="p">):</span>
+      <span class="n">data</span> <span class="o">|=</span> <span class="bp">self</span><span class="o">.</span><span class="n">_first</span><span class="o">.</span><span class="n">run</span><span class="p">(</span><span class="n">data</span><span class="p">)</span>
+      <span class="n">data</span> <span class="o">|=</span> <span class="bp">self</span><span class="o">.</span><span class="n">_second</span><span class="o">.</span><span class="n">run</span><span class="p">(</span><span class="n">data</span><span class="p">)</span>
+      <span class="k">if</span> <span class="bp">self</span><span class="o">.</span><span class="n">_state</span><span class="p">[</span><span class="s1">'parallel'</span><span class="p">]:</span>
+            <span class="k">return</span> <span class="bp">self</span><span class="o">.</span><span class="n">_add</span><span class="o">.</span><span class="n">run</span><span class="p">(</span><span class="n">data</span><span class="p">)</span>
+      <span class="k">else</span><span class="p">:</span>
+            <span class="k">return</span> <span class="n">data</span>
+
+   <span class="k">def</span><span class="w"> </span><span class="nf">_data</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
+      <span class="k">return</span> <span class="bp">self</span><span class="o">.</span><span class="n">_first</span><span class="o">.</span><span class="n">_data</span><span class="p">()</span> <span class="o">|</span> <span class="bp">self</span><span class="o">.</span><span class="n">_second</span><span class="o">.</span><span class="n">_data</span><span class="p">()</span>
+</pre></div>
+</div>
+</div>
+<div class="cell_output docutils container">
+</div>
+</div>
+<p>Lets run the module in both states and see what the difference is.
+Parallel is default:</p>
+<div class="jupyter_cell jupyter_container docutils container">
+<div class="cell_input code_cell docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">Toggle</span><span class="p">()</span><span class="o">.</span><span class="n">run</span><span class="p">(</span><span class="n">data</span><span class="p">)</span>
+</pre></div>
+</div>
+</div>
+<div class="cell_output docutils container">
+<div class="output text_plain highlight-none notranslate"><div class="highlight"><pre><span></span>{'peak': np.float64(12.0), 'y': 12.0}
+</pre></div>
+</div>
+</div>
+</div>
+<p>To run in series we need to set the state:</p>
+<div class="jupyter_cell jupyter_container docutils container">
+<div class="cell_input code_cell docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">Toggle</span><span class="p">()</span><span class="o">.</span><span class="n">set</span><span class="p">({</span><span class="s1">'parallel'</span><span class="p">:</span> <span class="kc">False</span><span class="p">})</span><span class="o">.</span><span class="n">run</span><span class="p">(</span><span class="n">data</span><span class="p">)</span>
+</pre></div>
+</div>
+</div>
+<div class="cell_output docutils container">
+<div class="output text_plain highlight-none notranslate"><div class="highlight"><pre><span></span>{'peak': np.float64(36.0), 'y': 36.0}
+</pre></div>
+</div>
+</div>
 </div>
 </section>
-<section id="summary">
-<h2><a class="toc-backref" href="#id7" role="doc-backlink">Summary</a><a class="headerlink" href="#summary" title="Link to this heading">#</a></h2>
-<div class="pst-scrollable-table-container"><table class="table">
-<colgroup>
-<col style="width: 25.0%" />
-<col style="width: 75.0%" />
-</colgroup>
-<thead>
-<tr class="row-odd"><th class="head"><p>To do this</p></th>
-<th class="head"><p>Use this</p></th>
-</tr>
-</thead>
-<tbody>
-<tr class="row-even"><td><p>Declare the available options</p></td>
-<td><p><code class="docutils literal notranslate"><span class="pre">configs</span></code> and <code class="docutils literal notranslate"><span class="pre">defaults</span></code></p></td>
-</tr>
-<tr class="row-odd"><td><p>Declare the inputs and outputs</p></td>
-<td><p><code class="docutils literal notranslate"><span class="pre">inputs()</span></code> and <code class="docutils literal notranslate"><span class="pre">outputs()</span></code></p></td>
-</tr>
-<tr class="row-even"><td><p>Implement the computation</p></td>
-<td><p><code class="docutils literal notranslate"><span class="pre">_call(p)</span></code></p></td>
-</tr>
-<tr class="row-odd"><td><p>Describe new quantities (optional)</p></td>
-<td><p><code class="docutils literal notranslate"><span class="pre">quantities</span></code></p></td>
-</tr>
-<tr class="row-even"><td><p>Choose a variant</p></td>
-<td><p>Keyword arguments, e.g. <code class="docutils literal notranslate"><span class="pre">Gain(kind='saturating')</span></code></p></td>
-</tr>
-<tr class="row-odd"><td><p>Rename inputs and outputs</p></td>
-<td><p><code class="docutils literal notranslate"><span class="pre">imap</span></code>, <code class="docutils literal notranslate"><span class="pre">omap</span></code> and <code class="docutils literal notranslate"><span class="pre">iomap</span></code></p></td>
-</tr>
-<tr class="row-even"><td><p>Rename configuration options</p></td>
-<td><p><code class="docutils literal notranslate"><span class="pre">cmap</span></code></p></td>
-</tr>
-<tr class="row-odd"><td><p>Explore what a module can do</p></td>
-<td><p><code class="docutils literal notranslate"><span class="pre">all_configs()</span></code>, <code class="docutils literal notranslate"><span class="pre">all_inputs()</span></code>, <code class="docutils literal notranslate"><span class="pre">all_outputs()</span></code></p></td>
-</tr>
-<tr class="row-even"><td><p>Combine modules</p></td>
-<td><p>Wrap them in a new module, using <code class="docutils literal notranslate"><span class="pre">mapped_inputs()</span></code> and
-<code class="docutils literal notranslate"><span class="pre">mapped_outputs()</span></code></p></td>
-</tr>
-</tbody>
-</table>
+<section id="examining-a-module">
+<h2><a class="toc-backref" href="#id7" role="doc-backlink">Examining a module</a><a class="headerlink" href="#examining-a-module" title="Link to this heading">#</a></h2>
+<p>For more complex models it becomes increasingly difficult, and practically
+impossible, to keep track of which in- and outputs are needed for each
+configuration, or indeed what configurations are possible. Fortunately
+there is no need, because the module can tell you exactly:</p>
+<div class="jupyter_cell jupyter_container docutils container">
+<div class="cell_input code_cell docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">Toggle</span><span class="p">()</span><span class="o">.</span><span class="n">set</span><span class="p">({</span><span class="s1">'offset_1'</span><span class="p">:</span><span class="kc">True</span><span class="p">})</span><span class="o">.</span><span class="n">inputs</span>
+</pre></div>
+</div>
+</div>
+<div class="cell_output docutils container">
+<div class="output text_plain highlight-none notranslate"><div class="highlight"><pre><span></span>{'c_1', 'gain_1', 'gain_2', 'x'}
+</pre></div>
+</div>
+</div>
+</div>
+<p>The <code class="docutils literal notranslate"><span class="pre">Module</span></code> class also comes with a number of class methods
+that describe everything that a class can do. For instance, to return
+all possible inputs and outputs:</p>
+<div class="jupyter_cell jupyter_container docutils container">
+<div class="cell_input code_cell docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">inputs</span><span class="p">,</span> <span class="n">outputs</span> <span class="o">=</span> <span class="n">ChainGain</span><span class="o">.</span><span class="n">all_io</span><span class="p">()</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">inputs</span><span class="p">)</span>
+</pre></div>
+</div>
+</div>
+<div class="cell_output docutils container">
+<div class="output stream highlight-none notranslate"><div class="highlight"><pre><span></span>{'ymax_1', 'c_2', 'gain_2', 'gain_1', 'c_1', 'x', 'ymax_2'}
+</pre></div>
+</div>
+</div>
+</div>
+<p>Or print the configuration options:</p>
+<div class="jupyter_cell jupyter_container docutils container">
+<div class="cell_input code_cell docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">ChainGain</span><span class="o">.</span><span class="n">print_options</span><span class="p">()</span>
+</pre></div>
+</div>
+</div>
+<div class="cell_output docutils container">
+<div class="output stream highlight-none notranslate"><div class="highlight"><pre><span></span>+--------------------------------------------------------------------------------------------------+
+|                                  ChainGain - all states (n = 5)                                  |
++----------+---------------------------------------------------------------------------+-----------+
+| Key      | Values                                                                    | Default   |
++----------+---------------------------------------------------------------------------+-----------+
+| mode     | plain, with_peak                                                          | with_peak |
+| kind_1   | linear, saturating                                                        | linear    |
+| kind_2   | linear, saturating                                                        | linear    |
+| offset_1 | False, True                                                               | False     |
+| offset_2 | False, True                                                               | False     |
++--------------------------------------------------------------------------------------------------+
+
+</pre></div>
+</div>
+</div>
 </div>
 </section>
 </section>
@@ -1036,18 +1444,13 @@ values, which is convenient for testing a module:</p>
   </div>
   <nav id="pst-page-toc-nav" class="page-toc" aria-labelledby="pst-page-navigation-heading-2">
     <ul class="pst-show_toc_level nav section-nav flex-column">
-<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#defining-a-module">Defining a module</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#a-simple-module">A simple module</a></li>
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#configuring-a-module">Configuring a module</a></li>
-<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#exploring-a-module">Exploring a module</a><ul class="nav section-nav flex-column">
-<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#what-does-this-module-need">What does this module need?</a></li>
-<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#printing-a-summary">Printing a summary</a></li>
-<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#what-can-the-class-do">What can the class do?</a></li>
-</ul>
-</li>
-<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#renaming-inputs-and-outputs">Renaming inputs and outputs</a></li>
-<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#building-a-larger-module">Building a larger module</a></li>
-<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#default-values-and-quantities">Default values and quantities</a></li>
-<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#summary">Summary</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#mapping-connections">Mapping connections</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#combining-modules">Combining modules</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#module-hierarchies">Module hierarchies</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#dynamic-configurations">Dynamic configurations</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#examining-a-module">Examining a module</a></li>
 </ul>
   </nav></div>
 
@@ -1073,8 +1476,8 @@ values, which is convenient for testing a module:</p>
   </div>
   
   <!-- Scripts loaded after <body> so the DOM is not blocked -->
-  <script defer src="../_static/scripts/bootstrap.js?digest=75c7c72ae941e8b558d8"></script>
-<script defer src="../_static/scripts/pydata-sphinx-theme.js?digest=75c7c72ae941e8b558d8"></script>
+  <script defer src="../_static/scripts/bootstrap.js?digest=635c5482e65e7b04ff08"></script>
+<script defer src="../_static/scripts/pydata-sphinx-theme.js?digest=635c5482e65e7b04ff08"></script>
 
   <footer class="bd-footer">
 <div class="bd-footer__inner bd-page-width">
@@ -1107,7 +1510,7 @@ values, which is convenient for testing a module:</p>
         <div class="footer-item">
 <p class="theme-version">
   <!-- # L10n: Setting the PST URL as an argument as this does not need to be localized -->
-  Built with the <a href="https://pydata-sphinx-theme.readthedocs.io/en/stable/index.html">PyData Sphinx Theme</a> 0.24.0.
+  Built with the <a href="https://pydata-sphinx-theme.readthedocs.io/en/stable/index.html">PyData Sphinx Theme</a> 0.25.0.
 </p></div>
       
     </div>

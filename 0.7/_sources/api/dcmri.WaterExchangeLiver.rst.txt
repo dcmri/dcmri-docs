@@ -1,20 +1,15 @@
 ﻿dcmri.WaterExchangeLiver
 ========================
 
-
 .. currentmodule:: dcmri
-
 
 
 .. autoclass:: WaterExchangeLiver
     :show-inheritance:
-    :special-members: __call__
-
 
 
 
 
 .. minigallery:: dcmri.WaterExchangeLiver
    :add-heading:
-
 

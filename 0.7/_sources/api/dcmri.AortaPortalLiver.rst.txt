@@ -1,20 +1,15 @@
 ﻿dcmri.AortaPortalLiver
 ======================
 
-
 .. currentmodule:: dcmri
-
 
 
 .. autoclass:: AortaPortalLiver
     :show-inheritance:
-    :special-members: __call__
-
 
 
 
 
 .. minigallery:: dcmri.AortaPortalLiver
    :add-heading:
-
 

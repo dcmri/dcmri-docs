@@ -25,12 +25,14 @@
   </noscript>
   
   <!-- Loaded before other Sphinx assets -->
-  <link href="../_static/styles/theme.css?digest=75c7c72ae941e8b558d8" rel="stylesheet" />
-<link href="../_static/styles/pydata-sphinx-theme.css?digest=75c7c72ae941e8b558d8" rel="stylesheet" />
+  <link href="../_static/styles/theme.css?digest=635c5482e65e7b04ff08" rel="stylesheet" />
+<link href="../_static/styles/pydata-sphinx-theme.css?digest=635c5482e65e7b04ff08" rel="stylesheet" />
 
     <link rel="stylesheet" type="text/css" href="../_static/pygments.css?v=8f2a1f02" />
     <link rel="stylesheet" type="text/css" href="../_static/copybutton.css?v=76b2166b" />
     <link rel="stylesheet" type="text/css" href="../_static/plot_directive.css" />
+    <link rel="stylesheet" type="text/css" href="../_static/jupyter-sphinx.css" />
+    <link rel="stylesheet" type="text/css" href="../_static/thebelab.css" />
     <link rel="stylesheet" type="text/css" href="../_static/custom.css?v=c7a6860f" />
     <link rel="stylesheet" type="text/css" href="../_static/sg_gallery.css?v=c83e6b79" />
     <link rel="stylesheet" type="text/css" href="../_static/sg_gallery-binder.css?v=f4aeca0c" />
@@ -39,10 +41,10 @@
     <link rel="stylesheet" type="text/css" href="../_static/sphinx-design.min.css?v=6a604523" />
   
   <!-- So that users can add custom icons -->
-  <script defer src="../_static/scripts/fontawesome.js?digest=75c7c72ae941e8b558d8"></script>
+  <script defer src="../_static/scripts/fontawesome.js?digest=635c5482e65e7b04ff08"></script>
   <!-- Pre-loaded scripts that we'll load fully later -->
-  <link rel="preload" as="script" href="../_static/scripts/bootstrap.js?digest=75c7c72ae941e8b558d8" />
-<link rel="preload" as="script" href="../_static/scripts/pydata-sphinx-theme.js?digest=75c7c72ae941e8b558d8" />
+  <link rel="preload" as="script" href="../_static/scripts/bootstrap.js?digest=635c5482e65e7b04ff08" />
+<link rel="preload" as="script" href="../_static/scripts/pydata-sphinx-theme.js?digest=635c5482e65e7b04ff08" />
 
     <script src="../_static/documentation_options.js?v=fe7df9b0"></script>
     <script src="../_static/doctools.js?v=fd6eb6e6"></script>
@@ -50,7 +52,10 @@
     <script src="../_static/clipboard.min.js?v=a7894cd8"></script>
     <script src="../_static/copybutton.js?v=f281be69"></script>
     <script src="../_static/sg-tags.js?v=d80f6fa4"></script>
+    <script src="../_static/thebelab-helper.js"></script>
     <script data-sd-tabs-storage-prefix="sphinx-design-tab-id-" src="../_static/design-tabs.js?v=fcb327ea"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/require.js/2.3.4/require.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/@jupyter-widgets/html-manager@^1.0.1/dist/embed-amd.js"></script>
     <script>
                 window.dataLayer = window.dataLayer || [];
                 function gtag(){ dataLayer.push(arguments); }
@@ -70,7 +75,7 @@
             </script>
     <script>DOCUMENTATION_OPTIONS.pagename = '_modules/index';</script>
     <script>
-        DOCUMENTATION_OPTIONS.theme_version = '0.24.0';
+        DOCUMENTATION_OPTIONS.theme_version = '0.25.0';
         DOCUMENTATION_OPTIONS.theme_switcher_json_url = 'https://dcmri.org/switcher.json';
         DOCUMENTATION_OPTIONS.theme_switcher_version_match = '0.7';
         DOCUMENTATION_OPTIONS.show_version_warning_banner =
@@ -468,62 +473,65 @@
                 <article class="bd-article">
                   
   <h1>All modules for which code is available</h1>
-<ul><li><a href="dcmri/bloch/functions_mz_dyn.html">dcmri.bloch.functions_mz_dyn</a></li>
-<li><a href="dcmri/bloch/functions_mz_dyn_k0.html">dcmri.bloch.functions_mz_dyn_k0</a></li>
-<li><a href="dcmri/bloch/functions_mz_vectorized.html">dcmri.bloch.functions_mz_vectorized</a></li>
-<li><a href="dcmri/bloch/modules_rois.html">dcmri.bloch.modules_rois</a></li>
-<li><a href="dcmri/bloch/modules_tissue.html">dcmri.bloch.modules_tissue</a></li>
-<li><a href="dcmri/core/module.html">dcmri.core.module</a></li>
-<li><a href="dcmri/core/pseq_tools.html">dcmri.core.pseq_tools</a></li>
+<ul><li><a href="dcmri/core/module.html">dcmri.core.module</a></li>
 <li><a href="dcmri/core/quantity.html">dcmri.core.quantity</a></li>
-<li><a href="dcmri/dro/functions_aif.html">dcmri.dro.functions_aif</a></li>
-<li><a href="dcmri/dro/modules.html">dcmri.dro.modules</a></li>
-<li><a href="dcmri/dro/phantoms.html">dcmri.dro.phantoms</a></li>
-<li><a href="dcmri/forward/aorta.html">dcmri.forward.aorta</a></li>
-<li><a href="dcmri/forward/aorta_kidneys.html">dcmri.forward.aorta_kidneys</a></li>
-<li><a href="dcmri/forward/aorta_liver.html">dcmri.forward.aorta_liver</a></li>
-<li><a href="dcmri/forward/aorta_liver_drug.html">dcmri.forward.aorta_liver_drug</a></li>
-<li><a href="dcmri/forward/aorta_liver_split.html">dcmri.forward.aorta_liver_split</a></li>
-<li><a href="dcmri/forward/aorta_liver_split_drug.html">dcmri.forward.aorta_liver_split_drug</a></li>
-<li><a href="dcmri/forward/aorta_portal_liver.html">dcmri.forward.aorta_portal_liver</a></li>
-<li><a href="dcmri/forward/cort_med.html">dcmri.forward.cort_med</a></li>
-<li><a href="dcmri/forward/kidney.html">dcmri.forward.kidney</a></li>
-<li><a href="dcmri/forward/liver.html">dcmri.forward.liver</a></li>
-<li><a href="dcmri/forward/tissue_ls.html">dcmri.forward.tissue_ls</a></li>
-<li><a href="dcmri/forward/tissue_x.html">dcmri.forward.tissue_x</a></li>
-<li><a href="dcmri/inverse/aorta.html">dcmri.inverse.aorta</a></li>
-<li><a href="dcmri/inverse/aorta_kidneys.html">dcmri.inverse.aorta_kidneys</a></li>
-<li><a href="dcmri/inverse/aorta_liver.html">dcmri.inverse.aorta_liver</a></li>
-<li><a href="dcmri/inverse/aorta_liver_drug.html">dcmri.inverse.aorta_liver_drug</a></li>
-<li><a href="dcmri/inverse/aorta_liver_split.html">dcmri.inverse.aorta_liver_split</a></li>
-<li><a href="dcmri/inverse/aorta_liver_split_drug.html">dcmri.inverse.aorta_liver_split_drug</a></li>
-<li><a href="dcmri/inverse/aorta_portal_liver.html">dcmri.inverse.aorta_portal_liver</a></li>
-<li><a href="dcmri/inverse/cort_med.html">dcmri.inverse.cort_med</a></li>
-<li><a href="dcmri/inverse/functions.html">dcmri.inverse.functions</a></li>
-<li><a href="dcmri/inverse/kidney.html">dcmri.inverse.kidney</a></li>
-<li><a href="dcmri/inverse/liver.html">dcmri.inverse.liver</a></li>
-<li><a href="dcmri/inverse/modules.html">dcmri.inverse.modules</a></li>
-<li><a href="dcmri/inverse/tissue_ls.html">dcmri.inverse.tissue_ls</a></li>
-<li><a href="dcmri/inverse/tissue_x.html">dcmri.inverse.tissue_x</a></li>
-<li><a href="dcmri/kinetics/functions_aorta.html">dcmri.kinetics.functions_aorta</a></li>
-<li><a href="dcmri/kinetics/functions_blocks.html">dcmri.kinetics.functions_blocks</a></li>
-<li><a href="dcmri/kinetics/functions_input.html">dcmri.kinetics.functions_input</a></li>
-<li><a href="dcmri/kinetics/functions_inv.html">dcmri.kinetics.functions_inv</a></li>
-<li><a href="dcmri/kinetics/functions_kidney.html">dcmri.kinetics.functions_kidney</a></li>
-<li><a href="dcmri/kinetics/functions_liver.html">dcmri.kinetics.functions_liver</a></li>
-<li><a href="dcmri/kinetics/functions_tissue.html">dcmri.kinetics.functions_tissue</a></li>
-<li><a href="dcmri/kinetics/modules_conc.html">dcmri.kinetics.modules_conc</a></li>
-<li><a href="dcmri/kinetics/modules_flux.html">dcmri.kinetics.modules_flux</a></li>
-<li><a href="dcmri/kinetics/modules_pars.html">dcmri.kinetics.modules_pars</a></li>
-<li><a href="dcmri/relaxivity/functions_relaxivity.html">dcmri.relaxivity.functions_relaxivity</a></li>
-<li><a href="dcmri/relaxivity/modules_rois.html">dcmri.relaxivity.modules_rois</a></li>
-<li><a href="dcmri/relaxivity/modules_tissue.html">dcmri.relaxivity.modules_tissue</a></li>
-<li><a href="dcmri/signal/modules_tissue.html">dcmri.signal.modules_tissue</a></li>
-<li><a href="dcmri/utils/const.html">dcmri.utils.const</a></li>
-<li><a href="dcmri/utils/convolution.html">dcmri.utils.convolution</a></li>
-<li><a href="dcmri/utils/function_fetch.html">dcmri.utils.function_fetch</a></li>
-<li><a href="dcmri/utils/function_load.html">dcmri.utils.function_load</a></li>
-<li><a href="dcmri/utils/misc.html">dcmri.utils.misc</a></li>
+<li><a href="dcmri/core/sequences.html">dcmri.core.sequences</a></li>
+<li><a href="dcmri/functions_bloch/mz_dyn.html">dcmri.functions_bloch.mz_dyn</a></li>
+<li><a href="dcmri/functions_bloch/mz_dyn_k0.html">dcmri.functions_bloch.mz_dyn_k0</a></li>
+<li><a href="dcmri/functions_bloch/mz_vectorized.html">dcmri.functions_bloch.mz_vectorized</a></li>
+<li><a href="dcmri/functions_dro/aif.html">dcmri.functions_dro.aif</a></li>
+<li><a href="dcmri/functions_dro/phantoms.html">dcmri.functions_dro.phantoms</a></li>
+<li><a href="dcmri/functions_inverse.html">dcmri.functions_inverse</a></li>
+<li><a href="dcmri/functions_kinetics/aorta.html">dcmri.functions_kinetics.aorta</a></li>
+<li><a href="dcmri/functions_kinetics/blocks.html">dcmri.functions_kinetics.blocks</a></li>
+<li><a href="dcmri/functions_kinetics/input.html">dcmri.functions_kinetics.input</a></li>
+<li><a href="dcmri/functions_kinetics/inv.html">dcmri.functions_kinetics.inv</a></li>
+<li><a href="dcmri/functions_kinetics/kidney.html">dcmri.functions_kinetics.kidney</a></li>
+<li><a href="dcmri/functions_kinetics/liver.html">dcmri.functions_kinetics.liver</a></li>
+<li><a href="dcmri/functions_kinetics/tissue.html">dcmri.functions_kinetics.tissue</a></li>
+<li><a href="dcmri/functions_relaxivity.html">dcmri.functions_relaxivity</a></li>
+<li><a href="dcmri/functions_signal.html">dcmri.functions_signal</a></li>
+<li><a href="dcmri/functions_utils/const.html">dcmri.functions_utils.const</a></li>
+<li><a href="dcmri/functions_utils/convolution.html">dcmri.functions_utils.convolution</a></li>
+<li><a href="dcmri/functions_utils/fetch.html">dcmri.functions_utils.fetch</a></li>
+<li><a href="dcmri/functions_utils/load.html">dcmri.functions_utils.load</a></li>
+<li><a href="dcmri/functions_utils/misc.html">dcmri.functions_utils.misc</a></li>
+<li><a href="dcmri/modules_bloch.html">dcmri.modules_bloch</a></li>
+<li><a href="dcmri/modules_dro.html">dcmri.modules_dro</a></li>
+<li><a href="dcmri/modules_forward/aorta.html">dcmri.modules_forward.aorta</a></li>
+<li><a href="dcmri/modules_forward/aorta_kidneys.html">dcmri.modules_forward.aorta_kidneys</a></li>
+<li><a href="dcmri/modules_forward/aorta_liver.html">dcmri.modules_forward.aorta_liver</a></li>
+<li><a href="dcmri/modules_forward/aorta_liver_drug.html">dcmri.modules_forward.aorta_liver_drug</a></li>
+<li><a href="dcmri/modules_forward/aorta_liver_split.html">dcmri.modules_forward.aorta_liver_split</a></li>
+<li><a href="dcmri/modules_forward/aorta_liver_split_drug.html">dcmri.modules_forward.aorta_liver_split_drug</a></li>
+<li><a href="dcmri/modules_forward/aorta_portal_liver.html">dcmri.modules_forward.aorta_portal_liver</a></li>
+<li><a href="dcmri/modules_forward/cort_med.html">dcmri.modules_forward.cort_med</a></li>
+<li><a href="dcmri/modules_forward/kidney.html">dcmri.modules_forward.kidney</a></li>
+<li><a href="dcmri/modules_forward/liver.html">dcmri.modules_forward.liver</a></li>
+<li><a href="dcmri/modules_forward/tissue_ls.html">dcmri.modules_forward.tissue_ls</a></li>
+<li><a href="dcmri/modules_forward/tissue_x.html">dcmri.modules_forward.tissue_x</a></li>
+<li><a href="dcmri/modules_inverse/aorta.html">dcmri.modules_inverse.aorta</a></li>
+<li><a href="dcmri/modules_inverse/aorta_kidneys.html">dcmri.modules_inverse.aorta_kidneys</a></li>
+<li><a href="dcmri/modules_inverse/aorta_liver.html">dcmri.modules_inverse.aorta_liver</a></li>
+<li><a href="dcmri/modules_inverse/aorta_liver_drug.html">dcmri.modules_inverse.aorta_liver_drug</a></li>
+<li><a href="dcmri/modules_inverse/aorta_liver_split.html">dcmri.modules_inverse.aorta_liver_split</a></li>
+<li><a href="dcmri/modules_inverse/aorta_liver_split_drug.html">dcmri.modules_inverse.aorta_liver_split_drug</a></li>
+<li><a href="dcmri/modules_inverse/aorta_portal_liver.html">dcmri.modules_inverse.aorta_portal_liver</a></li>
+<li><a href="dcmri/modules_inverse/cort_med.html">dcmri.modules_inverse.cort_med</a></li>
+<li><a href="dcmri/modules_inverse/kidney.html">dcmri.modules_inverse.kidney</a></li>
+<li><a href="dcmri/modules_inverse/liver.html">dcmri.modules_inverse.liver</a></li>
+<li><a href="dcmri/modules_inverse/tissue_ls.html">dcmri.modules_inverse.tissue_ls</a></li>
+<li><a href="dcmri/modules_inverse/tissue_x.html">dcmri.modules_inverse.tissue_x</a></li>
+<li><a href="dcmri/modules_kinetics_conc.html">dcmri.modules_kinetics_conc</a></li>
+<li><a href="dcmri/modules_kinetics_flux.html">dcmri.modules_kinetics_flux</a></li>
+<li><a href="dcmri/modules_relaxivity.html">dcmri.modules_relaxivity</a></li>
+<li><a href="dcmri/modules_signal.html">dcmri.modules_signal</a></li>
+<li><a href="dcmri/modules_signal_to_conc.html">dcmri.modules_signal_to_conc</a></li>
+<li><a href="dcmri/modules_tissues/artery.html">dcmri.modules_tissues.artery</a></li>
+<li><a href="dcmri/modules_tissues/generic.html">dcmri.modules_tissues.generic</a></li>
+<li><a href="dcmri/modules_tissues/kidney.html">dcmri.modules_tissues.kidney</a></li>
+<li><a href="dcmri/modules_tissues/liver.html">dcmri.modules_tissues.liver</a></li>
+<li><a href="dcmri/modules_tissues/tissue_x.html">dcmri.modules_tissues.tissue_x</a></li>
 </ul>
 
                 </article>
@@ -553,8 +561,8 @@
   </div>
   
   <!-- Scripts loaded after <body> so the DOM is not blocked -->
-  <script defer src="../_static/scripts/bootstrap.js?digest=75c7c72ae941e8b558d8"></script>
-<script defer src="../_static/scripts/pydata-sphinx-theme.js?digest=75c7c72ae941e8b558d8"></script>
+  <script defer src="../_static/scripts/bootstrap.js?digest=635c5482e65e7b04ff08"></script>
+<script defer src="../_static/scripts/pydata-sphinx-theme.js?digest=635c5482e65e7b04ff08"></script>
 
   <footer class="bd-footer">
 <div class="bd-footer__inner bd-page-width">
@@ -587,7 +595,7 @@
         <div class="footer-item">
 <p class="theme-version">
   <!-- # L10n: Setting the PST URL as an argument as this does not need to be localized -->
-  Built with the <a href="https://pydata-sphinx-theme.readthedocs.io/en/stable/index.html">PyData Sphinx Theme</a> 0.24.0.
+  Built with the <a href="https://pydata-sphinx-theme.readthedocs.io/en/stable/index.html">PyData Sphinx Theme</a> 0.25.0.
 </p></div>
       
     </div>

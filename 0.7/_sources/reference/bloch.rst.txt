@@ -19,20 +19,6 @@ Magnetization - modules
    MzInflowPrep
 
 
-Tissue properties
-*****************
-
-.. autosummary::
-   :toctree: ../api/
-   :template: autosummary.rst
-
-   WaterExchangeGeneric
-   WaterExchangeArtery
-   WaterExchangeKidney
-   WaterExchangeLiver
-   WaterExchangeTissueX
-
-
 Sequences: properties
 *********************
 

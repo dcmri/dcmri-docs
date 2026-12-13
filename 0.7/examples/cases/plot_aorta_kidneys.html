@@ -26,12 +26,14 @@
   </noscript>
   
   <!-- Loaded before other Sphinx assets -->
-  <link href="../../_static/styles/theme.css?digest=75c7c72ae941e8b558d8" rel="stylesheet" />
-<link href="../../_static/styles/pydata-sphinx-theme.css?digest=75c7c72ae941e8b558d8" rel="stylesheet" />
+  <link href="../../_static/styles/theme.css?digest=635c5482e65e7b04ff08" rel="stylesheet" />
+<link href="../../_static/styles/pydata-sphinx-theme.css?digest=635c5482e65e7b04ff08" rel="stylesheet" />
 
     <link rel="stylesheet" type="text/css" href="../../_static/pygments.css?v=8f2a1f02" />
     <link rel="stylesheet" type="text/css" href="../../_static/copybutton.css?v=76b2166b" />
     <link rel="stylesheet" type="text/css" href="../../_static/plot_directive.css" />
+    <link rel="stylesheet" type="text/css" href="../../_static/jupyter-sphinx.css" />
+    <link rel="stylesheet" type="text/css" href="../../_static/thebelab.css" />
     <link rel="stylesheet" type="text/css" href="../../_static/custom.css?v=c7a6860f" />
     <link rel="stylesheet" type="text/css" href="../../_static/sg_gallery.css?v=c83e6b79" />
     <link rel="stylesheet" type="text/css" href="../../_static/sg_gallery-binder.css?v=f4aeca0c" />
@@ -40,10 +42,10 @@
     <link rel="stylesheet" type="text/css" href="../../_static/sphinx-design.min.css?v=6a604523" />
   
   <!-- So that users can add custom icons -->
-  <script defer src="../../_static/scripts/fontawesome.js?digest=75c7c72ae941e8b558d8"></script>
+  <script defer src="../../_static/scripts/fontawesome.js?digest=635c5482e65e7b04ff08"></script>
   <!-- Pre-loaded scripts that we'll load fully later -->
-  <link rel="preload" as="script" href="../../_static/scripts/bootstrap.js?digest=75c7c72ae941e8b558d8" />
-<link rel="preload" as="script" href="../../_static/scripts/pydata-sphinx-theme.js?digest=75c7c72ae941e8b558d8" />
+  <link rel="preload" as="script" href="../../_static/scripts/bootstrap.js?digest=635c5482e65e7b04ff08" />
+<link rel="preload" as="script" href="../../_static/scripts/pydata-sphinx-theme.js?digest=635c5482e65e7b04ff08" />
 
     <script src="../../_static/documentation_options.js?v=fe7df9b0"></script>
     <script src="../../_static/doctools.js?v=fd6eb6e6"></script>
@@ -51,7 +53,10 @@
     <script src="../../_static/clipboard.min.js?v=a7894cd8"></script>
     <script src="../../_static/copybutton.js?v=f281be69"></script>
     <script src="../../_static/sg-tags.js?v=d80f6fa4"></script>
+    <script src="../../_static/thebelab-helper.js"></script>
     <script data-sd-tabs-storage-prefix="sphinx-design-tab-id-" src="../../_static/design-tabs.js?v=fcb327ea"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/require.js/2.3.4/require.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/@jupyter-widgets/html-manager@^1.0.1/dist/embed-amd.js"></script>
     <script>
                 window.dataLayer = window.dataLayer || [];
                 function gtag(){ dataLayer.push(arguments); }
@@ -71,7 +76,7 @@
             </script>
     <script>DOCUMENTATION_OPTIONS.pagename = 'examples/cases/plot_aorta_kidneys';</script>
     <script>
-        DOCUMENTATION_OPTIONS.theme_version = '0.24.0';
+        DOCUMENTATION_OPTIONS.theme_version = '0.25.0';
         DOCUMENTATION_OPTIONS.theme_switcher_json_url = 'https://dcmri.org/switcher.json';
         DOCUMENTATION_OPTIONS.theme_switcher_version_match = '0.7';
         DOCUMENTATION_OPTIONS.show_version_warning_banner =
@@ -80,8 +85,8 @@
     <script>DOCUMENTATION_OPTIONS.search_as_you_type = false;</script>
     <link rel="index" title="Index" href="../../genindex.html" />
     <link rel="search" title="Search" href="../../search.html" />
-    <link rel="next" title="Liver Drug effect in two scans" href="plot_aorta_liver_split_drug.html" />
-    <link rel="prev" title="Aorta and Liver" href="plot_aorta_liver.html" />
+    <link rel="next" title="Aorta and Liver" href="plot_aorta_liver.html" />
+    <link rel="prev" title="Inhibition of liver function" href="plot_aorta_liver_drug.html" />
   <meta name="viewport" content="width=device-width, initial-scale=1"/>
   <meta name="color-scheme" content="light dark"/>
   <meta name="docsearch:language" content="en"/>
@@ -437,8 +442,8 @@
 <li class="toctree-l1 current active has-children"><a class="reference internal" href="index.html">Case studies</a><details open="open"><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul class="current">
 <li class="toctree-l2"><a class="reference internal" href="plot_kidney.html">Kidney</a></li>
 <li class="toctree-l2"><a class="reference internal" href="plot_aorta_liver_drug.html">Inhibition of liver function</a></li>
-<li class="toctree-l2"><a class="reference internal" href="plot_aorta_liver.html">Aorta and Liver</a></li>
 <li class="toctree-l2 current active"><a aria-current="page" class="current reference internal" href="#">AortaKidneys</a></li>
+<li class="toctree-l2"><a class="reference internal" href="plot_aorta_liver.html">Aorta and Liver</a></li>
 <li class="toctree-l2"><a class="reference internal" href="plot_aorta_liver_split_drug.html">Liver Drug effect in two scans</a></li>
 <li class="toctree-l2"><a class="reference internal" href="plot_aorta_liver_split.html">Aorta and Liver in two scans</a></li>
 <li class="toctree-l2"><a class="reference internal" href="plot_liver.html">Liver</a></li>
@@ -524,25 +529,21 @@ fit signals measured in aorta and both kidneys simultaneously.</p>
 </section>
 <section id="set-up-the-model">
 <h2>Set up the model<a class="headerlink" href="#set-up-the-model" title="Link to this heading">#</a></h2>
-<div class="highlight-Python notranslate"><div class="highlight"><pre><a class="sphx-glr-backref-module-dcmri sphx-glr-backref-type-py-class sphx-glr-backref-instance reference internal" href="../../api/dcmri.InverseAortaKidneys.html#dcmri.InverseAortaKidneys" title="dcmri.InverseAortaKidneys"><span class="n">aok</span></a> <span class="o">=</span> <a class="sphx-glr-backref-module-dcmri sphx-glr-backref-type-py-class reference internal" href="../../api/dcmri.InverseAortaKidneys.html#dcmri.InverseAortaKidneys" title="dcmri.InverseAortaKidneys"><span class="n">dc</span><span class="o">.</span><span class="n">InverseAortaKidneys</span></a><span class="p">(</span><span class="w">
-</span>    <span class="n">heartlung</span><span class="o">=</span><span class="s1">'</span><span class="s1">chain</span><span class="s1">'</span><span class="p">,</span>          <span class="c1"># Smoother first pass data</span><span class="w">
-</span>    <span class="n">organs</span><span class="o">=</span><span class="s1">'</span><span class="s1">2cxm</span><span class="s1">'</span><span class="p">,</span>              <span class="c1"># Long acquisition times reveal extravasation # TODO to upper case 2CX for consistency</span><span class="w">
-</span>    <span class="n">kidneys</span><span class="o">=</span><span class="s1">'</span><span class="s1">2CF</span><span class="s1">'</span><span class="p">,</span>              <span class="c1"># Intracellular agent</span><span class="w">
-</span>    <span class="c1"># veins='plug',</span><span class="w">
-</span>    <span class="n">baseline</span><span class="o">=</span><span class="s1">'</span><span class="s1">measured</span><span class="s1">'</span><span class="p">,</span>        <span class="c1"># Data are available on precontrast T1</span><span class="w">
-</span>    <span class="n">sequence</span><span class="o">=</span><span class="s1">'</span><span class="s1">ZTE-3D-SPGR-SS</span><span class="s1">'</span><span class="p">,</span><span class="w">
-</span>    <span class="n">t2s_relaxation_ao</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span>     <span class="c1"># No T2* relaxation with TE=0</span><span class="w">
-</span>    <span class="n">t2s_relaxation_lk</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span>     <span class="c1"># No T2* relaxation with TE=0</span><span class="w">
-</span>    <span class="n">t2s_relaxation_rk</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span>     <span class="c1"># No T2* relaxation with TE=0 # TODO relaxation models are always the same for left and right. Needs just on t2s_relaxation_ki</span><span class="w">
-</span>    <span class="n">estimate_bat</span><span class="o">=</span><span class="s1">'</span><span class="s1">custom</span><span class="s1">'</span><span class="p">,</span>      <span class="c1"># Use the dedicated BAT estimator</span><span class="w">
-</span><span class="p">)</span><span class="w">
+<div class="highlight-Python notranslate"><div class="highlight"><pre><a class="sphx-glr-backref-module-dcmri sphx-glr-backref-type-py-class sphx-glr-backref-instance reference internal" href="../../api/dcmri.InverseAortaKidneys.html#dcmri.InverseAortaKidneys" title="dcmri.InverseAortaKidneys"><span class="n">aok</span></a> <span class="o">=</span> <a class="sphx-glr-backref-module-dcmri sphx-glr-backref-type-py-class reference internal" href="../../api/dcmri.InverseAortaKidneys.html#dcmri.InverseAortaKidneys" title="dcmri.InverseAortaKidneys"><span class="n">dc</span><span class="o">.</span><span class="n">InverseAortaKidneys</span></a><span class="p">(</span><span class="p">)</span><span class="o">.</span><span class="n">set</span><span class="p">(</span><span class="p">{</span><span class="w">
+</span>    <span class="s1">'</span><span class="s1">heartlung</span><span class="s1">'</span><span class="p">:</span><span class="s1">'</span><span class="s1">chain</span><span class="s1">'</span><span class="p">,</span>          <span class="c1"># Smoother first pass data</span><span class="w">
+</span>    <span class="s1">'</span><span class="s1">organs</span><span class="s1">'</span><span class="p">:</span><span class="s1">'</span><span class="s1">2cxm</span><span class="s1">'</span><span class="p">,</span>              <span class="c1"># Long acquisition times reveal extravasation # TODO to upper case 2CX for consistency</span><span class="w">
+</span>    <span class="s1">'</span><span class="s1">kidneys</span><span class="s1">'</span><span class="p">:</span><span class="s1">'</span><span class="s1">2CF</span><span class="s1">'</span><span class="p">,</span>              <span class="c1"># Intracellular agent</span><span class="w">
+</span>    <span class="s1">'</span><span class="s1">baseline</span><span class="s1">'</span><span class="p">:</span><span class="s1">'</span><span class="s1">measured</span><span class="s1">'</span><span class="p">,</span>        <span class="c1"># Data are available on precontrast T1</span><span class="w">
+</span>    <span class="s1">'</span><span class="s1">sequence</span><span class="s1">'</span><span class="p">:</span><span class="s1">'</span><span class="s1">ZTE-3D-SPGR-SS</span><span class="s1">'</span><span class="p">,</span><span class="w">
+</span>    <span class="s1">'</span><span class="s1">estimate_bat</span><span class="s1">'</span><span class="p">:</span><span class="s1">'</span><span class="s1">custom</span><span class="s1">'</span><span class="p">,</span>      <span class="c1"># Use the dedicated BAT estimator</span><span class="w">
+</span><span class="p">}</span><span class="p">)</span><span class="w">
 </span><span class="w">
 </span><span class="c1">#aok.print_inputs()</span><span class="w">
 </span><span class="w">
 </span><span class="c1">#data = dc.load_kruk('061', 'pre')</span><span class="w">
 </span><a class="sphx-glr-backref-module-builtins sphx-glr-backref-type-py-class sphx-glr-backref-instance reference external" href="https://docs.python.org/3/builtins/stdtypes.html#dict" title="dict"><span class="n">data</span></a> <span class="o">=</span> <a class="sphx-glr-backref-module-dcmri sphx-glr-backref-type-py-function reference internal" href="../../api/dcmri.load_kruk.html#dcmri.load_kruk" title="dcmri.load_kruk"><span class="n">dc</span><span class="o">.</span><span class="n">load_kruk</span></a><span class="p">(</span><span class="s1">'</span><span class="s1">008</span><span class="s1">'</span><span class="p">,</span> <span class="s1">'</span><span class="s1">pre</span><span class="s1">'</span><span class="p">)</span><span class="w">
 </span><span class="w">
-</span><a class="sphx-glr-backref-module-builtins sphx-glr-backref-type-py-class sphx-glr-backref-instance reference external" href="https://docs.python.org/3/builtins/stdtypes.html#dict" title="dict"><span class="n">result</span></a> <span class="o">=</span> <a class="sphx-glr-backref-module-dcmri sphx-glr-backref-type-py-class sphx-glr-backref-instance reference internal" href="../../api/dcmri.InverseAortaKidneys.html#dcmri.InverseAortaKidneys" title="dcmri.InverseAortaKidneys"><span class="n">aok</span></a><span class="p">(</span><a class="sphx-glr-backref-module-builtins sphx-glr-backref-type-py-class sphx-glr-backref-instance reference external" href="https://docs.python.org/3/builtins/stdtypes.html#dict" title="dict"><span class="n">data</span></a><span class="p">,</span> <span class="n">verbose</span><span class="o">=</span><span class="mi">2</span><span class="p">)</span><span class="w">
+</span><a class="sphx-glr-backref-module-builtins sphx-glr-backref-type-py-class sphx-glr-backref-instance reference external" href="https://docs.python.org/3/builtins/stdtypes.html#dict" title="dict"><span class="n">result</span></a> <span class="o">=</span> <a class="sphx-glr-backref-module-dcmri sphx-glr-backref-type-py-method reference internal" href="../../api/dcmri.Module.html#dcmri.Module.run" title="dcmri.Module.run"><span class="n">aok</span><span class="o">.</span><span class="n">run</span></a><span class="p">(</span><a class="sphx-glr-backref-module-builtins sphx-glr-backref-type-py-class sphx-glr-backref-instance reference external" href="https://docs.python.org/3/builtins/stdtypes.html#dict" title="dict"><span class="n">data</span></a><span class="p">,</span> <span class="n">verbose</span><span class="o">=</span><span class="mi">2</span><span class="p">)</span><span class="w">
 </span></pre></div></div>
 <div class="sphx-glr-script-out highlight-none notranslate"><div class="highlight"><pre><span></span>   Iteration     Total nfev        Cost      Cost reduction    Step norm     Optimality
        0              1         2.7438e+02                                    2.71e+03
@@ -555,20 +556,14 @@ fit signals measured in aorta and both kidneys simultaneously.</p>
        7              8         1.9948e+01      2.16e-02       5.11e-02       1.97e+00
        8              9         1.9940e+01      8.73e-03       3.16e-02       1.22e+00
        9             13         1.9938e+01      1.44e-03       1.40e-03       3.87e-01
-      10             16         1.9938e+01      1.49e-04       1.88e-04       2.43e+00
-      11             19         1.9938e+01      6.79e-07       2.52e-05       3.55e-01
-      12             20         1.9938e+01      5.66e-06       5.51e-06       3.39e-01
-      13             21         1.9938e+01      1.10e-05       1.11e-05       3.27e-01
-      14             22         1.9938e+01      5.52e-06       2.26e-05       2.30e+00
-      15             24         1.9938e+01      1.18e-05       6.30e-06       3.25e-01
-      16             25         1.9938e+01      1.17e-06       5.58e-06       2.26e+00
-      17             26         1.9938e+01      3.18e-06       1.57e-06       3.26e-01
-      18             28         1.9938e+01      3.38e-07       3.47e-07       3.26e-01
-      19             29         1.9938e+01      2.95e-07       6.95e-07       2.24e+00
-      20             31         1.9938e+01      2.48e-07       1.97e-07       3.26e-01
-      21             32         1.9938e+01      1.37e-07       1.74e-07       8.44e-01
+      10             16         1.9938e+01      1.52e-04       1.88e-04       2.43e+00
+      11             20         1.9938e+01      9.53e-06       6.30e-06       3.75e-01
+      12             21         1.9938e+01      5.10e-06       5.77e-06       3.78e-01
+      13             24         1.9938e+01      6.36e-07       7.22e-07       3.78e-01
+      14             26         1.9938e+01      3.18e-07       3.61e-07       3.78e-01
+      15             28         1.9938e+01      1.59e-07       1.80e-07       3.78e-01
 `ftol` termination condition is satisfied.
-Function evaluations 32, initial cost 2.7438e+02, final cost 1.9938e+01, first-order optimality 8.44e-01.
+Function evaluations 28, initial cost 2.7438e+02, final cost 1.9938e+01, first-order optimality 3.78e-01.
 </pre></div>
 </div>
 <div class="highlight-Python notranslate"><div class="highlight"><pre><a class="sphx-glr-backref-module-dcmri sphx-glr-backref-type-py-function reference internal" href="../../api/dcmri.print_quantities.html#dcmri.print_quantities" title="dcmri.print_quantities"><span class="n">dc</span><span class="o">.</span><span class="n">print_quantities</span></a><span class="p">(</span><a class="sphx-glr-backref-module-builtins sphx-glr-backref-type-py-class sphx-glr-backref-instance reference external" href="https://docs.python.org/3/builtins/stdtypes.html#dict" title="dict"><span class="n">result</span></a><span class="p">[</span><span class="s1">'</span><span class="s1">pars</span><span class="s1">'</span><span class="p">]</span><span class="p">,</span> <span class="n">digits</span><span class="o">=</span><span class="mi">3</span><span class="p">)</span><span class="w">
@@ -584,13 +579,13 @@ Function evaluations 32, initial cost 2.7438e+02, final cost 1.9938e+01, first-o
 | D_hl   | 0.13   |            | transit time dispersion in the heart and Lungs         | physiological   | (0.01, 0.99) |               |           |
 | DRF    | 0.363  |            | Differential renal function                            | physiological   | (0, 1)       |               |           |
 | DRPF   | 0.458  |            | Differential renal plasma flow                         | physiological   | (0, 1)       |               |           |
-| E_li   | 0.0    |            | extraction fraction in liver                           | physiological   | (0.0, 1.0)   |               |           |
+| E_li   | 0.0    |            | extraction fraction in the liver                       | physiological   | (0.0, 1.0)   |               | Q.PH1.005 |
 | E_lk   | 0.134  |            | extraction fraction in the left kidney                 | physiological   | (0, 1)       |               | Q.PH1.005 |
 | E_or   | 0.212  |            | extraction fraction in the organs                      | physiological   | (0, 0.5)     |               | Q.PH1.005 |
 | E_rk   | 0.187  |            | extraction fraction in the right kidney                | physiological   | (0, 1)       |               | Q.PH1.005 |
 | F_p_lk | 0.0184 | mL/sec/cm3 | flow per unit tissue in plasma of the left kidney      | physiological   | (0, 0.1)     |               |           |
 | F_p_rk | 0.0212 | mL/sec/cm3 | flow per unit tissue in plasma of the right kidney     | physiological   | (0, 0.1)     |               |           |
-| fCO_ki | 0.0764 |            | fraction of the cardiac output in the kidney           | physiological   | (0, 0.5)     |               |           |
+| fCO_ki | 0.0763 |            | fraction of the cardiac output in the kidney           | physiological   | (0, 0.5)     |               |           |
 | FF_lk  | 0.155  |            | filtration fraction in the left kidney                 | physiological   | (0, 0.5)     |               |           |
 | FF_rk  | 0.23   |            | filtration fraction in the right kidney                | physiological   | (0, 0.5)     |               |           |
 | GFR    | 1.29   | mL/sec     | glomerular filtration rate                             | physiological   | (0, 10)      |               |           |
@@ -634,9 +629,9 @@ Left kidney                31      28
 Right kidney               36      49
 </pre></div>
 </div>
-<div class="highlight-Python notranslate"><div class="highlight"><pre><a class="sphx-glr-backref-module-dcmri sphx-glr-backref-type-py-class sphx-glr-backref-instance reference internal" href="../../api/dcmri.InverseAortaKidneys.html#dcmri.InverseAortaKidneys" title="dcmri.InverseAortaKidneys"><span class="n">aok</span></a><span class="o">.</span><span class="n">plot</span><span class="p">(</span><a class="sphx-glr-backref-module-builtins sphx-glr-backref-type-py-class sphx-glr-backref-instance reference external" href="https://docs.python.org/3/builtins/stdtypes.html#dict" title="dict"><span class="n">data</span></a><span class="p">,</span> <a class="sphx-glr-backref-module-builtins sphx-glr-backref-type-py-class sphx-glr-backref-instance reference external" href="https://docs.python.org/3/builtins/stdtypes.html#dict" title="dict"><span class="n">result</span></a><span class="p">,</span> <span class="n">xlim</span><span class="o">=</span><span class="kc">None</span><span class="p">)</span><span class="w">
+<div class="highlight-Python notranslate"><div class="highlight"><pre><a class="sphx-glr-backref-module-dcmri sphx-glr-backref-type-py-method reference internal" href="../../api/dcmri.Module.html#dcmri.Module.plot" title="dcmri.Module.plot"><span class="n">aok</span><span class="o">.</span><span class="n">plot</span></a><span class="p">(</span><a class="sphx-glr-backref-module-builtins sphx-glr-backref-type-py-class sphx-glr-backref-instance reference external" href="https://docs.python.org/3/builtins/stdtypes.html#dict" title="dict"><span class="n">data</span></a><span class="p">,</span> <a class="sphx-glr-backref-module-builtins sphx-glr-backref-type-py-class sphx-glr-backref-instance reference external" href="https://docs.python.org/3/builtins/stdtypes.html#dict" title="dict"><span class="n">result</span></a><span class="p">,</span> <span class="n">xlim</span><span class="o">=</span><span class="kc">None</span><span class="p">)</span><span class="w">
 </span></pre></div></div>
-<img src="../../_images/sphx_glr_plot_aorta_kidneys_001.png" srcset="../../_images/sphx_glr_plot_aorta_kidneys_001.png" alt="MRI Signal Prediction, Concentration" class = "sphx-glr-single-img"/><p class="sphx-glr-timing"><strong>Total running time of the script:</strong> (0 minutes 1.817 seconds)</p>
+<img src="../../_images/sphx_glr_plot_aorta_kidneys_001.png" srcset="../../_images/sphx_glr_plot_aorta_kidneys_001.png" alt="MRI Signal Prediction, Concentration" class = "sphx-glr-single-img"/><p class="sphx-glr-timing"><strong>Total running time of the script:</strong> (0 minutes 2.890 seconds)</p>
 <div class="sphx-glr-footer sphx-glr-footer-example docutils container" id="sphx-glr-download-examples-cases-plot-aorta-kidneys-py">
 <div class="sphx-glr-download sphx-glr-download-jupyter docutils container">
 <p><a class="reference download internal" download="" href="../../_downloads/4bf23d6b881d35b323ee03bfe5380a3c/plot_aorta_kidneys.ipynb"><code class="xref download docutils literal notranslate"><span class="pre">Download</span> <span class="pre">Jupyter</span> <span class="pre">notebook:</span> <span class="pre">plot_aorta_kidneys.ipynb</span></code></a></p>
@@ -663,20 +658,20 @@ Right kidney               36      49
                   
 <div class="prev-next-area">
     <a class="left-prev"
-       href="plot_aorta_liver.html"
+       href="plot_aorta_liver_drug.html"
        title="previous page">
       <i class="fa-solid fa-angle-left"></i>
       <div class="prev-next-info">
         <p class="prev-next-subtitle">previous</p>
-        <p class="prev-next-title">Aorta and Liver</p>
+        <p class="prev-next-title">Inhibition of liver function</p>
       </div>
     </a>
     <a class="right-next"
-       href="plot_aorta_liver_split_drug.html"
+       href="plot_aorta_liver.html"
        title="next page">
       <div class="prev-next-info">
         <p class="prev-next-subtitle">next</p>
-        <p class="prev-next-title">Liver Drug effect in two scans</p>
+        <p class="prev-next-title">Aorta and Liver</p>
       </div>
       <i class="fa-solid fa-angle-right"></i>
     </a>
@@ -726,8 +721,8 @@ Right kidney               36      49
   </div>
   
   <!-- Scripts loaded after <body> so the DOM is not blocked -->
-  <script defer src="../../_static/scripts/bootstrap.js?digest=75c7c72ae941e8b558d8"></script>
-<script defer src="../../_static/scripts/pydata-sphinx-theme.js?digest=75c7c72ae941e8b558d8"></script>
+  <script defer src="../../_static/scripts/bootstrap.js?digest=635c5482e65e7b04ff08"></script>
+<script defer src="../../_static/scripts/pydata-sphinx-theme.js?digest=635c5482e65e7b04ff08"></script>
 
   <footer class="bd-footer">
 <div class="bd-footer__inner bd-page-width">
@@ -760,7 +755,7 @@ Right kidney               36      49
         <div class="footer-item">
 <p class="theme-version">
   <!-- # L10n: Setting the PST URL as an argument as this does not need to be localized -->
-  Built with the <a href="https://pydata-sphinx-theme.readthedocs.io/en/stable/index.html">PyData Sphinx Theme</a> 0.24.0.
+  Built with the <a href="https://pydata-sphinx-theme.readthedocs.io/en/stable/index.html">PyData Sphinx Theme</a> 0.25.0.
 </p></div>
       
     </div>

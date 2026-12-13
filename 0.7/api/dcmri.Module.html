@@ -26,12 +26,14 @@
   </noscript>
   
   <!-- Loaded before other Sphinx assets -->
-  <link href="../_static/styles/theme.css?digest=75c7c72ae941e8b558d8" rel="stylesheet" />
-<link href="../_static/styles/pydata-sphinx-theme.css?digest=75c7c72ae941e8b558d8" rel="stylesheet" />
+  <link href="../_static/styles/theme.css?digest=635c5482e65e7b04ff08" rel="stylesheet" />
+<link href="../_static/styles/pydata-sphinx-theme.css?digest=635c5482e65e7b04ff08" rel="stylesheet" />
 
     <link rel="stylesheet" type="text/css" href="../_static/pygments.css?v=8f2a1f02" />
     <link rel="stylesheet" type="text/css" href="../_static/copybutton.css?v=76b2166b" />
     <link rel="stylesheet" type="text/css" href="../_static/plot_directive.css" />
+    <link rel="stylesheet" type="text/css" href="../_static/jupyter-sphinx.css" />
+    <link rel="stylesheet" type="text/css" href="../_static/thebelab.css" />
     <link rel="stylesheet" type="text/css" href="../_static/custom.css?v=c7a6860f" />
     <link rel="stylesheet" type="text/css" href="../_static/sg_gallery.css?v=c83e6b79" />
     <link rel="stylesheet" type="text/css" href="../_static/sg_gallery-binder.css?v=f4aeca0c" />
@@ -40,10 +42,10 @@
     <link rel="stylesheet" type="text/css" href="../_static/sphinx-design.min.css?v=6a604523" />
   
   <!-- So that users can add custom icons -->
-  <script defer src="../_static/scripts/fontawesome.js?digest=75c7c72ae941e8b558d8"></script>
+  <script defer src="../_static/scripts/fontawesome.js?digest=635c5482e65e7b04ff08"></script>
   <!-- Pre-loaded scripts that we'll load fully later -->
-  <link rel="preload" as="script" href="../_static/scripts/bootstrap.js?digest=75c7c72ae941e8b558d8" />
-<link rel="preload" as="script" href="../_static/scripts/pydata-sphinx-theme.js?digest=75c7c72ae941e8b558d8" />
+  <link rel="preload" as="script" href="../_static/scripts/bootstrap.js?digest=635c5482e65e7b04ff08" />
+<link rel="preload" as="script" href="../_static/scripts/pydata-sphinx-theme.js?digest=635c5482e65e7b04ff08" />
 
     <script src="../_static/documentation_options.js?v=fe7df9b0"></script>
     <script src="../_static/doctools.js?v=fd6eb6e6"></script>
@@ -51,7 +53,10 @@
     <script src="../_static/clipboard.min.js?v=a7894cd8"></script>
     <script src="../_static/copybutton.js?v=f281be69"></script>
     <script src="../_static/sg-tags.js?v=d80f6fa4"></script>
+    <script src="../_static/thebelab-helper.js"></script>
     <script data-sd-tabs-storage-prefix="sphinx-design-tab-id-" src="../_static/design-tabs.js?v=fcb327ea"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/require.js/2.3.4/require.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/@jupyter-widgets/html-manager@^1.0.1/dist/embed-amd.js"></script>
     <script>
                 window.dataLayer = window.dataLayer || [];
                 function gtag(){ dataLayer.push(arguments); }
@@ -71,7 +76,7 @@
             </script>
     <script>DOCUMENTATION_OPTIONS.pagename = 'api/dcmri.Module';</script>
     <script>
-        DOCUMENTATION_OPTIONS.theme_version = '0.24.0';
+        DOCUMENTATION_OPTIONS.theme_version = '0.25.0';
         DOCUMENTATION_OPTIONS.theme_switcher_json_url = 'https://dcmri.org/switcher.json';
         DOCUMENTATION_OPTIONS.theme_switcher_version_match = '0.7';
         DOCUMENTATION_OPTIONS.show_version_warning_banner =
@@ -80,8 +85,8 @@
     <script>DOCUMENTATION_OPTIONS.search_as_you_type = false;</script>
     <link rel="index" title="Index" href="../genindex.html" />
     <link rel="search" title="Search" href="../search.html" />
-    <link rel="next" title="dcmri.InvalidConfig" href="dcmri.InvalidConfig.html" />
-    <link rel="prev" title="Core classes" href="../reference/core.html" />
+    <link rel="next" title="Lexicon" href="../reference/lexicon.html" />
+    <link rel="prev" title="dcmri.Qty" href="dcmri.Qty.html" />
   <meta name="viewport" content="width=device-width, initial-scale=1"/>
   <meta name="color-scheme" content="light dark"/>
   <meta name="docsearch:language" content="en"/>
@@ -435,11 +440,12 @@
   <p class="bd-links__title" role="heading" aria-level="1">Section Navigation</p>
   <div class="bd-toc-item navbar-nav"><ul class="current nav bd-sidenav">
 <li class="toctree-l1 current active has-children"><a class="reference internal" href="../reference/core.html">Core classes</a><details open="open"><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul class="current">
+<li class="toctree-l2"><a class="reference internal" href="dcmri.Qty.html">dcmri.Qty</a></li>
 <li class="toctree-l2 current active"><a aria-current="page" class="current reference internal" href="#">dcmri.Module</a></li>
-<li class="toctree-l2"><a class="reference internal" href="dcmri.InvalidConfig.html">dcmri.InvalidConfig</a></li>
 </ul>
 </details></li>
 <li class="toctree-l1"><a class="reference internal" href="../reference/lexicon.html">Lexicon</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../reference/tissues.html">Tissue properties</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../reference/e2e.html">End-to-end models</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../reference/forward.html">End-to-end models: Forward</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../reference/kinetics.html">Tracer-kinetic models</a></li>
@@ -515,54 +521,30 @@
 <h1>dcmri.Module<a class="headerlink" href="#dcmri-module" title="Link to this heading">#</a></h1>
 <dl class="py class">
 <dt class="sig sig-object py" id="dcmri.Module">
-<span class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">Module</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">imap</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">omap</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">iomap</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">cmap</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="o"><span class="pre">**</span></span><span class="n"><span class="pre">config</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/dcmri/core/module.html#Module"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#dcmri.Module" title="Link to this definition">#</a></dt>
+<span class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">Module</span></span><a class="reference internal" href="../_modules/dcmri/core/module.html#Module"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#dcmri.Module" title="Link to this definition">#</a></dt>
 <dd><p>Bases: <a class="reference external" href="https://docs.python.org/3/builtins/functions.html#object" title="(in Python v3.15)"><code class="xref py py-class docutils literal notranslate"><span class="pre">object</span></code></a></p>
-<p>Configurable function with named inputs and outputs.</p>
-<p>A Module is the basic building block of the high-level functionality in dcmri.
-It is configured once at construction, after which it behaves like a function that takes
-a dictionary of named inputs and returns a dictionary of named outputs.
-Modules can be connected by mapping the outputs of one onto the inputs
-of another, which allows more complex modules to be assembled from
-simpler ones.</p>
-<p>Subclasses define the class attributes <code class="docutils literal notranslate"><span class="pre">configs</span></code>, <code class="docutils literal notranslate"><span class="pre">defaults</span></code> and
-<code class="docutils literal notranslate"><span class="pre">quantities</span></code>, and implement the methods <code class="docutils literal notranslate"><span class="pre">inputs</span></code>, <code class="docutils literal notranslate"><span class="pre">outputs</span></code> and
-<code class="docutils literal notranslate"><span class="pre">_call</span></code>. The set of inputs and outputs may depend on the
-configuration.</p>
-<p>Names used inside the module are <em>internal</em> names. The optional
-mappings <code class="docutils literal notranslate"><span class="pre">imap</span></code>, <code class="docutils literal notranslate"><span class="pre">omap</span></code>, <code class="docutils literal notranslate"><span class="pre">iomap</span></code> and <code class="docutils literal notranslate"><span class="pre">cmap</span></code> translate them to
-<em>external</em> names, which are the names used in the data dictionaries
-that are passed to and returned from the module.</p>
-<p class="rubric">Example</p>
-<div class="doctest highlight-default notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="n">model</span> <span class="o">=</span> <span class="n">MyModule</span><span class="p">(</span><span class="n">imap</span><span class="o">=</span><span class="p">{</span><span class="s1">'x'</span><span class="p">:</span> <span class="s1">'signal'</span><span class="p">},</span> <span class="n">mode</span><span class="o">=</span><span class="s1">'fast'</span><span class="p">)</span>
-<span class="gp">&gt;&gt;&gt; </span><span class="n">results</span> <span class="o">=</span> <span class="n">model</span><span class="p">({</span><span class="s1">'signal'</span><span class="p">:</span> <span class="mf">1.0</span><span class="p">})</span>
-</pre></div>
-</div>
-<dl class="field-list simple">
-<dt class="field-odd">Parameters<span class="colon">:</span></dt>
-<dd class="field-odd"><ul class="simple">
-<li><p><strong>imap</strong> (<a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#dict" title="(in Python v3.15)"><em>dict</em></a>)</p></li>
-<li><p><strong>omap</strong> (<a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#dict" title="(in Python v3.15)"><em>dict</em></a>)</p></li>
-<li><p><strong>iomap</strong> (<a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#dict" title="(in Python v3.15)"><em>dict</em></a>)</p></li>
-<li><p><strong>cmap</strong> (<a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#dict" title="(in Python v3.15)"><em>dict</em></a>)</p></li>
-</ul>
-</dd>
-</dl>
 </dd></dl>
 
 <p class="rubric">Attributes</p>
 <div class="pst-scrollable-table-container"><table class="autosummary longtable table">
 <tbody>
-<tr class="row-odd"><td><p><a class="reference internal" href="#dcmri.Module.config" title="dcmri.Module.config"><code class="xref py py-obj docutils literal notranslate"><span class="pre">config</span></code></a></p></td>
-<td><p>A copy of the current configuration.</p></td>
+<tr class="row-odd"><td><p><a class="reference internal" href="#dcmri.Module.default_state" title="dcmri.Module.default_state"><code class="xref py py-obj docutils literal notranslate"><span class="pre">default_state</span></code></a></p></td>
+<td><p>Get the state options as seen from outside the module</p></td>
 </tr>
-<tr class="row-even"><td><p><a class="reference internal" href="#dcmri.Module.configs" title="dcmri.Module.configs"><code class="xref py py-obj docutils literal notranslate"><span class="pre">configs</span></code></a></p></td>
-<td><p>Valid configuration options.</p></td>
+<tr class="row-even"><td><p><a class="reference internal" href="#dcmri.Module.inputs" title="dcmri.Module.inputs"><code class="xref py py-obj docutils literal notranslate"><span class="pre">inputs</span></code></a></p></td>
+<td><p>Get the inputs of the current state as seen from outside the module.</p></td>
 </tr>
-<tr class="row-odd"><td><p><a class="reference internal" href="#dcmri.Module.defaults" title="dcmri.Module.defaults"><code class="xref py py-obj docutils literal notranslate"><span class="pre">defaults</span></code></a></p></td>
-<td><p>Default value for each configuration key.</p></td>
+<tr class="row-odd"><td><p><a class="reference internal" href="#dcmri.Module.options" title="dcmri.Module.options"><code class="xref py py-obj docutils literal notranslate"><span class="pre">options</span></code></a></p></td>
+<td><p>Get the state options as seen from outside the module</p></td>
 </tr>
-<tr class="row-even"><td><p><a class="reference internal" href="#dcmri.Module.quantities" title="dcmri.Module.quantities"><code class="xref py py-obj docutils literal notranslate"><span class="pre">quantities</span></code></a></p></td>
-<td><p>Definitions of the quantities that appear as inputs and outputs, only needed for quantities that are not in the lexicon.</p></td>
+<tr class="row-even"><td><p><a class="reference internal" href="#dcmri.Module.outputs" title="dcmri.Module.outputs"><code class="xref py py-obj docutils literal notranslate"><span class="pre">outputs</span></code></a></p></td>
+<td><p>Get the outputs of the current state as seen from outside the module.</p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference internal" href="#dcmri.Module.settings" title="dcmri.Module.settings"><code class="xref py py-obj docutils literal notranslate"><span class="pre">settings</span></code></a></p></td>
+<td><p>Get the settings as seen from outside the module.</p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference internal" href="#dcmri.Module.state" title="dcmri.Module.state"><code class="xref py py-obj docutils literal notranslate"><span class="pre">state</span></code></a></p></td>
+<td><p>Get the state as seen from outside the module.</p></td>
 </tr>
 </tbody>
 </table>
@@ -570,132 +552,138 @@ that are passed to and returned from the module.</p>
 <p class="rubric">Methods</p>
 <div class="pst-scrollable-table-container"><table class="autosummary longtable table">
 <tbody>
-<tr class="row-odd"><td><p><a class="reference internal" href="#dcmri.Module.all_configs" title="dcmri.Module.all_configs"><code class="xref py py-obj docutils literal notranslate"><span class="pre">all_configs</span></code></a></p></td>
-<td><p>List the possible configurations of this class.</p></td>
-</tr>
-<tr class="row-even"><td><p><a class="reference internal" href="#dcmri.Module.all_inputs" title="dcmri.Module.all_inputs"><code class="xref py py-obj docutils literal notranslate"><span class="pre">all_inputs</span></code></a></p></td>
-<td><p>Get every input that occurs in any valid configuration.</p></td>
-</tr>
 <tr class="row-odd"><td><p><a class="reference internal" href="#dcmri.Module.all_io" title="dcmri.Module.all_io"><code class="xref py py-obj docutils literal notranslate"><span class="pre">all_io</span></code></a></p></td>
 <td><p>Get every input and output that occurs in any valid configuration.</p></td>
 </tr>
-<tr class="row-even"><td><p><a class="reference internal" href="#dcmri.Module.all_outputs" title="dcmri.Module.all_outputs"><code class="xref py py-obj docutils literal notranslate"><span class="pre">all_outputs</span></code></a></p></td>
-<td><p>Get every output that occurs in any valid configuration.</p></td>
+<tr class="row-even"><td><p><a class="reference internal" href="#dcmri.Module.all_states" title="dcmri.Module.all_states"><code class="xref py py-obj docutils literal notranslate"><span class="pre">all_states</span></code></a></p></td>
+<td><p>List the possible configurations of this class.</p></td>
 </tr>
-<tr class="row-odd"><td><p><a class="reference internal" href="#dcmri.Module.filter_data" title="dcmri.Module.filter_data"><code class="xref py py-obj docutils literal notranslate"><span class="pre">filter_data</span></code></a></p></td>
-<td><p>Keep only the entries of a dictionary that are inputs.</p></td>
+<tr class="row-odd"><td><p><a class="reference internal" href="#dcmri.Module.data" title="dcmri.Module.data"><code class="xref py py-obj docutils literal notranslate"><span class="pre">data</span></code></a></p></td>
+<td><p></p></td>
 </tr>
-<tr class="row-even"><td><p><a class="reference internal" href="#dcmri.Module.init" title="dcmri.Module.init"><code class="xref py py-obj docutils literal notranslate"><span class="pre">init</span></code></a></p></td>
-<td><p>Get the default value of every input.</p></td>
+<tr class="row-even"><td><p><a class="reference internal" href="#dcmri.Module.dummy_data" title="dcmri.Module.dummy_data"><code class="xref py py-obj docutils literal notranslate"><span class="pre">dummy_data</span></code></a></p></td>
+<td><p></p></td>
 </tr>
-<tr class="row-odd"><td><p><a class="reference internal" href="#dcmri.Module.input_data" title="dcmri.Module.input_data"><code class="xref py py-obj docutils literal notranslate"><span class="pre">input_data</span></code></a></p></td>
-<td><p>Build a dictionary of input values keyed by external name.</p></td>
+<tr class="row-odd"><td><p><a class="reference internal" href="#dcmri.Module.map" title="dcmri.Module.map"><code class="xref py py-obj docutils literal notranslate"><span class="pre">map</span></code></a></p></td>
+<td><p>Map internal to external names for settings, inputs and outputs.</p></td>
 </tr>
-<tr class="row-even"><td><p><a class="reference internal" href="#dcmri.Module.input_quantities" title="dcmri.Module.input_quantities"><code class="xref py py-obj docutils literal notranslate"><span class="pre">input_quantities</span></code></a></p></td>
-<td><p>Get the quantity definitions of the inputs of this instance.</p></td>
+<tr class="row-even"><td><p><a class="reference internal" href="#dcmri.Module.plot" title="dcmri.Module.plot"><code class="xref py py-obj docutils literal notranslate"><span class="pre">plot</span></code></a></p></td>
+<td><p></p></td>
 </tr>
-<tr class="row-odd"><td><p><a class="reference internal" href="#dcmri.Module.inputs" title="dcmri.Module.inputs"><code class="xref py py-obj docutils literal notranslate"><span class="pre">inputs</span></code></a></p></td>
-<td><p>Get the names of the inputs for the current configuration.</p></td>
+<tr class="row-odd"><td><p><a class="reference internal" href="#dcmri.Module.print_options" title="dcmri.Module.print_options"><code class="xref py py-obj docutils literal notranslate"><span class="pre">print_options</span></code></a></p></td>
+<td><p>Print the state options with their defaults.</p></td>
 </tr>
-<tr class="row-even"><td><p><a class="reference internal" href="#dcmri.Module.map_configs" title="dcmri.Module.map_configs"><code class="xref py py-obj docutils literal notranslate"><span class="pre">map_configs</span></code></a></p></td>
-<td><p>Get the valid configurations with keys renamed.</p></td>
+<tr class="row-even"><td><p><a class="reference internal" href="#dcmri.Module.remap" title="dcmri.Module.remap"><code class="xref py py-obj docutils literal notranslate"><span class="pre">remap</span></code></a></p></td>
+<td><p></p></td>
 </tr>
-<tr class="row-odd"><td><p><a class="reference internal" href="#dcmri.Module.map_data" title="dcmri.Module.map_data"><code class="xref py py-obj docutils literal notranslate"><span class="pre">map_data</span></code></a></p></td>
-<td><p>Translate external data to a dictionary with internal input names.</p></td>
+<tr class="row-odd"><td><p><a class="reference internal" href="#dcmri.Module.reset" title="dcmri.Module.reset"><code class="xref py py-obj docutils literal notranslate"><span class="pre">reset</span></code></a></p></td>
+<td><p></p></td>
 </tr>
-<tr class="row-even"><td><p><a class="reference internal" href="#dcmri.Module.map_inputs" title="dcmri.Module.map_inputs"><code class="xref py py-obj docutils literal notranslate"><span class="pre">map_inputs</span></code></a></p></td>
-<td><p>Set the input mapping.</p></td>
+<tr class="row-even"><td><p><a class="reference internal" href="#dcmri.Module.run" title="dcmri.Module.run"><code class="xref py py-obj docutils literal notranslate"><span class="pre">run</span></code></a></p></td>
+<td><p>Run the module.</p></td>
 </tr>
-<tr class="row-odd"><td><p><a class="reference internal" href="#dcmri.Module.map_io" title="dcmri.Module.map_io"><code class="xref py py-obj docutils literal notranslate"><span class="pre">map_io</span></code></a></p></td>
-<td><p>Set the mapping of internal to external input and output names.</p></td>
-</tr>
-<tr class="row-even"><td><p><a class="reference internal" href="#dcmri.Module.map_outputs" title="dcmri.Module.map_outputs"><code class="xref py py-obj docutils literal notranslate"><span class="pre">map_outputs</span></code></a></p></td>
-<td><p>Set the output mapping.</p></td>
-</tr>
-<tr class="row-odd"><td><p><a class="reference internal" href="#dcmri.Module.map_results" title="dcmri.Module.map_results"><code class="xref py py-obj docutils literal notranslate"><span class="pre">map_results</span></code></a></p></td>
-<td><p>Translate results to a dictionary with external output names.</p></td>
-</tr>
-<tr class="row-even"><td><p><a class="reference internal" href="#dcmri.Module.mapped_inputs" title="dcmri.Module.mapped_inputs"><code class="xref py py-obj docutils literal notranslate"><span class="pre">mapped_inputs</span></code></a></p></td>
-<td><p>Get the input names as seen from outside the module.</p></td>
-</tr>
-<tr class="row-odd"><td><p><a class="reference internal" href="#dcmri.Module.mapped_outputs" title="dcmri.Module.mapped_outputs"><code class="xref py py-obj docutils literal notranslate"><span class="pre">mapped_outputs</span></code></a></p></td>
-<td><p>Get the output names as seen from outside the module.</p></td>
-</tr>
-<tr class="row-even"><td><p><a class="reference internal" href="#dcmri.Module.new_mapped_outputs" title="dcmri.Module.new_mapped_outputs"><code class="xref py py-obj docutils literal notranslate"><span class="pre">new_mapped_outputs</span></code></a></p></td>
-<td><p>Get the external outputs that are not also external inputs.</p></td>
-</tr>
-<tr class="row-odd"><td><p><a class="reference internal" href="#dcmri.Module.output_quantities" title="dcmri.Module.output_quantities"><code class="xref py py-obj docutils literal notranslate"><span class="pre">output_quantities</span></code></a></p></td>
-<td><p>Get the quantity definitions of the outputs of this instance.</p></td>
-</tr>
-<tr class="row-even"><td><p><a class="reference internal" href="#dcmri.Module.outputs" title="dcmri.Module.outputs"><code class="xref py py-obj docutils literal notranslate"><span class="pre">outputs</span></code></a></p></td>
-<td><p>Get the names of the outputs for the current configuration.</p></td>
-</tr>
-<tr class="row-odd"><td><p><a class="reference internal" href="#dcmri.Module.print_all_inputs" title="dcmri.Module.print_all_inputs"><code class="xref py py-obj docutils literal notranslate"><span class="pre">print_all_inputs</span></code></a></p></td>
-<td><p>Print every input that occurs in any valid configuration.</p></td>
-</tr>
-<tr class="row-even"><td><p><a class="reference internal" href="#dcmri.Module.print_all_io" title="dcmri.Module.print_all_io"><code class="xref py py-obj docutils literal notranslate"><span class="pre">print_all_io</span></code></a></p></td>
-<td><p>Print every input and output that occurs in any valid configuration.</p></td>
-</tr>
-<tr class="row-odd"><td><p><a class="reference internal" href="#dcmri.Module.print_all_outputs" title="dcmri.Module.print_all_outputs"><code class="xref py py-obj docutils literal notranslate"><span class="pre">print_all_outputs</span></code></a></p></td>
-<td><p>Print every output that occurs in any valid configuration.</p></td>
-</tr>
-<tr class="row-even"><td><p><a class="reference internal" href="#dcmri.Module.print_configs" title="dcmri.Module.print_configs"><code class="xref py py-obj docutils literal notranslate"><span class="pre">print_configs</span></code></a></p></td>
-<td><p>Print the configuration options with their defaults.</p></td>
-</tr>
-<tr class="row-odd"><td><p><a class="reference internal" href="#dcmri.Module.print_inputs" title="dcmri.Module.print_inputs"><code class="xref py py-obj docutils literal notranslate"><span class="pre">print_inputs</span></code></a></p></td>
-<td><p>Print a table of the inputs of this instance.</p></td>
-</tr>
-<tr class="row-even"><td><p><a class="reference internal" href="#dcmri.Module.print_outputs" title="dcmri.Module.print_outputs"><code class="xref py py-obj docutils literal notranslate"><span class="pre">print_outputs</span></code></a></p></td>
-<td><p>Print a table of the outputs of this instance.</p></td>
-</tr>
-<tr class="row-odd"><td><p><a class="reference internal" href="#dcmri.Module.set_config" title="dcmri.Module.set_config"><code class="xref py py-obj docutils literal notranslate"><span class="pre">set_config</span></code></a></p></td>
-<td><p>Set the configuration, starting from the defaults.</p></td>
-</tr>
-<tr class="row-even"><td><p><a class="reference internal" href="#dcmri.Module.test_data" title="dcmri.Module.test_data"><code class="xref py py-obj docutils literal notranslate"><span class="pre">test_data</span></code></a></p></td>
-<td><p>Get a complete set of input data for testing.</p></td>
-</tr>
-<tr class="row-odd"><td><p><a class="reference internal" href="#dcmri.Module.update_data" title="dcmri.Module.update_data"><code class="xref py py-obj docutils literal notranslate"><span class="pre">update_data</span></code></a></p></td>
-<td><p>Translate internal values back to external names.</p></td>
+<tr class="row-odd"><td><p><a class="reference internal" href="#dcmri.Module.set" title="dcmri.Module.set"><code class="xref py py-obj docutils literal notranslate"><span class="pre">set</span></code></a></p></td>
+<td><p></p></td>
 </tr>
 </tbody>
 </table>
 </div>
 <p class="rubric">Detailed Members Reference</p>
 <dl class="py attribute">
-<dt class="sig sig-object py" id="dcmri.Module.config">
-<span class="sig-prename descclassname"><span class="pre">Module.</span></span><span class="sig-name descname"><span class="pre">config</span></span><a class="headerlink" href="#dcmri.Module.config" title="Link to this definition">#</a></dt>
-<dd><p>A copy of the current configuration.</p>
-<p>Modifying the returned dictionary does not change the module.</p>
+<dt class="sig sig-object py" id="dcmri.Module.default_state">
+<span class="sig-prename descclassname"><span class="pre">Module.</span></span><span class="sig-name descname"><span class="pre">default_state</span></span><a class="headerlink" href="#dcmri.Module.default_state" title="Link to this definition">#</a></dt>
+<dd><p>Get the state options as seen from outside the module</p>
+</dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="dcmri.Module.inputs">
+<span class="sig-prename descclassname"><span class="pre">Module.</span></span><span class="sig-name descname"><span class="pre">inputs</span></span><a class="headerlink" href="#dcmri.Module.inputs" title="Link to this definition">#</a></dt>
+<dd><p>Get the inputs of the current state as seen from outside the module.</p>
 <dl class="field-list simple">
-<dt class="field-odd">Type<span class="colon">:</span></dt>
-<dd class="field-odd"><p><a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#dict" title="(in Python v3.15)">dict</a></p>
+<dt class="field-odd">Returns<span class="colon">:</span></dt>
+<dd class="field-odd"><p>external inputs.</p>
+</dd>
+<dt class="field-even">Return type<span class="colon">:</span></dt>
+<dd class="field-even"><p><a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#set" title="(in Python v3.15)">set</a></p>
 </dd>
 </dl>
 </dd></dl>
 
 <dl class="py attribute">
-<dt class="sig sig-object py" id="dcmri.Module.configs">
-<span class="sig-prename descclassname"><span class="pre">Module.</span></span><span class="sig-name descname"><span class="pre">configs</span></span><span class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">{}</span></span><a class="headerlink" href="#dcmri.Module.configs" title="Link to this definition">#</a></dt>
-<dd><p>Valid configuration options. Maps each configuration key to a
-collection of allowed values.</p>
+<dt class="sig sig-object py" id="dcmri.Module.options">
+<span class="sig-prename descclassname"><span class="pre">Module.</span></span><span class="sig-name descname"><span class="pre">options</span></span><a class="headerlink" href="#dcmri.Module.options" title="Link to this definition">#</a></dt>
+<dd><p>Get the state options as seen from outside the module</p>
 </dd></dl>
 
 <dl class="py attribute">
-<dt class="sig sig-object py" id="dcmri.Module.defaults">
-<span class="sig-prename descclassname"><span class="pre">Module.</span></span><span class="sig-name descname"><span class="pre">defaults</span></span><span class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">{}</span></span><a class="headerlink" href="#dcmri.Module.defaults" title="Link to this definition">#</a></dt>
-<dd><p>Default value for each configuration key.</p>
+<dt class="sig sig-object py" id="dcmri.Module.outputs">
+<span class="sig-prename descclassname"><span class="pre">Module.</span></span><span class="sig-name descname"><span class="pre">outputs</span></span><a class="headerlink" href="#dcmri.Module.outputs" title="Link to this definition">#</a></dt>
+<dd><p>Get the outputs of the current state as seen from outside the module.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Returns<span class="colon">:</span></dt>
+<dd class="field-odd"><p>external outputs.</p>
+</dd>
+<dt class="field-even">Return type<span class="colon">:</span></dt>
+<dd class="field-even"><p><a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#set" title="(in Python v3.15)">set</a></p>
+</dd>
+</dl>
 </dd></dl>
 
 <dl class="py attribute">
-<dt class="sig sig-object py" id="dcmri.Module.quantities">
-<span class="sig-prename descclassname"><span class="pre">Module.</span></span><span class="sig-name descname"><span class="pre">quantities</span></span><span class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">{}</span></span><a class="headerlink" href="#dcmri.Module.quantities" title="Link to this definition">#</a></dt>
-<dd><p>Definitions of the quantities that appear as inputs and outputs,
-only needed for quantities that are not in the lexicon.</p>
+<dt class="sig sig-object py" id="dcmri.Module.settings">
+<span class="sig-prename descclassname"><span class="pre">Module.</span></span><span class="sig-name descname"><span class="pre">settings</span></span><a class="headerlink" href="#dcmri.Module.settings" title="Link to this definition">#</a></dt>
+<dd><p>Get the settings as seen from outside the module.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Returns<span class="colon">:</span></dt>
+<dd class="field-odd"><p>external settings.</p>
+</dd>
+<dt class="field-even">Return type<span class="colon">:</span></dt>
+<dd class="field-even"><p><a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#set" title="(in Python v3.15)">set</a></p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="dcmri.Module.state">
+<span class="sig-prename descclassname"><span class="pre">Module.</span></span><span class="sig-name descname"><span class="pre">state</span></span><a class="headerlink" href="#dcmri.Module.state" title="Link to this definition">#</a></dt>
+<dd><p>Get the state as seen from outside the module.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Returns<span class="colon">:</span></dt>
+<dd class="field-odd"><p>External state names and values.</p>
+</dd>
+<dt class="field-even">Return type<span class="colon">:</span></dt>
+<dd class="field-even"><p><a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#dict" title="(in Python v3.15)">dict</a></p>
+</dd>
+</dl>
 </dd></dl>
 
 <dl class="py method">
-<dt class="sig sig-object py" id="dcmri.Module.all_configs">
-<span class="property"><span class="k"><span class="pre">classmethod</span></span><span class="w"> </span></span><span class="sig-prename descclassname"><span class="pre">Module.</span></span><span class="sig-name descname"><span class="pre">all_configs</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">sample</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">seed</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">valid</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">False</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/dcmri/core/module.html#Module.all_configs"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#dcmri.Module.all_configs" title="Link to this definition">#</a></dt>
+<dt class="sig sig-object py" id="dcmri.Module.all_io">
+<span class="property"><span class="k"><span class="pre">classmethod</span></span><span class="w"> </span></span><span class="sig-prename descclassname"><span class="pre">Module.</span></span><span class="sig-name descname"><span class="pre">all_io</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">verbose</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">0</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">sample</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">seed</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/dcmri/core/module.html#Module.all_io"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#dcmri.Module.all_io" title="Link to this definition">#</a></dt>
+<dd><p>Get every input and output that occurs in any valid configuration.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>verbose</strong> (<a class="reference external" href="https://docs.python.org/3/builtins/functions.html#int" title="(in Python v3.15)"><em>int</em></a><em>, </em><em>optional</em>) – If non-zero, show a progress bar and
+report the number of valid configurations found.</p></li>
+<li><p><strong>sample</strong> (<a class="reference external" href="https://docs.python.org/3/builtins/functions.html#int" title="(in Python v3.15)"><em>int</em></a><em>, </em><em>optional</em>) – Only inspect this many randomly drawn
+configurations (valid or not) instead of all of them.
+The result may then be incomplete.</p></li>
+<li><p><strong>seed</strong> (<a class="reference external" href="https://docs.python.org/3/builtins/functions.html#int" title="(in Python v3.15)"><em>int</em></a><em>, </em><em>optional</em>) – Seed for the random sampling.</p></li>
+</ul>
+</dd>
+<dt class="field-even">Returns<span class="colon">:</span></dt>
+<dd class="field-even"><p>A tuple (inputs, outputs) of sets.</p>
+</dd>
+<dt class="field-odd">Return type<span class="colon">:</span></dt>
+<dd class="field-odd"><p><a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#tuple" title="(in Python v3.15)">tuple</a></p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="dcmri.Module.all_states">
+<span class="property"><span class="k"><span class="pre">classmethod</span></span><span class="w"> </span></span><span class="sig-prename descclassname"><span class="pre">Module.</span></span><span class="sig-name descname"><span class="pre">all_states</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">sample</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">seed</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">valid</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">False</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/dcmri/core/module.html#Module.all_states"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#dcmri.Module.all_states" title="Link to this definition">#</a></dt>
 <dd><p>List the possible configurations of this class.</p>
 <p>Without <code class="docutils literal notranslate"><span class="pre">sample</span></code>, this is the full product of all values in
 <code class="docutils literal notranslate"><span class="pre">configs</span></code>, which can be very large. With <code class="docutils literal notranslate"><span class="pre">sample</span></code>, random
@@ -708,7 +696,7 @@ return. If None, all are returned.</p></li>
 <li><p><strong>seed</strong> (<a class="reference external" href="https://docs.python.org/3/builtins/functions.html#int" title="(in Python v3.15)"><em>int</em></a><em>, </em><em>optional</em>) – Seed for the random sampling.</p></li>
 <li><p><strong>valid</strong> (<a class="reference external" href="https://docs.python.org/3/builtins/functions.html#bool" title="(in Python v3.15)"><em>bool</em></a><em>, </em><em>optional</em>) – If True, only return configurations
 that the class accepts, i.e. that do not raise
-<code class="docutils literal notranslate"><span class="pre">InvalidConfig</span></code>. This requires instantiating each one.
+<code class="docutils literal notranslate"><span class="pre">InvalidState</span></code>. This requires instantiating each one.
 Defaults to False.</p></li>
 </ul>
 </dd>
@@ -724,197 +712,75 @@ exhausted first.</p>
 </dd></dl>
 
 <dl class="py method">
-<dt class="sig sig-object py" id="dcmri.Module.all_inputs">
-<span class="property"><span class="k"><span class="pre">classmethod</span></span><span class="w"> </span></span><span class="sig-prename descclassname"><span class="pre">Module.</span></span><span class="sig-name descname"><span class="pre">all_inputs</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">verbose</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">0</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/dcmri/core/module.html#Module.all_inputs"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#dcmri.Module.all_inputs" title="Link to this definition">#</a></dt>
-<dd><p>Get every input that occurs in any valid configuration.</p>
-<p>If the class attribute <code class="docutils literal notranslate"><span class="pre">_all_inputs</span></code> is set, it is returned
-directly, which skips the (slow) enumeration of configurations.</p>
-<dl class="field-list simple">
-<dt class="field-odd">Parameters<span class="colon">:</span></dt>
-<dd class="field-odd"><p><strong>verbose</strong> (<a class="reference external" href="https://docs.python.org/3/builtins/functions.html#int" title="(in Python v3.15)"><em>int</em></a><em>, </em><em>optional</em>) – If non-zero, show a progress bar.
-Defaults to 0.</p>
-</dd>
-<dt class="field-even">Returns<span class="colon">:</span></dt>
-<dd class="field-even"><p>Names of all possible inputs.</p>
-</dd>
-<dt class="field-odd">Return type<span class="colon">:</span></dt>
-<dd class="field-odd"><p><a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#set" title="(in Python v3.15)">set</a></p>
-</dd>
-</dl>
-</dd></dl>
+<dt class="sig sig-object py" id="dcmri.Module.data">
+<span class="sig-prename descclassname"><span class="pre">Module.</span></span><span class="sig-name descname"><span class="pre">data</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="reference internal" href="../_modules/dcmri/core/module.html#Module.data"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#dcmri.Module.data" title="Link to this definition">#</a></dt>
+<dd></dd></dl>
 
 <dl class="py method">
-<dt class="sig sig-object py" id="dcmri.Module.all_io">
-<span class="property"><span class="k"><span class="pre">classmethod</span></span><span class="w"> </span></span><span class="sig-prename descclassname"><span class="pre">Module.</span></span><span class="sig-name descname"><span class="pre">all_io</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">verbose</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">0</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">sample</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">seed</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">split</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">True</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/dcmri/core/module.html#Module.all_io"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#dcmri.Module.all_io" title="Link to this definition">#</a></dt>
-<dd><p>Get every input and output that occurs in any valid configuration.</p>
-<p>This is faster than calling <a class="reference internal" href="#dcmri.Module.all_inputs" title="dcmri.Module.all_inputs"><code class="xref py py-meth docutils literal notranslate"><span class="pre">all_inputs()</span></code></a> and
-<a class="reference internal" href="#dcmri.Module.all_outputs" title="dcmri.Module.all_outputs"><code class="xref py py-meth docutils literal notranslate"><span class="pre">all_outputs()</span></code></a> separately, as each configuration is built
-only once. If both <code class="docutils literal notranslate"><span class="pre">_all_inputs</span></code> and <code class="docutils literal notranslate"><span class="pre">_all_outputs</span></code> are set on
-the class, they are returned directly.</p>
+<dt class="sig sig-object py" id="dcmri.Module.dummy_data">
+<span class="sig-prename descclassname"><span class="pre">Module.</span></span><span class="sig-name descname"><span class="pre">dummy_data</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="o"><span class="pre">*</span></span><span class="n"><span class="pre">args</span></span></em>, <em class="sig-param"><span class="o"><span class="pre">**</span></span><span class="n"><span class="pre">kwargs</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/dcmri/core/module.html#Module.dummy_data"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#dcmri.Module.dummy_data" title="Link to this definition">#</a></dt>
+<dd></dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="dcmri.Module.map">
+<span class="sig-prename descclassname"><span class="pre">Module.</span></span><span class="sig-name descname"><span class="pre">map</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">imap</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">omap</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">smap</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/dcmri/core/module.html#Module.map"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#dcmri.Module.map" title="Link to this definition">#</a></dt>
+<dd><p>Map internal to external names for settings, inputs and outputs.</p>
 <dl class="field-list simple">
 <dt class="field-odd">Parameters<span class="colon">:</span></dt>
 <dd class="field-odd"><ul class="simple">
-<li><p><strong>verbose</strong> (<a class="reference external" href="https://docs.python.org/3/builtins/functions.html#int" title="(in Python v3.15)"><em>int</em></a><em>, </em><em>optional</em>) – If non-zero, show a progress bar and
-report the number of valid configurations found.</p></li>
-<li><p><strong>sample</strong> (<a class="reference external" href="https://docs.python.org/3/builtins/functions.html#int" title="(in Python v3.15)"><em>int</em></a><em>, </em><em>optional</em>) – Only inspect this many randomly drawn
-configurations (valid or not) instead of all of them.
-The result may then be incomplete.</p></li>
-<li><p><strong>seed</strong> (<a class="reference external" href="https://docs.python.org/3/builtins/functions.html#int" title="(in Python v3.15)"><em>int</em></a><em>, </em><em>optional</em>) – Seed for the random sampling.</p></li>
-<li><p><strong>split</strong> (<a class="reference external" href="https://docs.python.org/3/builtins/functions.html#bool" title="(in Python v3.15)"><em>bool</em></a><em>, </em><em>optional</em>) – If True, return inputs and outputs
-separately. If False, return their union. Defaults to
-True.</p></li>
+<li><p><strong>imap</strong> (<a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#dict" title="(in Python v3.15)"><em>dict</em></a>)</p></li>
+<li><p><strong>omap</strong> (<a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#dict" title="(in Python v3.15)"><em>dict</em></a>)</p></li>
+<li><p><strong>smap</strong> (<a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#dict" title="(in Python v3.15)"><em>dict</em></a>)</p></li>
 </ul>
 </dd>
-<dt class="field-even">Returns<span class="colon">:</span></dt>
-<dd class="field-even"><p>A tuple (inputs, outputs) of sets of names if
-<code class="docutils literal notranslate"><span class="pre">split</span></code> is True, otherwise a single set with both.</p>
-</dd>
-<dt class="field-odd">Return type<span class="colon">:</span></dt>
-<dd class="field-odd"><p><a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#tuple" title="(in Python v3.15)">tuple</a> or <a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#set" title="(in Python v3.15)">set</a></p>
-</dd>
 </dl>
 </dd></dl>
 
 <dl class="py method">
-<dt class="sig sig-object py" id="dcmri.Module.all_outputs">
-<span class="property"><span class="k"><span class="pre">classmethod</span></span><span class="w"> </span></span><span class="sig-prename descclassname"><span class="pre">Module.</span></span><span class="sig-name descname"><span class="pre">all_outputs</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">verbose</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">0</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/dcmri/core/module.html#Module.all_outputs"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#dcmri.Module.all_outputs" title="Link to this definition">#</a></dt>
-<dd><p>Get every output that occurs in any valid configuration.</p>
-<p>If the class attribute <code class="docutils literal notranslate"><span class="pre">_all_outputs</span></code> is set, it is returned
-directly, which skips the (slow) enumeration of configurations.</p>
-<dl class="field-list simple">
+<dt class="sig sig-object py" id="dcmri.Module.plot">
+<span class="sig-prename descclassname"><span class="pre">Module.</span></span><span class="sig-name descname"><span class="pre">plot</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">data</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">results</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="o"><span class="pre">**</span></span><span class="n"><span class="pre">kwargs</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/dcmri/core/module.html#Module.plot"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#dcmri.Module.plot" title="Link to this definition">#</a></dt>
+<dd><dl class="field-list simple">
 <dt class="field-odd">Parameters<span class="colon">:</span></dt>
-<dd class="field-odd"><p><strong>verbose</strong> (<a class="reference external" href="https://docs.python.org/3/builtins/functions.html#int" title="(in Python v3.15)"><em>int</em></a><em>, </em><em>optional</em>) – If non-zero, show a progress bar.
-Defaults to 0.</p>
-</dd>
-<dt class="field-even">Returns<span class="colon">:</span></dt>
-<dd class="field-even"><p>Names of all possible outputs.</p>
-</dd>
-<dt class="field-odd">Return type<span class="colon">:</span></dt>
-<dd class="field-odd"><p><a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#set" title="(in Python v3.15)">set</a></p>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>data</strong> (<a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#dict" title="(in Python v3.15)"><em>dict</em></a>)</p></li>
+<li><p><strong>results</strong> (<a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#dict" title="(in Python v3.15)"><em>dict</em></a>)</p></li>
+</ul>
 </dd>
 </dl>
 </dd></dl>
 
 <dl class="py method">
-<dt class="sig sig-object py" id="dcmri.Module.filter_data">
-<span class="sig-prename descclassname"><span class="pre">Module.</span></span><span class="sig-name descname"><span class="pre">filter_data</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">data</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/dcmri/core/module.html#Module.filter_data"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#dcmri.Module.filter_data" title="Link to this definition">#</a></dt>
-<dd><p>Keep only the entries of a dictionary that are inputs.</p>
-<p>Note that the keys are compared to the <em>internal</em> input names, the
-input mapping is not applied.</p>
-<dl class="field-list simple">
-<dt class="field-odd">Parameters<span class="colon">:</span></dt>
-<dd class="field-odd"><p><strong>data</strong> (<a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#dict" title="(in Python v3.15)"><em>dict</em></a>) – Data to filter.</p>
-</dd>
-<dt class="field-even">Returns<span class="colon">:</span></dt>
-<dd class="field-even"><p>The entries of <code class="docutils literal notranslate"><span class="pre">data</span></code> whose key is an input.</p>
-</dd>
-<dt class="field-odd">Return type<span class="colon">:</span></dt>
-<dd class="field-odd"><p><a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#dict" title="(in Python v3.15)">dict</a></p>
-</dd>
-</dl>
+<dt class="sig sig-object py" id="dcmri.Module.print_options">
+<span class="property"><span class="k"><span class="pre">classmethod</span></span><span class="w"> </span></span><span class="sig-prename descclassname"><span class="pre">Module.</span></span><span class="sig-name descname"><span class="pre">print_options</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="reference internal" href="../_modules/dcmri/core/module.html#Module.print_options"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#dcmri.Module.print_options" title="Link to this definition">#</a></dt>
+<dd><p>Print the state options with their defaults.</p>
 </dd></dl>
 
 <dl class="py method">
-<dt class="sig sig-object py" id="dcmri.Module.init">
-<span class="sig-prename descclassname"><span class="pre">Module.</span></span><span class="sig-name descname"><span class="pre">init</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="reference internal" href="../_modules/dcmri/core/module.html#Module.init"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#dcmri.Module.init" title="Link to this definition">#</a></dt>
-<dd><p>Get the default value of every input.</p>
-<dl class="field-list simple">
-<dt class="field-odd">Returns<span class="colon">:</span></dt>
-<dd class="field-odd"><p>Default values, keyed by internal input name.</p>
-</dd>
-<dt class="field-even">Return type<span class="colon">:</span></dt>
-<dd class="field-even"><p><a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#dict" title="(in Python v3.15)">dict</a></p>
-</dd>
-</dl>
-</dd></dl>
+<dt class="sig sig-object py" id="dcmri.Module.remap">
+<span class="sig-prename descclassname"><span class="pre">Module.</span></span><span class="sig-name descname"><span class="pre">remap</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="reference internal" href="../_modules/dcmri/core/module.html#Module.remap"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#dcmri.Module.remap" title="Link to this definition">#</a></dt>
+<dd></dd></dl>
 
 <dl class="py method">
-<dt class="sig sig-object py" id="dcmri.Module.input_data">
-<span class="sig-prename descclassname"><span class="pre">Module.</span></span><span class="sig-name descname"><span class="pre">input_data</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">init</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">data</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/dcmri/core/module.html#Module.input_data"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#dcmri.Module.input_data" title="Link to this definition">#</a></dt>
-<dd><p>Build a dictionary of input values keyed by external name.</p>
-<p>For each input, the value is taken from <code class="docutils literal notranslate"><span class="pre">data</span></code> if present, and
-from <code class="docutils literal notranslate"><span class="pre">init</span></code> otherwise. Inputs that are in neither are left out.</p>
+<dt class="sig sig-object py" id="dcmri.Module.reset">
+<span class="sig-prename descclassname"><span class="pre">Module.</span></span><span class="sig-name descname"><span class="pre">reset</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="reference internal" href="../_modules/dcmri/core/module.html#Module.reset"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#dcmri.Module.reset" title="Link to this definition">#</a></dt>
+<dd></dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="dcmri.Module.run">
+<span class="sig-prename descclassname"><span class="pre">Module.</span></span><span class="sig-name descname"><span class="pre">run</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">data</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="o"><span class="pre">*</span></span><span class="n"><span class="pre">args</span></span></em>, <em class="sig-param"><span class="o"><span class="pre">**</span></span><span class="n"><span class="pre">kwargs</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/dcmri/core/module.html#Module.run"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#dcmri.Module.run" title="Link to this definition">#</a></dt>
+<dd><p>Run the module.</p>
+<p>The external data are translated to internal input names, missing
+inputs are filled with their default values, <code class="docutils literal notranslate"><span class="pre">_run</span></code> is
+executed, and the results are translated back to external names.</p>
 <dl class="field-list simple">
 <dt class="field-odd">Parameters<span class="colon">:</span></dt>
 <dd class="field-odd"><ul class="simple">
-<li><p><strong>init</strong> (<a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#dict" title="(in Python v3.15)"><em>dict</em></a>) – Fallback values keyed by internal input name,
-for example the output of <a class="reference internal" href="#dcmri.Module.init" title="dcmri.Module.init"><code class="xref py py-meth docutils literal notranslate"><span class="pre">init()</span></code></a>.</p></li>
-<li><p><strong>data</strong> (<a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#dict" title="(in Python v3.15)"><em>dict</em></a><em>, </em><em>optional</em>) – Data keyed by external name.</p></li>
+<li><p><strong>data</strong> (<a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#dict" title="(in Python v3.15)"><em>dict</em></a><em>, </em><em>optional</em>) – Input data, keyed by external name.</p></li>
+<li><p><strong>**kwargs</strong> – Passed on to <code class="docutils literal notranslate"><span class="pre">_run</span></code>.</p></li>
 </ul>
 </dd>
 <dt class="field-even">Returns<span class="colon">:</span></dt>
-<dd class="field-even"><p>Input values keyed by external name.</p>
-</dd>
-<dt class="field-odd">Return type<span class="colon">:</span></dt>
-<dd class="field-odd"><p><a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#dict" title="(in Python v3.15)">dict</a></p>
-</dd>
-</dl>
-</dd></dl>
-
-<dl class="py method">
-<dt class="sig sig-object py" id="dcmri.Module.input_quantities">
-<span class="sig-prename descclassname"><span class="pre">Module.</span></span><span class="sig-name descname"><span class="pre">input_quantities</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="reference internal" href="../_modules/dcmri/core/module.html#Module.input_quantities"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#dcmri.Module.input_quantities" title="Link to this definition">#</a></dt>
-<dd><p>Get the quantity definitions of the inputs of this instance.</p>
-<dl class="field-list simple">
-<dt class="field-odd">Returns<span class="colon">:</span></dt>
-<dd class="field-odd"><p>Maps each input name to its quantity properties.</p>
-</dd>
-<dt class="field-even">Return type<span class="colon">:</span></dt>
-<dd class="field-even"><p><a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#dict" title="(in Python v3.15)">dict</a></p>
-</dd>
-</dl>
-</dd></dl>
-
-<dl class="py method">
-<dt class="sig sig-object py" id="dcmri.Module.inputs">
-<span class="sig-prename descclassname"><span class="pre">Module.</span></span><span class="sig-name descname"><span class="pre">inputs</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="reference internal" href="../_modules/dcmri/core/module.html#Module.inputs"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#dcmri.Module.inputs" title="Link to this definition">#</a></dt>
-<dd><p>Get the names of the inputs for the current configuration.</p>
-<p>Must be implemented by subclasses.</p>
-<dl class="field-list simple">
-<dt class="field-odd">Returns<span class="colon">:</span></dt>
-<dd class="field-odd"><p>Internal input names.</p>
-</dd>
-<dt class="field-even">Return type<span class="colon">:</span></dt>
-<dd class="field-even"><p><a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#set" title="(in Python v3.15)">set</a></p>
-</dd>
-</dl>
-</dd></dl>
-
-<dl class="py method">
-<dt class="sig sig-object py" id="dcmri.Module.map_configs">
-<span class="property"><span class="k"><span class="pre">classmethod</span></span><span class="w"> </span></span><span class="sig-prename descclassname"><span class="pre">Module.</span></span><span class="sig-name descname"><span class="pre">map_configs</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">cmap</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/dcmri/core/module.html#Module.map_configs"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#dcmri.Module.map_configs" title="Link to this definition">#</a></dt>
-<dd><p>Get the valid configurations with keys renamed.</p>
-<dl class="field-list simple">
-<dt class="field-odd">Parameters<span class="colon">:</span></dt>
-<dd class="field-odd"><p><strong>cmap</strong> (<a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#dict" title="(in Python v3.15)"><em>dict</em></a>) – Maps internal configuration keys to new keys.
-Keys not in <code class="docutils literal notranslate"><span class="pre">cmap</span></code> are unchanged.</p>
-</dd>
-<dt class="field-even">Returns<span class="colon">:</span></dt>
-<dd class="field-even"><p>A copy of <code class="docutils literal notranslate"><span class="pre">configs</span></code> with renamed keys.</p>
-</dd>
-<dt class="field-odd">Return type<span class="colon">:</span></dt>
-<dd class="field-odd"><p><a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#dict" title="(in Python v3.15)">dict</a></p>
-</dd>
-</dl>
-</dd></dl>
-
-<dl class="py method">
-<dt class="sig sig-object py" id="dcmri.Module.map_data">
-<span class="sig-prename descclassname"><span class="pre">Module.</span></span><span class="sig-name descname"><span class="pre">map_data</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">data</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">all</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">True</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">include</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/dcmri/core/module.html#Module.map_data"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#dcmri.Module.map_data" title="Link to this definition">#</a></dt>
-<dd><p>Translate external data to a dictionary with internal input names.</p>
-<dl class="field-list simple">
-<dt class="field-odd">Parameters<span class="colon">:</span></dt>
-<dd class="field-odd"><ul class="simple">
-<li><p><strong>data</strong> (<a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#dict" title="(in Python v3.15)"><em>dict</em></a><em> or </em><em>None</em>) – Data keyed by external name.</p></li>
-<li><p><strong>all</strong> (<a class="reference external" href="https://docs.python.org/3/builtins/functions.html#bool" title="(in Python v3.15)"><em>bool</em></a><em>, </em><em>optional</em>) – If True, inputs missing from <code class="docutils literal notranslate"><span class="pre">data</span></code>
-are filled with their default values. If False, they are
-left out. Defaults to True.</p></li>
-<li><p><strong>include</strong> (<a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#set" title="(in Python v3.15)"><em>set</em></a><em>, </em><em>optional</em>) – Additional internal names to treat
-as inputs.</p></li>
-</ul>
-</dd>
-<dt class="field-even">Returns<span class="colon">:</span></dt>
-<dd class="field-even"><p>Input values keyed by internal name.</p>
+<dd class="field-even"><p>The outputs, keyed by external name.</p>
 </dd>
 <dt class="field-odd">Return type<span class="colon">:</span></dt>
 <dd class="field-odd"><p><a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#dict" title="(in Python v3.15)">dict</a></p>
@@ -927,303 +793,11 @@ as inputs.</p></li>
 </dd></dl>
 
 <dl class="py method">
-<dt class="sig sig-object py" id="dcmri.Module.map_inputs">
-<span class="sig-prename descclassname"><span class="pre">Module.</span></span><span class="sig-name descname"><span class="pre">map_inputs</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">imap</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/dcmri/core/module.html#Module.map_inputs"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#dcmri.Module.map_inputs" title="Link to this definition">#</a></dt>
-<dd><p>Set the input mapping.</p>
-<p>Reads the current inputs from <code class="docutils literal notranslate"><span class="pre">inputs()</span></code>, so this needs to be
-called again if the configuration changes. Entries in <code class="docutils literal notranslate"><span class="pre">imap</span></code>
-that are not inputs of this module are dropped.</p>
-<dl class="field-list simple">
+<dt class="sig sig-object py" id="dcmri.Module.set">
+<span class="sig-prename descclassname"><span class="pre">Module.</span></span><span class="sig-name descname"><span class="pre">set</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">state</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="o"><span class="pre">*</span></span><span class="n"><span class="pre">args</span></span></em>, <em class="sig-param"><span class="o"><span class="pre">**</span></span><span class="n"><span class="pre">kwargs</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/dcmri/core/module.html#Module.set"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#dcmri.Module.set" title="Link to this definition">#</a></dt>
+<dd><dl class="field-list simple">
 <dt class="field-odd">Parameters<span class="colon">:</span></dt>
-<dd class="field-odd"><p><strong>imap</strong> (<a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#dict" title="(in Python v3.15)"><em>dict</em></a><em>, </em><em>optional</em>) – Maps internal input names to external
-names.</p>
-</dd>
-<dt class="field-even">Returns<span class="colon">:</span></dt>
-<dd class="field-even"><p>The module itself, to allow chaining.</p>
-</dd>
-<dt class="field-odd">Return type<span class="colon">:</span></dt>
-<dd class="field-odd"><p><a class="reference internal" href="#dcmri.Module" title="dcmri.Module">Module</a></p>
-</dd>
-</dl>
-</dd></dl>
-
-<dl class="py method">
-<dt class="sig sig-object py" id="dcmri.Module.map_io">
-<span class="sig-prename descclassname"><span class="pre">Module.</span></span><span class="sig-name descname"><span class="pre">map_io</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">imap</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">omap</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">iomap</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/dcmri/core/module.html#Module.map_io"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#dcmri.Module.map_io" title="Link to this definition">#</a></dt>
-<dd><p>Set the mapping of internal to external input and output names.</p>
-<dl class="field-list simple">
-<dt class="field-odd">Parameters<span class="colon">:</span></dt>
-<dd class="field-odd"><ul class="simple">
-<li><p><strong>imap</strong> (<a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#dict" title="(in Python v3.15)"><em>dict</em></a><em>, </em><em>optional</em>) – Mapping for the inputs.</p></li>
-<li><p><strong>omap</strong> (<a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#dict" title="(in Python v3.15)"><em>dict</em></a><em>, </em><em>optional</em>) – Mapping for the outputs.</p></li>
-<li><p><strong>iomap</strong> (<a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#dict" title="(in Python v3.15)"><em>dict</em></a><em>, </em><em>optional</em>) – Mapping applied to both inputs and
-outputs. If provided, <code class="docutils literal notranslate"><span class="pre">imap</span></code> and <code class="docutils literal notranslate"><span class="pre">omap</span></code> are ignored.</p></li>
-</ul>
-</dd>
-<dt class="field-even">Returns<span class="colon">:</span></dt>
-<dd class="field-even"><p>The module itself, to allow chaining.</p>
-</dd>
-<dt class="field-odd">Return type<span class="colon">:</span></dt>
-<dd class="field-odd"><p><a class="reference internal" href="#dcmri.Module" title="dcmri.Module">Module</a></p>
-</dd>
-</dl>
-</dd></dl>
-
-<dl class="py method">
-<dt class="sig sig-object py" id="dcmri.Module.map_outputs">
-<span class="sig-prename descclassname"><span class="pre">Module.</span></span><span class="sig-name descname"><span class="pre">map_outputs</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">omap</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/dcmri/core/module.html#Module.map_outputs"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#dcmri.Module.map_outputs" title="Link to this definition">#</a></dt>
-<dd><p>Set the output mapping.</p>
-<p>Reads the current outputs from <code class="docutils literal notranslate"><span class="pre">outputs()</span></code>, so this needs to be
-called again if the configuration changes. Entries in <code class="docutils literal notranslate"><span class="pre">omap</span></code>
-that are not outputs of this module are dropped.</p>
-<dl class="field-list simple">
-<dt class="field-odd">Parameters<span class="colon">:</span></dt>
-<dd class="field-odd"><p><strong>omap</strong> (<a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#dict" title="(in Python v3.15)"><em>dict</em></a><em>, </em><em>optional</em>) – Maps internal output names to external
-names.</p>
-</dd>
-<dt class="field-even">Returns<span class="colon">:</span></dt>
-<dd class="field-even"><p>The module itself, to allow chaining.</p>
-</dd>
-<dt class="field-odd">Return type<span class="colon">:</span></dt>
-<dd class="field-odd"><p><a class="reference internal" href="#dcmri.Module" title="dcmri.Module">Module</a></p>
-</dd>
-</dl>
-</dd></dl>
-
-<dl class="py method">
-<dt class="sig sig-object py" id="dcmri.Module.map_results">
-<span class="sig-prename descclassname"><span class="pre">Module.</span></span><span class="sig-name descname"><span class="pre">map_results</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">data</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/dcmri/core/module.html#Module.map_results"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#dcmri.Module.map_results" title="Link to this definition">#</a></dt>
-<dd><p>Translate results to a dictionary with external output names.</p>
-<dl class="field-list simple">
-<dt class="field-odd">Parameters<span class="colon">:</span></dt>
-<dd class="field-odd"><p><strong>data</strong> (<a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#dict" title="(in Python v3.15)"><em>dict</em></a>) – Results keyed by internal output name, as
-returned by <code class="docutils literal notranslate"><span class="pre">_call</span></code>.</p>
-</dd>
-<dt class="field-even">Returns<span class="colon">:</span></dt>
-<dd class="field-even"><p>The outputs of this module keyed by external name.
-Outputs that are missing from <code class="docutils literal notranslate"><span class="pre">data</span></code> are left out.</p>
-</dd>
-<dt class="field-odd">Return type<span class="colon">:</span></dt>
-<dd class="field-odd"><p><a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#dict" title="(in Python v3.15)">dict</a></p>
-</dd>
-</dl>
-</dd></dl>
-
-<dl class="py method">
-<dt class="sig sig-object py" id="dcmri.Module.mapped_inputs">
-<span class="sig-prename descclassname"><span class="pre">Module.</span></span><span class="sig-name descname"><span class="pre">mapped_inputs</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="reference internal" href="../_modules/dcmri/core/module.html#Module.mapped_inputs"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#dcmri.Module.mapped_inputs" title="Link to this definition">#</a></dt>
-<dd><p>Get the input names as seen from outside the module.</p>
-<dl class="field-list simple">
-<dt class="field-odd">Returns<span class="colon">:</span></dt>
-<dd class="field-odd"><p>External input names.</p>
-</dd>
-<dt class="field-even">Return type<span class="colon">:</span></dt>
-<dd class="field-even"><p><a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#set" title="(in Python v3.15)">set</a></p>
-</dd>
-</dl>
-</dd></dl>
-
-<dl class="py method">
-<dt class="sig sig-object py" id="dcmri.Module.mapped_outputs">
-<span class="sig-prename descclassname"><span class="pre">Module.</span></span><span class="sig-name descname"><span class="pre">mapped_outputs</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="reference internal" href="../_modules/dcmri/core/module.html#Module.mapped_outputs"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#dcmri.Module.mapped_outputs" title="Link to this definition">#</a></dt>
-<dd><p>Get the output names as seen from outside the module.</p>
-<dl class="field-list simple">
-<dt class="field-odd">Returns<span class="colon">:</span></dt>
-<dd class="field-odd"><p>External output names.</p>
-</dd>
-<dt class="field-even">Return type<span class="colon">:</span></dt>
-<dd class="field-even"><p><a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#set" title="(in Python v3.15)">set</a></p>
-</dd>
-</dl>
-</dd></dl>
-
-<dl class="py method">
-<dt class="sig sig-object py" id="dcmri.Module.new_mapped_outputs">
-<span class="sig-prename descclassname"><span class="pre">Module.</span></span><span class="sig-name descname"><span class="pre">new_mapped_outputs</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="reference internal" href="../_modules/dcmri/core/module.html#Module.new_mapped_outputs"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#dcmri.Module.new_mapped_outputs" title="Link to this definition">#</a></dt>
-<dd><p>Get the external outputs that are not also external inputs.</p>
-<p>Useful when connecting modules, to see which quantities this
-module adds to the data.</p>
-<dl class="field-list simple">
-<dt class="field-odd">Returns<span class="colon">:</span></dt>
-<dd class="field-odd"><p>External names of outputs that are not inputs.</p>
-</dd>
-<dt class="field-even">Return type<span class="colon">:</span></dt>
-<dd class="field-even"><p><a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#set" title="(in Python v3.15)">set</a></p>
-</dd>
-</dl>
-</dd></dl>
-
-<dl class="py method">
-<dt class="sig sig-object py" id="dcmri.Module.output_quantities">
-<span class="sig-prename descclassname"><span class="pre">Module.</span></span><span class="sig-name descname"><span class="pre">output_quantities</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="reference internal" href="../_modules/dcmri/core/module.html#Module.output_quantities"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#dcmri.Module.output_quantities" title="Link to this definition">#</a></dt>
-<dd><p>Get the quantity definitions of the outputs of this instance.</p>
-<dl class="field-list simple">
-<dt class="field-odd">Returns<span class="colon">:</span></dt>
-<dd class="field-odd"><p>Maps each output name to its quantity properties.</p>
-</dd>
-<dt class="field-even">Return type<span class="colon">:</span></dt>
-<dd class="field-even"><p><a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#dict" title="(in Python v3.15)">dict</a></p>
-</dd>
-</dl>
-</dd></dl>
-
-<dl class="py method">
-<dt class="sig sig-object py" id="dcmri.Module.outputs">
-<span class="sig-prename descclassname"><span class="pre">Module.</span></span><span class="sig-name descname"><span class="pre">outputs</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="reference internal" href="../_modules/dcmri/core/module.html#Module.outputs"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#dcmri.Module.outputs" title="Link to this definition">#</a></dt>
-<dd><p>Get the names of the outputs for the current configuration.</p>
-<p>Must be implemented by subclasses.</p>
-<dl class="field-list simple">
-<dt class="field-odd">Returns<span class="colon">:</span></dt>
-<dd class="field-odd"><p>Internal output names.</p>
-</dd>
-<dt class="field-even">Return type<span class="colon">:</span></dt>
-<dd class="field-even"><p><a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#set" title="(in Python v3.15)">set</a></p>
-</dd>
-</dl>
-</dd></dl>
-
-<dl class="py method">
-<dt class="sig sig-object py" id="dcmri.Module.print_all_inputs">
-<span class="property"><span class="k"><span class="pre">classmethod</span></span><span class="w"> </span></span><span class="sig-prename descclassname"><span class="pre">Module.</span></span><span class="sig-name descname"><span class="pre">print_all_inputs</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">verbose</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">0</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">simple</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">False</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/dcmri/core/module.html#Module.print_all_inputs"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#dcmri.Module.print_all_inputs" title="Link to this definition">#</a></dt>
-<dd><p>Print every input that occurs in any valid configuration.</p>
-<dl class="field-list simple">
-<dt class="field-odd">Parameters<span class="colon">:</span></dt>
-<dd class="field-odd"><ul class="simple">
-<li><p><strong>verbose</strong> (<a class="reference external" href="https://docs.python.org/3/builtins/functions.html#int" title="(in Python v3.15)"><em>int</em></a><em>, </em><em>optional</em>) – If non-zero, show a progress bar.
-Defaults to 0.</p></li>
-<li><p><strong>simple</strong> (<a class="reference external" href="https://docs.python.org/3/builtins/functions.html#bool" title="(in Python v3.15)"><em>bool</em></a><em>, </em><em>optional</em>) – Print a plain set of names instead
-of a table with quantity properties. Defaults to False.</p></li>
-</ul>
-</dd>
-</dl>
-</dd></dl>
-
-<dl class="py method">
-<dt class="sig sig-object py" id="dcmri.Module.print_all_io">
-<span class="property"><span class="k"><span class="pre">classmethod</span></span><span class="w"> </span></span><span class="sig-prename descclassname"><span class="pre">Module.</span></span><span class="sig-name descname"><span class="pre">print_all_io</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">verbose</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">0</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">simple</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">False</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">sample</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">seed</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/dcmri/core/module.html#Module.print_all_io"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#dcmri.Module.print_all_io" title="Link to this definition">#</a></dt>
-<dd><p>Print every input and output that occurs in any valid configuration.</p>
-<dl class="field-list simple">
-<dt class="field-odd">Parameters<span class="colon">:</span></dt>
-<dd class="field-odd"><ul class="simple">
-<li><p><strong>verbose</strong> (<a class="reference external" href="https://docs.python.org/3/builtins/functions.html#int" title="(in Python v3.15)"><em>int</em></a><em>, </em><em>optional</em>) – If non-zero, show a progress bar.
-Defaults to 0.</p></li>
-<li><p><strong>simple</strong> (<a class="reference external" href="https://docs.python.org/3/builtins/functions.html#bool" title="(in Python v3.15)"><em>bool</em></a><em>, </em><em>optional</em>) – Print plain sets of names instead of
-tables with quantity properties. Defaults to False.</p></li>
-<li><p><strong>sample</strong> (<a class="reference external" href="https://docs.python.org/3/builtins/functions.html#int" title="(in Python v3.15)"><em>int</em></a><em>, </em><em>optional</em>) – Only inspect this many randomly drawn
-configurations instead of all of them.</p></li>
-<li><p><strong>seed</strong> (<a class="reference external" href="https://docs.python.org/3/builtins/functions.html#int" title="(in Python v3.15)"><em>int</em></a><em>, </em><em>optional</em>) – Seed for the random sampling.</p></li>
-</ul>
-</dd>
-</dl>
-</dd></dl>
-
-<dl class="py method">
-<dt class="sig sig-object py" id="dcmri.Module.print_all_outputs">
-<span class="property"><span class="k"><span class="pre">classmethod</span></span><span class="w"> </span></span><span class="sig-prename descclassname"><span class="pre">Module.</span></span><span class="sig-name descname"><span class="pre">print_all_outputs</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">verbose</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">0</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">simple</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">False</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/dcmri/core/module.html#Module.print_all_outputs"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#dcmri.Module.print_all_outputs" title="Link to this definition">#</a></dt>
-<dd><p>Print every output that occurs in any valid configuration.</p>
-<dl class="field-list simple">
-<dt class="field-odd">Parameters<span class="colon">:</span></dt>
-<dd class="field-odd"><ul class="simple">
-<li><p><strong>verbose</strong> (<a class="reference external" href="https://docs.python.org/3/builtins/functions.html#int" title="(in Python v3.15)"><em>int</em></a><em>, </em><em>optional</em>) – If non-zero, show a progress bar.
-Defaults to 0.</p></li>
-<li><p><strong>simple</strong> (<a class="reference external" href="https://docs.python.org/3/builtins/functions.html#bool" title="(in Python v3.15)"><em>bool</em></a><em>, </em><em>optional</em>) – Print a plain set of names instead
-of a table with quantity properties. Defaults to False.</p></li>
-</ul>
-</dd>
-</dl>
-</dd></dl>
-
-<dl class="py method">
-<dt class="sig sig-object py" id="dcmri.Module.print_configs">
-<span class="property"><span class="k"><span class="pre">classmethod</span></span><span class="w"> </span></span><span class="sig-prename descclassname"><span class="pre">Module.</span></span><span class="sig-name descname"><span class="pre">print_configs</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="reference internal" href="../_modules/dcmri/core/module.html#Module.print_configs"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#dcmri.Module.print_configs" title="Link to this definition">#</a></dt>
-<dd><p>Print the configuration options with their defaults.</p>
-</dd></dl>
-
-<dl class="py method">
-<dt class="sig sig-object py" id="dcmri.Module.print_inputs">
-<span class="sig-prename descclassname"><span class="pre">Module.</span></span><span class="sig-name descname"><span class="pre">print_inputs</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">as_dict</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">False</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/dcmri/core/module.html#Module.print_inputs"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#dcmri.Module.print_inputs" title="Link to this definition">#</a></dt>
-<dd><p>Print a table of the inputs of this instance.</p>
-<dl class="field-list simple">
-<dt class="field-odd">Parameters<span class="colon">:</span></dt>
-<dd class="field-odd"><p><strong>as_dict</strong> (<a class="reference external" href="https://docs.python.org/3/builtins/functions.html#bool" title="(in Python v3.15)"><em>bool</em></a><em>, </em><em>optional</em>) – Print as a dictionary instead of
-a table. Defaults to False.</p>
-</dd>
-</dl>
-</dd></dl>
-
-<dl class="py method">
-<dt class="sig sig-object py" id="dcmri.Module.print_outputs">
-<span class="sig-prename descclassname"><span class="pre">Module.</span></span><span class="sig-name descname"><span class="pre">print_outputs</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">as_dict</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">False</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/dcmri/core/module.html#Module.print_outputs"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#dcmri.Module.print_outputs" title="Link to this definition">#</a></dt>
-<dd><p>Print a table of the outputs of this instance.</p>
-<dl class="field-list simple">
-<dt class="field-odd">Parameters<span class="colon">:</span></dt>
-<dd class="field-odd"><p><strong>as_dict</strong> (<a class="reference external" href="https://docs.python.org/3/builtins/functions.html#bool" title="(in Python v3.15)"><em>bool</em></a><em>, </em><em>optional</em>) – Print as a dictionary instead of
-a table. Defaults to False.</p>
-</dd>
-</dl>
-</dd></dl>
-
-<dl class="py method">
-<dt class="sig sig-object py" id="dcmri.Module.set_config">
-<span class="sig-prename descclassname"><span class="pre">Module.</span></span><span class="sig-name descname"><span class="pre">set_config</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">config</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">cmap</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/dcmri/core/module.html#Module.set_config"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#dcmri.Module.set_config" title="Link to this definition">#</a></dt>
-<dd><p>Set the configuration, starting from the defaults.</p>
-<p>Any previous configuration is discarded. Keys in <code class="docutils literal notranslate"><span class="pre">config</span></code> that
-are not in <code class="docutils literal notranslate"><span class="pre">configs</span></code> are silently ignored.</p>
-<dl class="field-list simple">
-<dt class="field-odd">Parameters<span class="colon">:</span></dt>
-<dd class="field-odd"><ul class="simple">
-<li><p><strong>config</strong> (<a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#dict" title="(in Python v3.15)"><em>dict</em></a><em>, </em><em>optional</em>) – Configuration values to override
-the defaults.</p></li>
-<li><p><strong>cmap</strong> (<a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#dict" title="(in Python v3.15)"><em>dict</em></a><em>, </em><em>optional</em>) – Maps internal configuration keys to
-external keys. It is inverted here, so that external keys
-in <code class="docutils literal notranslate"><span class="pre">config</span></code> are translated back to internal ones.</p></li>
-</ul>
-</dd>
-<dt class="field-even">Returns<span class="colon">:</span></dt>
-<dd class="field-even"><p>The module itself, to allow chaining.</p>
-</dd>
-<dt class="field-odd">Return type<span class="colon">:</span></dt>
-<dd class="field-odd"><p><a class="reference internal" href="#dcmri.Module" title="dcmri.Module">Module</a></p>
-</dd>
-<dt class="field-even">Raises<span class="colon">:</span></dt>
-<dd class="field-even"><p><a class="reference internal" href="dcmri.InvalidConfig.html#dcmri.InvalidConfig" title="dcmri.InvalidConfig"><strong>InvalidConfig</strong></a> – If a value is not allowed for its key.</p>
-</dd>
-</dl>
-</dd></dl>
-
-<dl class="py method">
-<dt class="sig sig-object py" id="dcmri.Module.test_data">
-<span class="sig-prename descclassname"><span class="pre">Module.</span></span><span class="sig-name descname"><span class="pre">test_data</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">data</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/dcmri/core/module.html#Module.test_data"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#dcmri.Module.test_data" title="Link to this definition">#</a></dt>
-<dd><p>Get a complete set of input data for testing.</p>
-<p>Default values are used for every input not given in <code class="docutils literal notranslate"><span class="pre">data</span></code>.</p>
-<dl class="field-list simple">
-<dt class="field-odd">Parameters<span class="colon">:</span></dt>
-<dd class="field-odd"><p><strong>data</strong> (<a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#dict" title="(in Python v3.15)"><em>dict</em></a><em>, </em><em>optional</em>) – Values keyed by external name that
-override the defaults.</p>
-</dd>
-<dt class="field-even">Returns<span class="colon">:</span></dt>
-<dd class="field-even"><p>Input values keyed by external name.</p>
-</dd>
-<dt class="field-odd">Return type<span class="colon">:</span></dt>
-<dd class="field-odd"><p><a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#dict" title="(in Python v3.15)">dict</a></p>
-</dd>
-</dl>
-</dd></dl>
-
-<dl class="py method">
-<dt class="sig sig-object py" id="dcmri.Module.update_data">
-<span class="sig-prename descclassname"><span class="pre">Module.</span></span><span class="sig-name descname"><span class="pre">update_data</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">p</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/dcmri/core/module.html#Module.update_data"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#dcmri.Module.update_data" title="Link to this definition">#</a></dt>
-<dd><p>Translate internal values back to external names.</p>
-<p>Only entries that are inputs of this module are returned.</p>
-<dl class="field-list simple">
-<dt class="field-odd">Parameters<span class="colon">:</span></dt>
-<dd class="field-odd"><p><strong>p</strong> (<a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#dict" title="(in Python v3.15)"><em>dict</em></a>) – Values keyed by internal name.</p>
-</dd>
-<dt class="field-even">Returns<span class="colon">:</span></dt>
-<dd class="field-even"><p>The input entries of <code class="docutils literal notranslate"><span class="pre">p</span></code> keyed by external name.</p>
-</dd>
-<dt class="field-odd">Return type<span class="colon">:</span></dt>
-<dd class="field-odd"><p><a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#dict" title="(in Python v3.15)">dict</a></p>
+<dd class="field-odd"><p><strong>state</strong> (<a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#dict" title="(in Python v3.15)"><em>dict</em></a>)</p>
 </dd>
 </dl>
 </dd></dl>
@@ -1277,20 +851,20 @@ override the defaults.</p>
                   
 <div class="prev-next-area">
     <a class="left-prev"
-       href="../reference/core.html"
+       href="dcmri.Qty.html"
        title="previous page">
       <i class="fa-solid fa-angle-left"></i>
       <div class="prev-next-info">
         <p class="prev-next-subtitle">previous</p>
-        <p class="prev-next-title">Core classes</p>
+        <p class="prev-next-title">dcmri.Qty</p>
       </div>
     </a>
     <a class="right-next"
-       href="dcmri.InvalidConfig.html"
+       href="../reference/lexicon.html"
        title="next page">
       <div class="prev-next-info">
         <p class="prev-next-subtitle">next</p>
-        <p class="prev-next-title">dcmri.InvalidConfig</p>
+        <p class="prev-next-title">Lexicon</p>
       </div>
       <i class="fa-solid fa-angle-right"></i>
     </a>
@@ -1314,39 +888,23 @@ override the defaults.</p>
   <nav id="pst-page-toc-nav" class="page-toc" aria-labelledby="pst-page-navigation-heading-2">
     <ul class="pst-show_toc_level nav section-nav flex-column">
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#dcmri.Module"><code class="docutils literal notranslate"><span class="pre">Module</span></code></a></li>
-<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#dcmri.Module.config"><code class="docutils literal notranslate"><span class="pre">Module.config</span></code></a></li>
-<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#dcmri.Module.configs"><code class="docutils literal notranslate"><span class="pre">Module.configs</span></code></a></li>
-<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#dcmri.Module.defaults"><code class="docutils literal notranslate"><span class="pre">Module.defaults</span></code></a></li>
-<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#dcmri.Module.quantities"><code class="docutils literal notranslate"><span class="pre">Module.quantities</span></code></a></li>
-<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#dcmri.Module.all_configs"><code class="docutils literal notranslate"><span class="pre">Module.all_configs()</span></code></a></li>
-<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#dcmri.Module.all_inputs"><code class="docutils literal notranslate"><span class="pre">Module.all_inputs()</span></code></a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#dcmri.Module.default_state"><code class="docutils literal notranslate"><span class="pre">Module.default_state</span></code></a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#dcmri.Module.inputs"><code class="docutils literal notranslate"><span class="pre">Module.inputs</span></code></a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#dcmri.Module.options"><code class="docutils literal notranslate"><span class="pre">Module.options</span></code></a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#dcmri.Module.outputs"><code class="docutils literal notranslate"><span class="pre">Module.outputs</span></code></a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#dcmri.Module.settings"><code class="docutils literal notranslate"><span class="pre">Module.settings</span></code></a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#dcmri.Module.state"><code class="docutils literal notranslate"><span class="pre">Module.state</span></code></a></li>
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#dcmri.Module.all_io"><code class="docutils literal notranslate"><span class="pre">Module.all_io()</span></code></a></li>
-<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#dcmri.Module.all_outputs"><code class="docutils literal notranslate"><span class="pre">Module.all_outputs()</span></code></a></li>
-<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#dcmri.Module.filter_data"><code class="docutils literal notranslate"><span class="pre">Module.filter_data()</span></code></a></li>
-<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#dcmri.Module.init"><code class="docutils literal notranslate"><span class="pre">Module.init()</span></code></a></li>
-<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#dcmri.Module.input_data"><code class="docutils literal notranslate"><span class="pre">Module.input_data()</span></code></a></li>
-<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#dcmri.Module.input_quantities"><code class="docutils literal notranslate"><span class="pre">Module.input_quantities()</span></code></a></li>
-<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#dcmri.Module.inputs"><code class="docutils literal notranslate"><span class="pre">Module.inputs()</span></code></a></li>
-<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#dcmri.Module.map_configs"><code class="docutils literal notranslate"><span class="pre">Module.map_configs()</span></code></a></li>
-<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#dcmri.Module.map_data"><code class="docutils literal notranslate"><span class="pre">Module.map_data()</span></code></a></li>
-<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#dcmri.Module.map_inputs"><code class="docutils literal notranslate"><span class="pre">Module.map_inputs()</span></code></a></li>
-<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#dcmri.Module.map_io"><code class="docutils literal notranslate"><span class="pre">Module.map_io()</span></code></a></li>
-<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#dcmri.Module.map_outputs"><code class="docutils literal notranslate"><span class="pre">Module.map_outputs()</span></code></a></li>
-<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#dcmri.Module.map_results"><code class="docutils literal notranslate"><span class="pre">Module.map_results()</span></code></a></li>
-<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#dcmri.Module.mapped_inputs"><code class="docutils literal notranslate"><span class="pre">Module.mapped_inputs()</span></code></a></li>
-<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#dcmri.Module.mapped_outputs"><code class="docutils literal notranslate"><span class="pre">Module.mapped_outputs()</span></code></a></li>
-<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#dcmri.Module.new_mapped_outputs"><code class="docutils literal notranslate"><span class="pre">Module.new_mapped_outputs()</span></code></a></li>
-<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#dcmri.Module.output_quantities"><code class="docutils literal notranslate"><span class="pre">Module.output_quantities()</span></code></a></li>
-<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#dcmri.Module.outputs"><code class="docutils literal notranslate"><span class="pre">Module.outputs()</span></code></a></li>
-<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#dcmri.Module.print_all_inputs"><code class="docutils literal notranslate"><span class="pre">Module.print_all_inputs()</span></code></a></li>
-<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#dcmri.Module.print_all_io"><code class="docutils literal notranslate"><span class="pre">Module.print_all_io()</span></code></a></li>
-<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#dcmri.Module.print_all_outputs"><code class="docutils literal notranslate"><span class="pre">Module.print_all_outputs()</span></code></a></li>
-<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#dcmri.Module.print_configs"><code class="docutils literal notranslate"><span class="pre">Module.print_configs()</span></code></a></li>
-<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#dcmri.Module.print_inputs"><code class="docutils literal notranslate"><span class="pre">Module.print_inputs()</span></code></a></li>
-<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#dcmri.Module.print_outputs"><code class="docutils literal notranslate"><span class="pre">Module.print_outputs()</span></code></a></li>
-<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#dcmri.Module.set_config"><code class="docutils literal notranslate"><span class="pre">Module.set_config()</span></code></a></li>
-<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#dcmri.Module.test_data"><code class="docutils literal notranslate"><span class="pre">Module.test_data()</span></code></a></li>
-<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#dcmri.Module.update_data"><code class="docutils literal notranslate"><span class="pre">Module.update_data()</span></code></a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#dcmri.Module.all_states"><code class="docutils literal notranslate"><span class="pre">Module.all_states()</span></code></a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#dcmri.Module.data"><code class="docutils literal notranslate"><span class="pre">Module.data()</span></code></a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#dcmri.Module.dummy_data"><code class="docutils literal notranslate"><span class="pre">Module.dummy_data()</span></code></a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#dcmri.Module.map"><code class="docutils literal notranslate"><span class="pre">Module.map()</span></code></a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#dcmri.Module.plot"><code class="docutils literal notranslate"><span class="pre">Module.plot()</span></code></a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#dcmri.Module.print_options"><code class="docutils literal notranslate"><span class="pre">Module.print_options()</span></code></a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#dcmri.Module.remap"><code class="docutils literal notranslate"><span class="pre">Module.remap()</span></code></a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#dcmri.Module.reset"><code class="docutils literal notranslate"><span class="pre">Module.reset()</span></code></a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#dcmri.Module.run"><code class="docutils literal notranslate"><span class="pre">Module.run()</span></code></a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#dcmri.Module.set"><code class="docutils literal notranslate"><span class="pre">Module.set()</span></code></a></li>
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#examples-using-dcmri-module">Examples using <code class="docutils literal notranslate"><span class="pre">dcmri.Module</span></code></a></li>
 </ul>
   </nav></div>
@@ -1373,8 +931,8 @@ override the defaults.</p>
   </div>
   
   <!-- Scripts loaded after <body> so the DOM is not blocked -->
-  <script defer src="../_static/scripts/bootstrap.js?digest=75c7c72ae941e8b558d8"></script>
-<script defer src="../_static/scripts/pydata-sphinx-theme.js?digest=75c7c72ae941e8b558d8"></script>
+  <script defer src="../_static/scripts/bootstrap.js?digest=635c5482e65e7b04ff08"></script>
+<script defer src="../_static/scripts/pydata-sphinx-theme.js?digest=635c5482e65e7b04ff08"></script>
 
   <footer class="bd-footer">
 <div class="bd-footer__inner bd-page-width">
@@ -1407,7 +965,7 @@ override the defaults.</p>
         <div class="footer-item">
 <p class="theme-version">
   <!-- # L10n: Setting the PST URL as an argument as this does not need to be localized -->
-  Built with the <a href="https://pydata-sphinx-theme.readthedocs.io/en/stable/index.html">PyData Sphinx Theme</a> 0.24.0.
+  Built with the <a href="https://pydata-sphinx-theme.readthedocs.io/en/stable/index.html">PyData Sphinx Theme</a> 0.25.0.
 </p></div>
       
     </div>

@@ -21,20 +21,6 @@ Relaxation rates
    ConcToRelax
 
 
-Tissue properties
-*****************
-
-.. autosummary::
-   :toctree: ../api/
-   :template: autosummary.rst
-
-   RelaxivityGeneric
-   RelaxivityArtery
-   RelaxivityKidney
-   RelaxivityLiver
-   RelaxivityTissueX
-
-
 Functions
 *********
 

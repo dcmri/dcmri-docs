@@ -26,12 +26,14 @@
   </noscript>
   
   <!-- Loaded before other Sphinx assets -->
-  <link href="../_static/styles/theme.css?digest=75c7c72ae941e8b558d8" rel="stylesheet" />
-<link href="../_static/styles/pydata-sphinx-theme.css?digest=75c7c72ae941e8b558d8" rel="stylesheet" />
+  <link href="../_static/styles/theme.css?digest=635c5482e65e7b04ff08" rel="stylesheet" />
+<link href="../_static/styles/pydata-sphinx-theme.css?digest=635c5482e65e7b04ff08" rel="stylesheet" />
 
     <link rel="stylesheet" type="text/css" href="../_static/pygments.css?v=8f2a1f02" />
     <link rel="stylesheet" type="text/css" href="../_static/copybutton.css?v=76b2166b" />
     <link rel="stylesheet" type="text/css" href="../_static/plot_directive.css" />
+    <link rel="stylesheet" type="text/css" href="../_static/jupyter-sphinx.css" />
+    <link rel="stylesheet" type="text/css" href="../_static/thebelab.css" />
     <link rel="stylesheet" type="text/css" href="../_static/custom.css?v=c7a6860f" />
     <link rel="stylesheet" type="text/css" href="../_static/sg_gallery.css?v=c83e6b79" />
     <link rel="stylesheet" type="text/css" href="../_static/sg_gallery-binder.css?v=f4aeca0c" />
@@ -40,10 +42,10 @@
     <link rel="stylesheet" type="text/css" href="../_static/sphinx-design.min.css?v=6a604523" />
   
   <!-- So that users can add custom icons -->
-  <script defer src="../_static/scripts/fontawesome.js?digest=75c7c72ae941e8b558d8"></script>
+  <script defer src="../_static/scripts/fontawesome.js?digest=635c5482e65e7b04ff08"></script>
   <!-- Pre-loaded scripts that we'll load fully later -->
-  <link rel="preload" as="script" href="../_static/scripts/bootstrap.js?digest=75c7c72ae941e8b558d8" />
-<link rel="preload" as="script" href="../_static/scripts/pydata-sphinx-theme.js?digest=75c7c72ae941e8b558d8" />
+  <link rel="preload" as="script" href="../_static/scripts/bootstrap.js?digest=635c5482e65e7b04ff08" />
+<link rel="preload" as="script" href="../_static/scripts/pydata-sphinx-theme.js?digest=635c5482e65e7b04ff08" />
 
     <script src="../_static/documentation_options.js?v=fe7df9b0"></script>
     <script src="../_static/doctools.js?v=fd6eb6e6"></script>
@@ -51,7 +53,10 @@
     <script src="../_static/clipboard.min.js?v=a7894cd8"></script>
     <script src="../_static/copybutton.js?v=f281be69"></script>
     <script src="../_static/sg-tags.js?v=d80f6fa4"></script>
+    <script src="../_static/thebelab-helper.js"></script>
     <script data-sd-tabs-storage-prefix="sphinx-design-tab-id-" src="../_static/design-tabs.js?v=fcb327ea"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/require.js/2.3.4/require.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/@jupyter-widgets/html-manager@^1.0.1/dist/embed-amd.js"></script>
     <script>
                 window.dataLayer = window.dataLayer || [];
                 function gtag(){ dataLayer.push(arguments); }
@@ -71,7 +76,7 @@
             </script>
     <script>DOCUMENTATION_OPTIONS.pagename = 'api/dcmri.WaterExchangeArtery';</script>
     <script>
-        DOCUMENTATION_OPTIONS.theme_version = '0.24.0';
+        DOCUMENTATION_OPTIONS.theme_version = '0.25.0';
         DOCUMENTATION_OPTIONS.theme_switcher_json_url = 'https://dcmri.org/switcher.json';
         DOCUMENTATION_OPTIONS.theme_switcher_version_match = '0.7';
         DOCUMENTATION_OPTIONS.show_version_warning_banner =
@@ -80,8 +85,8 @@
     <script>DOCUMENTATION_OPTIONS.search_as_you_type = false;</script>
     <link rel="index" title="Index" href="../genindex.html" />
     <link rel="search" title="Search" href="../search.html" />
-    <link rel="next" title="dcmri.WaterExchangeKidney" href="dcmri.WaterExchangeKidney.html" />
-    <link rel="prev" title="dcmri.WaterExchangeGeneric" href="dcmri.WaterExchangeGeneric.html" />
+    <link rel="next" title="dcmri.RelaxivityKidney" href="dcmri.RelaxivityKidney.html" />
+    <link rel="prev" title="dcmri.RelaxivityArtery" href="dcmri.RelaxivityArtery.html" />
   <meta name="viewport" content="width=device-width, initial-scale=1"/>
   <meta name="color-scheme" content="light dark"/>
   <meta name="docsearch:language" content="en"/>
@@ -436,53 +441,25 @@
   <div class="bd-toc-item navbar-nav"><ul class="current nav bd-sidenav">
 <li class="toctree-l1"><a class="reference internal" href="../reference/core.html">Core classes</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../reference/lexicon.html">Lexicon</a></li>
+<li class="toctree-l1 current active has-children"><a class="reference internal" href="../reference/tissues.html">Tissue properties</a><details open="open"><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul class="current">
+<li class="toctree-l2"><a class="reference internal" href="dcmri.RelaxivityGeneric.html">dcmri.RelaxivityGeneric</a></li>
+<li class="toctree-l2"><a class="reference internal" href="dcmri.WaterExchangeGeneric.html">dcmri.WaterExchangeGeneric</a></li>
+<li class="toctree-l2"><a class="reference internal" href="dcmri.RelaxivityArtery.html">dcmri.RelaxivityArtery</a></li>
+<li class="toctree-l2 current active"><a aria-current="page" class="current reference internal" href="#">dcmri.WaterExchangeArtery</a></li>
+<li class="toctree-l2"><a class="reference internal" href="dcmri.RelaxivityKidney.html">dcmri.RelaxivityKidney</a></li>
+<li class="toctree-l2"><a class="reference internal" href="dcmri.WaterExchangeKidney.html">dcmri.WaterExchangeKidney</a></li>
+<li class="toctree-l2"><a class="reference internal" href="dcmri.RelaxivityLiver.html">dcmri.RelaxivityLiver</a></li>
+<li class="toctree-l2"><a class="reference internal" href="dcmri.WaterExchangeLiver.html">dcmri.WaterExchangeLiver</a></li>
+<li class="toctree-l2"><a class="reference internal" href="dcmri.KineticsTissueX.html">dcmri.KineticsTissueX</a></li>
+<li class="toctree-l2"><a class="reference internal" href="dcmri.RelaxivityTissueX.html">dcmri.RelaxivityTissueX</a></li>
+<li class="toctree-l2"><a class="reference internal" href="dcmri.WaterExchangeTissueX.html">dcmri.WaterExchangeTissueX</a></li>
+</ul>
+</details></li>
 <li class="toctree-l1"><a class="reference internal" href="../reference/e2e.html">End-to-end models</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../reference/forward.html">End-to-end models: Forward</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../reference/kinetics.html">Tracer-kinetic models</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../reference/relaxivity.html">Relaxivity</a></li>
-<li class="toctree-l1 current active has-children"><a class="reference internal" href="../reference/bloch.html">Magnetization</a><details open="open"><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul class="current">
-<li class="toctree-l2"><a class="reference internal" href="dcmri.Magnetization.html">dcmri.Magnetization</a></li>
-<li class="toctree-l2"><a class="reference internal" href="dcmri.MxyReadMz.html">dcmri.MxyReadMz</a></li>
-<li class="toctree-l2"><a class="reference internal" href="dcmri.MzPrep.html">dcmri.MzPrep</a></li>
-<li class="toctree-l2"><a class="reference internal" href="dcmri.MzInflowPrep.html">dcmri.MzInflowPrep</a></li>
-<li class="toctree-l2"><a class="reference internal" href="dcmri.WaterExchangeGeneric.html">dcmri.WaterExchangeGeneric</a></li>
-<li class="toctree-l2 current active"><a aria-current="page" class="current reference internal" href="#">dcmri.WaterExchangeArtery</a></li>
-<li class="toctree-l2"><a class="reference internal" href="dcmri.WaterExchangeKidney.html">dcmri.WaterExchangeKidney</a></li>
-<li class="toctree-l2"><a class="reference internal" href="dcmri.WaterExchangeLiver.html">dcmri.WaterExchangeLiver</a></li>
-<li class="toctree-l2"><a class="reference internal" href="dcmri.WaterExchangeTissueX.html">dcmri.WaterExchangeTissueX</a></li>
-<li class="toctree-l2"><a class="reference internal" href="dcmri.sequence_channels.html">dcmri.sequence_channels</a></li>
-<li class="toctree-l2"><a class="reference internal" href="dcmri.sequence_readout_pulses.html">dcmri.sequence_readout_pulses</a></li>
-<li class="toctree-l2"><a class="reference internal" href="dcmri.sequence_readout_time.html">dcmri.sequence_readout_time</a></li>
-<li class="toctree-l2"><a class="reference internal" href="dcmri.sequence_repetition_time.html">dcmri.sequence_repetition_time</a></li>
-<li class="toctree-l2"><a class="reference internal" href="dcmri.sequence_acquisition_times.html">dcmri.sequence_acquisition_times</a></li>
-<li class="toctree-l2"><a class="reference internal" href="dcmri.Mz_ss_vectorized.html">dcmri.Mz_ss_vectorized</a></li>
-<li class="toctree-l2"><a class="reference internal" href="dcmri.Mz_ss_spgr_vectorized.html">dcmri.Mz_ss_spgr_vectorized</a></li>
-<li class="toctree-l2"><a class="reference internal" href="dcmri.Mz_ss_pr_spgr_vectorized.html">dcmri.Mz_ss_pr_spgr_vectorized</a></li>
-<li class="toctree-l2"><a class="reference internal" href="dcmri.Mz_ss_k0_pr_spgr_vectorized.html">dcmri.Mz_ss_k0_pr_spgr_vectorized</a></li>
-<li class="toctree-l2"><a class="reference internal" href="dcmri.Mz_ss_spgri_vectorized.html">dcmri.Mz_ss_spgri_vectorized</a></li>
-<li class="toctree-l2"><a class="reference internal" href="dcmri.Mz_prop_vectorized.html">dcmri.Mz_prop_vectorized</a></li>
-<li class="toctree-l2"><a class="reference internal" href="dcmri.Mz_prop_spgr_vectorized.html">dcmri.Mz_prop_spgr_vectorized</a></li>
-<li class="toctree-l2"><a class="reference internal" href="dcmri.Mz_prop_pr_spgr_vectorized.html">dcmri.Mz_prop_pr_spgr_vectorized</a></li>
-<li class="toctree-l2"><a class="reference internal" href="dcmri.Mz_wrapper_k0.html">dcmri.Mz_wrapper_k0</a></li>
-<li class="toctree-l2"><a class="reference internal" href="dcmri.Mz_dyn_k0_spgr.html">dcmri.Mz_dyn_k0_spgr</a></li>
-<li class="toctree-l2"><a class="reference internal" href="dcmri.Mz_dyn_k0_pr_spgr.html">dcmri.Mz_dyn_k0_pr_spgr</a></li>
-<li class="toctree-l2"><a class="reference internal" href="dcmri.Mz_dyn_ss_k0_pr_spgr.html">dcmri.Mz_dyn_ss_k0_pr_spgr</a></li>
-<li class="toctree-l2"><a class="reference internal" href="dcmri.Mz_dyn_ss_k0_spgr.html">dcmri.Mz_dyn_ss_k0_spgr</a></li>
-<li class="toctree-l2"><a class="reference internal" href="dcmri.Mz_dyn_ss_k0_spgri.html">dcmri.Mz_dyn_ss_k0_spgri</a></li>
-<li class="toctree-l2"><a class="reference internal" href="dcmri.Mz_dyn_k0_se.html">dcmri.Mz_dyn_k0_se</a></li>
-<li class="toctree-l2"><a class="reference internal" href="dcmri.Mz_dyn_k0.html">dcmri.Mz_dyn_k0</a></li>
-<li class="toctree-l2"><a class="reference internal" href="dcmri.Mz_dyn_ss_k0.html">dcmri.Mz_dyn_ss_k0</a></li>
-<li class="toctree-l2"><a class="reference internal" href="dcmri.Mz_wrapper_k_all.html">dcmri.Mz_wrapper_k_all</a></li>
-<li class="toctree-l2"><a class="reference internal" href="dcmri.Mz_dyn_spgr.html">dcmri.Mz_dyn_spgr</a></li>
-<li class="toctree-l2"><a class="reference internal" href="dcmri.Mz_dyn_pr_spgr.html">dcmri.Mz_dyn_pr_spgr</a></li>
-<li class="toctree-l2"><a class="reference internal" href="dcmri.Mz_dyn_ss_pr_spgr.html">dcmri.Mz_dyn_ss_pr_spgr</a></li>
-<li class="toctree-l2"><a class="reference internal" href="dcmri.Mz_dyn_ss_spgr.html">dcmri.Mz_dyn_ss_spgr</a></li>
-<li class="toctree-l2"><a class="reference internal" href="dcmri.Mz_dyn_se.html">dcmri.Mz_dyn_se</a></li>
-<li class="toctree-l2"><a class="reference internal" href="dcmri.Mz_dyn_ss_spgri.html">dcmri.Mz_dyn_ss_spgri</a></li>
-<li class="toctree-l2"><a class="reference internal" href="dcmri.Mz_dyn.html">dcmri.Mz_dyn</a></li>
-<li class="toctree-l2"><a class="reference internal" href="dcmri.Mz_dyn_ss.html">dcmri.Mz_dyn_ss</a></li>
-</ul>
-</details></li>
+<li class="toctree-l1"><a class="reference internal" href="../reference/bloch.html">Magnetization</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../reference/signal.html">Signal formation</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../reference/inverse.html">Inverse methods</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../reference/utils.html">Utilities</a></li>
@@ -530,7 +507,7 @@
     <li class="breadcrumb-item"><a href="../reference/index.html" class="nav-link">Reference</a></li>
     
     
-    <li class="breadcrumb-item"><a href="../reference/bloch.html" class="nav-link">Magnetization</a></li>
+    <li class="breadcrumb-item"><a href="../reference/tissues.html" class="nav-link">Tissue properties</a></li>
     
     <li class="breadcrumb-item active" aria-current="page"><span class="ellipsis">dcmri.WaterExchangeArtery</span></li>
   </ul>
@@ -553,45 +530,8 @@
 <h1>dcmri.WaterExchangeArtery<a class="headerlink" href="#dcmri-waterexchangeartery" title="Link to this heading">#</a></h1>
 <dl class="py class">
 <dt class="sig sig-object py" id="dcmri.WaterExchangeArtery">
-<span class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">WaterExchangeArtery</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">imap</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">omap</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">iomap</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">cmap</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="o"><span class="pre">**</span></span><span class="n"><span class="pre">config</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/dcmri/bloch/modules_rois.html#WaterExchangeArtery"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#dcmri.WaterExchangeArtery" title="Link to this definition">#</a></dt>
+<span class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">WaterExchangeArtery</span></span><a class="reference internal" href="../_modules/dcmri/modules_tissues/artery.html#WaterExchangeArtery"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#dcmri.WaterExchangeArtery" title="Link to this definition">#</a></dt>
 <dd><p>Bases: <a class="reference internal" href="dcmri.Module.html#dcmri.Module" title="dcmri.core.module.Module"><code class="xref py py-class docutils literal notranslate"><span class="pre">Module</span></code></a></p>
-<dl class="field-list simple">
-<dt class="field-odd">Parameters<span class="colon">:</span></dt>
-<dd class="field-odd"><ul class="simple">
-<li><p><strong>imap</strong> (<a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#dict" title="(in Python v3.15)"><em>dict</em></a>)</p></li>
-<li><p><strong>omap</strong> (<a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#dict" title="(in Python v3.15)"><em>dict</em></a>)</p></li>
-<li><p><strong>iomap</strong> (<a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#dict" title="(in Python v3.15)"><em>dict</em></a>)</p></li>
-<li><p><strong>cmap</strong> (<a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#dict" title="(in Python v3.15)"><em>dict</em></a>)</p></li>
-</ul>
-</dd>
-</dl>
-<dl class="py method">
-<dt class="sig sig-object py" id="dcmri.WaterExchangeArtery.__call__">
-<span class="sig-name descname"><span class="pre">__call__</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">data</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/dcmri/bloch/modules_rois.html#WaterExchangeArtery.__call__"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#dcmri.WaterExchangeArtery.__call__" title="Link to this definition">#</a></dt>
-<dd><p>Run the module.</p>
-<p>The external data are translated to internal input names, missing
-inputs are filled with their default values, <code class="docutils literal notranslate"><span class="pre">_call</span></code> is
-executed, and the results are translated back to external names.</p>
-<dl class="field-list simple">
-<dt class="field-odd">Parameters<span class="colon">:</span></dt>
-<dd class="field-odd"><ul class="simple">
-<li><p><strong>data</strong> (<a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#dict" title="(in Python v3.15)"><em>dict</em></a><em>, </em><em>optional</em>) – Input data, keyed by external name.</p></li>
-<li><p><strong>**kwargs</strong> – Passed on to <code class="docutils literal notranslate"><span class="pre">_call</span></code>.</p></li>
-</ul>
-</dd>
-<dt class="field-even">Returns<span class="colon">:</span></dt>
-<dd class="field-even"><p>The outputs, keyed by external name.</p>
-</dd>
-<dt class="field-odd">Return type<span class="colon">:</span></dt>
-<dd class="field-odd"><p><a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#dict" title="(in Python v3.15)">dict</a></p>
-</dd>
-<dt class="field-even">Raises<span class="colon">:</span></dt>
-<dd class="field-even"><p><a class="reference external" href="https://docs.python.org/3/builtins/exceptions.html#ValueError" title="(in Python v3.15)"><strong>ValueError</strong></a> – If an input is missing from <code class="docutils literal notranslate"><span class="pre">data</span></code> and has no
-    default value.</p>
-</dd>
-</dl>
-</dd></dl>
-
 </dd></dl>
 
 </section>
@@ -607,20 +547,20 @@ executed, and the results are translated back to external names.</p>
                   
 <div class="prev-next-area">
     <a class="left-prev"
-       href="dcmri.WaterExchangeGeneric.html"
+       href="dcmri.RelaxivityArtery.html"
        title="previous page">
       <i class="fa-solid fa-angle-left"></i>
       <div class="prev-next-info">
         <p class="prev-next-subtitle">previous</p>
-        <p class="prev-next-title">dcmri.WaterExchangeGeneric</p>
+        <p class="prev-next-title">dcmri.RelaxivityArtery</p>
       </div>
     </a>
     <a class="right-next"
-       href="dcmri.WaterExchangeKidney.html"
+       href="dcmri.RelaxivityKidney.html"
        title="next page">
       <div class="prev-next-info">
         <p class="prev-next-subtitle">next</p>
-        <p class="prev-next-title">dcmri.WaterExchangeKidney</p>
+        <p class="prev-next-title">dcmri.RelaxivityKidney</p>
       </div>
       <i class="fa-solid fa-angle-right"></i>
     </a>
@@ -643,10 +583,7 @@ executed, and the results are translated back to external names.</p>
   </div>
   <nav id="pst-page-toc-nav" class="page-toc" aria-labelledby="pst-page-navigation-heading-2">
     <ul class="pst-show_toc_level nav section-nav flex-column">
-<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#dcmri.WaterExchangeArtery"><code class="docutils literal notranslate"><span class="pre">WaterExchangeArtery</span></code></a><ul class="nav section-nav flex-column">
-<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#dcmri.WaterExchangeArtery.__call__"><code class="docutils literal notranslate"><span class="pre">WaterExchangeArtery.__call__()</span></code></a></li>
-</ul>
-</li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#dcmri.WaterExchangeArtery"><code class="docutils literal notranslate"><span class="pre">WaterExchangeArtery</span></code></a></li>
 </ul>
   </nav></div>
 
@@ -672,8 +609,8 @@ executed, and the results are translated back to external names.</p>
   </div>
   
   <!-- Scripts loaded after <body> so the DOM is not blocked -->
-  <script defer src="../_static/scripts/bootstrap.js?digest=75c7c72ae941e8b558d8"></script>
-<script defer src="../_static/scripts/pydata-sphinx-theme.js?digest=75c7c72ae941e8b558d8"></script>
+  <script defer src="../_static/scripts/bootstrap.js?digest=635c5482e65e7b04ff08"></script>
+<script defer src="../_static/scripts/pydata-sphinx-theme.js?digest=635c5482e65e7b04ff08"></script>
 
   <footer class="bd-footer">
 <div class="bd-footer__inner bd-page-width">
@@ -706,7 +643,7 @@ executed, and the results are translated back to external names.</p>
         <div class="footer-item">
 <p class="theme-version">
   <!-- # L10n: Setting the PST URL as an argument as this does not need to be localized -->
-  Built with the <a href="https://pydata-sphinx-theme.readthedocs.io/en/stable/index.html">PyData Sphinx Theme</a> 0.24.0.
+  Built with the <a href="https://pydata-sphinx-theme.readthedocs.io/en/stable/index.html">PyData Sphinx Theme</a> 0.25.0.
 </p></div>
       
     </div>

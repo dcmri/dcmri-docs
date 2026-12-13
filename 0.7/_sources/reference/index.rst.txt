@@ -34,6 +34,17 @@ what they are and what they do.
       ^^^
       Nomenclature for dcmri quantities
 
+   .. grid-item-card:: Tissues
+      :link: tissues
+      :link-type: doc
+      :text-align: center
+      :class-card: reference-card
+      :class-title: sd-bg-secondary sd-text-white sd-font-weight-bold
+
+      🔬 **tissues**
+      ^^^
+      Tissue properties
+
    .. grid-item-card:: Inverse Models
       :link: e2e
       :link-type: doc
@@ -129,6 +140,7 @@ what they are and what they do.
 
    core
    lexicon
+   tissues
    e2e
    forward
    kinetics

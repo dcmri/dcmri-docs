@@ -47,22 +47,20 @@ Since we are using data from the `TRISTAN healthy volunteer study with
 rifampicin <https://zenodo.org/records/20210596>`_, we'll configure 
 the model with the following options:
 
-.. GENERATED FROM PYTHON SOURCE LINES 19-32
+.. GENERATED FROM PYTHON SOURCE LINES 19-30
 
 .. code-block:: Python
 
 
-    aol = dc.InverseAortaLiver(
-        heartlung='pfcomp',         # Smoother first pass data
-        organs='2cxm',              # Long acquisition times reveal extravasation
-        liver='1I-IC',              # Intracellular agent
-        baseline='measured',        # Data are available on precontrast T1
-        sequence='ZTE-3D-SPGR-SS',  # Echo times are assumed to be zero
-        t2s_relaxation_ao=None,     # No T2* relaxation with TE=0
-        t2s_relaxation_li=None,     # No T2* relaxation with TE=0
-        calibrate=True,             # Derive signal scaling factor from data
-        estimate_bat='custom',      # Use the dedicated BAT estimator
-    )
+    aol = dc.InverseAortaLiver().set({
+        'heartlung':'pfcomp',         # Smoother first pass data
+        'organs':'2cxm',              # Long acquisition times reveal extravasation
+        'liver':'1I-IC',              # Intracellular agent
+        'baseline':'measured',        # Data are available on precontrast T1
+        'sequence':'ZTE-3D-SPGR-SS',  # Echo times are assumed to be zero
+        'calibrate':True,             # Derive signal scaling factor from data
+        'estimate_bat':'custom',      # Use the dedicated BAT estimator
+    })
 
 
 
@@ -71,16 +69,16 @@ the model with the following options:
 
 
 
-.. GENERATED FROM PYTHON SOURCE LINES 33-34
+.. GENERATED FROM PYTHON SOURCE LINES 31-32
 
 Let's see what input parameters are needed for this model:
 
-.. GENERATED FROM PYTHON SOURCE LINES 34-37
+.. GENERATED FROM PYTHON SOURCE LINES 32-35
 
 .. code-block:: Python
 
 
-    aol.print_inputs()
+    dc.print_quantities(aol.inputs)
 
 
 
@@ -91,7 +89,7 @@ Let's see what input parameters are needed for this model:
  .. code-block:: none
 
     +------------------------------------------------------------------------------------------------------------------------------------------------------------------------+
-    |                                                              InverseAortaLiver instance - inputs (n = 40)                                                              |
+    |                                                                               Quantities                                                                               |
     +----------------+------------+----------+---------------------------------------------------------+-----------------+---------------+-----------------------+-----------+
     | Key            | Value      | Unit     | Name                                                    | Group           | Bounds        | DICOM                 | OSIPI     |
     +----------------+------------+----------+---------------------------------------------------------+-----------------+---------------+-----------------------+-----------+
@@ -100,6 +98,10 @@ Let's see what input parameters are needed for this model:
     | me             | 1          | A cm2/mL | equilibrium magnetization                               | electromagnetic | (0, 5)        |                       |           |
     | R1_b           | 0.65       | Hz       | tissue R1 in the blood                                  | electromagnetic | (0, 5)        |                       | Q.EL1.001 |
     | R1_li          | 0.65       | Hz       | tissue R1 in the liver                                  | electromagnetic | (0, 5)        |                       | Q.EL1.001 |
+    | r2             | 4000       | Hz/M     | transverse contrast agent relaxivity                    | electromagnetic | (0, 10000.0)  |                       | Q.EL1.016 |
+    | R2b            | 20         | Hz       | precontrast tissue R2                                   | electromagnetic | (0, 100)      |                       | Q.EL1.005 |
+    | r2s            | 20000      | Hz/M     | transverse contrast agent relaxivity                    | electromagnetic | (0, 100000.0) |                       | Q.EL1.017 |
+    | R2sb           | 20         | Hz       | precontrast tissue R2*                                  | electromagnetic | (0, 100)      |                       | Q.EL1.008 |
     +----------------+------------+----------+---------------------------------------------------------+-----------------+---------------+-----------------------+-----------+
     | dose_tolerance | 0.1        |          | dose tolerance                                          | hyperparameters |               |                       |           |
     | dt             | 0.5        | sec      | pseudo-continuous time step                             | hyperparameters |               |                       |           |
@@ -148,12 +150,12 @@ Let's see what input parameters are needed for this model:
 
 
 
-.. GENERATED FROM PYTHON SOURCE LINES 38-40
+.. GENERATED FROM PYTHON SOURCE LINES 36-38
 
 Fitting the model
 -----------------
 
-.. GENERATED FROM PYTHON SOURCE LINES 40-51
+.. GENERATED FROM PYTHON SOURCE LINES 38-49
 
 .. code-block:: Python
 
@@ -165,8 +167,8 @@ Fitting the model
     visit_2_data = dc.load_tristan_humans(study, subj, visits=['drug'], scans=[1])
 
     # --- Fit the models
-    visit_1_result = aol(visit_1_data, verbose=0)
-    visit_2_result = aol(visit_2_data, verbose=0)
+    visit_1_result = aol.run(visit_1_data, verbose=0)
+    visit_2_result = aol.run(visit_2_data, verbose=0)
 
 
 
@@ -175,12 +177,12 @@ Fitting the model
 
 
 
-.. GENERATED FROM PYTHON SOURCE LINES 52-54
+.. GENERATED FROM PYTHON SOURCE LINES 50-52
 
 Before we interpret the results, let's verify the optimization has 
 converged to a solution:
 
-.. GENERATED FROM PYTHON SOURCE LINES 54-58
+.. GENERATED FROM PYTHON SOURCE LINES 52-56
 
 .. code-block:: Python
 
@@ -212,12 +214,12 @@ converged to a solution:
 
 
 
-.. GENERATED FROM PYTHON SOURCE LINES 59-61
+.. GENERATED FROM PYTHON SOURCE LINES 57-59
 
 The model first the data well, so we can now consider the 
 values for the derived parameters
 
-.. GENERATED FROM PYTHON SOURCE LINES 61-64
+.. GENERATED FROM PYTHON SOURCE LINES 59-62
 
 .. code-block:: Python
 
@@ -278,24 +280,24 @@ values for the derived parameters
     +-----------+---------+------------+--------------------------------------------------------------+-----------------+--------------+---------------+-----------+
     | CL_p      | 0.083   | mL/sec     | Contrast agent clearance in plasma                           | physiological   | (0.0, 100)   |               |           |
     | CO        | 160.0   | mL/sec     | cardiac output                                               | physiological   | (0, 500)     |               |           |
-    | D_hl      | 0.33    |            | transit time dispersion in the heart and Lungs               | physiological   | (0.01, 0.99) |               |           |
-    | E_ki      | 0.041   |            | extraction fraction in the kidney                            | physiological   | (0, 1)       |               | Q.PH1.005 |
+    | D_hl      | 0.32    |            | transit time dispersion in the heart and Lungs               | physiological   | (0.01, 0.99) |               |           |
+    | E_ki      | 0.042   |            | extraction fraction in the kidney                            | physiological   | (0, 1)       |               | Q.PH1.005 |
     | E_li      | 0.012   |            | extraction fraction in the liver                             | physiological   | (0.0, 1.0)   |               | Q.PH1.005 |
-    | E_or      | 0.13    |            | extraction fraction in the organs                            | physiological   | (0, 0.5)     |               | Q.PH1.005 |
+    | E_or      | 0.14    |            | extraction fraction in the organs                            | physiological   | (0, 0.5)     |               | Q.PH1.005 |
     | F_b_li    | 0.015   | mL/sec/cm3 | flow per unit tissue in blood of the liver                   | physiological   | (0, 0.1)     |               |           |
     | F_p_li    | 0.008   | mL/sec/cm3 | flow per unit tissue in plasma of the liver                  | physiological   | (0, 0.05)    |               |           |
-    | fCO_li    | 0.079   |            | fraction of the cardiac output in the liver                  | physiological   | (0, 0.5)     |               |           |
+    | fCO_li    | 0.08    |            | fraction of the cardiac output in the liver                  | physiological   | (0, 0.5)     |               |           |
     | H         | 0.45    |            | hematocrit                                                   | physiological   | (0, 1)       |               | Q.PH1.012 |
     | k_e2h     | 9.7e-05 | mL/sec/cm3 | tissue transfer rate from extracellular space to hepatocytes | physiological   | (0, 0.006)   |               |           |
     | K_e2h     | 0.00048 | 1/sec      | transfer rate from extracellular space to hepatocytes        | physiological   | (0.0, 0.1)   |               | Q.PH1.009 |
-    | k_h2b     | 2.9e-05 | mL/sec/cm3 | tissue transfer rate from hepatocytes to blood               | physiological   | (0.0, 0.1)   |               |           |
+    | k_h2b     | 3e-05   | mL/sec/cm3 | tissue transfer rate from hepatocytes to blood               | physiological   | (0.0, 0.1)   |               |           |
     | K_h2b     | 4.6e-05 | 1/sec      | transfer rate from hepatocytes to blood                      | physiological   | (0.0, 0.1)   |               | Q.PH1.009 |
     | Ktrans_li | 9.5e-05 | mL/sec/cm3 | plasma clearance in the liver                                | physiological   | (0.0, 0.1)   |               | Q.PH1.008 |
-    | T_b_or    | 17.0    | sec        | mean transit time in blood of the organs                     | physiological   | (0, 60)      |               | Q.PH1.006 |
+    | T_b_or    | 16.0    | sec        | mean transit time in blood of the organs                     | physiological   | (0, 60)      |               | Q.PH1.006 |
     | T_e_li    | 25.0    | sec        | mean transit time in extracellular space of the liver        | physiological   | (0.1, 60)    |               | Q.PH1.006 |
-    | T_e_or    | 270.0   | sec        | mean transit time in extracellular space of the organs       | physiological   | (0, 800)     |               | Q.PH1.006 |
+    | T_e_or    | 260.0   | sec        | mean transit time in extracellular space of the organs       | physiological   | (0, 800)     |               | Q.PH1.006 |
     | T_h       | 22000.0 | sec        | mean transit time in hepatocytes                             | physiological   | (600, 21600) |               | Q.PH1.006 |
-    | T_hl      | 11.0    | sec        | mean transit time in the heart and Lungs                     | physiological   | (0, 30)      |               | Q.PH1.006 |
+    | T_hl      | 12.0    | sec        | mean transit time in the heart and Lungs                     | physiological   | (0, 30)      |               | Q.PH1.006 |
     | T_lag     | 12.0    | sec        | mean transit time in the liver artery and gut                | physiological   | (0.0, 60)    |               | Q.PH1.006 |
     | v_e_li    | 0.2     | mL/cm3     | volume fraction in extracellular space of the liver          | physiological   | (0.01, 0.5)  |               | Q.PH1.001 |
     | v_h       | 0.64    | mL/cm3     | volume fraction in hepatocytes                               | physiological   | (0, 1)       |               | Q.PH1.001 |
@@ -313,7 +315,7 @@ values for the derived parameters
 
 .. rst-class:: sphx-glr-timing
 
-   **Total running time of the script:** (0 minutes 47.502 seconds)
+   **Total running time of the script:** (1 minutes 27.261 seconds)
 
 
 .. _sphx_glr_download_examples_cases_plot_aorta_liver.py:

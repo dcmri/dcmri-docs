@@ -1,20 +1,15 @@
 ﻿dcmri.WaterExchangeTissueX
 ==========================
 
-
 .. currentmodule:: dcmri
-
 
 
 .. autoclass:: WaterExchangeTissueX
     :show-inheritance:
-    :special-members: __call__
-
 
 
 
 
 .. minigallery:: dcmri.WaterExchangeTissueX
    :add-heading:
-
 

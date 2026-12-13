@@ -1,20 +1,15 @@
 ﻿dcmri.AortaLiverSplitDrug
 =========================
 
-
 .. currentmodule:: dcmri
-
 
 
 .. autoclass:: AortaLiverSplitDrug
     :show-inheritance:
-    :special-members: __call__
-
 
 
 
 
 .. minigallery:: dcmri.AortaLiverSplitDrug
    :add-heading:
-
 

@@ -15,8 +15,6 @@ import numpy as np
 import matplotlib.pyplot as plt
 import dcmri as dc
 
-
-
 # %%
 # Why do we measure AIFs?
 # -----------------------
@@ -52,21 +50,20 @@ grey_matter = {
                     # or 0.01 in standard units of mL/sec/cm3.
     'T_ar': 0,
 }
-config = {
+state = {
     'kinetics': 'NX',
     'sequence': 'ZTE-3D-SPGR-SS',
-    't2s_relaxation': None,
 }
 
 # Generate tissue signals
 # NX = No-Exchange of contrast agent is appropriate 
 # for brain tissue with intact blood-brain barrier.
-signal = dc.TissueX(**config)
-tissue = dc.InverseTissueX(**config)
+signal = dc.TissueX().set(state)
+tissue = dc.InverseTissueX().set(state)
 
 # Generate the signal
-sig_A = signal(grey_matter | aif_A)
-sig_B = signal(grey_matter | aif_B)
+sig_A = signal.run(grey_matter | aif_A)
+sig_B = signal.run(grey_matter | aif_B)
 
 # Compare the two signals:
 plt.plot(sig_A['tS'], sig_A['S'][0,0,:], 'r-', label='Grey matter (subject A)')
@@ -100,8 +97,8 @@ data_A = sig_A | aif_A
 data_B = sig_B | aif_B
 
 # Now fit
-A = tissue(data_A)
-B = tissue(data_B)
+A = tissue.run(data_A)
+B = tissue.run(data_B)
 
 # %%
 # Helper function
@@ -161,8 +158,8 @@ data_A['c_ar'] = ca_A / 2
 data_B['c_ar'] = ca_B / 2
 
 # Now fit train the model again :
-A = tissue(data_A)
-B = tissue(data_B)
+A = tissue.run(data_A)
+B = tissue.run(data_B)
 
 # And check the impact on the measured parameters:
 print_params('Inaccurate AIF', grey_matter, A, B)
@@ -200,8 +197,8 @@ data_A['c_ar'] = dc.aif_parker(t, BAT=0)
 data_B['c_ar'] = dc.aif_parker(t, BAT=0)
 
 # Now fit
-A = tissue(data_A)
-B = tissue(data_B)
+A = tissue.run(data_A)
+B = tissue.run(data_B)
 
 # Check the parameter values
 print_params('Population AIF', grey_matter, A, B)

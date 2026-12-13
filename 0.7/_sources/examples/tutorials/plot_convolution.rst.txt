@@ -188,8 +188,8 @@ in each case:
 
  .. code-block:: none
 
-    Computation time for conv():  0.011876106262207031 sec
-    Computation time for expconv():  0.009646892547607422 sec
+    Computation time for conv():  0.011800765991210938 sec
+    Computation time for expconv():  0.009147167205810547 sec
 
 
 
@@ -221,7 +221,7 @@ the performance remains far below `~dcmri.expconv`:
 
  .. code-block:: none
 
-    Computation time for conv():  0.0047130584716796875 sec
+    Computation time for conv():  0.0044324398040771484 sec
 
 
 
@@ -305,8 +305,8 @@ convolution:
 
  .. code-block:: none
 
-    Computation time for expconv():  0.00981903076171875 sec
-    Computation time for biexpconv():  0.003396272659301758 sec
+    Computation time for expconv():  0.01002645492553711 sec
+    Computation time for biexpconv():  0.00353240966796875 sec
 
 
 
@@ -472,8 +472,8 @@ above. Also the gain in computation time is modest:
 
  .. code-block:: none
 
-    Computation time for conv():  0.011461734771728516 sec
-    Computation time for stepconv():  0.06610870361328125 sec
+    Computation time for conv():  0.011858701705932617 sec
+    Computation time for stepconv():  0.06613326072692871 sec
 
 
 
@@ -481,7 +481,7 @@ above. Also the gain in computation time is modest:
 
 .. rst-class:: sphx-glr-timing
 
-   **Total running time of the script:** (0 minutes 0.383 seconds)
+   **Total running time of the script:** (0 minutes 0.377 seconds)
 
 
 .. _sphx_glr_download_examples_tutorials_plot_convolution.py:

@@ -1,20 +1,15 @@
 ﻿dcmri.AortaLiverSplit
 =====================
 
-
 .. currentmodule:: dcmri
-
 
 
 .. autoclass:: AortaLiverSplit
     :show-inheritance:
-    :special-members: __call__
-
 
 
 
 
 .. minigallery:: dcmri.AortaLiverSplit
    :add-heading:
-
 

@@ -26,12 +26,14 @@
   </noscript>
   
   <!-- Loaded before other Sphinx assets -->
-  <link href="../../_static/styles/theme.css?digest=75c7c72ae941e8b558d8" rel="stylesheet" />
-<link href="../../_static/styles/pydata-sphinx-theme.css?digest=75c7c72ae941e8b558d8" rel="stylesheet" />
+  <link href="../../_static/styles/theme.css?digest=635c5482e65e7b04ff08" rel="stylesheet" />
+<link href="../../_static/styles/pydata-sphinx-theme.css?digest=635c5482e65e7b04ff08" rel="stylesheet" />
 
     <link rel="stylesheet" type="text/css" href="../../_static/pygments.css?v=8f2a1f02" />
     <link rel="stylesheet" type="text/css" href="../../_static/copybutton.css?v=76b2166b" />
     <link rel="stylesheet" type="text/css" href="../../_static/plot_directive.css" />
+    <link rel="stylesheet" type="text/css" href="../../_static/jupyter-sphinx.css" />
+    <link rel="stylesheet" type="text/css" href="../../_static/thebelab.css" />
     <link rel="stylesheet" type="text/css" href="../../_static/custom.css?v=c7a6860f" />
     <link rel="stylesheet" type="text/css" href="../../_static/sg_gallery.css?v=c83e6b79" />
     <link rel="stylesheet" type="text/css" href="../../_static/sg_gallery-binder.css?v=f4aeca0c" />
@@ -40,10 +42,10 @@
     <link rel="stylesheet" type="text/css" href="../../_static/sphinx-design.min.css?v=6a604523" />
   
   <!-- So that users can add custom icons -->
-  <script defer src="../../_static/scripts/fontawesome.js?digest=75c7c72ae941e8b558d8"></script>
+  <script defer src="../../_static/scripts/fontawesome.js?digest=635c5482e65e7b04ff08"></script>
   <!-- Pre-loaded scripts that we'll load fully later -->
-  <link rel="preload" as="script" href="../../_static/scripts/bootstrap.js?digest=75c7c72ae941e8b558d8" />
-<link rel="preload" as="script" href="../../_static/scripts/pydata-sphinx-theme.js?digest=75c7c72ae941e8b558d8" />
+  <link rel="preload" as="script" href="../../_static/scripts/bootstrap.js?digest=635c5482e65e7b04ff08" />
+<link rel="preload" as="script" href="../../_static/scripts/pydata-sphinx-theme.js?digest=635c5482e65e7b04ff08" />
 
     <script src="../../_static/documentation_options.js?v=fe7df9b0"></script>
     <script src="../../_static/doctools.js?v=fd6eb6e6"></script>
@@ -51,7 +53,10 @@
     <script src="../../_static/clipboard.min.js?v=a7894cd8"></script>
     <script src="../../_static/copybutton.js?v=f281be69"></script>
     <script src="../../_static/sg-tags.js?v=d80f6fa4"></script>
+    <script src="../../_static/thebelab-helper.js"></script>
     <script data-sd-tabs-storage-prefix="sphinx-design-tab-id-" src="../../_static/design-tabs.js?v=fcb327ea"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/require.js/2.3.4/require.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/@jupyter-widgets/html-manager@^1.0.1/dist/embed-amd.js"></script>
     <script>
                 window.dataLayer = window.dataLayer || [];
                 function gtag(){ dataLayer.push(arguments); }
@@ -71,7 +76,7 @@
             </script>
     <script>DOCUMENTATION_OPTIONS.pagename = 'examples/tutorials/plot_cardiac_output';</script>
     <script>
-        DOCUMENTATION_OPTIONS.theme_version = '0.24.0';
+        DOCUMENTATION_OPTIONS.theme_version = '0.25.0';
         DOCUMENTATION_OPTIONS.theme_switcher_json_url = 'https://dcmri.org/switcher.json';
         DOCUMENTATION_OPTIONS.theme_switcher_version_match = '0.7';
         DOCUMENTATION_OPTIONS.show_version_warning_banner =
@@ -531,7 +536,7 @@ module <a class="reference internal" href="../../api/dcmri.aif_parker_upper.html
 </span></pre></div></div>
 <p>… and generating the population-average AIF. We use the default
 settings from the original paper, so no need to provide arguments:</p>
-<div class="highlight-Python notranslate"><div class="highlight"><pre><a class="sphx-glr-backref-module-builtins sphx-glr-backref-type-py-class sphx-glr-backref-instance reference external" href="https://docs.python.org/3/builtins/stdtypes.html#dict" title="dict"><span class="n">aif</span></a> <span class="o">=</span> <a class="sphx-glr-backref-module-dcmri sphx-glr-backref-type-py-class reference internal" href="../../api/dcmri.aif_parker_upper.html#dcmri.Parker" title="dcmri.Parker"><span class="n">dc</span><span class="o">.</span><span class="n">Parker</span></a><span class="p">(</span><span class="p">)</span><span class="p">(</span><span class="p">)</span><span class="w">
+<div class="highlight-Python notranslate"><div class="highlight"><pre><a class="sphx-glr-backref-module-builtins sphx-glr-backref-type-py-class sphx-glr-backref-instance reference external" href="https://docs.python.org/3/builtins/stdtypes.html#dict" title="dict"><span class="n">aif</span></a> <span class="o">=</span> <a class="sphx-glr-backref-module-dcmri sphx-glr-backref-type-py-class reference internal" href="../../api/dcmri.aif_parker_upper.html#dcmri.Parker" title="dcmri.Parker"><span class="n">dc</span><span class="o">.</span><span class="n">Parker</span></a><span class="p">(</span><span class="p">)</span><span class="o">.</span><span class="n">run</span><span class="p">(</span><span class="p">)</span><span class="w">
 </span></pre></div></div>
 <p>In order to apply the module <a class="reference internal" href="../../api/dcmri.InverseAorta.html#dcmri.InverseAorta" title="dcmri.InverseAorta"><code class="xref py py-obj docutils literal notranslate"><span class="pre">InverseAorta</span></code></a>, we need to
 first configure it, and then set the input parameters.
@@ -541,16 +546,16 @@ system to create a more realistic first pass. Since the data are
 acquired over several minutes we will allow for extravasation in
 the organs, and we will also allow measured values for the blood
 relaxation so we don’t have to rely on preset literature values:</p>
-<div class="highlight-Python notranslate"><div class="highlight"><pre><a class="sphx-glr-backref-module-dcmri sphx-glr-backref-type-py-class sphx-glr-backref-instance reference internal" href="../../api/dcmri.InverseAorta.html#dcmri.InverseAorta" title="dcmri.InverseAorta"><span class="n">aorta</span></a> <span class="o">=</span> <a class="sphx-glr-backref-module-dcmri sphx-glr-backref-type-py-class reference internal" href="../../api/dcmri.InverseAorta.html#dcmri.InverseAorta" title="dcmri.InverseAorta"><span class="n">dc</span><span class="o">.</span><span class="n">InverseAorta</span></a><span class="p">(</span><span class="w">
-</span>    <span class="n">heartlung</span><span class="o">=</span><span class="s1">'</span><span class="s1">chain</span><span class="s1">'</span><span class="p">,</span><span class="w">
-</span>    <span class="n">organs</span><span class="o">=</span><span class="s1">'</span><span class="s1">2cxm</span><span class="s1">'</span><span class="p">,</span><span class="w">
-</span>    <span class="n">baseline</span><span class="o">=</span><span class="s1">'</span><span class="s1">measured</span><span class="s1">'</span><span class="p">,</span><span class="w">
-</span><span class="p">)</span><span class="w">
+<div class="highlight-Python notranslate"><div class="highlight"><pre><a class="sphx-glr-backref-module-dcmri sphx-glr-backref-type-py-class sphx-glr-backref-instance reference internal" href="../../api/dcmri.InverseAorta.html#dcmri.InverseAorta" title="dcmri.InverseAorta"><span class="n">aorta</span></a> <span class="o">=</span> <a class="sphx-glr-backref-module-dcmri sphx-glr-backref-type-py-class reference internal" href="../../api/dcmri.InverseAorta.html#dcmri.InverseAorta" title="dcmri.InverseAorta"><span class="n">dc</span><span class="o">.</span><span class="n">InverseAorta</span></a><span class="p">(</span><span class="p">)</span><span class="o">.</span><span class="n">set</span><span class="p">(</span><span class="p">{</span><span class="w">
+</span>    <span class="s1">'</span><span class="s1">heartlung</span><span class="s1">'</span><span class="p">:</span> <span class="s1">'</span><span class="s1">chain</span><span class="s1">'</span><span class="p">,</span><span class="w">
+</span>    <span class="s1">'</span><span class="s1">organs</span><span class="s1">'</span><span class="p">:</span> <span class="s1">'</span><span class="s1">2cxm</span><span class="s1">'</span><span class="p">,</span><span class="w">
+</span>    <span class="s1">'</span><span class="s1">baseline</span><span class="s1">'</span><span class="p">:</span> <span class="s1">'</span><span class="s1">measured</span><span class="s1">'</span><span class="p">,</span><span class="w">
+</span><span class="p">}</span><span class="p">)</span><span class="w">
 </span></pre></div></div>
 <p>Most inputs, such as sequence parameters, are already returned as
 part of the aif, so we only need to provide values for the missing
 inputs. Let’s see what they are:</p>
-<div class="highlight-Python notranslate"><div class="highlight"><pre><a class="sphx-glr-backref-module-builtins sphx-glr-backref-type-py-class sphx-glr-backref-instance reference external" href="https://docs.python.org/3/builtins/stdtypes.html#set" title="set"><span class="n">missing_data</span></a> <span class="o">=</span> <a class="sphx-glr-backref-module-dcmri sphx-glr-backref-type-py-method reference internal" href="../../api/dcmri.Module.html#dcmri.Module.inputs" title="dcmri.Module.inputs"><span class="n">aorta</span><span class="o">.</span><span class="n">inputs</span></a><span class="p">(</span><span class="p">)</span> <span class="o">-</span> <a class="sphx-glr-backref-module-builtins sphx-glr-backref-type-py-class sphx-glr-backref-instance reference external" href="https://docs.python.org/3/builtins/stdtypes.html#dict" title="dict"><span class="n">aif</span></a><span class="o">.</span><span class="n">keys</span><span class="p">(</span><span class="p">)</span><span class="w">
+<div class="highlight-Python notranslate"><div class="highlight"><pre><a class="sphx-glr-backref-module-builtins sphx-glr-backref-type-py-class sphx-glr-backref-instance reference external" href="https://docs.python.org/3/builtins/stdtypes.html#set" title="set"><span class="n">missing_data</span></a> <span class="o">=</span> <a class="sphx-glr-backref-module-dcmri sphx-glr-backref-type-py-attribute reference internal" href="../../api/dcmri.Module.html#dcmri.Module.inputs" title="dcmri.Module.inputs"><span class="n">aorta</span><span class="o">.</span><span class="n">inputs</span></a> <span class="o">-</span> <a class="sphx-glr-backref-module-builtins sphx-glr-backref-type-py-class sphx-glr-backref-instance reference external" href="https://docs.python.org/3/builtins/stdtypes.html#dict" title="dict"><span class="n">aif</span></a><span class="o">.</span><span class="n">keys</span><span class="p">(</span><span class="p">)</span><span class="w">
 </span><a class="sphx-glr-backref-module-dcmri sphx-glr-backref-type-py-function reference internal" href="../../api/dcmri.print_quantities.html#dcmri.print_quantities" title="dcmri.print_quantities"><span class="n">dc</span><span class="o">.</span><span class="n">print_quantities</span></a><span class="p">(</span><a class="sphx-glr-backref-module-builtins sphx-glr-backref-type-py-class sphx-glr-backref-instance reference external" href="https://docs.python.org/3/builtins/stdtypes.html#set" title="set"><span class="n">missing_data</span></a><span class="p">)</span><span class="w">
 </span></pre></div></div>
 <div class="sphx-glr-script-out highlight-none notranslate"><div class="highlight"><pre><span></span>+-------------------------------------------------------------------------------------------------------------------------------------------------+
@@ -560,14 +565,19 @@ inputs. Let’s see what they are:</p>
 +----------------+-------+----------+--------------------------------------------------------+-----------------+--------------+-------+-----------+
 | B1corr         | 1     |          | B1-correction factor                                   | electromagnetic | (0, 5)       |       |           |
 | me             | 1     | A cm2/mL | equilibrium magnetization                              | electromagnetic | (0, 5)       |       |           |
+| r2             | 4000  | Hz/M     | transverse contrast agent relaxivity                   | electromagnetic | (0, 10000.0) |       | Q.EL1.016 |
+| R2b            | 20    | Hz       | precontrast tissue R2                                  | electromagnetic | (0, 100)     |       | Q.EL1.005 |
 +----------------+-------+----------+--------------------------------------------------------+-----------------+--------------+-------+-----------+
 | dose_tolerance | 0.1   |          | dose tolerance                                         | hyperparameters |              |       |           |
++----------------+-------+----------+--------------------------------------------------------+-----------------+--------------+-------+-----------+
+| J_ao           | 1     | mmol/sec | indicator flux in the aorta                            | indicator       | (0, 10)      |       |           |
 +----------------+-------+----------+--------------------------------------------------------+-----------------+--------------+-------+-----------+
 | pfree          | None  | a.u.     | set of free parameters                                 | inverse problem |              |       |           |
 +----------------+-------+----------+--------------------------------------------------------+-----------------+--------------+-------+-----------+
 | CO             | 100   | mL/sec   | cardiac output                                         | physiological   | (0, 500)     |       |           |
 | D_hl           | 0.2   |          | transit time dispersion in the heart and Lungs         | physiological   | (0.01, 0.99) |       |           |
 | E_or           | 0.15  |          | extraction fraction in the organs                      | physiological   | (0, 0.5)     |       | Q.PH1.005 |
+| T_ao           | 30    | sec      | mean transit time in the aorta                         | physiological   | (0.0, 60)    |       | Q.PH1.006 |
 | T_b_or         | 20    | sec      | mean transit time in blood of the organs               | physiological   | (0, 60)      |       | Q.PH1.006 |
 | T_e_or         | 120   | sec      | mean transit time in extracellular space of the organs | physiological   | (0, 800)     |       | Q.PH1.006 |
 | T_hl           | 10    | sec      | mean transit time in the heart and Lungs               | physiological   | (0, 30)      |       | Q.PH1.006 |
@@ -581,46 +591,13 @@ inputs. Let’s see what they are:</p>
 can leave them to their defaults; for the other parameters
 the defaults are OK too, so no need to make changes</p>
 <p>We can now fit the model to the data:</p>
-<div class="highlight-Python notranslate"><div class="highlight"><pre><a class="sphx-glr-backref-module-builtins sphx-glr-backref-type-py-class sphx-glr-backref-instance reference external" href="https://docs.python.org/3/builtins/stdtypes.html#dict" title="dict"><span class="n">result</span></a> <span class="o">=</span> <a class="sphx-glr-backref-module-dcmri sphx-glr-backref-type-py-class sphx-glr-backref-instance reference internal" href="../../api/dcmri.InverseAorta.html#dcmri.InverseAorta" title="dcmri.InverseAorta"><span class="n">aorta</span></a><span class="p">(</span><a class="sphx-glr-backref-module-builtins sphx-glr-backref-type-py-class sphx-glr-backref-instance reference external" href="https://docs.python.org/3/builtins/stdtypes.html#dict" title="dict"><span class="n">aif</span></a><span class="p">,</span> <span class="n">verbose</span><span class="o">=</span><span class="mi">2</span><span class="p">)</span><span class="w">
+<div class="highlight-Python notranslate"><div class="highlight"><pre><a class="sphx-glr-backref-module-builtins sphx-glr-backref-type-py-class sphx-glr-backref-instance reference external" href="https://docs.python.org/3/builtins/stdtypes.html#dict" title="dict"><span class="n">result</span></a> <span class="o">=</span> <a class="sphx-glr-backref-module-dcmri sphx-glr-backref-type-py-method reference internal" href="../../api/dcmri.Module.html#dcmri.Module.run" title="dcmri.Module.run"><span class="n">aorta</span><span class="o">.</span><span class="n">run</span></a><span class="p">(</span><a class="sphx-glr-backref-module-builtins sphx-glr-backref-type-py-class sphx-glr-backref-instance reference external" href="https://docs.python.org/3/builtins/stdtypes.html#dict" title="dict"><span class="n">aif</span></a><span class="p">,</span> <span class="n">verbose</span><span class="o">=</span><span class="mi">0</span><span class="p">)</span><span class="w">
 </span></pre></div></div>
-<div class="sphx-glr-script-out highlight-none notranslate"><div class="highlight"><pre><span></span>   Iteration     Total nfev        Cost      Cost reduction    Step norm     Optimality
-       0              1         1.4499e+03                                    1.21e+04
-       1              2         2.4099e+02      1.21e+03       1.63e-01       1.81e+03
-       2              3         3.2683e+01      2.08e+02       1.26e-01       2.96e+02
-       3              4         4.8157e+00      2.79e+01       2.01e-01       2.56e+02
-       4              5         2.4004e+00      2.42e+00       5.80e-02       1.22e+01
-       5              6         2.1460e+00      2.54e-01       1.55e-01       6.45e+01
-       6              7         1.6786e+00      4.67e-01       4.61e-02       6.62e+00
-       7              9         1.5979e+00      8.08e-02       6.28e-02       8.66e+00
-       8             10         1.5239e+00      7.40e-02       1.30e-01       5.83e+01
-       9             11         1.4331e+00      9.07e-02       3.31e-02       6.22e-01
-      10             13         1.3967e+00      3.65e-02       4.85e-02       6.90e+00
-      11             14         1.3468e+00      4.98e-02       9.46e-02       2.99e+01
-      12             15         1.3261e+00      2.08e-02       2.71e-02       1.48e+00
-      13             16         1.3033e+00      2.28e-02       8.27e-02       2.78e+01
-      14             17         1.2978e+00      5.52e-03       5.26e-03       1.19e-01
-      15             18         1.2915e+00      6.25e-03       4.12e-02       6.47e+00
-      16             19         1.2911e+00      3.99e-04       2.80e-03       1.84e-02
-      17             20         1.2901e+00      9.65e-04       1.30e-02       6.71e-01
-      18             21         1.2897e+00      3.88e-04       1.10e-02       1.26e+00
-      19             22         1.2896e+00      1.57e-04       1.74e-03       1.88e-01
-      20             23         1.2896e+00      3.39e-05       7.86e-04       7.36e-02
-      21             24         1.2895e+00      1.49e-05       5.05e-04       1.13e-01
-      22             27         1.2895e+00      5.19e-06       9.21e-05       2.03e-02
-      23             28         1.2895e+00      3.11e-07       1.57e-04       2.39e-02
-      24             29         1.2895e+00      7.73e-07       3.16e-05       7.36e-03
-      25             30         1.2895e+00      2.31e-07       6.31e-05       1.88e-02
-      26             32         1.2895e+00      1.13e-07       2.18e-05       3.04e-03
-      27             33         1.2895e+00      7.02e-09       2.32e-06       2.61e-04
-`ftol` termination condition is satisfied.
-Function evaluations 33, initial cost 1.4499e+03, final cost 1.2895e+00, first-order optimality 2.61e-04.
-</pre></div>
-</div>
 <p>Before we look at the results, let’s check that the fit has
 converged to the correct solution. To do this, we
 first update the data with the new optimized values,
 and then plot it with the ground truth concentrations as reference:</p>
-<div class="highlight-Python notranslate"><div class="highlight"><pre><a class="sphx-glr-backref-module-dcmri sphx-glr-backref-type-py-class sphx-glr-backref-instance reference internal" href="../../api/dcmri.InverseAorta.html#dcmri.InverseAorta" title="dcmri.InverseAorta"><span class="n">aorta</span></a><span class="o">.</span><span class="n">plot</span><span class="p">(</span><a class="sphx-glr-backref-module-builtins sphx-glr-backref-type-py-class sphx-glr-backref-instance reference external" href="https://docs.python.org/3/builtins/stdtypes.html#dict" title="dict"><span class="n">aif</span></a><span class="p">,</span> <a class="sphx-glr-backref-module-builtins sphx-glr-backref-type-py-class sphx-glr-backref-instance reference external" href="https://docs.python.org/3/builtins/stdtypes.html#dict" title="dict"><span class="n">result</span></a><span class="p">)</span><span class="w">
+<div class="highlight-Python notranslate"><div class="highlight"><pre><a class="sphx-glr-backref-module-dcmri sphx-glr-backref-type-py-method reference internal" href="../../api/dcmri.Module.html#dcmri.Module.plot" title="dcmri.Module.plot"><span class="n">aorta</span><span class="o">.</span><span class="n">plot</span></a><span class="p">(</span><a class="sphx-glr-backref-module-builtins sphx-glr-backref-type-py-class sphx-glr-backref-instance reference external" href="https://docs.python.org/3/builtins/stdtypes.html#dict" title="dict"><span class="n">aif</span></a><span class="p">,</span> <a class="sphx-glr-backref-module-builtins sphx-glr-backref-type-py-class sphx-glr-backref-instance reference external" href="https://docs.python.org/3/builtins/stdtypes.html#dict" title="dict"><span class="n">result</span></a><span class="p">)</span><span class="w">
 </span></pre></div></div>
 <img src="../../_images/sphx_glr_plot_cardiac_output_001.png" srcset="../../_images/sphx_glr_plot_cardiac_output_001.png" alt="MRI Signal Prediction, Concentration Reconstruction" class = "sphx-glr-single-img"/><p>The fit looks good so we can interpret the results. Let’s
 print them out:</p>
@@ -631,15 +608,16 @@ print them out:</p>
 +--------+---------------------+--------+--------------------------------------------------------+-----------------+--------------+-------+-----------+
 | Key    | Value               | Unit   | Name                                                   | Group           | Bounds       | DICOM | OSIPI     |
 +--------+---------------------+--------+--------------------------------------------------------+-----------------+--------------+-------+-----------+
-| BAT    | 25.678974229410507  | sec    | bolus arrival time                                     | indicator       | (-30, 30)    |       | Q.BA1.001 |
+| BAT    | 25.2849512810827    | sec    | bolus arrival time                                     | indicator       | (-30, 30)    |       | Q.BA1.001 |
 +--------+---------------------+--------+--------------------------------------------------------+-----------------+--------------+-------+-----------+
-| CO     | 220.15998556465436  | mL/sec | cardiac output                                         | physiological   | (0, 500)     |       |           |
-| D_hl   | 0.07737324435300742 |        | transit time dispersion in the heart and Lungs         | physiological   | (0.01, 0.99) |       |           |
-| E_or   | 0.4999966405955325  |        | extraction fraction in the organs                      | physiological   | (0, 0.5)     |       | Q.PH1.005 |
-| T_b_or | 10.205237434397986  | sec    | mean transit time in blood of the organs               | physiological   | (0, 60)      |       | Q.PH1.006 |
-| T_e_or | 18.284249628468437  | sec    | mean transit time in extracellular space of the organs | physiological   | (0, 800)     |       | Q.PH1.006 |
-| T_hl   | 13.084716716492016  | sec    | mean transit time in the heart and Lungs               | physiological   | (0, 30)      |       | Q.PH1.006 |
-| vr_or  | 0.8677375009698332  |        | Venous return in the organs                            | physiological   | (0, 1)       |       |           |
+| CO     | 116.60358032281671  | mL/sec | cardiac output                                         | physiological   | (0, 500)     |       |           |
+| D_hl   | 0.07914027118487856 |        | transit time dispersion in the heart and Lungs         | physiological   | (0.01, 0.99) |       |           |
+| E_or   | 0.434070454219398   |        | extraction fraction in the organs                      | physiological   | (0, 0.5)     |       | Q.PH1.005 |
+| T_ao   | 30.0                | sec    | mean transit time in the aorta                         | physiological   | (0.0, 60)    |       | Q.PH1.006 |
+| T_b_or | 12.513521392681717  | sec    | mean transit time in blood of the organs               | physiological   | (0, 60)      |       | Q.PH1.006 |
+| T_e_or | 20.467751530750835  | sec    | mean transit time in extracellular space of the organs | physiological   | (0, 800)     |       | Q.PH1.006 |
+| T_hl   | 12.12145904113788   | sec    | mean transit time in the heart and Lungs               | physiological   | (0, 30)      |       | Q.PH1.006 |
+| vr_or  | 0.8780794710599985  |        | Venous return in the organs                            | physiological   | (0, 1)       |       |           |
 +-----------------------------------------------------------------------------------------------------------------------------------------------------+
 </pre></div>
 </div>
@@ -649,7 +627,7 @@ value in healthy volunteers. This is in fact a known property of
 this particular population-average AIF. It has been observed before by
 <a class="reference external" href="https://onlinelibrary.wiley.com/doi/10.1002/mrm.21912">Yang et al (2009)</a>,
 though their exact estimate was less elevated (10.5 L/min).</p>
-<p class="sphx-glr-timing"><strong>Total running time of the script:</strong> (0 minutes 1.925 seconds)</p>
+<p class="sphx-glr-timing"><strong>Total running time of the script:</strong> (0 minutes 4.284 seconds)</p>
 <div class="sphx-glr-footer sphx-glr-footer-example docutils container" id="sphx-glr-download-examples-tutorials-plot-cardiac-output-py">
 <div class="sphx-glr-download sphx-glr-download-jupyter docutils container">
 <p><a class="reference download internal" download="" href="../../_downloads/c86da4b803c6a0e996d25d214875dd0b/plot_cardiac_output.ipynb"><code class="xref download docutils literal notranslate"><span class="pre">Download</span> <span class="pre">Jupyter</span> <span class="pre">notebook:</span> <span class="pre">plot_cardiac_output.ipynb</span></code></a></p>
@@ -725,8 +703,8 @@ though their exact estimate was less elevated (10.5 L/min).</p>
   </div>
   
   <!-- Scripts loaded after <body> so the DOM is not blocked -->
-  <script defer src="../../_static/scripts/bootstrap.js?digest=75c7c72ae941e8b558d8"></script>
-<script defer src="../../_static/scripts/pydata-sphinx-theme.js?digest=75c7c72ae941e8b558d8"></script>
+  <script defer src="../../_static/scripts/bootstrap.js?digest=635c5482e65e7b04ff08"></script>
+<script defer src="../../_static/scripts/pydata-sphinx-theme.js?digest=635c5482e65e7b04ff08"></script>
 
   <footer class="bd-footer">
 <div class="bd-footer__inner bd-page-width">
@@ -759,7 +737,7 @@ though their exact estimate was less elevated (10.5 L/min).</p>
         <div class="footer-item">
 <p class="theme-version">
   <!-- # L10n: Setting the PST URL as an argument as this does not need to be localized -->
-  Built with the <a href="https://pydata-sphinx-theme.readthedocs.io/en/stable/index.html">PyData Sphinx Theme</a> 0.24.0.
+  Built with the <a href="https://pydata-sphinx-theme.readthedocs.io/en/stable/index.html">PyData Sphinx Theme</a> 0.25.0.
 </p></div>
       
     </div>

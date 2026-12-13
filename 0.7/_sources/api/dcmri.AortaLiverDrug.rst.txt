@@ -1,20 +1,15 @@
 ﻿dcmri.AortaLiverDrug
 ====================
 
-
 .. currentmodule:: dcmri
-
 
 
 .. autoclass:: AortaLiverDrug
     :show-inheritance:
-    :special-members: __call__
-
 
 
 
 
 .. minigallery:: dcmri.AortaLiverDrug
    :add-heading:
-
 

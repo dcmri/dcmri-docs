@@ -1,20 +1,15 @@
 ﻿dcmri.RelaxivityLiver
 =====================
 
-
 .. currentmodule:: dcmri
-
 
 
 .. autoclass:: RelaxivityLiver
     :show-inheritance:
-    :special-members: __call__
-
 
 
 
 
 .. minigallery:: dcmri.RelaxivityLiver
    :add-heading:
-
 

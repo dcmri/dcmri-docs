@@ -1,20 +1,15 @@
 ﻿dcmri.FluxAorta
 ===============
 
-
 .. currentmodule:: dcmri
-
 
 
 .. autoclass:: FluxAorta
     :show-inheritance:
-    :special-members: __call__
-
 
 
 
 
 .. minigallery:: dcmri.FluxAorta
    :add-heading:
-
 

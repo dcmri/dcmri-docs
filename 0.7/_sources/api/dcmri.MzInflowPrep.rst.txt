@@ -1,20 +1,15 @@
 ﻿dcmri.MzInflowPrep
 ==================
 
-
 .. currentmodule:: dcmri
-
 
 
 .. autoclass:: MzInflowPrep
     :show-inheritance:
-    :special-members: __call__
-
 
 
 
 
 .. minigallery:: dcmri.MzInflowPrep
    :add-heading:
-
 

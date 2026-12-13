@@ -26,12 +26,14 @@
   </noscript>
   
   <!-- Loaded before other Sphinx assets -->
-  <link href="../../_static/styles/theme.css?digest=75c7c72ae941e8b558d8" rel="stylesheet" />
-<link href="../../_static/styles/pydata-sphinx-theme.css?digest=75c7c72ae941e8b558d8" rel="stylesheet" />
+  <link href="../../_static/styles/theme.css?digest=635c5482e65e7b04ff08" rel="stylesheet" />
+<link href="../../_static/styles/pydata-sphinx-theme.css?digest=635c5482e65e7b04ff08" rel="stylesheet" />
 
     <link rel="stylesheet" type="text/css" href="../../_static/pygments.css?v=8f2a1f02" />
     <link rel="stylesheet" type="text/css" href="../../_static/copybutton.css?v=76b2166b" />
     <link rel="stylesheet" type="text/css" href="../../_static/plot_directive.css" />
+    <link rel="stylesheet" type="text/css" href="../../_static/jupyter-sphinx.css" />
+    <link rel="stylesheet" type="text/css" href="../../_static/thebelab.css" />
     <link rel="stylesheet" type="text/css" href="../../_static/custom.css?v=c7a6860f" />
     <link rel="stylesheet" type="text/css" href="../../_static/sg_gallery.css?v=c83e6b79" />
     <link rel="stylesheet" type="text/css" href="../../_static/sg_gallery-binder.css?v=f4aeca0c" />
@@ -40,10 +42,10 @@
     <link rel="stylesheet" type="text/css" href="../../_static/sphinx-design.min.css?v=6a604523" />
   
   <!-- So that users can add custom icons -->
-  <script defer src="../../_static/scripts/fontawesome.js?digest=75c7c72ae941e8b558d8"></script>
+  <script defer src="../../_static/scripts/fontawesome.js?digest=635c5482e65e7b04ff08"></script>
   <!-- Pre-loaded scripts that we'll load fully later -->
-  <link rel="preload" as="script" href="../../_static/scripts/bootstrap.js?digest=75c7c72ae941e8b558d8" />
-<link rel="preload" as="script" href="../../_static/scripts/pydata-sphinx-theme.js?digest=75c7c72ae941e8b558d8" />
+  <link rel="preload" as="script" href="../../_static/scripts/bootstrap.js?digest=635c5482e65e7b04ff08" />
+<link rel="preload" as="script" href="../../_static/scripts/pydata-sphinx-theme.js?digest=635c5482e65e7b04ff08" />
 
     <script src="../../_static/documentation_options.js?v=fe7df9b0"></script>
     <script src="../../_static/doctools.js?v=fd6eb6e6"></script>
@@ -51,7 +53,10 @@
     <script src="../../_static/clipboard.min.js?v=a7894cd8"></script>
     <script src="../../_static/copybutton.js?v=f281be69"></script>
     <script src="../../_static/sg-tags.js?v=d80f6fa4"></script>
+    <script src="../../_static/thebelab-helper.js"></script>
     <script data-sd-tabs-storage-prefix="sphinx-design-tab-id-" src="../../_static/design-tabs.js?v=fcb327ea"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/require.js/2.3.4/require.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/@jupyter-widgets/html-manager@^1.0.1/dist/embed-amd.js"></script>
     <script>
                 window.dataLayer = window.dataLayer || [];
                 function gtag(){ dataLayer.push(arguments); }
@@ -72,7 +77,7 @@
     <script defer="defer" src="https://cdn.jsdelivr.net/npm/mathjax@4/tex-mml-chtml.js"></script>
     <script>DOCUMENTATION_OPTIONS.pagename = 'user_guide/tissues/liver';</script>
     <script>
-        DOCUMENTATION_OPTIONS.theme_version = '0.24.0';
+        DOCUMENTATION_OPTIONS.theme_version = '0.25.0';
         DOCUMENTATION_OPTIONS.theme_switcher_json_url = 'https://dcmri.org/switcher.json';
         DOCUMENTATION_OPTIONS.theme_switcher_version_match = '0.7';
         DOCUMENTATION_OPTIONS.show_version_warning_banner =
@@ -519,7 +524,7 @@ three spaces, as shown in the <a class="reference internal" href="#liver-image">
 <span id="liver-image"></span><a class="reference internal image-reference" href="../../_images/liver.png"><img alt="../../_images/liver.png" src="../../_images/liver.png" width="600" />
 </a>
 <figcaption>
-<p><span class="caption-text">A diagram of the indicator transport into and out of the liver compartments,
+<p><span class="caption-number">Figure 8 </span><span class="caption-text">A diagram of the indicator transport into and out of the liver compartments,
 showing their inputs and outputs. The free model parameters are shown in red.
 A plasma compartment recieves inflow of plasma from the hepatic artery (<em>Fa</em>)
 and the portal vein (<em>Fv</em>), which collects venous blood that has passed
@@ -539,7 +544,7 @@ generalize to include models with finite <em>PS</em>.</p>
 <section id="definitions-and-notations">
 <h2>Definitions and notations<a class="headerlink" href="#definitions-and-notations" title="Link to this heading">#</a></h2>
 <div class="pst-scrollable-table-container"><span id="table-liver-params"></span><table class="table" id="id2">
-<caption><span class="caption-text"><strong>Tissue parameters</strong></span><a class="headerlink" href="#id2" title="Link to this table">#</a></caption>
+<caption><span class="caption-number">Table 7 </span><span class="caption-text"><strong>Tissue parameters</strong></span><a class="headerlink" href="#id2" title="Link to this table">#</a></caption>
 <colgroup>
 <col style="width: 15.0%" />
 <col style="width: 25.0%" />
@@ -619,7 +624,7 @@ gut.</p></td>
 </table>
 </div>
 <div class="pst-scrollable-table-container"><span id="table-liver-models"></span><table class="table" id="id3">
-<caption><span class="caption-text"><strong>Kinetic models for the liver</strong></span><a class="headerlink" href="#id3" title="Link to this table">#</a></caption>
+<caption><span class="caption-number">Table 8 </span><span class="caption-text"><strong>Kinetic models for the liver</strong></span><a class="headerlink" href="#id3" title="Link to this table">#</a></caption>
 <colgroup>
 <col style="width: 20.0%" />
 <col style="width: 40.0%" />
@@ -642,12 +647,12 @@ gut.</p></td>
 <tr class="row-odd"><td><p>2I-EC</p></td>
 <td><p>Dual-inlet extracellular</p></td>
 <td><p>ve, Fp, fa, Ta</p></td>
-<td><p>Eq. <a class="reference internal" href="#equation-liver-extracellular">(4)</a></p></td>
+<td><p>Eq. <a class="reference internal" href="#equation-liver-extracellular">(14)</a></p></td>
 </tr>
 <tr class="row-even"><td><p>2I-EC-HF</p></td>
 <td><p>Dual-inlet extracellular high-flow</p></td>
 <td><p>ve, fa, Ta</p></td>
-<td><p>Eq. <a class="reference internal" href="#equation-liver-extracellular-hf">(6)</a></p></td>
+<td><p>Eq. <a class="reference internal" href="#equation-liver-extracellular-hf">(16)</a></p></td>
 </tr>
 <tr class="row-odd"><td><p><strong>Single-inlet extracellular</strong></p></td>
 <td></td>
@@ -657,12 +662,12 @@ gut.</p></td>
 <tr class="row-even"><td><p>1I-EC</p></td>
 <td><p>Single-inlet extracellular</p></td>
 <td><p>ve, Fp, fa, Ta, Tg</p></td>
-<td><p>Eq. <a class="reference internal" href="#equation-liver-extracellular-1i">(7)</a></p></td>
+<td><p>Eq. <a class="reference internal" href="#equation-liver-extracellular-1i">(17)</a></p></td>
 </tr>
 <tr class="row-odd"><td><p>1I-EC-D</p></td>
 <td><p>Single-inlet extracellular dispersion</p></td>
 <td><p>ve, Te, De</p></td>
-<td><p>Eq. <a class="reference internal" href="#equation-liver-extracellular-disp">(8)</a></p></td>
+<td><p>Eq. <a class="reference internal" href="#equation-liver-extracellular-disp">(18)</a></p></td>
 </tr>
 <tr class="row-even"><td><p><strong>Dual-inlet intracellular</strong></p></td>
 <td></td>
@@ -672,17 +677,17 @@ gut.</p></td>
 <tr class="row-odd"><td><p>2I-IC</p></td>
 <td><p>Dual-inlet intracellular</p></td>
 <td><p>ve, Fp, fa, Ta, E, Th</p></td>
-<td><p>Eqs. <a class="reference internal" href="#equation-liver-extracellular">(4)</a> and <a class="reference internal" href="#equation-liver-hepatocytes">(11)</a></p></td>
+<td><p>Eqs. <a class="reference internal" href="#equation-liver-extracellular">(14)</a> and <a class="reference internal" href="#equation-liver-hepatocytes">(21)</a></p></td>
 </tr>
 <tr class="row-even"><td><p>2I-IC-HF</p></td>
 <td><p>Dual-inlet intracellular high-flow</p></td>
 <td><p>ve, fa, Ta, khe, Th</p></td>
-<td><p>Eqs. <a class="reference internal" href="#equation-liver-extracellular-hf">(6)</a> and <a class="reference internal" href="#equation-liver-hepatocytes">(11)</a></p></td>
+<td><p>Eqs. <a class="reference internal" href="#equation-liver-extracellular-hf">(16)</a> and <a class="reference internal" href="#equation-liver-hepatocytes">(21)</a></p></td>
 </tr>
 <tr class="row-odd"><td><p>2I-IC-U</p></td>
 <td><p>Dual-inlet intracellular uptake</p></td>
 <td><p>ve, Fp, fa, Ta, E</p></td>
-<td><p>Eqs. <a class="reference internal" href="#equation-liver-extracellular">(4)</a> and <a class="reference internal" href="#equation-liver-hepatocytes-uptake">(12)</a></p></td>
+<td><p>Eqs. <a class="reference internal" href="#equation-liver-extracellular">(14)</a> and <a class="reference internal" href="#equation-liver-hepatocytes-uptake">(22)</a></p></td>
 </tr>
 <tr class="row-even"><td><p><strong>Single-inlet intracellular</strong></p></td>
 <td></td>
@@ -692,12 +697,12 @@ gut.</p></td>
 <tr class="row-odd"><td><p>1I-IC-HFD</p></td>
 <td><p>Single-inlet intracellular with high flow and gut dispersion</p></td>
 <td><p>Tg, Dg, ve, khe, Th</p></td>
-<td><p>Eqs. <a class="reference internal" href="#equation-liver-extracellular-disp">(8)</a> and <a class="reference internal" href="#equation-liver-hepatocytes">(11)</a></p></td>
+<td><p>Eqs. <a class="reference internal" href="#equation-liver-extracellular-disp">(18)</a> and <a class="reference internal" href="#equation-liver-hepatocytes">(21)</a></p></td>
 </tr>
 <tr class="row-even"><td><p>1I-IC-HFDU</p></td>
 <td><p>Single-inlet intracellular with high flow, gut dispersion and uptake</p></td>
 <td><p>Tg, Dg, ve, khe</p></td>
-<td><p>Eqs. <a class="reference internal" href="#equation-liver-extracellular-disp">(8)</a> and <a class="reference internal" href="#equation-liver-hepatocytes-uptake">(12)</a></p></td>
+<td><p>Eqs. <a class="reference internal" href="#equation-liver-extracellular-disp">(18)</a> and <a class="reference internal" href="#equation-liver-hepatocytes-uptake">(22)</a></p></td>
 </tr>
 </tbody>
 </table>
@@ -717,32 +722,32 @@ mass conservation for the compartment in terms of the extracellular
 concentration <em>c_e</em>. Since the indicator is evacuated by the total plasma flow
 we have:</p>
 <div class="math notranslate nohighlight" id="equation-liver-extracellular-mc">
-<span class="eqno">(1)<a class="headerlink" href="#equation-liver-extracellular-mc" title="Link to this equation">#</a></span>\[v_e\frac{dc_e}{dt}(t) = J_\mathrm{in}(t) - (F_a+F_v)c_e(t)\]</div>
+<span class="eqno">(11)<a class="headerlink" href="#equation-liver-extracellular-mc" title="Link to this equation">#</a></span>\[v_e\frac{dc_e}{dt}(t) = J_\mathrm{in}(t) - (F_a+F_v)c_e(t)\]</div>
 <p>Writing this in terms of the tissue concentration <span class="math notranslate nohighlight">\(C_e=v_ec_e\)</span> we get an
 equation as in section <a class="reference internal" href="../basics/pharmacokinetics.html#define-compartment"><span class="std std-ref">Compartment</span></a> with mean transit time:</p>
 <div class="math notranslate nohighlight" id="equation-liver-extracellular-mtt">
-<span class="eqno">(2)<a class="headerlink" href="#equation-liver-extracellular-mtt" title="Link to this equation">#</a></span>\[T_e = \frac{v_e}{F_a+F_v}\]</div>
+<span class="eqno">(12)<a class="headerlink" href="#equation-liver-extracellular-mtt" title="Link to this equation">#</a></span>\[T_e = \frac{v_e}{F_a+F_v}\]</div>
 <p>If a reliable concentration can be measured in the aorta (<em>ca</em>) and in the
 portal vein (<em>cv</em>), then:</p>
 <div class="math notranslate nohighlight" id="equation-liver-influx">
-<span class="eqno">(3)<a class="headerlink" href="#equation-liver-influx" title="Link to this equation">#</a></span>\[J_\mathrm{in}(t) = F_ac_a(t-T_a) + F_vc_v(t)\]</div>
+<span class="eqno">(13)<a class="headerlink" href="#equation-liver-influx" title="Link to this equation">#</a></span>\[J_\mathrm{in}(t) = F_ac_a(t-T_a) + F_vc_v(t)\]</div>
 <p>And the solution is:</p>
 <div class="math notranslate nohighlight" id="equation-liver-extracellular">
-<span class="eqno">(4)<a class="headerlink" href="#equation-liver-extracellular" title="Link to this equation">#</a></span>\[C_e(t) = e^{-t/T_e}*\left(F_ac_a(t-T_a) + F_vc_v(t)\right)\]</div>
+<span class="eqno">(14)<a class="headerlink" href="#equation-liver-extracellular" title="Link to this equation">#</a></span>\[C_e(t) = e^{-t/T_e}*\left(F_ac_a(t-T_a) + F_vc_v(t)\right)\]</div>
 <p>In this case the model is fully defined by the four parameters <em>ve</em>, <em>Fa</em>,
 <em>Fv</em> and <em>Ta</em>. An alternative parametrization uses the total plasma flow <em>Fp</em>
 and the arterial flow fraction <em>fa</em>:</p>
 <div class="math notranslate nohighlight" id="equation-arterial-flow-fraction">
-<span class="eqno">(5)<a class="headerlink" href="#equation-arterial-flow-fraction" title="Link to this equation">#</a></span>\[F_p = F_a+F_v
+<span class="eqno">(15)<a class="headerlink" href="#equation-arterial-flow-fraction" title="Link to this equation">#</a></span>\[F_p = F_a+F_v
 \qquad\textrm{and}\qquad
 f_a = \frac{F_a}{F_a+F_v}\]</div>
-<p>Eq. <a class="reference internal" href="#equation-liver-extracellular">(4)</a> is the <em>dual-inlet model for
+<p>Eq. <a class="reference internal" href="#equation-liver-extracellular">(14)</a> is the <em>dual-inlet model for
 extracellular tracer</em>, or <strong>2I-EC</strong>.</p>
 <p>If the plasma flow is very high then the bolus dispersion in the liver is not
 separately measureable. The extracellular space is then a simple
 <a class="reference internal" href="../basics/pharmacokinetics.html#define-pass"><span class="std std-ref">pass</span></a>:</p>
 <div class="math notranslate nohighlight" id="equation-liver-extracellular-hf">
-<span class="eqno">(6)<a class="headerlink" href="#equation-liver-extracellular-hf" title="Link to this equation">#</a></span>\[C_e(t) = v_e\left(f_ac_a(t-T_a) + (1-f_a)c_v(t)\right)\]</div>
+<span class="eqno">(16)<a class="headerlink" href="#equation-liver-extracellular-hf" title="Link to this equation">#</a></span>\[C_e(t) = v_e\left(f_ac_a(t-T_a) + (1-f_a)c_v(t)\right)\]</div>
 <p>This is the <em>dual-inlet extracellular high-flow</em> model, or <strong>2I-EC-HF</strong>.</p>
 </section>
 <section id="single-inlet">
@@ -750,9 +755,9 @@ separately measureable. The extracellular space is then a simple
 <p>If the acquisition is not optimized for data collection in the portal vein,
 then a portal-venous concentration may not be available. In theory this can
 be addressed by modelling the passage through the gut. If we model the gut as
-a compartment then Eq. <a class="reference internal" href="#equation-liver-extracellular">(4)</a> becomes:</p>
+a compartment then Eq. <a class="reference internal" href="#equation-liver-extracellular">(14)</a> becomes:</p>
 <div class="math notranslate nohighlight" id="equation-liver-extracellular-1i">
-<span class="eqno">(7)<a class="headerlink" href="#equation-liver-extracellular-1i" title="Link to this equation">#</a></span>\[C_e(t) = e^{-t/T_e}*\left(F_ac_a(t-T_a)
+<span class="eqno">(17)<a class="headerlink" href="#equation-liver-extracellular-1i" title="Link to this equation">#</a></span>\[C_e(t) = e^{-t/T_e}*\left(F_ac_a(t-T_a)
        + F_v\;\frac{e^{-t/T_g}}{T_g}*c_a(t)\right)\]</div>
 <p>This is a single-inlet extracellular model (<strong>1I-EC</strong>). If the dispersion in
 liver and gut cannot be separated, an alternative approach is to
@@ -762,7 +767,7 @@ as a single combined space, and model it for instance as a
 dispersion <em>De</em>. Using the propagator <span class="math notranslate nohighlight">\(h\)</span> of a plug-flow
 compartment the solution is a 3-parameter model:</p>
 <div class="math notranslate nohighlight" id="equation-liver-extracellular-disp">
-<span class="eqno">(8)<a class="headerlink" href="#equation-liver-extracellular-disp" title="Link to this equation">#</a></span>\[C_e = v_e\; h(T_e, D_e) * c_a\]</div>
+<span class="eqno">(18)<a class="headerlink" href="#equation-liver-extracellular-disp" title="Link to this equation">#</a></span>\[C_e = v_e\; h(T_e, D_e) * c_a\]</div>
 <p>This is the single-inlet extracellular dispersion model
 (<strong>1I-EC-D</strong>). Out of the 3 parameters, only the extracellular volume
 <span class="math notranslate nohighlight">\(v_e\)</span> is a liver characteristic.
@@ -781,20 +786,20 @@ compartment (see <a class="reference internal" href="../basics/pharmacokinetics.
 constants can be found from the conservation of indicator mass in terms of
 the concentration <span class="math notranslate nohighlight">\(c_h\)</span>:</p>
 <div class="math notranslate nohighlight" id="equation-liver-hepatocytes-mc">
-<span class="eqno">(9)<a class="headerlink" href="#equation-liver-hepatocytes-mc" title="Link to this equation">#</a></span>\[v_h\frac{dc_h}{dt} = k_{he}c_e - k_{bh}c_h\]</div>
+<span class="eqno">(19)<a class="headerlink" href="#equation-liver-hepatocytes-mc" title="Link to this equation">#</a></span>\[v_h\frac{dc_h}{dt} = k_{he}c_e - k_{bh}c_h\]</div>
 <p>Expressing this in terms of the tissue concentration <span class="math notranslate nohighlight">\(C_h\)</span> we find the
 mean transit time of the hepatocytes:</p>
 <div class="math notranslate nohighlight" id="equation-liver-hepatocytes-mtt">
-<span class="eqno">(10)<a class="headerlink" href="#equation-liver-hepatocytes-mtt" title="Link to this equation">#</a></span>\[T_h = \frac{v_h}{k_{bh}}\]</div>
+<span class="eqno">(20)<a class="headerlink" href="#equation-liver-hepatocytes-mtt" title="Link to this equation">#</a></span>\[T_h = \frac{v_h}{k_{bh}}\]</div>
 <p>Since there is no backflux into the extracellular space, the solution for
 <span class="math notranslate nohighlight">\(c_e\)</span> can be used as an input function to the hepatocellular
 compartment:</p>
 <div class="math notranslate nohighlight" id="equation-liver-hepatocytes">
-<span class="eqno">(11)<a class="headerlink" href="#equation-liver-hepatocytes" title="Link to this equation">#</a></span>\[C_h(t) = e^{-t/T_h}*k_{he}c_e(t)\]</div>
+<span class="eqno">(21)<a class="headerlink" href="#equation-liver-hepatocytes" title="Link to this equation">#</a></span>\[C_h(t) = e^{-t/T_h}*k_{he}c_e(t)\]</div>
 <p>When acquisition times are short, the excretion from the hepatocytes is
 negligible and the hepatocytes are modelled as a trap with uptake only:</p>
 <div class="math notranslate nohighlight" id="equation-liver-hepatocytes-uptake">
-<span class="eqno">(12)<a class="headerlink" href="#equation-liver-hepatocytes-uptake" title="Link to this equation">#</a></span>\[C_h(t) = \int_0^{\infty} k_{he}c_e(t)\]</div>
+<span class="eqno">(22)<a class="headerlink" href="#equation-liver-hepatocytes-uptake" title="Link to this equation">#</a></span>\[C_h(t) = \int_0^{\infty} k_{he}c_e(t)\]</div>
 <p>The total tissue concentration is <span class="math notranslate nohighlight">\(C=C_e+C_h\)</span>. The intracellular models
 <strong>2I-IC</strong>, <strong>2I-IC-HF</strong>, <strong>2I-IC-U</strong>, <strong>1I-IC-HFD</strong> and <strong>1I-IC-HFDU</strong> are direct
 extensions of the extracellular models, with the additional parameters
@@ -890,8 +895,8 @@ by interpolating linearly between <em>initial</em> values for the parameters
   </div>
   
   <!-- Scripts loaded after <body> so the DOM is not blocked -->
-  <script defer src="../../_static/scripts/bootstrap.js?digest=75c7c72ae941e8b558d8"></script>
-<script defer src="../../_static/scripts/pydata-sphinx-theme.js?digest=75c7c72ae941e8b558d8"></script>
+  <script defer src="../../_static/scripts/bootstrap.js?digest=635c5482e65e7b04ff08"></script>
+<script defer src="../../_static/scripts/pydata-sphinx-theme.js?digest=635c5482e65e7b04ff08"></script>
 
   <footer class="bd-footer">
 <div class="bd-footer__inner bd-page-width">
@@ -924,7 +929,7 @@ by interpolating linearly between <em>initial</em> values for the parameters
         <div class="footer-item">
 <p class="theme-version">
   <!-- # L10n: Setting the PST URL as an argument as this does not need to be localized -->
-  Built with the <a href="https://pydata-sphinx-theme.readthedocs.io/en/stable/index.html">PyData Sphinx Theme</a> 0.24.0.
+  Built with the <a href="https://pydata-sphinx-theme.readthedocs.io/en/stable/index.html">PyData Sphinx Theme</a> 0.25.0.
 </p></div>
       
     </div>

@@ -26,12 +26,14 @@
   </noscript>
   
   <!-- Loaded before other Sphinx assets -->
-  <link href="../../_static/styles/theme.css?digest=75c7c72ae941e8b558d8" rel="stylesheet" />
-<link href="../../_static/styles/pydata-sphinx-theme.css?digest=75c7c72ae941e8b558d8" rel="stylesheet" />
+  <link href="../../_static/styles/theme.css?digest=635c5482e65e7b04ff08" rel="stylesheet" />
+<link href="../../_static/styles/pydata-sphinx-theme.css?digest=635c5482e65e7b04ff08" rel="stylesheet" />
 
     <link rel="stylesheet" type="text/css" href="../../_static/pygments.css?v=8f2a1f02" />
     <link rel="stylesheet" type="text/css" href="../../_static/copybutton.css?v=76b2166b" />
     <link rel="stylesheet" type="text/css" href="../../_static/plot_directive.css" />
+    <link rel="stylesheet" type="text/css" href="../../_static/jupyter-sphinx.css" />
+    <link rel="stylesheet" type="text/css" href="../../_static/thebelab.css" />
     <link rel="stylesheet" type="text/css" href="../../_static/custom.css?v=c7a6860f" />
     <link rel="stylesheet" type="text/css" href="../../_static/sg_gallery.css?v=c83e6b79" />
     <link rel="stylesheet" type="text/css" href="../../_static/sg_gallery-binder.css?v=f4aeca0c" />
@@ -40,10 +42,10 @@
     <link rel="stylesheet" type="text/css" href="../../_static/sphinx-design.min.css?v=6a604523" />
   
   <!-- So that users can add custom icons -->
-  <script defer src="../../_static/scripts/fontawesome.js?digest=75c7c72ae941e8b558d8"></script>
+  <script defer src="../../_static/scripts/fontawesome.js?digest=635c5482e65e7b04ff08"></script>
   <!-- Pre-loaded scripts that we'll load fully later -->
-  <link rel="preload" as="script" href="../../_static/scripts/bootstrap.js?digest=75c7c72ae941e8b558d8" />
-<link rel="preload" as="script" href="../../_static/scripts/pydata-sphinx-theme.js?digest=75c7c72ae941e8b558d8" />
+  <link rel="preload" as="script" href="../../_static/scripts/bootstrap.js?digest=635c5482e65e7b04ff08" />
+<link rel="preload" as="script" href="../../_static/scripts/pydata-sphinx-theme.js?digest=635c5482e65e7b04ff08" />
 
     <script src="../../_static/documentation_options.js?v=fe7df9b0"></script>
     <script src="../../_static/doctools.js?v=fd6eb6e6"></script>
@@ -51,7 +53,10 @@
     <script src="../../_static/clipboard.min.js?v=a7894cd8"></script>
     <script src="../../_static/copybutton.js?v=f281be69"></script>
     <script src="../../_static/sg-tags.js?v=d80f6fa4"></script>
+    <script src="../../_static/thebelab-helper.js"></script>
     <script data-sd-tabs-storage-prefix="sphinx-design-tab-id-" src="../../_static/design-tabs.js?v=fcb327ea"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/require.js/2.3.4/require.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/@jupyter-widgets/html-manager@^1.0.1/dist/embed-amd.js"></script>
     <script>
                 window.dataLayer = window.dataLayer || [];
                 function gtag(){ dataLayer.push(arguments); }
@@ -71,7 +76,7 @@
             </script>
     <script>DOCUMENTATION_OPTIONS.pagename = 'examples/cases/plot_aorta_liver_split_drug';</script>
     <script>
-        DOCUMENTATION_OPTIONS.theme_version = '0.24.0';
+        DOCUMENTATION_OPTIONS.theme_version = '0.25.0';
         DOCUMENTATION_OPTIONS.theme_switcher_json_url = 'https://dcmri.org/switcher.json';
         DOCUMENTATION_OPTIONS.theme_switcher_version_match = '0.7';
         DOCUMENTATION_OPTIONS.show_version_warning_banner =
@@ -81,7 +86,7 @@
     <link rel="index" title="Index" href="../../genindex.html" />
     <link rel="search" title="Search" href="../../search.html" />
     <link rel="next" title="Aorta and Liver in two scans" href="plot_aorta_liver_split.html" />
-    <link rel="prev" title="AortaKidneys" href="plot_aorta_kidneys.html" />
+    <link rel="prev" title="Aorta and Liver" href="plot_aorta_liver.html" />
   <meta name="viewport" content="width=device-width, initial-scale=1"/>
   <meta name="color-scheme" content="light dark"/>
   <meta name="docsearch:language" content="en"/>
@@ -437,8 +442,8 @@
 <li class="toctree-l1 current active has-children"><a class="reference internal" href="index.html">Case studies</a><details open="open"><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul class="current">
 <li class="toctree-l2"><a class="reference internal" href="plot_kidney.html">Kidney</a></li>
 <li class="toctree-l2"><a class="reference internal" href="plot_aorta_liver_drug.html">Inhibition of liver function</a></li>
-<li class="toctree-l2"><a class="reference internal" href="plot_aorta_liver.html">Aorta and Liver</a></li>
 <li class="toctree-l2"><a class="reference internal" href="plot_aorta_kidneys.html">AortaKidneys</a></li>
+<li class="toctree-l2"><a class="reference internal" href="plot_aorta_liver.html">Aorta and Liver</a></li>
 <li class="toctree-l2 current active"><a aria-current="page" class="current reference internal" href="#">Liver Drug effect in two scans</a></li>
 <li class="toctree-l2"><a class="reference internal" href="plot_aorta_liver_split.html">Aorta and Liver in two scans</a></li>
 <li class="toctree-l2"><a class="reference internal" href="plot_liver.html">Liver</a></li>
@@ -526,26 +531,24 @@ inhibitor drug is administered before the first scan of the day.</p>
 <p>Since we are using data from the <a class="reference external" href="https://zenodo.org/records/20210596">TRISTAN healthy volunteer study with
 rifampicin</a>, we’ll configure
 the model with the following options:</p>
-<div class="highlight-Python notranslate"><div class="highlight"><pre><a class="sphx-glr-backref-module-dcmri sphx-glr-backref-type-py-class sphx-glr-backref-instance reference internal" href="../../api/dcmri.InverseAortaLiverSplitDrug.html#dcmri.InverseAortaLiverSplitDrug" title="dcmri.InverseAortaLiverSplitDrug"><span class="n">model</span></a> <span class="o">=</span> <a class="sphx-glr-backref-module-dcmri sphx-glr-backref-type-py-class reference internal" href="../../api/dcmri.InverseAortaLiverSplitDrug.html#dcmri.InverseAortaLiverSplitDrug" title="dcmri.InverseAortaLiverSplitDrug"><span class="n">dc</span><span class="o">.</span><span class="n">InverseAortaLiverSplitDrug</span></a><span class="p">(</span><span class="w">
-</span>    <span class="n">heartlung</span><span class="o">=</span><span class="s1">'</span><span class="s1">pfcomp</span><span class="s1">'</span><span class="p">,</span>         <span class="c1"># Smoother first pass data</span><span class="w">
-</span>    <span class="n">organs</span><span class="o">=</span><span class="s1">'</span><span class="s1">2cxm</span><span class="s1">'</span><span class="p">,</span>              <span class="c1"># Long acquisition times reveal extravasation</span><span class="w">
-</span>    <span class="n">liver</span><span class="o">=</span><span class="s1">'</span><span class="s1">1I-IC</span><span class="s1">'</span><span class="p">,</span>              <span class="c1"># Intracellular agent</span><span class="w">
-</span>    <span class="n">non_stationary</span><span class="o">=</span><span class="s1">'</span><span class="s1">U</span><span class="s1">'</span><span class="p">,</span>         <span class="c1"># Uptake rate changes during the course of the experiment</span><span class="w">
-</span>    <span class="n">baseline</span><span class="o">=</span><span class="s1">'</span><span class="s1">measured</span><span class="s1">'</span><span class="p">,</span>        <span class="c1"># Data are available on precontrast T1</span><span class="w">
-</span>    <span class="n">sequence</span><span class="o">=</span><span class="s1">'</span><span class="s1">ZTE-3D-SPGR-SS</span><span class="s1">'</span><span class="p">,</span>  <span class="c1"># Echo times are assumed to be zero</span><span class="w">
-</span>    <span class="n">t2s_relaxation_ao</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span>     <span class="c1"># No T2* relaxation with TE=0</span><span class="w">
-</span>    <span class="n">t2s_relaxation_li</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span>     <span class="c1"># No T2* relaxation with TE=0</span><span class="w">
-</span>    <span class="n">calibrate</span><span class="o">=</span><span class="kc">True</span><span class="p">,</span>             <span class="c1"># Derive signal scaling factor from data</span><span class="w">
-</span>    <span class="n">trigger</span><span class="o">=</span><span class="kc">True</span><span class="p">,</span>               <span class="c1"># Signals are retrospectively triggered</span><span class="w">
-</span>    <span class="n">bolus</span><span class="o">=</span><span class="s1">'</span><span class="s1">dual</span><span class="s1">'</span><span class="p">,</span>               <span class="c1"># Two independent injections performed</span><span class="w">
-</span>    <span class="n">estimate_bat</span><span class="o">=</span><span class="s1">'</span><span class="s1">ttp</span><span class="s1">'</span><span class="p">,</span>         <span class="c1"># Use the dedicated BAT estimator</span><span class="w">
-</span><span class="p">)</span><span class="w">
+<div class="highlight-Python notranslate"><div class="highlight"><pre><a class="sphx-glr-backref-module-dcmri sphx-glr-backref-type-py-class sphx-glr-backref-instance reference internal" href="../../api/dcmri.InverseAortaLiverSplitDrug.html#dcmri.InverseAortaLiverSplitDrug" title="dcmri.InverseAortaLiverSplitDrug"><span class="n">model</span></a> <span class="o">=</span> <a class="sphx-glr-backref-module-dcmri sphx-glr-backref-type-py-class reference internal" href="../../api/dcmri.InverseAortaLiverSplitDrug.html#dcmri.InverseAortaLiverSplitDrug" title="dcmri.InverseAortaLiverSplitDrug"><span class="n">dc</span><span class="o">.</span><span class="n">InverseAortaLiverSplitDrug</span></a><span class="p">(</span><span class="p">)</span><span class="o">.</span><span class="n">set</span><span class="p">(</span><span class="p">{</span><span class="w">
+</span>    <span class="s1">'</span><span class="s1">heartlung</span><span class="s1">'</span><span class="p">:</span><span class="s1">'</span><span class="s1">pfcomp</span><span class="s1">'</span><span class="p">,</span>         <span class="c1"># Smoother first pass data</span><span class="w">
+</span>    <span class="s1">'</span><span class="s1">organs</span><span class="s1">'</span><span class="p">:</span><span class="s1">'</span><span class="s1">2cxm</span><span class="s1">'</span><span class="p">,</span>              <span class="c1"># Long acquisition times reveal extravasation</span><span class="w">
+</span>    <span class="s1">'</span><span class="s1">liver</span><span class="s1">'</span><span class="p">:</span><span class="s1">'</span><span class="s1">1I-IC</span><span class="s1">'</span><span class="p">,</span>              <span class="c1"># Intracellular agent</span><span class="w">
+</span>    <span class="s1">'</span><span class="s1">non_stationary</span><span class="s1">'</span><span class="p">:</span><span class="s1">'</span><span class="s1">U</span><span class="s1">'</span><span class="p">,</span>         <span class="c1"># Uptake rate changes during the course of the experiment</span><span class="w">
+</span>    <span class="s1">'</span><span class="s1">baseline</span><span class="s1">'</span><span class="p">:</span><span class="s1">'</span><span class="s1">measured</span><span class="s1">'</span><span class="p">,</span>        <span class="c1"># Data are available on precontrast T1</span><span class="w">
+</span>    <span class="s1">'</span><span class="s1">sequence</span><span class="s1">'</span><span class="p">:</span><span class="s1">'</span><span class="s1">ZTE-3D-SPGR-SS</span><span class="s1">'</span><span class="p">,</span>  <span class="c1"># Echo times are assumed to be zero</span><span class="w">
+</span>    <span class="s1">'</span><span class="s1">calibrate</span><span class="s1">'</span><span class="p">:</span><span class="kc">True</span><span class="p">,</span>             <span class="c1"># Derive signal scaling factor from data</span><span class="w">
+</span>    <span class="s1">'</span><span class="s1">trigger</span><span class="s1">'</span><span class="p">:</span><span class="kc">True</span><span class="p">,</span>               <span class="c1"># Signals are retrospectively triggered</span><span class="w">
+</span>    <span class="s1">'</span><span class="s1">bolus</span><span class="s1">'</span><span class="p">:</span><span class="s1">'</span><span class="s1">dual</span><span class="s1">'</span><span class="p">,</span>               <span class="c1"># Two independent injections performed</span><span class="w">
+</span>    <span class="s1">'</span><span class="s1">estimate_bat</span><span class="s1">'</span><span class="p">:</span><span class="s1">'</span><span class="s1">ttp</span><span class="s1">'</span><span class="p">,</span>         <span class="c1"># Use the dedicated BAT estimator</span><span class="w">
+</span><span class="p">}</span><span class="p">)</span><span class="w">
 </span></pre></div></div>
 <p>Let’s see what input parameters are needed for this model:</p>
-<div class="highlight-Python notranslate"><div class="highlight"><pre><a class="sphx-glr-backref-module-dcmri sphx-glr-backref-type-py-method reference internal" href="../../api/dcmri.Module.html#dcmri.Module.print_inputs" title="dcmri.Module.print_inputs"><span class="n">model</span><span class="o">.</span><span class="n">print_inputs</span></a><span class="p">(</span><span class="p">)</span><span class="w">
+<div class="highlight-Python notranslate"><div class="highlight"><pre><a class="sphx-glr-backref-module-dcmri sphx-glr-backref-type-py-function reference internal" href="../../api/dcmri.print_quantities.html#dcmri.print_quantities" title="dcmri.print_quantities"><span class="n">dc</span><span class="o">.</span><span class="n">print_quantities</span></a><span class="p">(</span><a class="sphx-glr-backref-module-dcmri sphx-glr-backref-type-py-attribute reference internal" href="../../api/dcmri.Module.html#dcmri.Module.inputs" title="dcmri.Module.inputs"><span class="n">model</span><span class="o">.</span><span class="n">inputs</span></a><span class="p">)</span><span class="w">
 </span></pre></div></div>
 <div class="sphx-glr-script-out highlight-none notranslate"><div class="highlight"><pre><span></span>+----------------------------------------------------------------------------------------------------------------------------------------------------------------------------+
-|                                                           InverseAortaLiverSplitDrug instance - inputs (n = 99)                                                            |
+|                                                                                 Quantities                                                                                 |
 +----------------+------------+----------+-------------------------------------------------------------+-----------------+---------------+-----------------------+-----------+
 | Key            | Value      | Unit     | Name                                                        | Group           | Bounds        | DICOM                 | OSIPI     |
 +----------------+------------+----------+-------------------------------------------------------------+-----------------+---------------+-----------------------+-----------+
@@ -560,6 +563,10 @@ the model with the following options:</p>
 | me             | 1          | A cm2/mL | equilibrium magnetization                                   | electromagnetic | (0, 5)        |                       |           |
 | R1_b           | 0.65       | Hz       | tissue R1 in the blood                                      | electromagnetic | (0, 5)        |                       | Q.EL1.001 |
 | R1_li          | 0.65       | Hz       | tissue R1 in the liver                                      | electromagnetic | (0, 5)        |                       | Q.EL1.001 |
+| r2             | 4000       | Hz/M     | transverse contrast agent relaxivity                        | electromagnetic | (0, 10000.0)  |                       | Q.EL1.016 |
+| R2b            | 20         | Hz       | precontrast tissue R2                                       | electromagnetic | (0, 100)      |                       | Q.EL1.005 |
+| r2s            | 20000      | Hz/M     | transverse contrast agent relaxivity                        | electromagnetic | (0, 100000.0) |                       | Q.EL1.017 |
+| R2sb           | 20         | Hz       | precontrast tissue R2*                                      | electromagnetic | (0, 100)      |                       | Q.EL1.008 |
 +----------------+------------+----------+-------------------------------------------------------------+-----------------+---------------+-----------------------+-----------+
 | dose_tolerance | 0.1        |          | dose tolerance                                              | hyperparameters |               |                       |           |
 | dt             | 0.5        | sec      | pseudo-continuous time step                                 | hyperparameters |               |                       |           |
@@ -674,43 +681,134 @@ the model with the following options:</p>
 </span><span class="w">
 </span><span class="c1"># --- Fit the data of subject LDS-002</span><span class="w">
 </span><span class="c1">#' dict_keys([' 'LDS-010', 'LDS-009'])</span><span class="w">
-</span><a class="sphx-glr-backref-module-builtins sphx-glr-backref-type-py-class sphx-glr-backref-instance reference external" href="https://docs.python.org/3/builtins/stdtypes.html#dict" title="dict"><span class="n">result</span></a> <span class="o">=</span> <a class="sphx-glr-backref-module-dcmri sphx-glr-backref-type-py-class sphx-glr-backref-instance reference internal" href="../../api/dcmri.InverseAortaLiverSplitDrug.html#dcmri.InverseAortaLiverSplitDrug" title="dcmri.InverseAortaLiverSplitDrug"><span class="n">model</span></a><span class="p">(</span><a class="sphx-glr-backref-module-builtins sphx-glr-backref-type-py-class sphx-glr-backref-instance reference external" href="https://docs.python.org/3/builtins/stdtypes.html#dict" title="dict"><span class="n">data</span></a><span class="p">[</span><a class="sphx-glr-backref-module-builtins sphx-glr-backref-type-py-class sphx-glr-backref-instance reference external" href="https://docs.python.org/3/builtins/stdtypes.html#str" title="str"><span class="n">subj</span></a><span class="p">]</span><span class="p">,</span> <span class="n">verbose</span><span class="o">=</span><span class="mi">2</span><span class="p">)</span><span class="w">
+</span><a class="sphx-glr-backref-module-builtins sphx-glr-backref-type-py-class sphx-glr-backref-instance reference external" href="https://docs.python.org/3/builtins/stdtypes.html#dict" title="dict"><span class="n">result</span></a> <span class="o">=</span> <a class="sphx-glr-backref-module-dcmri sphx-glr-backref-type-py-method reference internal" href="../../api/dcmri.Module.html#dcmri.Module.run" title="dcmri.Module.run"><span class="n">model</span><span class="o">.</span><span class="n">run</span></a><span class="p">(</span><a class="sphx-glr-backref-module-builtins sphx-glr-backref-type-py-class sphx-glr-backref-instance reference external" href="https://docs.python.org/3/builtins/stdtypes.html#dict" title="dict"><span class="n">data</span></a><span class="p">[</span><a class="sphx-glr-backref-module-builtins sphx-glr-backref-type-py-class sphx-glr-backref-instance reference external" href="https://docs.python.org/3/builtins/stdtypes.html#str" title="str"><span class="n">subj</span></a><span class="p">]</span><span class="p">,</span> <span class="n">verbose</span><span class="o">=</span><span class="mi">2</span><span class="p">)</span><span class="w">
 </span></pre></div></div>
 <div class="sphx-glr-script-out highlight-none notranslate"><div class="highlight"><pre><span></span>   Iteration     Total nfev        Cost      Cost reduction    Step norm     Optimality
        0              1         4.3528e+04                                    3.93e+05
        1              2         7.8932e+03      3.56e+04       3.45e-01       3.57e+04
        2              3         3.5382e+03      4.35e+03       4.03e-01       6.82e+03
-       3              4         2.3062e+03      1.23e+03       6.00e-01       1.42e+04
-       4              5         1.7360e+03      5.70e+02       3.29e-01       3.22e+03
+       3              4         2.3061e+03      1.23e+03       6.00e-01       1.42e+04
+       4              5         1.7360e+03      5.70e+02       3.29e-01       3.23e+03
        5              7         1.6257e+03      1.10e+02       1.42e-01       1.16e+03
-       6              8         1.5943e+03      3.15e+01       2.87e-01       8.18e+03
-       7              9         1.5645e+03      2.98e+01       1.88e-01       4.63e+03
-       8             10         1.5417e+03      2.28e+01       1.28e-01       2.22e+03
-       9             13         1.5350e+03      6.70e+00       1.74e-02       3.77e+02
-      10             14         1.5144e+03      2.06e+01       3.59e-02       2.57e+02
-      11             15         1.5123e+03      2.13e+00       6.20e-02       6.69e+02
-      12             18         1.5104e+03      1.84e+00       5.48e-03       4.50e+02
-      13             19         1.5099e+03      5.36e-01       5.27e-03       7.53e+01
-      14             20         1.5096e+03      3.25e-01       9.68e-04       8.28e+01
-      15             21         1.5089e+03      6.70e-01       1.93e-03       9.57e+01
-      16             24         1.5088e+03      8.41e-02       2.34e-04       3.65e+02
-      17             28         1.5088e+03      9.20e-05       9.61e-06       9.72e+01
-      18             29         1.5088e+03      6.72e-04       1.83e-06       9.72e+01
-      19             30         1.5088e+03      1.34e-03       3.66e-06       9.73e+01
-      20             31         1.5088e+03      1.27e-04       7.31e-06       3.64e+02
-      21             32         1.5088e+03      1.57e-03       2.40e-06       3.64e+02
-      22             34         1.5088e+03      3.38e-04       1.20e-06       9.73e+01
-      23             35         1.5088e+03      1.57e-04       9.14e-07       3.64e+02
-      24             37         1.5088e+03      1.25e-04       3.00e-07       9.73e+01
-      25             39         1.5088e+03      2.10e-05       5.71e-08       9.73e+01
-      26             41         1.5088e+03      1.05e-05       2.86e-08       9.60e+01
-`ftol` termination condition is satisfied.
-Function evaluations 41, initial cost 4.3528e+04, final cost 1.5088e+03, first-order optimality 9.60e+01.
+       6              8         1.5943e+03      3.14e+01       2.87e-01       8.18e+03
+       7              9         1.5651e+03      2.92e+01       1.89e-01       4.62e+03
+       8             12         1.5456e+03      1.95e+01       1.25e-02       2.18e+02
+       9             14         1.5447e+03      9.70e-01       6.06e-03       1.62e+02
+      10             16         1.5445e+03      1.71e-01       3.04e-03       9.84e+01
+      11             17         1.5441e+03      3.42e-01       3.03e-03       2.98e+01
+      12             19         1.5441e+03      2.02e-02       1.54e-03       8.49e+01
+      13             20         1.5441e+03      6.59e-02       3.84e-04       5.54e+01
+      14             21         1.5440e+03      8.22e-02       7.57e-04       2.60e+01
+      15             22         1.5439e+03      1.02e-01       1.53e-03       3.20e+01
+      16             24         1.5438e+03      3.18e-02       7.74e-04       4.72e+01
+      17             25         1.5438e+03      6.63e-02       7.61e-04       3.14e+01
+      18             27         1.5438e+03      1.09e-02       3.87e-04       4.09e+01
+      19             28         1.5437e+03      3.43e-02       3.78e-04       3.13e+01
+      20             30         1.5437e+03      4.45e-03       1.94e-04       3.45e+01
+      21             31         1.5437e+03      1.74e-02       1.89e-04       3.14e+01
+      22             32         1.5437e+03      8.78e-04       3.87e-04       4.64e+01
+      23             33         1.5437e+03      1.09e-02       9.46e-05       3.99e+01
+      24             34         1.5437e+03      1.90e-02       1.88e-04       2.96e+01
+      25             35         1.5437e+03      2.02e-02       3.83e-04       3.15e+01
+      26             36         1.5436e+03      1.55e-02       3.87e-04       3.93e+01
+      27             37         1.5436e+03      2.84e-02       3.79e-04       3.13e+01
+      28             39         1.5436e+03      8.55e-03       1.94e-04       3.34e+01
+      29             40         1.5436e+03      1.26e-02       1.89e-04       3.13e+01
+      30             41         1.5436e+03      5.78e-03       1.94e-04       3.52e+01
+      31             42         1.5436e+03      1.48e-02       1.89e-04       3.14e+01
+      32             43         1.5436e+03      1.45e-03       3.88e-04       4.70e+01
+      33             44         1.5436e+03      1.08e-02       9.44e-05       4.03e+01
+      34             45         1.5435e+03      1.87e-02       1.88e-04       2.97e+01
+      35             46         1.5435e+03      1.67e-02       3.84e-04       3.15e+01
+      36             47         1.5435e+03      1.68e-02       3.88e-04       3.94e+01
+      37             48         1.5435e+03      2.50e-02       3.79e-04       3.14e+01
+      38             49         1.5435e+03      8.76e-03       3.88e-04       4.41e+01
+      39             50         1.5434e+03      3.08e-02       3.78e-04       3.15e+01
+      40             52         1.5434e+03      5.61e-03       1.94e-04       3.62e+01
+      41             53         1.5434e+03      1.36e-02       1.88e-04       3.15e+01
+      42             54         1.5434e+03      2.42e-04       3.88e-04       4.82e+01
+      43             55         1.5434e+03      1.09e-02       9.43e-05       4.13e+01
+      44             56         1.5434e+03      1.86e-02       1.88e-04       3.04e+01
+      45             57         1.5434e+03      1.41e-02       3.84e-04       3.16e+01
+      46             58         1.5434e+03      1.69e-02       3.88e-04       4.01e+01
+      47             59         1.5433e+03      2.25e-02       3.78e-04       3.15e+01
+      48             60         1.5433e+03      8.95e-03       3.88e-04       4.48e+01
+      49             61         1.5433e+03      2.83e-02       3.77e-04       3.16e+01
+      50             63         1.5433e+03      6.79e-03       1.94e-04       3.66e+01
+      51             64         1.5433e+03      1.13e-02       1.88e-04       3.16e+01
+      52             65         1.5433e+03      4.61e-03       1.94e-04       3.78e+01
+      53             66         1.5433e+03      1.31e-02       1.88e-04       3.17e+01
+      54             68         1.5433e+03      3.82e-03       9.69e-05       3.32e+01
+      55             69         1.5433e+03      4.93e-03       9.39e-05       3.17e+01
+      56             70         1.5433e+03      2.99e-03       9.69e-05       3.36e+01
+      57             71         1.5432e+03      5.68e-03       9.38e-05       3.17e+01
+      58             72         1.5432e+03      2.21e-03       9.69e-05       3.41e+01
+      59             73         1.5432e+03      6.38e-03       9.38e-05       3.18e+01
+      60             74         1.5432e+03      8.92e-05       1.94e-04       4.01e+01
+      61             75         1.5432e+03      4.78e-03       4.68e-05       3.68e+01
+      62             76         1.5432e+03      8.82e-03       9.36e-05       3.11e+01
+      63             77         1.5432e+03      4.82e-03       1.90e-04       3.19e+01
+      64             78         1.5432e+03      1.03e-02       1.94e-04       3.43e+01
+      65             79         1.5432e+03      7.71e-03       1.88e-04       3.18e+01
+      66             80         1.5432e+03      7.42e-03       1.94e-04       3.64e+01
+      67             81         1.5432e+03      1.00e-02       1.88e-04       3.18e+01
+      68             82         1.5432e+03      5.05e-03       1.94e-04       3.78e+01
+      69             83         1.5432e+03      1.20e-02       1.88e-04       3.18e+01
+      70             84         1.5432e+03      3.04e-03       1.94e-04       3.90e+01
+      71             85         1.5432e+03      4.65e-03       4.68e-05       3.58e+01
+      72             86         1.5431e+03      8.20e-03       9.36e-05       3.19e+01
+      73             89         1.5431e+03      2.98e-04       1.21e-05       3.09e+01
+      74             90         1.5431e+03      7.11e-04       1.17e-05       3.19e+01
+      75             91         1.5431e+03      2.31e-04       1.21e-05       3.09e+01
+      76             92         1.5431e+03      2.58e-04       2.92e-06       3.07e+01
+      77             93         1.5431e+03      5.15e-04       5.85e-06       3.04e+01
+      78             94         1.5431e+03      1.98e-06       1.17e-05       3.19e+01
+      79             95         1.5431e+03      2.54e-04       3.03e-06       3.19e+01
+      80             96         1.5431e+03      5.08e-04       6.05e-06       3.19e+01
+      81             97         1.5431e+03      1.10e-04       1.21e-05       3.10e+01
+      82             98         1.5431e+03      2.59e-04       2.92e-06       3.08e+01
+      83             99         1.5431e+03      5.15e-04       5.85e-06       3.04e+01
+      84             100        1.5431e+03      1.20e-04       1.17e-05       3.19e+01
+      85             101        1.5431e+03      2.54e-04       3.03e-06       3.19e+01
+      86             102        1.5431e+03      5.08e-04       6.05e-06       3.19e+01
+      87             104        1.5431e+03      5.91e-05       3.03e-06       3.05e+01
+      88             105        1.5431e+03      6.42e-05       7.31e-07       3.04e+01
+      89             106        1.5431e+03      1.28e-04       1.46e-06       2.50e+01
+      90             107        1.5431e+03      1.07e-05       3.02e-06       3.05e+01
+      91             108        1.5431e+03      6.42e-05       7.31e-07       3.05e+01
+      92             109        1.5431e+03      1.28e-04       1.46e-06       3.04e+01
+      93             110        1.5431e+03      4.43e-05       2.92e-06       3.19e+01
+      94             111        1.5431e+03      6.35e-05       7.57e-07       3.19e+01
+      95             112        1.5431e+03      1.27e-04       1.51e-06       3.19e+01
+      96             114        1.5431e+03      2.91e-07       7.57e-07       3.04e+01
+      97             115        1.5431e+03      1.60e-05       1.83e-07       3.04e+01
+      98             116        1.5431e+03      3.20e-05       3.65e-07       3.04e+01
+      99             117        1.5431e+03      1.39e-05       7.31e-07       3.19e+01
+      100            118        1.5431e+03      1.59e-05       1.89e-07       3.19e+01
+      101            119        1.5431e+03      3.04e-05       3.78e-07       1.67e+01
+      102            120        1.5431e+03      2.01e-05       7.41e-07       3.19e+01
+      103            121        1.5431e+03      3.54e-05       7.57e-07       3.04e+01
+      104            122        1.5431e+03      2.74e-05       7.31e-07       3.19e+01
+      105            123        1.5431e+03      3.14e-05       7.57e-07       3.04e+01
+      106            124        1.5431e+03      3.14e-05       7.31e-07       3.19e+01
+      107            125        1.5431e+03      2.74e-05       7.57e-07       3.04e+01
+      108            126        1.5431e+03      3.54e-05       7.31e-07       3.19e+01
+      109            127        1.5431e+03      2.34e-05       7.57e-07       3.04e+01
+      110            128        1.5431e+03      3.94e-05       7.31e-07       3.19e+01
+      111            129        1.5431e+03      1.94e-05       7.57e-07       3.04e+01
+      112            130        1.5431e+03      4.34e-05       7.31e-07       3.19e+01
+      113            131        1.5431e+03      1.54e-05       7.57e-07       3.04e+01
+      114            132        1.5431e+03      1.60e-05       1.83e-07       3.04e+01
+      115            133        1.5431e+03      3.15e-05       3.65e-07       3.19e+01
+      116            136        1.5431e+03      1.63e-07       4.73e-08       3.03e+01
+      117            137        1.5431e+03      1.00e-06       1.14e-08       3.03e+01
+Both `ftol` and `xtol` termination conditions are satisfied.
+Function evaluations 137, initial cost 4.3528e+04, final cost 1.5431e+03, first-order optimality 3.03e+01.
 </pre></div>
 </div>
 <p>Verify that the optimization has converged to a solution:</p>
 <div class="highlight-Python notranslate"><div class="highlight"><pre><span class="c1"># --- Plot the fits</span><span class="w">
-</span><a class="sphx-glr-backref-module-dcmri sphx-glr-backref-type-py-class sphx-glr-backref-instance reference internal" href="../../api/dcmri.InverseAortaLiverSplitDrug.html#dcmri.InverseAortaLiverSplitDrug" title="dcmri.InverseAortaLiverSplitDrug"><span class="n">model</span></a><span class="o">.</span><span class="n">plot</span><span class="p">(</span><a class="sphx-glr-backref-module-builtins sphx-glr-backref-type-py-class sphx-glr-backref-instance reference external" href="https://docs.python.org/3/builtins/stdtypes.html#dict" title="dict"><span class="n">data</span></a><span class="p">[</span><a class="sphx-glr-backref-module-builtins sphx-glr-backref-type-py-class sphx-glr-backref-instance reference external" href="https://docs.python.org/3/builtins/stdtypes.html#str" title="str"><span class="n">subj</span></a><span class="p">]</span><span class="p">,</span> <a class="sphx-glr-backref-module-builtins sphx-glr-backref-type-py-class sphx-glr-backref-instance reference external" href="https://docs.python.org/3/builtins/stdtypes.html#dict" title="dict"><span class="n">result</span></a><span class="p">)</span><span class="w">
+</span><a class="sphx-glr-backref-module-dcmri sphx-glr-backref-type-py-method reference internal" href="../../api/dcmri.Module.html#dcmri.Module.plot" title="dcmri.Module.plot"><span class="n">model</span><span class="o">.</span><span class="n">plot</span></a><span class="p">(</span><a class="sphx-glr-backref-module-builtins sphx-glr-backref-type-py-class sphx-glr-backref-instance reference external" href="https://docs.python.org/3/builtins/stdtypes.html#dict" title="dict"><span class="n">data</span></a><span class="p">[</span><a class="sphx-glr-backref-module-builtins sphx-glr-backref-type-py-class sphx-glr-backref-instance reference external" href="https://docs.python.org/3/builtins/stdtypes.html#str" title="str"><span class="n">subj</span></a><span class="p">]</span><span class="p">,</span> <a class="sphx-glr-backref-module-builtins sphx-glr-backref-type-py-class sphx-glr-backref-instance reference external" href="https://docs.python.org/3/builtins/stdtypes.html#dict" title="dict"><span class="n">result</span></a><span class="p">)</span><span class="w">
 </span></pre></div></div>
 <img src="../../_images/sphx_glr_plot_aorta_liver_split_drug_001.png" srcset="../../_images/sphx_glr_plot_aorta_liver_split_drug_001.png" alt="Control visit, Treatment visit, Control visit, Treatment visit" class = "sphx-glr-single-img"/><p>The model first the data well, so we can now consider the
 values for the derived parameters</p>
@@ -721,64 +819,64 @@ values for the derived parameters</p>
 +-------------+-----------+------------+------------------------------------------------------------------------------------+-----------------+----------------------+---------------+-----------+
 | Key         | Value     | Unit       | Name                                                                               | Group           | Bounds               | DICOM         | OSIPI     |
 +-------------+-----------+------------+------------------------------------------------------------------------------------+-----------------+----------------------+---------------+-----------+
-| BAT_1       | 82.5      | sec        | 1st bolus arrival time                                                             | indicator       | (-30, 30)            |               | Q.BA1.001 |
+| BAT_1       | 80.9      | sec        | 1st bolus arrival time                                                             | indicator       | (-30, 30)            |               | Q.BA1.001 |
 | BAT_2       | 17200.0   | sec        | 2nd bolus arrival time                                                             | indicator       | (-30, 30)            |               | Q.BA1.001 |
-| BAT_3       | 70.5      | sec        | 3rd bolus arrival time                                                             | indicator       | (-30, 30)            |               | Q.BA1.001 |
+| BAT_3       | 72.0      | sec        | 3rd bolus arrival time                                                             | indicator       | (-30, 30)            |               | Q.BA1.001 |
 | BAT_4       | 10300.0   | sec        | 4th bolus arrival time                                                             | indicator       | (-30, 30)            |               | Q.BA1.001 |
 +-------------+-----------+------------+------------------------------------------------------------------------------------+-----------------+----------------------+---------------+-----------+
-| CL_1_p      | 1.39      | mL/sec     | 1st Contrast agent clearance in plasma                                             | physiological   | (0.0, 100)           |               |           |
-| CL_2_p      | 0.0783    | mL/sec     | 2nd Contrast agent clearance in plasma                                             | physiological   | (0.0, 100)           |               |           |
-| CO          | 55.4      | mL/sec     | cardiac output                                                                     | physiological   | (0, 500)             |               |           |
-| D_hl        | 0.883     |            | transit time dispersion in the heart and Lungs                                     | physiological   | (0.01, 0.99)         |               |           |
-| E_1_li      | 0.364     |            | 1st extraction fraction in the liver                                               | physiological   | (0.0, 1.0)           |               | Q.PH1.005 |
-| E_2_li      | 0.0311    |            | 2nd extraction fraction in the liver                                               | physiological   | (0.0, 1.0)           |               | Q.PH1.005 |
-| E_ki        | 0.0541    |            | extraction fraction in the kidney                                                  | physiological   | (0, 1)               |               | Q.PH1.005 |
-| E_or        | 0.244     |            | extraction fraction in the organs                                                  | physiological   | (0, 0.5)             |               | Q.PH1.005 |
-| Ef_1_li     | 0.511     |            | 1st final extraction fraction in the liver                                         | physiological   | (0.0, 1.0)           |               |           |
-| Ef_2_li     | 0.0374    |            | 2nd final extraction fraction in the liver                                         | physiological   | (0.0, 1.0)           |               |           |
-| Ei_1_li     | 0.216     |            | 1st initial extraction fraction in the liver                                       | physiological   | (0.0, 1.0)           |               |           |
-| Ei_2_li     | 0.0249    |            | 2nd initial extraction fraction in the liver                                       | physiological   | (0.0, 1.0)           |               |           |
-| F_1_b_li    | 0.00648   | mL/sec/cm3 | 1st flow per unit tissue in blood of the liver                                     | physiological   | (0, 0.1)             |               |           |
-| F_1_p_li    | 0.00356   | mL/sec/cm3 | 1st flow per unit tissue in plasma of the liver                                    | physiological   | (0, 0.05)            |               |           |
-| F_2_b_li    | 0.00552   | mL/sec/cm3 | 2nd flow per unit tissue in blood of the liver                                     | physiological   | (0, 0.1)             |               |           |
-| F_2_p_li    | 0.00304   | mL/sec/cm3 | 2nd flow per unit tissue in plasma of the liver                                    | physiological   | (0, 0.05)            |               |           |
-| fCO_li      | 0.08      |            | fraction of the cardiac output in the liver                                        | physiological   | (0, 0.5)             |               |           |
+| CL_1_p      | 1.45      | mL/sec     | 1st Contrast agent clearance in plasma                                             | physiological   | (0.0, 100)           |               |           |
+| CL_2_p      | 0.079     | mL/sec     | 2nd Contrast agent clearance in plasma                                             | physiological   | (0.0, 100)           |               |           |
+| CO          | 58.2      | mL/sec     | cardiac output                                                                     | physiological   | (0, 500)             |               |           |
+| D_hl        | 0.93      |            | transit time dispersion in the heart and Lungs                                     | physiological   | (0.01, 0.99)         |               |           |
+| E_1_li      | 0.396     |            | 1st extraction fraction in the liver                                               | physiological   | (0.0, 1.0)           |               | Q.PH1.005 |
+| E_2_li      | 0.0345    |            | 2nd extraction fraction in the liver                                               | physiological   | (0.0, 1.0)           |               | Q.PH1.005 |
+| E_ki        | 0.0536    |            | extraction fraction in the kidney                                                  | physiological   | (0, 1)               |               | Q.PH1.005 |
+| E_or        | 0.235     |            | extraction fraction in the organs                                                  | physiological   | (0, 0.5)             |               | Q.PH1.005 |
+| Ef_1_li     | 0.557     |            | 1st final extraction fraction in the liver                                         | physiological   | (0.0, 1.0)           |               |           |
+| Ef_2_li     | 0.041     |            | 2nd final extraction fraction in the liver                                         | physiological   | (0.0, 1.0)           |               |           |
+| Ei_1_li     | 0.236     |            | 1st initial extraction fraction in the liver                                       | physiological   | (0.0, 1.0)           |               |           |
+| Ei_2_li     | 0.0279    |            | 2nd initial extraction fraction in the liver                                       | physiological   | (0.0, 1.0)           |               |           |
+| F_1_b_li    | 0.00589   | mL/sec/cm3 | 1st flow per unit tissue in blood of the liver                                     | physiological   | (0, 0.1)             |               |           |
+| F_1_p_li    | 0.00324   | mL/sec/cm3 | 1st flow per unit tissue in plasma of the liver                                    | physiological   | (0, 0.05)            |               |           |
+| F_2_b_li    | 0.00502   | mL/sec/cm3 | 2nd flow per unit tissue in blood of the liver                                     | physiological   | (0, 0.1)             |               |           |
+| F_2_p_li    | 0.00276   | mL/sec/cm3 | 2nd flow per unit tissue in plasma of the liver                                    | physiological   | (0, 0.05)            |               |           |
+| fCO_li      | 0.0691    |            | fraction of the cardiac output in the liver                                        | physiological   | (0, 0.5)             |               |           |
 | H           | 0.45      |            | hematocrit                                                                         | physiological   | (0, 1)               |               | Q.PH1.012 |
-| k_1_e2h     | 0.00204   | mL/sec/cm3 | 1st tissue transfer rate from extracellular space to hepatocytes                   | physiological   | (0, 0.006)           |               |           |
-| K_1_e2h     | 0.0104    | 1/sec      | 1st transfer rate from extracellular space to hepatocytes                          | physiological   | (0.0, 0.1)           |               | Q.PH1.009 |
-| k_1_h2b     | 0.000121  | mL/sec/cm3 | 1st tissue transfer rate from hepatocytes to blood                                 | physiological   | (0.0, 0.1)           |               |           |
-| K_1_h2b     | 0.000187  | 1/sec      | 1st transfer rate from hepatocytes to blood                                        | physiological   | (0.0, 0.1)           |               | Q.PH1.009 |
-| k_2_e2h     | 9.75e-05  | mL/sec/cm3 | 2nd tissue transfer rate from extracellular space to hepatocytes                   | physiological   | (0, 0.006)           |               |           |
-| K_2_e2h     | 0.000499  | 1/sec      | 2nd transfer rate from extracellular space to hepatocytes                          | physiological   | (0.0, 0.1)           |               | Q.PH1.009 |
-| k_2_h2b     | 3.87e-05  | mL/sec/cm3 | 2nd tissue transfer rate from hepatocytes to blood                                 | physiological   | (0.0, 0.1)           |               |           |
-| K_2_h2b     | 6.01e-05  | 1/sec      | 2nd transfer rate from hepatocytes to blood                                        | physiological   | (0.0, 0.1)           |               | Q.PH1.009 |
-| kc_1_e2h    | 0.00275   |            | 1st diurnal change of tissue transfer rate from extracellular space to hepatocytes | physiological   | (0.0, 0.1)           |               |           |
-| kc_2_e2h    | 4.04e-05  |            | 2nd diurnal change of tissue transfer rate from extracellular space to hepatocytes | physiological   | (0.0, 0.1)           |               |           |
-| kd_e2h      | -0.00196  | mL/sec/cm3 | drug effect on tissue transfer rate from extracellular space to hepatocytes        | physiological   | (0.0, 0.1)           |               |           |
-| kd_h2b      | -8.21e-05 | mL/sec/cm3 | drug effect on tissue transfer rate from hepatocytes to blood                      | physiological   | (0.0, 0.1)           |               |           |
-| ke_e2h      | -0.962    |            | drug effect size on tissue transfer rate from extracellular space to hepatocytes   | physiological   | (-100, 100)          |               |           |
-| ke_h2b      | -0.679    |            | drug effect size on tissue transfer rate from hepatocytes to blood                 | physiological   | (-100, 100)          |               |           |
-| kf_1_e2h    | 0.00373   | mL/sec/cm3 | 1st final tissue transfer rate from extracellular space to hepatocytes             | physiological   | (0, 0.006)           |               |           |
+| k_1_e2h     | 0.00213   | mL/sec/cm3 | 1st tissue transfer rate from extracellular space to hepatocytes                   | physiological   | (0, 0.006)           |               |           |
+| K_1_e2h     | 0.011     | 1/sec      | 1st transfer rate from extracellular space to hepatocytes                          | physiological   | (0.0, 0.1)           |               | Q.PH1.009 |
+| k_1_h2b     | 0.000119  | mL/sec/cm3 | 1st tissue transfer rate from hepatocytes to blood                                 | physiological   | (0.0, 0.1)           |               |           |
+| K_1_h2b     | 0.000183  | 1/sec      | 1st transfer rate from hepatocytes to blood                                        | physiological   | (0.0, 0.1)           |               | Q.PH1.009 |
+| k_2_e2h     | 9.85e-05  | mL/sec/cm3 | 2nd tissue transfer rate from extracellular space to hepatocytes                   | physiological   | (0, 0.006)           |               |           |
+| K_2_e2h     | 0.00051   | 1/sec      | 2nd transfer rate from extracellular space to hepatocytes                          | physiological   | (0.0, 0.1)           |               | Q.PH1.009 |
+| k_2_h2b     | 4.3e-05   | mL/sec/cm3 | 2nd tissue transfer rate from hepatocytes to blood                                 | physiological   | (0.0, 0.1)           |               |           |
+| K_2_h2b     | 6.62e-05  | 1/sec      | 2nd transfer rate from hepatocytes to blood                                        | physiological   | (0.0, 0.1)           |               | Q.PH1.009 |
+| kc_1_e2h    | 0.00307   |            | 1st diurnal change of tissue transfer rate from extracellular space to hepatocytes | physiological   | (0.0, 0.1)           |               |           |
+| kc_2_e2h    | 3.89e-05  |            | 2nd diurnal change of tissue transfer rate from extracellular space to hepatocytes | physiological   | (0.0, 0.1)           |               |           |
+| kd_e2h      | -0.00205  | mL/sec/cm3 | drug effect on tissue transfer rate from extracellular space to hepatocytes        | physiological   | (0.0, 0.1)           |               |           |
+| kd_h2b      | -7.56e-05 | mL/sec/cm3 | drug effect on tissue transfer rate from hepatocytes to blood                      | physiological   | (0.0, 0.1)           |               |           |
+| ke_e2h      | -0.963    |            | drug effect size on tissue transfer rate from extracellular space to hepatocytes   | physiological   | (-100, 100)          |               |           |
+| ke_h2b      | -0.638    |            | drug effect size on tissue transfer rate from hepatocytes to blood                 | physiological   | (-100, 100)          |               |           |
+| kf_1_e2h    | 0.00407   | mL/sec/cm3 | 1st final tissue transfer rate from extracellular space to hepatocytes             | physiological   | (0, 0.006)           |               |           |
 | kf_2_e2h    | 0.000118  | mL/sec/cm3 | 2nd final tissue transfer rate from extracellular space to hepatocytes             | physiological   | (0, 0.006)           |               |           |
-| ki_1_e2h    | 0.000984  | mL/sec/cm3 | 1st initial tissue transfer rate from extracellular space to hepatocytes           | physiological   | (0, 0.006)           |               |           |
-| ki_2_e2h    | 7.74e-05  | mL/sec/cm3 | 2nd initial tissue transfer rate from extracellular space to hepatocytes           | physiological   | (0, 0.006)           |               |           |
-| Ktrans_1_li | 0.0013    | mL/sec/cm3 | 1st plasma clearance in the liver                                                  | physiological   | (0.0, 0.1)           |               | Q.PH1.008 |
-| Ktrans_2_li | 9.45e-05  | mL/sec/cm3 | 2nd plasma clearance in the liver                                                  | physiological   | (0.0, 0.1)           |               | Q.PH1.008 |
-| T_1_e_li    | 34.9      | sec        | 1st mean transit time in extracellular space of the liver                          | physiological   | (0.1, 60)            |               | Q.PH1.006 |
-| T_1_h       | 5340.0    | sec        | 1st mean transit time in hepatocytes                                               | physiological   | (600, 21600)         |               | Q.PH1.006 |
-| T_2_e_li    | 62.4      | sec        | 2nd mean transit time in extracellular space of the liver                          | physiological   | (0.1, 60)            |               | Q.PH1.006 |
-| T_2_h       | 16600.0   | sec        | 2nd mean transit time in hepatocytes                                               | physiological   | (600, 21600)         |               | Q.PH1.006 |
-| T_b_or      | 39.2      | sec        | mean transit time in blood of the organs                                           | physiological   | (0, 60)              |               | Q.PH1.006 |
-| T_e_or      | 527.0     | sec        | mean transit time in extracellular space of the organs                             | physiological   | (0, 800)             |               | Q.PH1.006 |
-| T_hl        | 29.8      | sec        | mean transit time in the heart and Lungs                                           | physiological   | (0, 30)              |               | Q.PH1.006 |
-| T_lag       | 11.1      | sec        | mean transit time in the liver artery and gut                                      | physiological   | (0.0, 60)            |               | Q.PH1.006 |
-| v_e_li      | 0.196     | mL/cm3     | volume fraction in extracellular space of the liver                                | physiological   | (0.01, 0.5)          |               | Q.PH1.001 |
+| ki_1_e2h    | 0.001     | mL/sec/cm3 | 1st initial tissue transfer rate from extracellular space to hepatocytes           | physiological   | (0, 0.006)           |               |           |
+| ki_2_e2h    | 7.92e-05  | mL/sec/cm3 | 2nd initial tissue transfer rate from extracellular space to hepatocytes           | physiological   | (0, 0.006)           |               |           |
+| Ktrans_1_li | 0.00128   | mL/sec/cm3 | 1st plasma clearance in the liver                                                  | physiological   | (0.0, 0.1)           |               | Q.PH1.008 |
+| Ktrans_2_li | 9.51e-05  | mL/sec/cm3 | 2nd plasma clearance in the liver                                                  | physiological   | (0.0, 0.1)           |               | Q.PH1.008 |
+| T_1_e_li    | 36.0      | sec        | 1st mean transit time in extracellular space of the liver                          | physiological   | (0.1, 60)            |               | Q.PH1.006 |
+| T_1_h       | 5470.0    | sec        | 1st mean transit time in hepatocytes                                               | physiological   | (600, 21600)         |               | Q.PH1.006 |
+| T_2_e_li    | 67.6      | sec        | 2nd mean transit time in extracellular space of the liver                          | physiological   | (0.1, 60)            |               | Q.PH1.006 |
+| T_2_h       | 15100.0   | sec        | 2nd mean transit time in hepatocytes                                               | physiological   | (600, 21600)         |               | Q.PH1.006 |
+| T_b_or      | 33.6      | sec        | mean transit time in blood of the organs                                           | physiological   | (0, 60)              |               | Q.PH1.006 |
+| T_e_or      | 510.0     | sec        | mean transit time in extracellular space of the organs                             | physiological   | (0, 800)             |               | Q.PH1.006 |
+| T_hl        | 28.1      | sec        | mean transit time in the heart and Lungs                                           | physiological   | (0, 30)              |               | Q.PH1.006 |
+| T_lag       | 8.53      | sec        | mean transit time in the liver artery and gut                                      | physiological   | (0.0, 60)            |               | Q.PH1.006 |
+| v_e_li      | 0.193     | mL/cm3     | volume fraction in extracellular space of the liver                                | physiological   | (0.01, 0.5)          |               | Q.PH1.001 |
 | v_li        | 1.0       | mL/cm3     | volume fraction in the liver                                                       | physiological   | (0, 1)               |               | Q.PH1.001 |
 +-------------+-----------+------------+------------------------------------------------------------------------------------+-----------------+----------------------+---------------+-----------+
-| AUCC_1      | 0.0862    | M*sec      | 1st area under the concentration time curve                                        | signal          | (0, 1000000000000.0) |               |           |
+| AUCC_1      | 0.0861    | M*sec      | 1st area under the concentration time curve                                        | signal          | (0, 1000000000000.0) |               |           |
 | AUCC_2      | 0.0197    | M*sec      | 2nd area under the concentration time curve                                        | signal          | (0, 1000000000000.0) |               |           |
 | RE_1        | 0.29      |            | 1st relative signal enhancement                                                    | signal          | (0, 1000)            |               |           |
-| RE_2        | 0.0508    |            | 2nd relative signal enhancement                                                    | signal          | (0, 1000)            |               |           |
+| RE_2        | 0.051     |            | 2nd relative signal enhancement                                                    | signal          | (0, 1000)            |               |           |
 +-------------+-----------+------------+------------------------------------------------------------------------------------+-----------------+----------------------+---------------+-----------+
 | vol_1_ao    | 1.0       | cm3        | 1st ROI volume in the aorta                                                        | whole-body      | (0.0, 1000)          |               |           |
 | vol_1_li    | 684.0     | cm3        | 1st ROI volume in the liver                                                        | whole-body      | (0, 10000)           |               |           |
@@ -788,7 +886,7 @@ values for the derived parameters</p>
 +------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------+
 </pre></div>
 </div>
-<p class="sphx-glr-timing"><strong>Total running time of the script:</strong> (1 minutes 18.562 seconds)</p>
+<p class="sphx-glr-timing"><strong>Total running time of the script:</strong> (5 minutes 25.760 seconds)</p>
 <div class="sphx-glr-footer sphx-glr-footer-example docutils container" id="sphx-glr-download-examples-cases-plot-aorta-liver-split-drug-py">
 <div class="sphx-glr-download sphx-glr-download-jupyter docutils container">
 <p><a class="reference download internal" download="" href="../../_downloads/a22fbbfc135800a759a2b5efe9227a21/plot_aorta_liver_split_drug.ipynb"><code class="xref download docutils literal notranslate"><span class="pre">Download</span> <span class="pre">Jupyter</span> <span class="pre">notebook:</span> <span class="pre">plot_aorta_liver_split_drug.ipynb</span></code></a></p>
@@ -815,12 +913,12 @@ values for the derived parameters</p>
                   
 <div class="prev-next-area">
     <a class="left-prev"
-       href="plot_aorta_kidneys.html"
+       href="plot_aorta_liver.html"
        title="previous page">
       <i class="fa-solid fa-angle-left"></i>
       <div class="prev-next-info">
         <p class="prev-next-subtitle">previous</p>
-        <p class="prev-next-title">AortaKidneys</p>
+        <p class="prev-next-title">Aorta and Liver</p>
       </div>
     </a>
     <a class="right-next"
@@ -878,8 +976,8 @@ values for the derived parameters</p>
   </div>
   
   <!-- Scripts loaded after <body> so the DOM is not blocked -->
-  <script defer src="../../_static/scripts/bootstrap.js?digest=75c7c72ae941e8b558d8"></script>
-<script defer src="../../_static/scripts/pydata-sphinx-theme.js?digest=75c7c72ae941e8b558d8"></script>
+  <script defer src="../../_static/scripts/bootstrap.js?digest=635c5482e65e7b04ff08"></script>
+<script defer src="../../_static/scripts/pydata-sphinx-theme.js?digest=635c5482e65e7b04ff08"></script>
 
   <footer class="bd-footer">
 <div class="bd-footer__inner bd-page-width">
@@ -912,7 +1010,7 @@ values for the derived parameters</p>
         <div class="footer-item">
 <p class="theme-version">
   <!-- # L10n: Setting the PST URL as an argument as this does not need to be localized -->
-  Built with the <a href="https://pydata-sphinx-theme.readthedocs.io/en/stable/index.html">PyData Sphinx Theme</a> 0.24.0.
+  Built with the <a href="https://pydata-sphinx-theme.readthedocs.io/en/stable/index.html">PyData Sphinx Theme</a> 0.25.0.
 </p></div>
       
     </div>

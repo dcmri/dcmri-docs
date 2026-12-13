@@ -18,7 +18,6 @@ administration of an inhibitor drug).
 
 # --- Import packages
 import numpy as np
-import pydmr
 import dcmri as dc
 
 
@@ -31,12 +30,12 @@ import dcmri as dc
 # a calibrated model so S0 is derived from the data. All other 
 # default configurations are fine so don't need to be specified 
 # explicitly:
-liver = dc.InverseLiver(kinetics='1I-IC-HF', calibrate=True)
+liver = dc.InverseLiver().set({'kinetics':'1I-IC-HF', 'calibrate':True})
 
 # %%
 # Let's see what input parameters are needed for this model:
 
-liver.print_inputs()
+dc.print_quantities(liver.inputs, 'Inputs')
 
 # %%
 # Since we will be running this on different datasets, we first 
@@ -83,8 +82,8 @@ day_1_data = get_data(study, 'S08-02', 'Day_1')
 day_2_data = get_data(study, 'S08-02', 'Day_2')
 
 # --- Fit the models
-day_1_result = liver(day_1_data)
-day_2_result = liver(day_2_data)
+day_1_result = liver.run(day_1_data)
+day_2_result = liver.run(day_2_data)
 
 # %%
 # Before we interpret the results, let's verify the optimization has 
@@ -119,8 +118,8 @@ day_1_data = get_data(study, 'S06-02', 'Day_1')
 day_2_data = get_data(study, 'S06-02', 'Day_2')
 
 # --- Fit the models
-day_1_result = liver(day_1_data)
-day_2_result = liver(day_2_data)
+day_1_result = liver.run(day_1_data)
+day_2_result = liver.run(day_2_data)
 
 # %%
 # As before, always good to check the fit before interpreting the 

@@ -25,12 +25,14 @@
   </noscript>
   
   <!-- Loaded before other Sphinx assets -->
-  <link href="../../../_static/styles/theme.css?digest=75c7c72ae941e8b558d8" rel="stylesheet" />
-<link href="../../../_static/styles/pydata-sphinx-theme.css?digest=75c7c72ae941e8b558d8" rel="stylesheet" />
+  <link href="../../../_static/styles/theme.css?digest=635c5482e65e7b04ff08" rel="stylesheet" />
+<link href="../../../_static/styles/pydata-sphinx-theme.css?digest=635c5482e65e7b04ff08" rel="stylesheet" />
 
     <link rel="stylesheet" type="text/css" href="../../../_static/pygments.css?v=8f2a1f02" />
     <link rel="stylesheet" type="text/css" href="../../../_static/copybutton.css?v=76b2166b" />
     <link rel="stylesheet" type="text/css" href="../../../_static/plot_directive.css" />
+    <link rel="stylesheet" type="text/css" href="../../../_static/jupyter-sphinx.css" />
+    <link rel="stylesheet" type="text/css" href="../../../_static/thebelab.css" />
     <link rel="stylesheet" type="text/css" href="../../../_static/custom.css?v=c7a6860f" />
     <link rel="stylesheet" type="text/css" href="../../../_static/sg_gallery.css?v=c83e6b79" />
     <link rel="stylesheet" type="text/css" href="../../../_static/sg_gallery-binder.css?v=f4aeca0c" />
@@ -39,10 +41,10 @@
     <link rel="stylesheet" type="text/css" href="../../../_static/sphinx-design.min.css?v=6a604523" />
   
   <!-- So that users can add custom icons -->
-  <script defer src="../../../_static/scripts/fontawesome.js?digest=75c7c72ae941e8b558d8"></script>
+  <script defer src="../../../_static/scripts/fontawesome.js?digest=635c5482e65e7b04ff08"></script>
   <!-- Pre-loaded scripts that we'll load fully later -->
-  <link rel="preload" as="script" href="../../../_static/scripts/bootstrap.js?digest=75c7c72ae941e8b558d8" />
-<link rel="preload" as="script" href="../../../_static/scripts/pydata-sphinx-theme.js?digest=75c7c72ae941e8b558d8" />
+  <link rel="preload" as="script" href="../../../_static/scripts/bootstrap.js?digest=635c5482e65e7b04ff08" />
+<link rel="preload" as="script" href="../../../_static/scripts/pydata-sphinx-theme.js?digest=635c5482e65e7b04ff08" />
 
     <script src="../../../_static/documentation_options.js?v=fe7df9b0"></script>
     <script src="../../../_static/doctools.js?v=fd6eb6e6"></script>
@@ -50,7 +52,10 @@
     <script src="../../../_static/clipboard.min.js?v=a7894cd8"></script>
     <script src="../../../_static/copybutton.js?v=f281be69"></script>
     <script src="../../../_static/sg-tags.js?v=d80f6fa4"></script>
+    <script src="../../../_static/thebelab-helper.js"></script>
     <script data-sd-tabs-storage-prefix="sphinx-design-tab-id-" src="../../../_static/design-tabs.js?v=fcb327ea"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/require.js/2.3.4/require.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/@jupyter-widgets/html-manager@^1.0.1/dist/embed-amd.js"></script>
     <script>
                 window.dataLayer = window.dataLayer || [];
                 function gtag(){ dataLayer.push(arguments); }
@@ -70,7 +75,7 @@
             </script>
     <script>DOCUMENTATION_OPTIONS.pagename = '_modules/dcmri/core/module';</script>
     <script>
-        DOCUMENTATION_OPTIONS.theme_version = '0.24.0';
+        DOCUMENTATION_OPTIONS.theme_version = '0.25.0';
         DOCUMENTATION_OPTIONS.theme_switcher_json_url = 'https://dcmri.org/switcher.json';
         DOCUMENTATION_OPTIONS.theme_switcher_version_match = '0.7';
         DOCUMENTATION_OPTIONS.show_version_warning_banner =
@@ -472,160 +477,210 @@
                   
   <h1>Source code for dcmri.core.module</h1><div class="highlight"><pre>
 <span></span><span class="kn">from</span><span class="w"> </span><span class="nn">copy</span><span class="w"> </span><span class="kn">import</span> <span class="n">deepcopy</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">textwrap</span>
 <span class="kn">import</span><span class="w"> </span><span class="nn">math</span>
 <span class="kn">import</span><span class="w"> </span><span class="nn">itertools</span>
-<span class="kn">import</span><span class="w"> </span><span class="nn">textwrap</span>
 
 <span class="kn">from</span><span class="w"> </span><span class="nn">tqdm</span><span class="w"> </span><span class="kn">import</span> <span class="n">tqdm</span>
 <span class="kn">import</span><span class="w"> </span><span class="nn">numpy</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">np</span>
 
-<span class="kn">from</span><span class="w"> </span><span class="nn">dcmri.core.quantity</span><span class="w"> </span><span class="kn">import</span> <span class="n">print_quantities</span><span class="p">,</span> <span class="n">Qty</span>
 
-<div class="viewcode-block" id="InvalidConfig">
-<a class="viewcode-back" href="../../../api/dcmri.InvalidConfig.html#dcmri.InvalidConfig">[docs]</a>
-<span class="k">class</span><span class="w"> </span><span class="nc">InvalidConfig</span><span class="p">(</span><span class="ne">Exception</span><span class="p">):</span>
-<span class="w">    </span><span class="sd">"""Exception raised when module or model is created with an invalid configuration."""</span>
-    <span class="k">pass</span></div>
+<span class="k">class</span><span class="w"> </span><span class="nc">InvalidState</span><span class="p">(</span><span class="ne">Exception</span><span class="p">):</span>
+<span class="w">    </span><span class="sd">"""Exception raised when module or model is created with an invalid state."""</span>
+    <span class="k">pass</span>
 
 
 <div class="viewcode-block" id="Module">
 <a class="viewcode-back" href="../../../api/dcmri.Module.html#dcmri.Module">[docs]</a>
 <span class="k">class</span><span class="w"> </span><span class="nc">Module</span><span class="p">:</span>
-<span class="w">    </span><span class="sd">"""Configurable function with named inputs and outputs.</span>
+    <span class="c1">#: Required: dictionary of valid state options.</span>
+    <span class="n">_options</span> <span class="o">=</span> <span class="p">{}</span>
 
-<span class="sd">    A Module is the basic building block of the high-level functionality in dcmri. </span>
-<span class="sd">    It is configured once at construction, after which it behaves like a function that takes</span>
-<span class="sd">    a dictionary of named inputs and returns a dictionary of named outputs.</span>
-<span class="sd">    Modules can be connected by mapping the outputs of one onto the inputs</span>
-<span class="sd">    of another, which allows more complex modules to be assembled from</span>
-<span class="sd">    simpler ones.</span>
+    <span class="c1">#: Required: Dictionary with default state.</span>
+    <span class="n">_default_state</span> <span class="o">=</span> <span class="p">{}</span>
 
-<span class="sd">    Subclasses define the class attributes ``configs``, ``defaults`` and</span>
-<span class="sd">    ``quantities``, and implement the methods ``inputs``, ``outputs`` and</span>
-<span class="sd">    ``_call``. The set of inputs and outputs may depend on the</span>
-<span class="sd">    configuration.</span>
+    <span class="c1"># # Required: Sets of all in- and outputs</span>
+    <span class="c1"># _all_inputs = {}</span>
+    <span class="c1"># _all_outputs = {}</span>
 
-<span class="sd">    Names used inside the module are *internal* names. The optional</span>
-<span class="sd">    mappings ``imap``, ``omap``, ``iomap`` and ``cmap`` translate them to</span>
-<span class="sd">    *external* names, which are the names used in the data dictionaries</span>
-<span class="sd">    that are passed to and returned from the module.</span>
+    <span class="k">def</span><span class="w"> </span><span class="fm">__init__</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
+        <span class="c1"># Maps and states are not available to use in init</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">_init</span><span class="p">()</span>
 
-<span class="sd">    Example:</span>
-<span class="sd">        &gt;&gt;&gt; model = MyModule(imap={'x': 'signal'}, mode='fast')</span>
-<span class="sd">        &gt;&gt;&gt; results = model({'signal': 1.0})</span>
-<span class="sd">    """</span>
-    <span class="c1">#: Valid configuration options. Maps each configuration key to a</span>
-    <span class="c1">#: collection of allowed values.</span>
-    <span class="n">configs</span> <span class="o">=</span> <span class="p">{}</span>
+        <span class="c1"># Set default internal state</span>
+        <span class="c1"># Key mappings are not available to be used in _set(state)</span>
+        <span class="n">state</span> <span class="o">=</span> <span class="n">deepcopy</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">_default_state</span><span class="p">)</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">_set</span><span class="p">(</span><span class="n">state</span><span class="p">)</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">_state</span> <span class="o">=</span> <span class="n">state</span>
 
-    <span class="c1">#: Default value for each configuration key.</span>
-    <span class="n">defaults</span> <span class="o">=</span> <span class="p">{}</span>
+        <span class="c1"># Set default key mappings (identity)</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">_imap</span> <span class="o">=</span> <span class="p">{}</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">_omap</span> <span class="o">=</span> <span class="p">{}</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">_smap</span> <span class="o">=</span> <span class="p">{}</span>
 
-    <span class="c1">#: Definitions of the quantities that appear as inputs and outputs,</span>
-    <span class="c1">#: only needed for quantities that are not in the lexicon.</span>
-    <span class="n">quantities</span> <span class="o">=</span> <span class="p">{}</span>
+    <span class="k">def</span><span class="w"> </span><span class="nf">_init</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
+<span class="w">        </span><span class="sd">"""Optional can be reimplemented by a subclass"""</span>
+        <span class="k">pass</span>
 
-    <span class="c1"># Optional attributes</span>
-    <span class="n">_all_inputs</span> <span class="o">=</span> <span class="kc">None</span>
-    <span class="n">_all_outputs</span> <span class="o">=</span> <span class="kc">None</span>
-
-    <span class="k">def</span><span class="w"> </span><span class="fm">__init__</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">imap</span><span class="p">:</span> <span class="nb">dict</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span> <span class="n">omap</span><span class="p">:</span> <span class="nb">dict</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span> <span class="n">iomap</span><span class="p">:</span> <span class="nb">dict</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span> <span class="n">cmap</span><span class="p">:</span> <span class="nb">dict</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span> <span class="o">**</span><span class="n">config</span><span class="p">):</span>
-<span class="w">        </span><span class="sd">"""Create a module with a given configuration and input/output mapping.</span>
-
-<span class="sd">        Args:</span>
-<span class="sd">            imap (dict, optional): Maps internal input names to external</span>
-<span class="sd">                names. Inputs that are not listed keep their own name.</span>
-<span class="sd">            omap (dict, optional): Maps internal output names to external</span>
-<span class="sd">                names. Outputs that are not listed keep their own name.</span>
-<span class="sd">            iomap (dict, optional): Mapping applied to both inputs and</span>
-<span class="sd">                outputs. If provided, ``imap`` and ``omap`` are ignored.</span>
-<span class="sd">            cmap (dict, optional): Maps internal configuration keys to</span>
-<span class="sd">                external keys, so that the module can be configured with</span>
-<span class="sd">                different keyword names.</span>
-<span class="sd">            **config: Configuration values. Keys must appear in</span>
-<span class="sd">                ``configs`` and values must be among the allowed values;</span>
-<span class="sd">                keys that are not in ``configs`` are ignored. Anything not</span>
-<span class="sd">                specified takes its value from ``defaults``.</span>
-
-<span class="sd">        Raises:</span>
-<span class="sd">            InvalidConfig: If a configuration value is not allowed.</span>
-<span class="sd">        """</span>
-        <span class="bp">self</span><span class="o">.</span><span class="n">set_config</span><span class="p">(</span><span class="n">config</span><span class="p">,</span> <span class="n">cmap</span><span class="p">)</span>
-        <span class="bp">self</span><span class="o">.</span><span class="n">map_io</span><span class="p">(</span><span class="n">imap</span><span class="p">,</span> <span class="n">omap</span><span class="p">,</span> <span class="n">iomap</span><span class="p">)</span>
-
-<div class="viewcode-block" id="Module.set_config">
-<a class="viewcode-back" href="../../../api/dcmri.Module.html#dcmri.Module.set_config">[docs]</a>
-    <span class="k">def</span><span class="w"> </span><span class="nf">set_config</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">config</span><span class="p">:</span> <span class="nb">dict</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span> <span class="n">cmap</span><span class="p">:</span> <span class="nb">dict</span><span class="o">=</span><span class="kc">None</span><span class="p">):</span>
-<span class="w">        </span><span class="sd">"""Set the configuration, starting from the defaults.</span>
-
-<span class="sd">        Any previous configuration is discarded. Keys in ``config`` that</span>
-<span class="sd">        are not in ``configs`` are silently ignored.</span>
-
-<span class="sd">        Args:</span>
-<span class="sd">            config (dict, optional): Configuration values to override</span>
-<span class="sd">                the defaults.</span>
-<span class="sd">            cmap (dict, optional): Maps internal configuration keys to</span>
-<span class="sd">                external keys. It is inverted here, so that external keys</span>
-<span class="sd">                in ``config`` are translated back to internal ones.</span>
+    <span class="nd">@property</span>
+    <span class="k">def</span><span class="w"> </span><span class="nf">state</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
+<span class="w">        </span><span class="sd">"""Get the state as seen from outside the module.</span>
 
 <span class="sd">        Returns:</span>
-<span class="sd">            Module: The module itself, to allow chaining.</span>
-
-<span class="sd">        Raises:</span>
-<span class="sd">            InvalidConfig: If a value is not allowed for its key.</span>
+<span class="sd">            dict: External state names and values.</span>
 <span class="sd">        """</span>
-        <span class="k">if</span> <span class="n">cmap</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span><span class="p">:</span>
-            <span class="n">cmap</span> <span class="o">=</span> <span class="p">{</span><span class="n">v</span><span class="p">:</span> <span class="n">k</span> <span class="k">for</span> <span class="n">k</span><span class="p">,</span> <span class="n">v</span> <span class="ow">in</span> <span class="n">cmap</span><span class="o">.</span><span class="n">items</span><span class="p">()}</span>
+        <span class="n">ext_state</span> <span class="o">=</span> <span class="p">{}</span>
+        <span class="k">for</span> <span class="n">internal_key</span><span class="p">,</span> <span class="n">value</span> <span class="ow">in</span> <span class="bp">self</span><span class="o">.</span><span class="n">_state</span><span class="o">.</span><span class="n">items</span><span class="p">():</span>
+            <span class="k">if</span> <span class="n">internal_key</span> <span class="ow">in</span> <span class="bp">self</span><span class="o">.</span><span class="n">_smap</span><span class="p">:</span>
+                <span class="n">external_key</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">_smap</span><span class="p">[</span><span class="n">internal_key</span><span class="p">]</span>
+            <span class="k">else</span><span class="p">:</span>
+                <span class="n">external_key</span> <span class="o">=</span> <span class="n">internal_key</span>
+            <span class="n">ext_state</span><span class="p">[</span><span class="n">external_key</span><span class="p">]</span> <span class="o">=</span> <span class="n">value</span>
+        <span class="k">return</span> <span class="n">ext_state</span>
 
-        <span class="c1"># Initialise configuration</span>
-        <span class="bp">self</span><span class="o">.</span><span class="n">_config</span> <span class="o">=</span> <span class="n">deepcopy</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">defaults</span><span class="p">)</span>
+    <span class="c1"># Small utility for consistency with handling of inputs and outputs, not used outside the class</span>
+    <span class="k">def</span><span class="w"> </span><span class="nf">_settings</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
+        <span class="k">return</span> <span class="nb">set</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">_options</span><span class="o">.</span><span class="n">keys</span><span class="p">())</span>
 
-        <span class="c1"># Override with user-defined values</span>
-        <span class="k">if</span> <span class="n">config</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span><span class="p">:</span>
-            <span class="k">for</span> <span class="n">key</span><span class="p">,</span> <span class="n">value</span> <span class="ow">in</span> <span class="n">config</span><span class="o">.</span><span class="n">items</span><span class="p">():</span>
-                <span class="k">if</span> <span class="n">cmap</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span><span class="p">:</span>
-                    <span class="k">if</span> <span class="n">key</span> <span class="ow">in</span> <span class="n">cmap</span><span class="p">:</span>
-                        <span class="n">key</span> <span class="o">=</span> <span class="n">cmap</span><span class="p">[</span><span class="n">key</span><span class="p">]</span>
-                <span class="k">if</span> <span class="n">key</span> <span class="ow">in</span> <span class="bp">self</span><span class="o">.</span><span class="n">configs</span><span class="p">:</span>
-                    <span class="k">if</span> <span class="n">value</span> <span class="ow">not</span> <span class="ow">in</span> <span class="bp">self</span><span class="o">.</span><span class="n">configs</span><span class="p">[</span><span class="n">key</span><span class="p">]:</span>
-                        <span class="k">raise</span> <span class="n">InvalidConfig</span><span class="p">(</span><span class="sa">f</span><span class="s1">'</span><span class="si">{</span><span class="n">value</span><span class="si">}</span><span class="s1"> is not a valid value for </span><span class="si">{</span><span class="n">key</span><span class="si">}</span><span class="s1"> in </span><span class="si">{</span><span class="bp">self</span><span class="o">.</span><span class="vm">__class__</span><span class="o">.</span><span class="vm">__name__</span><span class="si">}</span><span class="s1">. Possible values are </span><span class="si">{</span><span class="bp">self</span><span class="o">.</span><span class="n">configs</span><span class="p">[</span><span class="n">key</span><span class="p">]</span><span class="si">}</span><span class="s1">.'</span><span class="p">)</span>  
-                    <span class="bp">self</span><span class="o">.</span><span class="n">_config</span><span class="p">[</span><span class="n">key</span><span class="p">]</span> <span class="o">=</span> <span class="n">value</span>
+    <span class="nd">@property</span>
+    <span class="k">def</span><span class="w"> </span><span class="nf">options</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
+<span class="w">        </span><span class="sd">"""Get the state options as seen from outside the module"""</span>
+        <span class="n">options</span> <span class="o">=</span> <span class="p">{}</span>
+        <span class="k">for</span> <span class="n">internal_key</span> <span class="ow">in</span> <span class="bp">self</span><span class="o">.</span><span class="n">_settings</span><span class="p">():</span>
+            <span class="k">if</span> <span class="n">internal_key</span> <span class="ow">in</span> <span class="bp">self</span><span class="o">.</span><span class="n">_smap</span><span class="p">:</span>
+                <span class="n">external_key</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">_smap</span><span class="p">[</span><span class="n">internal_key</span><span class="p">]</span>
+            <span class="k">else</span><span class="p">:</span>
+                <span class="n">external_key</span> <span class="o">=</span> <span class="n">internal_key</span>
+            <span class="n">options</span><span class="p">[</span><span class="n">external_key</span><span class="p">]</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">_options</span><span class="p">[</span><span class="n">internal_key</span><span class="p">]</span>
+        <span class="k">return</span> <span class="n">options</span>
+
+    <span class="nd">@property</span>
+    <span class="k">def</span><span class="w"> </span><span class="nf">default_state</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
+<span class="w">        </span><span class="sd">"""Get the state options as seen from outside the module"""</span>
+        <span class="n">default_state</span> <span class="o">=</span> <span class="p">{}</span>
+        <span class="k">for</span> <span class="n">internal_key</span> <span class="ow">in</span> <span class="bp">self</span><span class="o">.</span><span class="n">_settings</span><span class="p">():</span>
+            <span class="k">if</span> <span class="n">internal_key</span> <span class="ow">in</span> <span class="bp">self</span><span class="o">.</span><span class="n">_smap</span><span class="p">:</span>
+                <span class="n">external_key</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">_smap</span><span class="p">[</span><span class="n">internal_key</span><span class="p">]</span>
+            <span class="k">else</span><span class="p">:</span>
+                <span class="n">external_key</span> <span class="o">=</span> <span class="n">internal_key</span>
+            <span class="n">default_state</span><span class="p">[</span><span class="n">external_key</span><span class="p">]</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">_default_state</span><span class="p">[</span><span class="n">internal_key</span><span class="p">]</span>
+        <span class="k">return</span> <span class="n">default_state</span>
+
+    <span class="nd">@property</span>
+    <span class="k">def</span><span class="w"> </span><span class="nf">settings</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
+<span class="w">        </span><span class="sd">"""Get the settings as seen from outside the module.</span>
+
+<span class="sd">        Returns:</span>
+<span class="sd">            set: external settings.</span>
+<span class="sd">        """</span>
+        <span class="n">settings</span> <span class="o">=</span> <span class="nb">set</span><span class="p">()</span>
+        <span class="k">for</span> <span class="n">internal_key</span> <span class="ow">in</span> <span class="bp">self</span><span class="o">.</span><span class="n">_settings</span><span class="p">():</span>
+            <span class="k">if</span> <span class="n">internal_key</span> <span class="ow">in</span> <span class="bp">self</span><span class="o">.</span><span class="n">_smap</span><span class="p">:</span>
+                <span class="n">external_key</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">_smap</span><span class="p">[</span><span class="n">internal_key</span><span class="p">]</span>
+            <span class="k">else</span><span class="p">:</span>
+                <span class="n">external_key</span> <span class="o">=</span> <span class="n">internal_key</span>
+            <span class="n">settings</span><span class="o">.</span><span class="n">add</span><span class="p">(</span><span class="n">external_key</span><span class="p">)</span>
+        <span class="k">return</span> <span class="n">settings</span>
+
+    <span class="nd">@property</span>
+    <span class="k">def</span><span class="w"> </span><span class="nf">inputs</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
+<span class="w">        </span><span class="sd">"""Get the inputs of the current state as seen from outside the module.</span>
+
+<span class="sd">        Returns:</span>
+<span class="sd">            set: external inputs.</span>
+<span class="sd">        """</span>
+        <span class="n">inputs</span> <span class="o">=</span> <span class="nb">set</span><span class="p">()</span>
+        <span class="k">for</span> <span class="n">internal_key</span> <span class="ow">in</span> <span class="bp">self</span><span class="o">.</span><span class="n">_inputs</span><span class="p">():</span>
+            <span class="k">if</span> <span class="n">internal_key</span> <span class="ow">in</span> <span class="bp">self</span><span class="o">.</span><span class="n">_imap</span><span class="p">:</span>
+                <span class="n">external_key</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">_imap</span><span class="p">[</span><span class="n">internal_key</span><span class="p">]</span>
+            <span class="k">else</span><span class="p">:</span>
+                <span class="n">external_key</span> <span class="o">=</span> <span class="n">internal_key</span>
+            <span class="n">inputs</span><span class="o">.</span><span class="n">add</span><span class="p">(</span><span class="n">external_key</span><span class="p">)</span>
+        <span class="k">return</span> <span class="n">inputs</span>
+
+    <span class="nd">@property</span>
+    <span class="k">def</span><span class="w"> </span><span class="nf">outputs</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
+<span class="w">        </span><span class="sd">"""Get the outputs of the current state as seen from outside the module.</span>
+
+<span class="sd">        Returns:</span>
+<span class="sd">            set: external outputs.</span>
+<span class="sd">        """</span>
+        <span class="n">outputs</span> <span class="o">=</span> <span class="nb">set</span><span class="p">()</span>
+        <span class="k">for</span> <span class="n">internal_key</span> <span class="ow">in</span> <span class="bp">self</span><span class="o">.</span><span class="n">_outputs</span><span class="p">():</span>
+            <span class="k">if</span> <span class="n">internal_key</span> <span class="ow">in</span> <span class="bp">self</span><span class="o">.</span><span class="n">_omap</span><span class="p">:</span>
+                <span class="n">external_key</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">_omap</span><span class="p">[</span><span class="n">internal_key</span><span class="p">]</span>
+            <span class="k">else</span><span class="p">:</span>
+                <span class="n">external_key</span> <span class="o">=</span> <span class="n">internal_key</span>
+            <span class="n">outputs</span><span class="o">.</span><span class="n">add</span><span class="p">(</span><span class="n">external_key</span><span class="p">)</span>
+        <span class="k">return</span> <span class="n">outputs</span>
+
+
+<div class="viewcode-block" id="Module.map">
+<a class="viewcode-back" href="../../../api/dcmri.Module.html#dcmri.Module.map">[docs]</a>
+    <span class="k">def</span><span class="w"> </span><span class="nf">map</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">imap</span><span class="p">:</span><span class="nb">dict</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span> <span class="n">omap</span><span class="p">:</span><span class="nb">dict</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span> <span class="n">smap</span><span class="p">:</span><span class="nb">dict</span><span class="o">=</span><span class="kc">None</span><span class="p">):</span>
+<span class="w">        </span><span class="sd">"""Map internal to external names for settings, inputs and outputs."""</span>
+
+        <span class="c1"># Note: maps can contain variables not in the current state (eg. all inputs)</span>
+        <span class="c1"># so keeping entire dictionary. The filtering is done when the map is called upon.</span>
+        <span class="k">if</span> <span class="n">imap</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span><span class="p">:</span>
+            <span class="bp">self</span><span class="o">.</span><span class="n">_imap</span> <span class="o">=</span> <span class="n">deepcopy</span><span class="p">(</span><span class="n">imap</span><span class="p">)</span>
+        <span class="k">if</span> <span class="n">omap</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span><span class="p">:</span>
+            <span class="bp">self</span><span class="o">.</span><span class="n">_omap</span> <span class="o">=</span> <span class="n">deepcopy</span><span class="p">(</span><span class="n">omap</span><span class="p">)</span>
+        <span class="k">if</span> <span class="n">smap</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span><span class="p">:</span>
+            <span class="bp">self</span><span class="o">.</span><span class="n">_smap</span> <span class="o">=</span> <span class="n">deepcopy</span><span class="p">(</span><span class="n">smap</span><span class="p">)</span>
         <span class="k">return</span> <span class="bp">self</span></div>
 
 
-<div class="viewcode-block" id="Module.map_io">
-<a class="viewcode-back" href="../../../api/dcmri.Module.html#dcmri.Module.map_io">[docs]</a>
-    <span class="k">def</span><span class="w"> </span><span class="nf">map_io</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">imap</span><span class="p">:</span> <span class="nb">dict</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span> <span class="n">omap</span><span class="p">:</span> <span class="nb">dict</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span> <span class="n">iomap</span><span class="p">:</span> <span class="nb">dict</span><span class="o">=</span><span class="kc">None</span><span class="p">):</span>
-<span class="w">        </span><span class="sd">"""Set the mapping of internal to external input and output names.</span>
-
-<span class="sd">        Args:</span>
-<span class="sd">            imap (dict, optional): Mapping for the inputs.</span>
-<span class="sd">            omap (dict, optional): Mapping for the outputs.</span>
-<span class="sd">            iomap (dict, optional): Mapping applied to both inputs and</span>
-<span class="sd">                outputs. If provided, ``imap`` and ``omap`` are ignored.</span>
-
-<span class="sd">        Returns:</span>
-<span class="sd">            Module: The module itself, to allow chaining.</span>
-<span class="sd">        """</span>
-        <span class="k">if</span> <span class="n">iomap</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span><span class="p">:</span>
-            <span class="bp">self</span><span class="o">.</span><span class="n">map_inputs</span><span class="p">(</span><span class="n">iomap</span><span class="p">)</span>
-            <span class="bp">self</span><span class="o">.</span><span class="n">map_outputs</span><span class="p">(</span><span class="n">iomap</span><span class="p">)</span>         
-        <span class="k">else</span><span class="p">:</span>  
-            <span class="bp">self</span><span class="o">.</span><span class="n">map_inputs</span><span class="p">(</span><span class="n">imap</span><span class="p">)</span>
-            <span class="bp">self</span><span class="o">.</span><span class="n">map_outputs</span><span class="p">(</span><span class="n">omap</span><span class="p">)</span>
+<div class="viewcode-block" id="Module.remap">
+<a class="viewcode-back" href="../../../api/dcmri.Module.html#dcmri.Module.remap">[docs]</a>
+    <span class="k">def</span><span class="w"> </span><span class="nf">remap</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">_imap</span> <span class="o">=</span> <span class="p">{}</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">_omap</span> <span class="o">=</span> <span class="p">{}</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">_smap</span> <span class="o">=</span> <span class="p">{}</span>
         <span class="k">return</span> <span class="bp">self</span></div>
 
 
-    <span class="k">def</span><span class="w"> </span><span class="fm">__call__</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">data</span><span class="p">:</span> <span class="nb">dict</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span> <span class="o">**</span><span class="n">kwargs</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">dict</span><span class="p">:</span>
+<div class="viewcode-block" id="Module.reset">
+<a class="viewcode-back" href="../../../api/dcmri.Module.html#dcmri.Module.reset">[docs]</a>
+    <span class="k">def</span><span class="w"> </span><span class="nf">reset</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">remap</span><span class="p">()</span><span class="o">.</span><span class="n">set</span><span class="p">(</span><span class="n">deepcopy</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">default_state</span><span class="p">))</span>
+        <span class="k">return</span> <span class="bp">self</span></div>
+
+
+<div class="viewcode-block" id="Module.set">
+<a class="viewcode-back" href="../../../api/dcmri.Module.html#dcmri.Module.set">[docs]</a>
+    <span class="k">def</span><span class="w"> </span><span class="nf">set</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">state</span><span class="p">:</span> <span class="nb">dict</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span> <span class="o">*</span><span class="n">args</span><span class="p">,</span> <span class="o">**</span><span class="n">kwargs</span><span class="p">):</span>
+        <span class="n">state</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">_map_state</span><span class="p">(</span><span class="n">state</span><span class="p">)</span> <span class="c1"># Map to internal keys</span>
+
+        <span class="c1"># Copy the current state</span>
+        <span class="n">new_state</span> <span class="o">=</span> <span class="n">deepcopy</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">_state</span><span class="p">)</span> 
+        <span class="c1"># Update the state with new values</span>
+        <span class="k">for</span> <span class="n">key</span><span class="p">,</span> <span class="n">value</span> <span class="ow">in</span> <span class="n">state</span><span class="o">.</span><span class="n">items</span><span class="p">():</span>  
+            <span class="k">if</span> <span class="n">value</span> <span class="ow">not</span> <span class="ow">in</span> <span class="bp">self</span><span class="o">.</span><span class="n">_options</span><span class="p">[</span><span class="n">key</span><span class="p">]:</span>
+                <span class="k">raise</span> <span class="n">InvalidState</span><span class="p">(</span><span class="sa">f</span><span class="s1">'</span><span class="si">{</span><span class="n">value</span><span class="si">}</span><span class="s1"> is not a valid value for </span><span class="si">{</span><span class="n">key</span><span class="si">}</span><span class="s1"> in </span><span class="si">{</span><span class="bp">self</span><span class="o">.</span><span class="vm">__class__</span><span class="o">.</span><span class="vm">__name__</span><span class="si">}</span><span class="s1">. Possible values are </span><span class="si">{</span><span class="bp">self</span><span class="o">.</span><span class="n">_options</span><span class="p">[</span><span class="n">key</span><span class="p">]</span><span class="si">}</span><span class="s1">.'</span><span class="p">)</span>  
+            <span class="n">new_state</span><span class="p">[</span><span class="n">key</span><span class="p">]</span> <span class="o">=</span> <span class="n">value</span>
+
+        <span class="n">mod_state</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">_set</span><span class="p">(</span><span class="n">new_state</span><span class="p">,</span> <span class="o">*</span><span class="n">args</span><span class="p">,</span> <span class="o">**</span><span class="n">kwargs</span><span class="p">)</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">_state</span> <span class="o">=</span> <span class="n">mod_state</span> <span class="k">if</span> <span class="n">mod_state</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span> <span class="k">else</span> <span class="n">new_state</span>
+        <span class="k">return</span> <span class="bp">self</span></div>
+
+
+    <span class="k">def</span><span class="w"> </span><span class="nf">_set</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">state</span><span class="p">:</span> <span class="nb">dict</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span> <span class="o">*</span><span class="n">args</span><span class="p">,</span> <span class="o">**</span><span class="n">kwargs</span><span class="p">):</span>  
+<span class="w">        </span><span class="sd">"""User-defined function, only needed for dynamic configurations"""</span>  
+        <span class="k">pass</span>
+
+<div class="viewcode-block" id="Module.run">
+<a class="viewcode-back" href="../../../api/dcmri.Module.html#dcmri.Module.run">[docs]</a>
+    <span class="k">def</span><span class="w"> </span><span class="nf">run</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">data</span><span class="p">:</span> <span class="nb">dict</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span> <span class="o">*</span><span class="n">args</span><span class="p">,</span> <span class="o">**</span><span class="n">kwargs</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">dict</span><span class="p">:</span>
 <span class="w">        </span><span class="sd">"""Run the module.</span>
 
 <span class="sd">        The external data are translated to internal input names, missing</span>
-<span class="sd">        inputs are filled with their default values, ``_call`` is</span>
+<span class="sd">        inputs are filled with their default values, ``_run`` is</span>
 <span class="sd">        executed, and the results are translated back to external names.</span>
 
 <span class="sd">        Args:</span>
 <span class="sd">            data (dict, optional): Input data, keyed by external name.</span>
-<span class="sd">            **kwargs: Passed on to ``_call``.</span>
+<span class="sd">            **kwargs: Passed on to ``_run``.</span>
 
 <span class="sd">        Returns:</span>
 <span class="sd">            dict: The outputs, keyed by external name.</span>
@@ -634,140 +689,45 @@
 <span class="sd">            ValueError: If an input is missing from ``data`` and has no</span>
 <span class="sd">                default value.</span>
 <span class="sd">        """</span>
-        <span class="n">p</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">map_data</span><span class="p">(</span><span class="n">data</span><span class="p">)</span>  
-        <span class="n">p</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">_call</span><span class="p">(</span><span class="n">p</span><span class="p">,</span> <span class="o">**</span><span class="n">kwargs</span><span class="p">)</span>
-        <span class="k">return</span> <span class="bp">self</span><span class="o">.</span><span class="n">map_results</span><span class="p">(</span><span class="n">p</span><span class="p">)</span>
-
-<div class="viewcode-block" id="Module.map_inputs">
-<a class="viewcode-back" href="../../../api/dcmri.Module.html#dcmri.Module.map_inputs">[docs]</a>
-    <span class="k">def</span><span class="w"> </span><span class="nf">map_inputs</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">imap</span><span class="p">:</span> <span class="nb">dict</span><span class="o">=</span><span class="kc">None</span><span class="p">):</span>
-<span class="w">        </span><span class="sd">"""Set the input mapping.</span>
-
-<span class="sd">        Reads the current inputs from ``inputs()``, so this needs to be</span>
-<span class="sd">        called again if the configuration changes. Entries in ``imap``</span>
-<span class="sd">        that are not inputs of this module are dropped.</span>
-
-<span class="sd">        Args:</span>
-<span class="sd">            imap (dict, optional): Maps internal input names to external</span>
-<span class="sd">                names.</span>
-
-<span class="sd">        Returns:</span>
-<span class="sd">            Module: The module itself, to allow chaining.</span>
-<span class="sd">        """</span>
-        <span class="bp">self</span><span class="o">.</span><span class="n">_inputs</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">inputs</span><span class="p">()</span>
-        <span class="k">if</span> <span class="n">imap</span> <span class="ow">is</span> <span class="kc">None</span><span class="p">:</span>
-            <span class="bp">self</span><span class="o">.</span><span class="n">_imap</span> <span class="o">=</span> <span class="p">{}</span>
-        <span class="k">else</span><span class="p">:</span>
-            <span class="bp">self</span><span class="o">.</span><span class="n">_imap</span> <span class="o">=</span> <span class="p">{</span><span class="n">k</span><span class="p">:</span> <span class="n">v</span> <span class="k">for</span> <span class="n">k</span><span class="p">,</span> <span class="n">v</span> <span class="ow">in</span> <span class="n">imap</span><span class="o">.</span><span class="n">items</span><span class="p">()</span> <span class="k">if</span> <span class="n">k</span> <span class="ow">in</span> <span class="bp">self</span><span class="o">.</span><span class="n">_inputs</span><span class="p">}</span>
-        <span class="k">return</span> <span class="bp">self</span></div>
+        <span class="n">p</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">data</span><span class="p">()</span> 
+        <span class="k">if</span> <span class="n">data</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span><span class="p">:</span> 
+            <span class="n">p</span> <span class="o">|=</span> <span class="n">data</span>
+        <span class="n">p</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">_map_data</span><span class="p">(</span><span class="n">p</span><span class="p">)</span>  
+        <span class="n">p</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">_run</span><span class="p">(</span><span class="n">p</span><span class="p">,</span> <span class="o">*</span><span class="n">args</span><span class="p">,</span> <span class="o">**</span><span class="n">kwargs</span><span class="p">)</span>
+        <span class="k">return</span> <span class="bp">self</span><span class="o">.</span><span class="n">_map_results</span><span class="p">(</span><span class="n">p</span><span class="p">)</span></div>
 
 
-<div class="viewcode-block" id="Module.map_outputs">
-<a class="viewcode-back" href="../../../api/dcmri.Module.html#dcmri.Module.map_outputs">[docs]</a>
-    <span class="k">def</span><span class="w"> </span><span class="nf">map_outputs</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">omap</span><span class="p">:</span> <span class="nb">dict</span><span class="o">=</span><span class="kc">None</span><span class="p">):</span>
-<span class="w">        </span><span class="sd">"""Set the output mapping.</span>
+    <span class="k">def</span><span class="w"> </span><span class="nf">_run</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">data</span><span class="p">:</span> <span class="nb">dict</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span> <span class="o">*</span><span class="n">args</span><span class="p">,</span> <span class="o">**</span><span class="n">kwargs</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">set</span><span class="p">:</span> 
+<span class="w">        </span><span class="sd">"""Compute the outputs from the inputs.</span>
 
-<span class="sd">        Reads the current outputs from ``outputs()``, so this needs to be</span>
-<span class="sd">        called again if the configuration changes. Entries in ``omap``</span>
-<span class="sd">        that are not outputs of this module are dropped.</span>
+<span class="sd">        Must be implemented by subclasses.</span>
 
 <span class="sd">        Args:</span>
-<span class="sd">            omap (dict, optional): Maps internal output names to external</span>
-<span class="sd">                names.</span>
+<span class="sd">            *args: Receives a dictionary of input values keyed by</span>
+<span class="sd">                internal name, plus any extra arguments.</span>
 
 <span class="sd">        Returns:</span>
-<span class="sd">            Module: The module itself, to allow chaining.</span>
+<span class="sd">            dict: Output values keyed by internal name.</span>
 <span class="sd">        """</span>
-        <span class="bp">self</span><span class="o">.</span><span class="n">_outputs</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">outputs</span><span class="p">()</span>
-        <span class="k">if</span> <span class="n">omap</span> <span class="ow">is</span> <span class="kc">None</span><span class="p">:</span>
-            <span class="bp">self</span><span class="o">.</span><span class="n">_omap</span> <span class="o">=</span> <span class="p">{}</span>
-        <span class="k">else</span><span class="p">:</span>
-            <span class="bp">self</span><span class="o">.</span><span class="n">_omap</span> <span class="o">=</span> <span class="p">{</span><span class="n">k</span><span class="p">:</span> <span class="n">v</span> <span class="k">for</span> <span class="n">k</span><span class="p">,</span> <span class="n">v</span> <span class="ow">in</span> <span class="n">omap</span><span class="o">.</span><span class="n">items</span><span class="p">()</span> <span class="k">if</span> <span class="n">k</span> <span class="ow">in</span> <span class="bp">self</span><span class="o">.</span><span class="n">_outputs</span><span class="p">}</span>
-        <span class="k">return</span> <span class="bp">self</span></div>
+        <span class="k">raise</span> <span class="ne">NotImplementedError</span><span class="p">(</span><span class="s1">'No _run method defined'</span><span class="p">)</span>
 
-
-<div class="viewcode-block" id="Module.init">
-<a class="viewcode-back" href="../../../api/dcmri.Module.html#dcmri.Module.init">[docs]</a>
-    <span class="k">def</span><span class="w"> </span><span class="nf">init</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
-<span class="w">        </span><span class="sd">"""Get the default value of every input.</span>
-
-<span class="sd">        Returns:</span>
-<span class="sd">            dict: Default values, keyed by internal input name.</span>
-<span class="sd">        """</span>
-        <span class="k">return</span> <span class="p">{</span>
-            <span class="n">i</span><span class="p">:</span> <span class="n">Qty</span><span class="p">(</span><span class="n">i</span><span class="p">,</span> <span class="n">quantities</span><span class="o">=</span><span class="bp">self</span><span class="o">.</span><span class="n">quantities</span><span class="p">)</span><span class="o">.</span><span class="n">value</span>
-            <span class="k">for</span> <span class="n">i</span> <span class="ow">in</span> <span class="bp">self</span><span class="o">.</span><span class="n">_inputs</span>
-        <span class="p">}</span>        </div>
-
-
-    <span class="nd">@property</span>
-    <span class="k">def</span><span class="w"> </span><span class="nf">config</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
-<span class="w">        </span><span class="sd">"""dict: A copy of the current configuration.</span>
-
-<span class="sd">        Modifying the returned dictionary does not change the module.</span>
-<span class="sd">        """</span>
-        <span class="k">return</span> <span class="nb">dict</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">_config</span><span class="p">)</span> <span class="c1"># prevent accidental overwrite</span>
-
-<div class="viewcode-block" id="Module.mapped_inputs">
-<a class="viewcode-back" href="../../../api/dcmri.Module.html#dcmri.Module.mapped_inputs">[docs]</a>
-    <span class="k">def</span><span class="w"> </span><span class="nf">mapped_inputs</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
-<span class="w">        </span><span class="sd">"""Get the input names as seen from outside the module.</span>
-
-<span class="sd">        Returns:</span>
-<span class="sd">            set: External input names.</span>
-<span class="sd">        """</span>
-        <span class="n">result</span> <span class="o">=</span> <span class="nb">set</span><span class="p">()</span>
-        <span class="k">for</span> <span class="n">i</span> <span class="ow">in</span> <span class="bp">self</span><span class="o">.</span><span class="n">_inputs</span><span class="p">:</span>
-            <span class="k">if</span> <span class="n">i</span> <span class="ow">in</span> <span class="bp">self</span><span class="o">.</span><span class="n">_imap</span><span class="p">:</span>
-                <span class="n">result</span><span class="o">.</span><span class="n">add</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">_imap</span><span class="p">[</span><span class="n">i</span><span class="p">])</span>
+    <span class="k">def</span><span class="w"> </span><span class="nf">_map_state</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">state</span><span class="p">:</span> <span class="nb">dict</span><span class="o">=</span><span class="kc">None</span><span class="p">):</span>
+<span class="w">        </span><span class="sd">"""Map state from external to internal. Invalid external keys are silently ignored."""</span>
+        <span class="n">mapped_state</span> <span class="o">=</span> <span class="p">{}</span>
+        <span class="k">for</span> <span class="n">internal_key</span> <span class="ow">in</span> <span class="bp">self</span><span class="o">.</span><span class="n">_settings</span><span class="p">():</span> 
+            <span class="k">if</span> <span class="n">internal_key</span> <span class="ow">in</span> <span class="bp">self</span><span class="o">.</span><span class="n">_smap</span><span class="p">:</span>
+                <span class="n">external_key</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">_smap</span><span class="p">[</span><span class="n">internal_key</span><span class="p">]</span>
             <span class="k">else</span><span class="p">:</span>
-                <span class="n">result</span><span class="o">.</span><span class="n">add</span><span class="p">(</span><span class="n">i</span><span class="p">)</span>
-        <span class="k">return</span> <span class="n">result</span></div>
-
-
-<div class="viewcode-block" id="Module.mapped_outputs">
-<a class="viewcode-back" href="../../../api/dcmri.Module.html#dcmri.Module.mapped_outputs">[docs]</a>
-    <span class="k">def</span><span class="w"> </span><span class="nf">mapped_outputs</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
-<span class="w">        </span><span class="sd">"""Get the output names as seen from outside the module.</span>
-
-<span class="sd">        Returns:</span>
-<span class="sd">            set: External output names.</span>
-<span class="sd">        """</span>
-        <span class="n">result</span> <span class="o">=</span> <span class="nb">set</span><span class="p">()</span>
-        <span class="k">for</span> <span class="n">o</span> <span class="ow">in</span> <span class="bp">self</span><span class="o">.</span><span class="n">_outputs</span><span class="p">:</span>
-            <span class="k">if</span> <span class="n">o</span> <span class="ow">in</span> <span class="bp">self</span><span class="o">.</span><span class="n">_omap</span><span class="p">:</span>
-                <span class="n">result</span><span class="o">.</span><span class="n">add</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">_omap</span><span class="p">[</span><span class="n">o</span><span class="p">])</span>
-            <span class="k">else</span><span class="p">:</span>
-                <span class="n">result</span><span class="o">.</span><span class="n">add</span><span class="p">(</span><span class="n">o</span><span class="p">)</span>
-        <span class="k">return</span> <span class="n">result</span></div>
-
-
-<div class="viewcode-block" id="Module.new_mapped_outputs">
-<a class="viewcode-back" href="../../../api/dcmri.Module.html#dcmri.Module.new_mapped_outputs">[docs]</a>
-    <span class="k">def</span><span class="w"> </span><span class="nf">new_mapped_outputs</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
-<span class="w">        </span><span class="sd">"""Get the external outputs that are not also external inputs.</span>
-
-<span class="sd">        Useful when connecting modules, to see which quantities this</span>
-<span class="sd">        module adds to the data.</span>
-
-<span class="sd">        Returns:</span>
-<span class="sd">            set: External names of outputs that are not inputs.</span>
-<span class="sd">        """</span>
-        <span class="k">return</span> <span class="bp">self</span><span class="o">.</span><span class="n">mapped_outputs</span><span class="p">()</span> <span class="o">-</span> <span class="bp">self</span><span class="o">.</span><span class="n">mapped_inputs</span><span class="p">()</span></div>
-
-
-<div class="viewcode-block" id="Module.map_data">
-<a class="viewcode-back" href="../../../api/dcmri.Module.html#dcmri.Module.map_data">[docs]</a>
-    <span class="k">def</span><span class="w"> </span><span class="nf">map_data</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">data</span><span class="p">:</span> <span class="nb">dict</span> <span class="o">|</span> <span class="kc">None</span><span class="p">,</span> <span class="nb">all</span><span class="o">=</span><span class="kc">True</span><span class="p">,</span> <span class="n">include</span><span class="p">:</span><span class="nb">set</span><span class="o">=</span><span class="kc">None</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">dict</span><span class="p">:</span>
+                <span class="n">external_key</span> <span class="o">=</span> <span class="n">internal_key</span>
+            <span class="k">if</span> <span class="n">external_key</span> <span class="ow">in</span> <span class="n">state</span><span class="p">:</span>
+                 <span class="n">mapped_state</span><span class="p">[</span><span class="n">internal_key</span><span class="p">]</span> <span class="o">=</span> <span class="n">state</span><span class="p">[</span><span class="n">external_key</span><span class="p">]</span>
+        <span class="k">return</span> <span class="n">mapped_state</span>
+    
+    <span class="k">def</span><span class="w"> </span><span class="nf">_map_data</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">data</span><span class="p">:</span> <span class="nb">dict</span> <span class="o">|</span> <span class="kc">None</span><span class="p">,</span> <span class="n">to</span><span class="o">=</span><span class="s1">'internal'</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">dict</span><span class="p">:</span>
 <span class="w">        </span><span class="sd">"""Translate external data to a dictionary with internal input names.</span>
 
 <span class="sd">        Args:</span>
 <span class="sd">            data (dict or None): Data keyed by external name.</span>
-<span class="sd">            all (bool, optional): If True, inputs missing from ``data``</span>
-<span class="sd">                are filled with their default values. If False, they are</span>
-<span class="sd">                left out. Defaults to True.</span>
-<span class="sd">            include (set, optional): Additional internal names to treat</span>
-<span class="sd">                as inputs.</span>
 
 <span class="sd">        Returns:</span>
 <span class="sd">            dict: Input values keyed by internal name.</span>
@@ -776,346 +736,140 @@
 <span class="sd">            ValueError: If an input is missing from ``data`` and has no</span>
 <span class="sd">                default value.</span>
 <span class="sd">        """</span>
-        <span class="n">p</span> <span class="o">=</span> <span class="p">{}</span>
-        <span class="n">imap</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">_imap</span>
-        <span class="k">if</span> <span class="n">include</span> <span class="ow">is</span> <span class="kc">None</span><span class="p">:</span>
-            <span class="n">inputs</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">_inputs</span>
-        <span class="k">else</span><span class="p">:</span>
-            <span class="n">inputs</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">_inputs</span> <span class="o">|</span> <span class="n">include</span>
-        <span class="k">for</span> <span class="n">i</span> <span class="ow">in</span> <span class="n">inputs</span><span class="p">:</span>
-            <span class="k">if</span> <span class="n">i</span> <span class="ow">in</span> <span class="n">imap</span><span class="p">:</span>
-                <span class="n">j</span> <span class="o">=</span> <span class="n">imap</span><span class="p">[</span><span class="n">i</span><span class="p">]</span>
+        <span class="k">if</span> <span class="n">data</span> <span class="ow">is</span> <span class="kc">None</span><span class="p">:</span>
+            <span class="k">return</span> <span class="kc">None</span>
+        <span class="n">mapped_data</span> <span class="o">=</span> <span class="p">{}</span>
+        <span class="k">for</span> <span class="n">internal_key</span> <span class="ow">in</span> <span class="bp">self</span><span class="o">.</span><span class="n">_inputs</span><span class="p">():</span>
+            <span class="c1"># Get external key</span>
+            <span class="k">if</span> <span class="n">internal_key</span> <span class="ow">in</span> <span class="bp">self</span><span class="o">.</span><span class="n">_imap</span><span class="p">:</span>
+                <span class="n">external_key</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">_imap</span><span class="p">[</span><span class="n">internal_key</span><span class="p">]</span>
             <span class="k">else</span><span class="p">:</span>
-                <span class="n">j</span> <span class="o">=</span> <span class="n">i</span>
-            <span class="k">if</span> <span class="n">data</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span> <span class="ow">and</span> <span class="n">j</span> <span class="ow">in</span> <span class="n">data</span><span class="p">:</span>
-                <span class="n">p</span><span class="p">[</span><span class="n">i</span><span class="p">]</span> <span class="o">=</span> <span class="n">data</span><span class="p">[</span><span class="n">j</span><span class="p">]</span>
-            <span class="k">elif</span> <span class="nb">all</span><span class="p">:</span>
-                <span class="k">try</span><span class="p">:</span>
-                    <span class="n">p</span><span class="p">[</span><span class="n">i</span><span class="p">]</span> <span class="o">=</span> <span class="n">Qty</span><span class="p">(</span><span class="n">i</span><span class="p">,</span> <span class="n">quantities</span><span class="o">=</span><span class="bp">self</span><span class="o">.</span><span class="n">quantities</span><span class="p">)</span><span class="o">.</span><span class="n">value</span>
-                <span class="k">except</span><span class="p">:</span>
-                    <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="sa">f</span><span class="s1">'Unknown input </span><span class="si">{</span><span class="n">i</span><span class="si">}</span><span class="s1"> in call to Module </span><span class="si">{</span><span class="bp">self</span><span class="o">.</span><span class="vm">__class__</span><span class="o">.</span><span class="vm">__name__</span><span class="si">}</span><span class="s1">.'</span><span class="p">)</span>
-        <span class="k">return</span> <span class="n">p</span></div>
+                <span class="n">external_key</span> <span class="o">=</span> <span class="n">internal_key</span>
+
+            <span class="k">if</span> <span class="n">to</span><span class="o">==</span><span class="s1">'internal'</span><span class="p">:</span>
+                <span class="c1"># Map from external to internal</span>
+                <span class="k">if</span> <span class="n">external_key</span> <span class="ow">in</span> <span class="n">data</span><span class="p">:</span>
+                    <span class="n">mapped_data</span><span class="p">[</span><span class="n">internal_key</span><span class="p">]</span> <span class="o">=</span> <span class="n">data</span><span class="p">[</span><span class="n">external_key</span><span class="p">]</span>
+                <span class="k">else</span><span class="p">:</span>
+                    <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="sa">f</span><span class="s1">'Missing input </span><span class="si">{</span><span class="n">external_key</span><span class="si">}</span><span class="s1"> in Module </span><span class="si">{</span><span class="bp">self</span><span class="o">.</span><span class="vm">__class__</span><span class="o">.</span><span class="vm">__name__</span><span class="si">}</span><span class="s1">'</span><span class="p">)</span>
+            <span class="k">else</span><span class="p">:</span>
+                <span class="c1"># Map from internal to external</span>
+                <span class="k">if</span> <span class="n">internal_key</span> <span class="ow">in</span> <span class="n">data</span><span class="p">:</span>
+                    <span class="n">mapped_data</span><span class="p">[</span><span class="n">external_key</span><span class="p">]</span> <span class="o">=</span> <span class="n">data</span><span class="p">[</span><span class="n">internal_key</span><span class="p">]</span>
+                <span class="c1"># else:</span>
+                <span class="c1">#     raise ValueError(f'Missing input {internal_key} in data of Module {self.__class__.__name__}')</span>
+
+        <span class="k">return</span> <span class="n">mapped_data</span>
 
 
-<div class="viewcode-block" id="Module.map_results">
-<a class="viewcode-back" href="../../../api/dcmri.Module.html#dcmri.Module.map_results">[docs]</a>
-    <span class="k">def</span><span class="w"> </span><span class="nf">map_results</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">data</span><span class="p">:</span> <span class="nb">dict</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">dict</span><span class="p">:</span>
-<span class="w">        </span><span class="sd">"""Translate results to a dictionary with external output names.</span>
+    <span class="k">def</span><span class="w"> </span><span class="nf">_map_results</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">results</span><span class="p">:</span> <span class="nb">dict</span> <span class="o">|</span> <span class="kc">None</span><span class="p">,</span> <span class="n">to</span><span class="o">=</span><span class="s1">'external'</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">dict</span><span class="p">:</span>
+<span class="w">        </span><span class="sd">"""Translate internal results to a dictionary with external output names.</span>
 
 <span class="sd">        Args:</span>
-<span class="sd">            data (dict): Results keyed by internal output name, as</span>
-<span class="sd">                returned by ``_call``.</span>
+<span class="sd">            results (dict): Results keyed by internal output name, as</span>
+<span class="sd">                returned by ``_run``.</span>
 
 <span class="sd">        Returns:</span>
 <span class="sd">            dict: The outputs of this module keyed by external name.</span>
 <span class="sd">            Outputs that are missing from ``data`` are left out.</span>
 <span class="sd">        """</span>
-        <span class="n">results</span> <span class="o">=</span> <span class="p">{}</span>
-        <span class="k">for</span> <span class="n">o</span> <span class="ow">in</span> <span class="bp">self</span><span class="o">.</span><span class="n">_outputs</span><span class="p">:</span>
-            <span class="k">if</span> <span class="n">o</span> <span class="ow">in</span> <span class="bp">self</span><span class="o">.</span><span class="n">_omap</span><span class="p">:</span>
-                <span class="n">j</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">_omap</span><span class="p">[</span><span class="n">o</span><span class="p">]</span>
+        <span class="k">if</span> <span class="n">results</span> <span class="ow">is</span> <span class="kc">None</span><span class="p">:</span>
+            <span class="k">return</span> <span class="kc">None</span>
+        <span class="n">mapped_results</span> <span class="o">=</span> <span class="p">{}</span>
+        <span class="k">for</span> <span class="n">internal_key</span> <span class="ow">in</span> <span class="bp">self</span><span class="o">.</span><span class="n">_outputs</span><span class="p">():</span>
+            <span class="k">if</span> <span class="n">internal_key</span> <span class="ow">in</span> <span class="bp">self</span><span class="o">.</span><span class="n">_omap</span><span class="p">:</span>
+                <span class="n">external_key</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">_omap</span><span class="p">[</span><span class="n">internal_key</span><span class="p">]</span>
             <span class="k">else</span><span class="p">:</span>
-                <span class="n">j</span> <span class="o">=</span> <span class="n">o</span>
-            <span class="k">if</span> <span class="n">o</span> <span class="ow">in</span> <span class="n">data</span><span class="p">:</span>
-                <span class="n">results</span><span class="p">[</span><span class="n">j</span><span class="p">]</span> <span class="o">=</span> <span class="n">data</span><span class="p">[</span><span class="n">o</span><span class="p">]</span>
-        <span class="k">return</span> <span class="n">results</span></div>
+                <span class="n">external_key</span> <span class="o">=</span> <span class="n">internal_key</span>
+            <span class="c1"># Map from internal to external</span>
+            <span class="k">if</span> <span class="n">to</span><span class="o">==</span><span class="s1">'external'</span><span class="p">:</span>
+                <span class="k">if</span> <span class="n">internal_key</span> <span class="ow">in</span> <span class="n">results</span><span class="p">:</span>
+                    <span class="n">mapped_results</span><span class="p">[</span><span class="n">external_key</span><span class="p">]</span> <span class="o">=</span> <span class="n">results</span><span class="p">[</span><span class="n">internal_key</span><span class="p">]</span>
+                <span class="k">else</span><span class="p">:</span>
+                    <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="sa">f</span><span class="s1">'Output </span><span class="si">{</span><span class="n">internal_key</span><span class="si">}</span><span class="s1"> not returned by </span><span class="si">{</span><span class="bp">self</span><span class="o">.</span><span class="vm">__class__</span><span class="o">.</span><span class="vm">__name__</span><span class="si">}</span><span class="s1">._run().'</span><span class="p">)</span>
+            <span class="c1"># Map from external to internal</span>
+            <span class="k">else</span><span class="p">:</span>
+                <span class="k">if</span> <span class="n">external_key</span> <span class="ow">in</span> <span class="n">results</span><span class="p">:</span>
+                    <span class="n">mapped_results</span><span class="p">[</span><span class="n">internal_key</span><span class="p">]</span> <span class="o">=</span> <span class="n">results</span><span class="p">[</span><span class="n">external_key</span><span class="p">]</span>
+                <span class="c1"># else:</span>
+                <span class="c1">#     raise ValueError(f'Required output {external_key} not in results of Module {self.__class__.__name__}.')</span>
+
+        <span class="k">return</span> <span class="nb">dict</span><span class="p">(</span><span class="nb">sorted</span><span class="p">(</span><span class="n">mapped_results</span><span class="o">.</span><span class="n">items</span><span class="p">()))</span>
+
+<div class="viewcode-block" id="Module.data">
+<a class="viewcode-back" href="../../../api/dcmri.Module.html#dcmri.Module.data">[docs]</a>
+    <span class="k">def</span><span class="w"> </span><span class="nf">data</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
+        <span class="n">data</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">_data</span><span class="p">()</span>
+        <span class="k">return</span> <span class="bp">self</span><span class="o">.</span><span class="n">_map_data</span><span class="p">(</span><span class="n">data</span><span class="p">,</span> <span class="n">to</span><span class="o">=</span><span class="s1">'external'</span><span class="p">)</span></div>
 
 
-<div class="viewcode-block" id="Module.filter_data">
-<a class="viewcode-back" href="../../../api/dcmri.Module.html#dcmri.Module.filter_data">[docs]</a>
-    <span class="k">def</span><span class="w"> </span><span class="nf">filter_data</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">data</span><span class="p">:</span><span class="nb">dict</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">dict</span><span class="p">:</span>
-<span class="w">        </span><span class="sd">"""Keep only the entries of a dictionary that are inputs.</span>
+    <span class="k">def</span><span class="w"> </span><span class="nf">_data</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
+        <span class="k">return</span> <span class="p">{}</span>
 
-<span class="sd">        Note that the keys are compared to the *internal* input names, the</span>
-<span class="sd">        input mapping is not applied.</span>
+<div class="viewcode-block" id="Module.dummy_data">
+<a class="viewcode-back" href="../../../api/dcmri.Module.html#dcmri.Module.dummy_data">[docs]</a>
+    <span class="k">def</span><span class="w"> </span><span class="nf">dummy_data</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="o">*</span><span class="n">args</span><span class="p">,</span> <span class="o">**</span><span class="n">kwargs</span><span class="p">):</span>
+        <span class="n">data</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">_dummy_data</span><span class="p">(</span><span class="o">*</span><span class="n">args</span><span class="p">,</span> <span class="o">**</span><span class="n">kwargs</span><span class="p">)</span>
+        <span class="k">return</span> <span class="bp">self</span><span class="o">.</span><span class="n">_map_data</span><span class="p">(</span><span class="n">data</span><span class="p">,</span> <span class="n">to</span><span class="o">=</span><span class="s1">'external'</span><span class="p">)</span></div>
 
-<span class="sd">        Args:</span>
-<span class="sd">            data (dict): Data to filter.</span>
+
+    <span class="k">def</span><span class="w"> </span><span class="nf">_dummy_data</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="o">*</span><span class="n">args</span><span class="p">,</span> <span class="o">**</span><span class="n">kwargs</span><span class="p">):</span>
+        <span class="k">return</span> <span class="bp">self</span><span class="o">.</span><span class="n">_data</span><span class="p">()</span>
+
+<div class="viewcode-block" id="Module.plot">
+<a class="viewcode-back" href="../../../api/dcmri.Module.html#dcmri.Module.plot">[docs]</a>
+    <span class="k">def</span><span class="w"> </span><span class="nf">plot</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">data</span><span class="p">:</span> <span class="nb">dict</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span> <span class="n">results</span><span class="p">:</span> <span class="nb">dict</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span> <span class="o">**</span><span class="n">kwargs</span><span class="p">):</span>
+        <span class="k">if</span> <span class="n">results</span> <span class="ow">is</span> <span class="kc">None</span> <span class="ow">and</span> <span class="n">data</span> <span class="ow">is</span> <span class="kc">None</span><span class="p">:</span>
+            <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="s2">"Cannot plot without data or results"</span><span class="p">)</span>
+        <span class="n">data</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">data</span><span class="p">()</span> <span class="k">if</span> <span class="n">data</span> <span class="ow">is</span> <span class="kc">None</span> <span class="k">else</span> <span class="bp">self</span><span class="o">.</span><span class="n">data</span><span class="p">()</span> <span class="o">|</span> <span class="n">data</span>
+        <span class="n">data</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">_map_data</span><span class="p">(</span><span class="n">data</span><span class="p">,</span> <span class="n">to</span><span class="o">=</span><span class="s1">'internal'</span><span class="p">)</span>
+        <span class="n">results</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">_map_results</span><span class="p">(</span><span class="n">results</span><span class="p">,</span> <span class="n">to</span><span class="o">=</span><span class="s1">'internal'</span><span class="p">)</span>
+        <span class="k">if</span> <span class="n">results</span> <span class="ow">is</span> <span class="kc">None</span><span class="p">:</span>
+            <span class="n">results</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">_run</span><span class="p">(</span><span class="n">data</span><span class="p">)</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">_plot</span><span class="p">(</span><span class="n">data</span><span class="o">=</span><span class="n">data</span><span class="p">,</span> <span class="n">results</span><span class="o">=</span><span class="n">results</span><span class="p">,</span> <span class="o">**</span><span class="n">kwargs</span><span class="p">)</span></div>
+
+
+    <span class="k">def</span><span class="w"> </span><span class="nf">_plot</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">data</span><span class="p">:</span> <span class="nb">dict</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span> <span class="n">results</span><span class="p">:</span> <span class="nb">dict</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span> <span class="o">**</span><span class="n">kwargs</span><span class="p">):</span>
+<span class="w">        </span><span class="sd">"""Optional plotting function"""</span>
+        <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s1">'No _plot() function defined in Module </span><span class="si">{</span><span class="bp">self</span><span class="o">.</span><span class="vm">__class__</span><span class="o">.</span><span class="vm">__name__</span><span class="si">}</span><span class="s1">'</span><span class="p">)</span>
+
+
+    <span class="k">def</span><span class="w"> </span><span class="nf">_inputs</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">set</span><span class="p">:</span> 
+<span class="w">        </span><span class="sd">"""Get the names of the inputs for the current state.</span>
+
+<span class="sd">        Must be implemented by subclasses.</span>
 
 <span class="sd">        Returns:</span>
-<span class="sd">            dict: The entries of ``data`` whose key is an input.</span>
+<span class="sd">            set: Internal input names.</span>
 <span class="sd">        """</span>
-        <span class="k">return</span> <span class="p">{</span><span class="n">k</span><span class="p">:</span> <span class="n">v</span> <span class="k">for</span> <span class="n">k</span><span class="p">,</span> <span class="n">v</span> <span class="ow">in</span> <span class="n">data</span><span class="o">.</span><span class="n">items</span><span class="p">()</span> <span class="k">if</span> <span class="n">k</span> <span class="ow">in</span> <span class="bp">self</span><span class="o">.</span><span class="n">_inputs</span><span class="p">}</span>        </div>
-
-        
-<div class="viewcode-block" id="Module.input_data">
-<a class="viewcode-back" href="../../../api/dcmri.Module.html#dcmri.Module.input_data">[docs]</a>
-    <span class="k">def</span><span class="w"> </span><span class="nf">input_data</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">init</span><span class="p">,</span> <span class="n">data</span><span class="p">:</span> <span class="nb">dict</span><span class="o">=</span><span class="kc">None</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">dict</span><span class="p">:</span>
-<span class="w">        </span><span class="sd">"""Build a dictionary of input values keyed by external name.</span>
-
-<span class="sd">        For each input, the value is taken from ``data`` if present, and</span>
-<span class="sd">        from ``init`` otherwise. Inputs that are in neither are left out.</span>
-
-<span class="sd">        Args:</span>
-<span class="sd">            init (dict): Fallback values keyed by internal input name,</span>
-<span class="sd">                for example the output of :meth:`init`.</span>
-<span class="sd">            data (dict, optional): Data keyed by external name.</span>
-
-<span class="sd">        Returns:</span>
-<span class="sd">            dict: Input values keyed by external name.</span>
-<span class="sd">        """</span>
-        <span class="n">p</span> <span class="o">=</span> <span class="p">{}</span>
-        <span class="k">for</span> <span class="n">i</span> <span class="ow">in</span> <span class="bp">self</span><span class="o">.</span><span class="n">_inputs</span><span class="p">:</span>
-            <span class="k">if</span> <span class="n">i</span> <span class="ow">in</span> <span class="bp">self</span><span class="o">.</span><span class="n">_imap</span><span class="p">:</span>
-                <span class="n">j</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">_imap</span><span class="p">[</span><span class="n">i</span><span class="p">]</span>
-            <span class="k">else</span><span class="p">:</span>
-                <span class="n">j</span> <span class="o">=</span> <span class="n">i</span>
-            <span class="k">if</span> <span class="n">data</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span> <span class="ow">and</span> <span class="n">j</span> <span class="ow">in</span> <span class="n">data</span><span class="p">:</span>
-                <span class="n">p</span><span class="p">[</span><span class="n">j</span><span class="p">]</span> <span class="o">=</span> <span class="n">data</span><span class="p">[</span><span class="n">j</span><span class="p">]</span>
-            <span class="k">elif</span> <span class="n">i</span> <span class="ow">in</span> <span class="n">init</span><span class="p">:</span>
-                <span class="n">p</span><span class="p">[</span><span class="n">j</span><span class="p">]</span> <span class="o">=</span> <span class="n">init</span><span class="p">[</span><span class="n">i</span><span class="p">]</span>
-        <span class="k">return</span> <span class="n">p</span></div>
-
+        <span class="k">raise</span> <span class="ne">NotImplementedError</span><span class="p">(</span><span class="s1">'No inputs method defined'</span><span class="p">)</span>
     
-<div class="viewcode-block" id="Module.update_data">
-<a class="viewcode-back" href="../../../api/dcmri.Module.html#dcmri.Module.update_data">[docs]</a>
-    <span class="k">def</span><span class="w"> </span><span class="nf">update_data</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">p</span><span class="p">:</span> <span class="nb">dict</span><span class="p">):</span>
-<span class="w">        </span><span class="sd">"""Translate internal values back to external names.</span>
+    <span class="k">def</span><span class="w"> </span><span class="nf">_outputs</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">set</span><span class="p">:</span> 
+<span class="w">        </span><span class="sd">"""Get the names of the outputs for the current state.</span>
 
-<span class="sd">        Only entries that are inputs of this module are returned.</span>
-
-<span class="sd">        Args:</span>
-<span class="sd">            p (dict): Values keyed by internal name.</span>
+<span class="sd">        Must be implemented by subclasses.</span>
 
 <span class="sd">        Returns:</span>
-<span class="sd">            dict: The input entries of ``p`` keyed by external name.</span>
+<span class="sd">            set: Internal output names.</span>
 <span class="sd">        """</span>
-        <span class="n">results</span> <span class="o">=</span> <span class="p">{}</span>
-        <span class="k">for</span> <span class="n">i</span> <span class="ow">in</span> <span class="bp">self</span><span class="o">.</span><span class="n">_inputs</span><span class="p">:</span>
-            <span class="k">if</span> <span class="n">i</span> <span class="ow">in</span> <span class="bp">self</span><span class="o">.</span><span class="n">_imap</span><span class="p">:</span>
-                <span class="n">j</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">_imap</span><span class="p">[</span><span class="n">i</span><span class="p">]</span>
-            <span class="k">else</span><span class="p">:</span>
-                <span class="n">j</span> <span class="o">=</span> <span class="n">i</span>
-            <span class="k">if</span> <span class="n">i</span> <span class="ow">in</span> <span class="n">p</span><span class="p">:</span>
-                <span class="n">results</span><span class="p">[</span><span class="n">j</span><span class="p">]</span> <span class="o">=</span> <span class="n">p</span><span class="p">[</span><span class="n">i</span><span class="p">]</span>
-        <span class="k">return</span> <span class="n">results</span></div>
+        <span class="k">raise</span> <span class="ne">NotImplementedError</span><span class="p">(</span><span class="s1">'No outputs method defined'</span><span class="p">)</span>
 
 
 
-<div class="viewcode-block" id="Module.test_data">
-<a class="viewcode-back" href="../../../api/dcmri.Module.html#dcmri.Module.test_data">[docs]</a>
-    <span class="k">def</span><span class="w"> </span><span class="nf">test_data</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">data</span><span class="p">:</span> <span class="nb">dict</span><span class="o">=</span><span class="kc">None</span><span class="p">):</span> 
-<span class="w">        </span><span class="sd">"""Get a complete set of input data for testing.</span>
-
-<span class="sd">        Default values are used for every input not given in ``data``.</span>
-
-<span class="sd">        Args:</span>
-<span class="sd">            data (dict, optional): Values keyed by external name that</span>
-<span class="sd">                override the defaults.</span>
-
-<span class="sd">        Returns:</span>
-<span class="sd">            dict: Input values keyed by external name.</span>
-<span class="sd">        """</span>
-        <span class="n">p</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">init</span><span class="p">()</span>
-        <span class="k">return</span> <span class="bp">self</span><span class="o">.</span><span class="n">input_data</span><span class="p">(</span><span class="n">p</span><span class="p">,</span> <span class="n">data</span><span class="p">)</span></div>
-
-
-<div class="viewcode-block" id="Module.print_inputs">
-<a class="viewcode-back" href="../../../api/dcmri.Module.html#dcmri.Module.print_inputs">[docs]</a>
-    <span class="k">def</span><span class="w"> </span><span class="nf">print_inputs</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">as_dict</span><span class="o">=</span><span class="kc">False</span><span class="p">):</span>
-<span class="w">        </span><span class="sd">"""Print a table of the inputs of this instance.</span>
-
-<span class="sd">        Args:</span>
-<span class="sd">            as_dict (bool, optional): Print as a dictionary instead of</span>
-<span class="sd">                a table. Defaults to False.</span>
-<span class="sd">        """</span>
-        <span class="n">q</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">input_quantities</span><span class="p">()</span>
-        <span class="n">title</span> <span class="o">=</span> <span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="bp">self</span><span class="o">.</span><span class="vm">__class__</span><span class="o">.</span><span class="vm">__name__</span><span class="si">}</span><span class="s2"> instance - inputs (n = </span><span class="si">{</span><span class="nb">len</span><span class="p">(</span><span class="n">q</span><span class="p">)</span><span class="si">}</span><span class="s2">)"</span>
-        <span class="n">print_quantities</span><span class="p">(</span><span class="n">q</span><span class="p">,</span> <span class="n">title</span><span class="p">,</span> <span class="n">as_dict</span><span class="o">=</span><span class="n">as_dict</span><span class="p">)</span></div>
-
-
-<div class="viewcode-block" id="Module.print_outputs">
-<a class="viewcode-back" href="../../../api/dcmri.Module.html#dcmri.Module.print_outputs">[docs]</a>
-    <span class="k">def</span><span class="w"> </span><span class="nf">print_outputs</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">as_dict</span><span class="o">=</span><span class="kc">False</span><span class="p">):</span>
-<span class="w">        </span><span class="sd">"""Print a table of the outputs of this instance.</span>
-
-<span class="sd">        Args:</span>
-<span class="sd">            as_dict (bool, optional): Print as a dictionary instead of</span>
-<span class="sd">                a table. Defaults to False.</span>
-<span class="sd">        """</span>
-        <span class="n">q</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">output_quantities</span><span class="p">()</span>
-        <span class="n">title</span> <span class="o">=</span> <span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="bp">self</span><span class="o">.</span><span class="vm">__class__</span><span class="o">.</span><span class="vm">__name__</span><span class="si">}</span><span class="s2"> instance - outputs (n = </span><span class="si">{</span><span class="nb">len</span><span class="p">(</span><span class="n">q</span><span class="p">)</span><span class="si">}</span><span class="s2">)"</span>
-        <span class="n">print_quantities</span><span class="p">(</span><span class="n">q</span><span class="p">,</span> <span class="n">title</span><span class="p">,</span> <span class="n">as_dict</span><span class="o">=</span><span class="n">as_dict</span><span class="p">)</span></div>
-
-
-<div class="viewcode-block" id="Module.input_quantities">
-<a class="viewcode-back" href="../../../api/dcmri.Module.html#dcmri.Module.input_quantities">[docs]</a>
-    <span class="k">def</span><span class="w"> </span><span class="nf">input_quantities</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
-<span class="w">        </span><span class="sd">"""Get the quantity definitions of the inputs of this instance.</span>
-
-<span class="sd">        Returns:</span>
-<span class="sd">            dict: Maps each input name to its quantity properties.</span>
-<span class="sd">        """</span>
-        <span class="k">return</span> <span class="p">{</span><span class="n">k</span><span class="p">:</span> <span class="n">Qty</span><span class="p">(</span><span class="n">k</span><span class="p">,</span> <span class="n">quantities</span><span class="o">=</span><span class="bp">self</span><span class="o">.</span><span class="n">quantities</span><span class="p">)</span><span class="o">.</span><span class="n">_dct</span> <span class="k">for</span> <span class="n">k</span> <span class="ow">in</span> <span class="bp">self</span><span class="o">.</span><span class="n">inputs</span><span class="p">()}</span></div>
-
-        
-<div class="viewcode-block" id="Module.output_quantities">
-<a class="viewcode-back" href="../../../api/dcmri.Module.html#dcmri.Module.output_quantities">[docs]</a>
-    <span class="k">def</span><span class="w"> </span><span class="nf">output_quantities</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
-<span class="w">        </span><span class="sd">"""Get the quantity definitions of the outputs of this instance.</span>
-
-<span class="sd">        Returns:</span>
-<span class="sd">            dict: Maps each output name to its quantity properties.</span>
-<span class="sd">        """</span>
-        <span class="k">return</span> <span class="p">{</span><span class="n">k</span><span class="p">:</span> <span class="n">Qty</span><span class="p">(</span><span class="n">k</span><span class="p">,</span> <span class="n">quantities</span><span class="o">=</span><span class="bp">self</span><span class="o">.</span><span class="n">quantities</span><span class="p">)</span><span class="o">.</span><span class="n">_dct</span> <span class="k">for</span> <span class="n">k</span> <span class="ow">in</span> <span class="bp">self</span><span class="o">.</span><span class="n">outputs</span><span class="p">()}</span></div>
-
-
-<div class="viewcode-block" id="Module.map_configs">
-<a class="viewcode-back" href="../../../api/dcmri.Module.html#dcmri.Module.map_configs">[docs]</a>
+<div class="viewcode-block" id="Module.print_options">
+<a class="viewcode-back" href="../../../api/dcmri.Module.html#dcmri.Module.print_options">[docs]</a>
     <span class="nd">@classmethod</span>
-    <span class="k">def</span><span class="w"> </span><span class="nf">map_configs</span><span class="p">(</span><span class="bp">cls</span><span class="p">,</span> <span class="n">cmap</span><span class="p">:</span> <span class="nb">dict</span><span class="p">):</span>
-<span class="w">        </span><span class="sd">"""Get the valid configurations with keys renamed.</span>
-
-<span class="sd">        Args:</span>
-<span class="sd">            cmap (dict): Maps internal configuration keys to new keys.</span>
-<span class="sd">                Keys not in ``cmap`` are unchanged.</span>
-
-<span class="sd">        Returns:</span>
-<span class="sd">            dict: A copy of ``configs`` with renamed keys.</span>
-<span class="sd">        """</span>
-        <span class="n">configs</span> <span class="o">=</span> <span class="n">deepcopy</span><span class="p">(</span><span class="bp">cls</span><span class="o">.</span><span class="n">configs</span><span class="p">)</span>
-        <span class="k">return</span> <span class="p">{</span><span class="n">cmap</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="n">k</span><span class="p">,</span> <span class="n">k</span><span class="p">):</span> <span class="n">v</span> <span class="k">for</span> <span class="n">k</span><span class="p">,</span> <span class="n">v</span> <span class="ow">in</span> <span class="n">configs</span><span class="o">.</span><span class="n">items</span><span class="p">()}</span>     </div>
+    <span class="k">def</span><span class="w"> </span><span class="nf">print_options</span><span class="p">(</span><span class="bp">cls</span><span class="p">):</span>
+<span class="w">        </span><span class="sd">"""Print the state options with their defaults."""</span>
+        <span class="n">title</span> <span class="o">=</span> <span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="bp">cls</span><span class="o">.</span><span class="vm">__name__</span><span class="si">}</span><span class="s2"> - all states (n = </span><span class="si">{</span><span class="nb">len</span><span class="p">(</span><span class="bp">cls</span><span class="o">.</span><span class="n">_options</span><span class="p">)</span><span class="si">}</span><span class="s2">)"</span>
+        <span class="n">print_states</span><span class="p">(</span><span class="n">title</span><span class="p">,</span> <span class="bp">cls</span><span class="o">.</span><span class="n">_options</span><span class="p">,</span> <span class="bp">cls</span><span class="o">.</span><span class="n">_default_state</span><span class="p">)</span></div>
 
 
-<div class="viewcode-block" id="Module.print_configs">
-<a class="viewcode-back" href="../../../api/dcmri.Module.html#dcmri.Module.print_configs">[docs]</a>
+
+<div class="viewcode-block" id="Module.all_states">
+<a class="viewcode-back" href="../../../api/dcmri.Module.html#dcmri.Module.all_states">[docs]</a>
     <span class="nd">@classmethod</span>
-    <span class="k">def</span><span class="w"> </span><span class="nf">print_configs</span><span class="p">(</span><span class="bp">cls</span><span class="p">):</span>
-<span class="w">        </span><span class="sd">"""Print the configuration options with their defaults."""</span>
-        <span class="n">title</span> <span class="o">=</span> <span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="bp">cls</span><span class="o">.</span><span class="vm">__name__</span><span class="si">}</span><span class="s2"> - all configs (n = </span><span class="si">{</span><span class="nb">len</span><span class="p">(</span><span class="bp">cls</span><span class="o">.</span><span class="n">configs</span><span class="p">)</span><span class="si">}</span><span class="s2">)"</span>
-        <span class="n">print_configs</span><span class="p">(</span><span class="n">title</span><span class="p">,</span> <span class="bp">cls</span><span class="o">.</span><span class="n">configs</span><span class="p">,</span> <span class="bp">cls</span><span class="o">.</span><span class="n">defaults</span><span class="p">)</span></div>
-
-
-<div class="viewcode-block" id="Module.print_all_inputs">
-<a class="viewcode-back" href="../../../api/dcmri.Module.html#dcmri.Module.print_all_inputs">[docs]</a>
-    <span class="nd">@classmethod</span>
-    <span class="k">def</span><span class="w"> </span><span class="nf">print_all_inputs</span><span class="p">(</span><span class="bp">cls</span><span class="p">,</span> <span class="n">verbose</span><span class="o">=</span><span class="mi">0</span><span class="p">,</span> <span class="n">simple</span><span class="o">=</span><span class="kc">False</span><span class="p">):</span>
-<span class="w">        </span><span class="sd">"""Print every input that occurs in any valid configuration.</span>
-
-<span class="sd">        Args:</span>
-<span class="sd">            verbose (int, optional): If non-zero, show a progress bar.</span>
-<span class="sd">                Defaults to 0.</span>
-<span class="sd">            simple (bool, optional): Print a plain set of names instead</span>
-<span class="sd">                of a table with quantity properties. Defaults to False.</span>
-<span class="sd">        """</span>
-        <span class="k">if</span> <span class="n">simple</span><span class="p">:</span>
-            <span class="nb">print</span><span class="p">(</span><span class="s1">'inputs</span><span class="se">\n</span><span class="s1">'</span><span class="p">)</span>
-            <span class="n">i</span> <span class="o">=</span> <span class="bp">cls</span><span class="o">.</span><span class="n">all_inputs</span><span class="p">(</span><span class="n">verbose</span><span class="p">)</span>
-            <span class="nb">print</span><span class="p">(</span><span class="n">i</span><span class="p">)</span>
-        <span class="k">else</span><span class="p">:</span>
-            <span class="n">q</span> <span class="o">=</span> <span class="bp">cls</span><span class="o">.</span><span class="n">_all_input_quantities</span><span class="p">(</span><span class="n">verbose</span><span class="p">)</span>
-            <span class="n">title</span> <span class="o">=</span> <span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="bp">cls</span><span class="o">.</span><span class="vm">__name__</span><span class="si">}</span><span class="s2"> - all inputs (n = </span><span class="si">{</span><span class="nb">len</span><span class="p">(</span><span class="n">q</span><span class="p">)</span><span class="si">}</span><span class="s2">)"</span>
-            <span class="n">print_quantities</span><span class="p">(</span><span class="n">q</span><span class="p">,</span> <span class="n">title</span><span class="p">)</span></div>
-
-
-<div class="viewcode-block" id="Module.print_all_outputs">
-<a class="viewcode-back" href="../../../api/dcmri.Module.html#dcmri.Module.print_all_outputs">[docs]</a>
-    <span class="nd">@classmethod</span>
-    <span class="k">def</span><span class="w"> </span><span class="nf">print_all_outputs</span><span class="p">(</span><span class="bp">cls</span><span class="p">,</span> <span class="n">verbose</span><span class="o">=</span><span class="mi">0</span><span class="p">,</span> <span class="n">simple</span><span class="o">=</span><span class="kc">False</span><span class="p">):</span>
-<span class="w">        </span><span class="sd">"""Print every output that occurs in any valid configuration.</span>
-
-<span class="sd">        Args:</span>
-<span class="sd">            verbose (int, optional): If non-zero, show a progress bar.</span>
-<span class="sd">                Defaults to 0.</span>
-<span class="sd">            simple (bool, optional): Print a plain set of names instead</span>
-<span class="sd">                of a table with quantity properties. Defaults to False.</span>
-<span class="sd">        """</span>
-        <span class="k">if</span> <span class="n">simple</span><span class="p">:</span>
-            <span class="nb">print</span><span class="p">(</span><span class="s1">'outputs</span><span class="se">\n</span><span class="s1">'</span><span class="p">)</span>
-            <span class="n">o</span> <span class="o">=</span> <span class="bp">cls</span><span class="o">.</span><span class="n">all_outputs</span><span class="p">(</span><span class="n">verbose</span><span class="p">)</span>
-            <span class="nb">print</span><span class="p">(</span><span class="n">o</span><span class="p">)</span>
-        <span class="k">else</span><span class="p">:</span>
-            <span class="n">q</span> <span class="o">=</span> <span class="bp">cls</span><span class="o">.</span><span class="n">_all_output_quantities</span><span class="p">(</span><span class="n">verbose</span><span class="p">)</span>
-            <span class="n">title</span> <span class="o">=</span> <span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="bp">cls</span><span class="o">.</span><span class="vm">__name__</span><span class="si">}</span><span class="s2"> - all outputs (n = </span><span class="si">{</span><span class="nb">len</span><span class="p">(</span><span class="n">q</span><span class="p">)</span><span class="si">}</span><span class="s2">)"</span>
-            <span class="n">print_quantities</span><span class="p">(</span><span class="n">q</span><span class="p">,</span> <span class="n">title</span><span class="p">)</span></div>
-
-
-<div class="viewcode-block" id="Module.print_all_io">
-<a class="viewcode-back" href="../../../api/dcmri.Module.html#dcmri.Module.print_all_io">[docs]</a>
-    <span class="nd">@classmethod</span>
-    <span class="k">def</span><span class="w"> </span><span class="nf">print_all_io</span><span class="p">(</span><span class="bp">cls</span><span class="p">,</span> <span class="n">verbose</span><span class="o">=</span><span class="mi">0</span><span class="p">,</span> <span class="n">simple</span><span class="o">=</span><span class="kc">False</span><span class="p">,</span> <span class="n">sample</span><span class="p">:</span> <span class="nb">int</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span> <span class="n">seed</span><span class="p">:</span> <span class="nb">int</span> <span class="o">=</span> <span class="kc">None</span><span class="p">):</span>
-<span class="w">        </span><span class="sd">"""Print every input and output that occurs in any valid configuration.</span>
-
-<span class="sd">        Args:</span>
-<span class="sd">            verbose (int, optional): If non-zero, show a progress bar.</span>
-<span class="sd">                Defaults to 0.</span>
-<span class="sd">            simple (bool, optional): Print plain sets of names instead of</span>
-<span class="sd">                tables with quantity properties. Defaults to False.</span>
-<span class="sd">            sample (int, optional): Only inspect this many randomly drawn</span>
-<span class="sd">                configurations instead of all of them.</span>
-<span class="sd">            seed (int, optional): Seed for the random sampling.</span>
-<span class="sd">        """</span>
-        <span class="k">if</span> <span class="n">simple</span><span class="p">:</span>
-            <span class="n">i</span><span class="p">,</span> <span class="n">o</span> <span class="o">=</span> <span class="bp">cls</span><span class="o">.</span><span class="n">all_io</span><span class="p">(</span><span class="n">verbose</span><span class="p">,</span> <span class="n">sample</span><span class="o">=</span><span class="n">sample</span><span class="p">,</span> <span class="n">seed</span><span class="o">=</span><span class="n">seed</span><span class="p">)</span>
-            <span class="nb">print</span><span class="p">(</span><span class="s1">'inputs</span><span class="se">\n</span><span class="s1">'</span><span class="p">)</span>
-            <span class="nb">print</span><span class="p">(</span><span class="n">i</span><span class="p">)</span>
-            <span class="nb">print</span><span class="p">(</span><span class="s1">'outputs</span><span class="se">\n</span><span class="s1">'</span><span class="p">)</span>
-            <span class="nb">print</span><span class="p">(</span><span class="n">o</span><span class="p">)</span>
-        <span class="k">else</span><span class="p">:</span>
-            <span class="n">iq</span><span class="p">,</span> <span class="n">oq</span> <span class="o">=</span> <span class="bp">cls</span><span class="o">.</span><span class="n">_all_io_quantities</span><span class="p">(</span><span class="n">verbose</span><span class="p">,</span> <span class="n">sample</span><span class="o">=</span><span class="n">sample</span><span class="p">,</span> <span class="n">seed</span><span class="o">=</span><span class="n">seed</span><span class="p">)</span>
-            <span class="n">title</span> <span class="o">=</span> <span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="bp">cls</span><span class="o">.</span><span class="vm">__name__</span><span class="si">}</span><span class="s2"> - all inputs (n = </span><span class="si">{</span><span class="nb">len</span><span class="p">(</span><span class="n">iq</span><span class="p">)</span><span class="si">}</span><span class="s2">)"</span>
-            <span class="n">print_quantities</span><span class="p">(</span><span class="n">iq</span><span class="p">,</span> <span class="n">title</span><span class="p">)</span>
-            <span class="n">title</span> <span class="o">=</span> <span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="bp">cls</span><span class="o">.</span><span class="vm">__name__</span><span class="si">}</span><span class="s2"> - all outputs (n = </span><span class="si">{</span><span class="nb">len</span><span class="p">(</span><span class="n">oq</span><span class="p">)</span><span class="si">}</span><span class="s2">)"</span>
-            <span class="n">print_quantities</span><span class="p">(</span><span class="n">oq</span><span class="p">,</span> <span class="n">title</span><span class="p">)</span></div>
-
-
-    <span class="nd">@classmethod</span>
-    <span class="k">def</span><span class="w"> </span><span class="nf">_all_input_quantities</span><span class="p">(</span><span class="bp">cls</span><span class="p">,</span> <span class="n">verbose</span><span class="o">=</span><span class="mi">0</span><span class="p">):</span>
-<span class="w">        </span><span class="sd">"""Get the quantity definitions of all possible inputs.</span>
-
-<span class="sd">        Args:</span>
-<span class="sd">            verbose (int, optional): If non-zero, show a progress bar.</span>
-
-<span class="sd">        Returns:</span>
-<span class="sd">            dict: Maps each input name to its quantity properties.</span>
-<span class="sd">        """</span>
-        <span class="n">iq</span> <span class="o">=</span> <span class="p">{}</span>
-        <span class="k">for</span> <span class="n">k</span> <span class="ow">in</span> <span class="bp">cls</span><span class="o">.</span><span class="n">all_inputs</span><span class="p">(</span><span class="n">verbose</span><span class="p">):</span>
-            <span class="n">iq</span><span class="p">[</span><span class="n">k</span><span class="p">]</span> <span class="o">=</span> <span class="n">Qty</span><span class="p">(</span><span class="n">k</span><span class="p">,</span> <span class="n">quantities</span><span class="o">=</span><span class="bp">cls</span><span class="o">.</span><span class="n">quantities</span><span class="p">)</span><span class="o">.</span><span class="n">_dct</span>
-        <span class="k">return</span> <span class="n">iq</span>
-
-    <span class="nd">@classmethod</span>
-    <span class="k">def</span><span class="w"> </span><span class="nf">_all_output_quantities</span><span class="p">(</span><span class="bp">cls</span><span class="p">,</span> <span class="n">verbose</span><span class="o">=</span><span class="mi">0</span><span class="p">):</span>
-<span class="w">        </span><span class="sd">"""Get the quantity definitions of all possible outputs.</span>
-
-<span class="sd">        Args:</span>
-<span class="sd">            verbose (int, optional): If non-zero, show a progress bar.</span>
-
-<span class="sd">        Returns:</span>
-<span class="sd">            dict: Maps each output name to its quantity properties.</span>
-<span class="sd">        """</span>
-        <span class="n">oq</span> <span class="o">=</span> <span class="p">{}</span>
-        <span class="k">for</span> <span class="n">k</span> <span class="ow">in</span> <span class="bp">cls</span><span class="o">.</span><span class="n">all_outputs</span><span class="p">(</span><span class="n">verbose</span><span class="p">):</span>
-            <span class="n">oq</span><span class="p">[</span><span class="n">k</span><span class="p">]</span> <span class="o">=</span> <span class="n">Qty</span><span class="p">(</span><span class="n">k</span><span class="p">,</span> <span class="n">quantities</span><span class="o">=</span><span class="bp">cls</span><span class="o">.</span><span class="n">quantities</span><span class="p">)</span><span class="o">.</span><span class="n">_dct</span>
-        <span class="k">return</span> <span class="n">oq</span>
-
-    <span class="nd">@classmethod</span>
-    <span class="k">def</span><span class="w"> </span><span class="nf">_all_io_quantities</span><span class="p">(</span><span class="bp">cls</span><span class="p">,</span> <span class="n">verbose</span><span class="o">=</span><span class="mi">0</span><span class="p">,</span> <span class="n">sample</span><span class="p">:</span> <span class="nb">int</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span> <span class="n">seed</span><span class="p">:</span> <span class="nb">int</span> <span class="o">=</span> <span class="kc">None</span><span class="p">):</span>
-<span class="w">        </span><span class="sd">"""Get the quantity definitions of all possible inputs and outputs.</span>
-
-<span class="sd">        Args:</span>
-<span class="sd">            verbose (int, optional): If non-zero, show a progress bar.</span>
-<span class="sd">            sample (int, optional): Only inspect this many randomly drawn</span>
-<span class="sd">                configurations instead of all of them.</span>
-<span class="sd">            seed (int, optional): Seed for the random sampling.</span>
-
-<span class="sd">        Returns:</span>
-<span class="sd">            tuple: A tuple (iq, oq) of dictionaries that map input and</span>
-<span class="sd">            output names, respectively, to their quantity properties.</span>
-<span class="sd">        """</span>
-        <span class="n">inputs</span><span class="p">,</span> <span class="n">outputs</span> <span class="o">=</span> <span class="bp">cls</span><span class="o">.</span><span class="n">all_io</span><span class="p">(</span><span class="n">verbose</span><span class="p">,</span> <span class="n">sample</span><span class="o">=</span><span class="n">sample</span><span class="p">,</span> <span class="n">seed</span><span class="o">=</span><span class="n">seed</span><span class="p">)</span>
-        <span class="n">iq</span> <span class="o">=</span> <span class="p">{}</span>
-        <span class="k">for</span> <span class="n">k</span> <span class="ow">in</span> <span class="n">inputs</span><span class="p">:</span>
-            <span class="n">iq</span><span class="p">[</span><span class="n">k</span><span class="p">]</span> <span class="o">=</span> <span class="n">Qty</span><span class="p">(</span><span class="n">k</span><span class="p">,</span> <span class="n">quantities</span><span class="o">=</span><span class="bp">cls</span><span class="o">.</span><span class="n">quantities</span><span class="p">)</span><span class="o">.</span><span class="n">_dct</span>
-        <span class="n">oq</span> <span class="o">=</span> <span class="p">{}</span>
-        <span class="k">for</span> <span class="n">k</span> <span class="ow">in</span> <span class="n">outputs</span><span class="p">:</span>
-            <span class="n">oq</span><span class="p">[</span><span class="n">k</span><span class="p">]</span> <span class="o">=</span> <span class="n">Qty</span><span class="p">(</span><span class="n">k</span><span class="p">,</span> <span class="n">quantities</span><span class="o">=</span><span class="bp">cls</span><span class="o">.</span><span class="n">quantities</span><span class="p">)</span><span class="o">.</span><span class="n">_dct</span>
-        <span class="k">return</span> <span class="n">iq</span><span class="p">,</span> <span class="n">oq</span>
-
-<div class="viewcode-block" id="Module.all_configs">
-<a class="viewcode-back" href="../../../api/dcmri.Module.html#dcmri.Module.all_configs">[docs]</a>
-    <span class="nd">@classmethod</span>
-    <span class="k">def</span><span class="w"> </span><span class="nf">all_configs</span><span class="p">(</span><span class="bp">cls</span><span class="p">,</span> <span class="n">sample</span><span class="p">:</span> <span class="nb">int</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span> <span class="n">seed</span><span class="p">:</span> <span class="nb">int</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span> <span class="n">valid</span><span class="o">=</span><span class="kc">False</span><span class="p">):</span>
+    <span class="k">def</span><span class="w"> </span><span class="nf">all_states</span><span class="p">(</span><span class="bp">cls</span><span class="p">,</span> <span class="n">sample</span><span class="p">:</span> <span class="nb">int</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span> <span class="n">seed</span><span class="p">:</span> <span class="nb">int</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span> <span class="n">valid</span><span class="o">=</span><span class="kc">False</span><span class="p">):</span>
 <span class="w">        </span><span class="sd">"""List the possible configurations of this class.</span>
 
 <span class="sd">        Without ``sample``, this is the full product of all values in</span>
@@ -1128,7 +882,7 @@
 <span class="sd">            seed (int, optional): Seed for the random sampling.</span>
 <span class="sd">            valid (bool, optional): If True, only return configurations</span>
 <span class="sd">                that the class accepts, i.e. that do not raise</span>
-<span class="sd">                ``InvalidConfig``. This requires instantiating each one.</span>
+<span class="sd">                ``InvalidState``. This requires instantiating each one.</span>
 <span class="sd">                Defaults to False.</span>
 
 <span class="sd">        Returns:</span>
@@ -1136,13 +890,13 @@
 <span class="sd">            ``sample``, fewer are returned if the search space is</span>
 <span class="sd">            exhausted first.</span>
 <span class="sd">        """</span>
-        <span class="n">keys</span> <span class="o">=</span> <span class="nb">list</span><span class="p">(</span><span class="bp">cls</span><span class="o">.</span><span class="n">configs</span><span class="o">.</span><span class="n">keys</span><span class="p">())</span>
-        <span class="n">value_lists</span> <span class="o">=</span> <span class="p">[</span><span class="nb">list</span><span class="p">(</span><span class="bp">cls</span><span class="o">.</span><span class="n">configs</span><span class="p">[</span><span class="n">key</span><span class="p">])</span> <span class="k">for</span> <span class="n">key</span> <span class="ow">in</span> <span class="n">keys</span><span class="p">]</span>  <span class="c1"># sets -&gt; lists, indexable</span>
+        <span class="n">keys</span> <span class="o">=</span> <span class="nb">list</span><span class="p">(</span><span class="bp">cls</span><span class="o">.</span><span class="n">_options</span><span class="o">.</span><span class="n">keys</span><span class="p">())</span>
+        <span class="n">value_lists</span> <span class="o">=</span> <span class="p">[</span><span class="nb">list</span><span class="p">(</span><span class="bp">cls</span><span class="o">.</span><span class="n">_options</span><span class="p">[</span><span class="n">key</span><span class="p">])</span> <span class="k">for</span> <span class="n">key</span> <span class="ow">in</span> <span class="n">keys</span><span class="p">]</span>  <span class="c1"># sets -&gt; lists, indexable</span>
 
-        <span class="k">def</span><span class="w"> </span><span class="nf">is_valid</span><span class="p">(</span><span class="n">cnfg</span><span class="p">):</span>
+        <span class="k">def</span><span class="w"> </span><span class="nf">is_valid</span><span class="p">(</span><span class="n">instance</span><span class="p">:</span><span class="n">Module</span><span class="p">,</span> <span class="n">cnfg</span><span class="p">):</span>
             <span class="k">try</span><span class="p">:</span>
-                <span class="bp">cls</span><span class="p">(</span><span class="o">**</span><span class="n">cnfg</span><span class="p">)</span>
-            <span class="k">except</span> <span class="n">InvalidConfig</span><span class="p">:</span>
+                <span class="n">instance</span><span class="o">.</span><span class="n">set</span><span class="p">(</span><span class="n">cnfg</span><span class="p">)</span>
+            <span class="k">except</span> <span class="n">InvalidState</span><span class="p">:</span>
                 <span class="k">return</span> <span class="kc">False</span>
             <span class="k">return</span> <span class="kc">True</span>
 
@@ -1154,9 +908,10 @@
             <span class="k">if</span> <span class="n">valid</span><span class="p">:</span>
                 <span class="n">combos</span> <span class="o">=</span> <span class="n">tqdm</span><span class="p">(</span><span class="n">combos</span><span class="p">,</span> <span class="n">total</span><span class="o">=</span><span class="n">total</span><span class="p">,</span> <span class="n">desc</span><span class="o">=</span><span class="s1">'Checking configurations..'</span><span class="p">)</span>
                 <span class="n">result</span> <span class="o">=</span> <span class="p">[]</span>
+                <span class="n">instance</span> <span class="o">=</span> <span class="bp">cls</span><span class="p">()</span>
                 <span class="k">for</span> <span class="n">c</span> <span class="ow">in</span> <span class="n">combos</span><span class="p">:</span>
                     <span class="n">cnfg</span> <span class="o">=</span> <span class="nb">dict</span><span class="p">(</span><span class="nb">zip</span><span class="p">(</span><span class="n">keys</span><span class="p">,</span> <span class="n">c</span><span class="p">))</span>
-                    <span class="k">if</span> <span class="n">is_valid</span><span class="p">(</span><span class="n">cnfg</span><span class="p">):</span>
+                    <span class="k">if</span> <span class="n">is_valid</span><span class="p">(</span><span class="n">instance</span><span class="p">,</span> <span class="n">cnfg</span><span class="p">):</span>
                         <span class="n">result</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="n">cnfg</span><span class="p">)</span>
                 <span class="k">return</span> <span class="n">result</span>
             <span class="k">return</span> <span class="p">[</span><span class="nb">dict</span><span class="p">(</span><span class="nb">zip</span><span class="p">(</span><span class="n">keys</span><span class="p">,</span> <span class="n">c</span><span class="p">))</span> <span class="k">for</span> <span class="n">c</span> <span class="ow">in</span> <span class="n">combos</span><span class="p">]</span>
@@ -1169,6 +924,8 @@
         <span class="n">pbar</span> <span class="o">=</span> <span class="n">tqdm</span><span class="p">(</span><span class="n">total</span><span class="o">=</span><span class="n">sample</span><span class="p">,</span> <span class="n">desc</span><span class="o">=</span><span class="s1">'Sampling configurations..'</span><span class="p">)</span> <span class="k">if</span> <span class="n">valid</span> <span class="k">else</span> <span class="kc">None</span>
 
         <span class="n">total</span> <span class="o">=</span> <span class="n">math</span><span class="o">.</span><span class="n">prod</span><span class="p">(</span><span class="nb">len</span><span class="p">(</span><span class="n">vals</span><span class="p">)</span> <span class="k">for</span> <span class="n">vals</span> <span class="ow">in</span> <span class="n">value_lists</span><span class="p">)</span>
+        <span class="k">if</span> <span class="n">valid</span><span class="p">:</span>
+            <span class="n">instance</span> <span class="o">=</span> <span class="bp">cls</span><span class="p">()</span>
 
         <span class="k">while</span> <span class="nb">len</span><span class="p">(</span><span class="n">results</span><span class="p">)</span> <span class="o">&lt;</span> <span class="n">sample</span> <span class="ow">and</span> <span class="nb">len</span><span class="p">(</span><span class="n">seen</span><span class="p">)</span> <span class="o">&lt;</span> <span class="n">total</span><span class="p">:</span>
             <span class="n">combination</span> <span class="o">=</span> <span class="nb">tuple</span><span class="p">(</span><span class="n">vals</span><span class="p">[</span><span class="n">rng</span><span class="o">.</span><span class="n">integers</span><span class="p">(</span><span class="nb">len</span><span class="p">(</span><span class="n">vals</span><span class="p">))]</span> <span class="k">for</span> <span class="n">vals</span> <span class="ow">in</span> <span class="n">value_lists</span><span class="p">)</span>
@@ -1177,8 +934,9 @@
             <span class="n">seen</span><span class="o">.</span><span class="n">add</span><span class="p">(</span><span class="n">combination</span><span class="p">)</span>
 
             <span class="n">cnfg</span> <span class="o">=</span> <span class="nb">dict</span><span class="p">(</span><span class="nb">zip</span><span class="p">(</span><span class="n">keys</span><span class="p">,</span> <span class="n">combination</span><span class="p">))</span>
-            <span class="k">if</span> <span class="n">valid</span> <span class="ow">and</span> <span class="ow">not</span> <span class="n">is_valid</span><span class="p">(</span><span class="n">cnfg</span><span class="p">):</span>
-                <span class="k">continue</span>
+            <span class="k">if</span> <span class="n">valid</span><span class="p">:</span>
+                <span class="k">if</span> <span class="ow">not</span> <span class="n">is_valid</span><span class="p">(</span><span class="n">instance</span><span class="p">,</span> <span class="n">cnfg</span><span class="p">):</span>
+                    <span class="k">continue</span>
 
             <span class="n">results</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="n">cnfg</span><span class="p">)</span>
             <span class="k">if</span> <span class="n">pbar</span><span class="p">:</span>
@@ -1187,91 +945,14 @@
         <span class="k">if</span> <span class="n">pbar</span><span class="p">:</span>
             <span class="n">pbar</span><span class="o">.</span><span class="n">close</span><span class="p">()</span>
 
-        <span class="c1"># rng.shuffle(results)</span>
         <span class="k">return</span> <span class="n">results</span></div>
-
-
-<div class="viewcode-block" id="Module.all_inputs">
-<a class="viewcode-back" href="../../../api/dcmri.Module.html#dcmri.Module.all_inputs">[docs]</a>
-    <span class="nd">@classmethod</span>
-    <span class="k">def</span><span class="w"> </span><span class="nf">all_inputs</span><span class="p">(</span><span class="bp">cls</span><span class="p">,</span> <span class="n">verbose</span><span class="o">=</span><span class="mi">0</span><span class="p">):</span>
-<span class="w">        </span><span class="sd">"""Get every input that occurs in any valid configuration.</span>
-
-<span class="sd">        If the class attribute ``_all_inputs`` is set, it is returned</span>
-<span class="sd">        directly, which skips the (slow) enumeration of configurations.</span>
-
-<span class="sd">        Args:</span>
-<span class="sd">            verbose (int, optional): If non-zero, show a progress bar.</span>
-<span class="sd">                Defaults to 0.</span>
-
-<span class="sd">        Returns:</span>
-<span class="sd">            set: Names of all possible inputs.</span>
-<span class="sd">        """</span>
-        <span class="k">if</span> <span class="bp">cls</span><span class="o">.</span><span class="n">_all_inputs</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span><span class="p">:</span>
-            <span class="k">return</span> <span class="bp">cls</span><span class="o">.</span><span class="n">_all_inputs</span>
-        <span class="n">configs</span> <span class="o">=</span> <span class="bp">cls</span><span class="o">.</span><span class="n">all_configs</span><span class="p">()</span>
-        <span class="k">if</span> <span class="n">verbose</span><span class="o">==</span><span class="mi">0</span><span class="p">:</span>
-            <span class="n">iterator</span> <span class="o">=</span> <span class="n">configs</span>
-        <span class="k">else</span><span class="p">:</span>
-            <span class="n">iterator</span> <span class="o">=</span> <span class="n">tqdm</span><span class="p">(</span><span class="nb">list</span><span class="p">(</span><span class="n">configs</span><span class="p">),</span> <span class="n">desc</span><span class="o">=</span><span class="s1">'Collecting inputs..'</span><span class="p">)</span>
-
-        <span class="n">inputs</span> <span class="o">=</span> <span class="nb">set</span><span class="p">()</span>
-        <span class="k">for</span> <span class="n">cnfg</span> <span class="ow">in</span> <span class="n">iterator</span><span class="p">:</span>
-            <span class="k">try</span><span class="p">:</span>
-                <span class="n">model</span> <span class="o">=</span> <span class="bp">cls</span><span class="p">(</span><span class="o">**</span><span class="n">cnfg</span><span class="p">)</span>
-            <span class="k">except</span> <span class="n">InvalidConfig</span><span class="p">:</span>
-                <span class="k">continue</span>
-            <span class="k">else</span><span class="p">:</span>
-                <span class="n">inputs</span> <span class="o">|=</span> <span class="n">model</span><span class="o">.</span><span class="n">inputs</span><span class="p">()</span>
-        <span class="k">return</span> <span class="n">inputs</span> </div>
-
-
-<div class="viewcode-block" id="Module.all_outputs">
-<a class="viewcode-back" href="../../../api/dcmri.Module.html#dcmri.Module.all_outputs">[docs]</a>
-    <span class="nd">@classmethod</span>
-    <span class="k">def</span><span class="w"> </span><span class="nf">all_outputs</span><span class="p">(</span><span class="bp">cls</span><span class="p">,</span> <span class="n">verbose</span><span class="o">=</span><span class="mi">0</span><span class="p">):</span>
-<span class="w">        </span><span class="sd">"""Get every output that occurs in any valid configuration.</span>
-
-<span class="sd">        If the class attribute ``_all_outputs`` is set, it is returned</span>
-<span class="sd">        directly, which skips the (slow) enumeration of configurations.</span>
-
-<span class="sd">        Args:</span>
-<span class="sd">            verbose (int, optional): If non-zero, show a progress bar.</span>
-<span class="sd">                Defaults to 0.</span>
-
-<span class="sd">        Returns:</span>
-<span class="sd">            set: Names of all possible outputs.</span>
-<span class="sd">        """</span>
-
-        <span class="k">if</span> <span class="bp">cls</span><span class="o">.</span><span class="n">_all_outputs</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span><span class="p">:</span>
-            <span class="k">return</span> <span class="bp">cls</span><span class="o">.</span><span class="n">_all_outputs</span>
-        <span class="n">configs</span> <span class="o">=</span> <span class="bp">cls</span><span class="o">.</span><span class="n">all_configs</span><span class="p">()</span>
-        <span class="k">if</span> <span class="n">verbose</span><span class="o">==</span><span class="mi">0</span><span class="p">:</span>
-            <span class="n">iterator</span> <span class="o">=</span> <span class="n">configs</span>
-        <span class="k">else</span><span class="p">:</span>
-            <span class="n">iterator</span> <span class="o">=</span> <span class="n">tqdm</span><span class="p">(</span><span class="nb">list</span><span class="p">(</span><span class="n">configs</span><span class="p">),</span> <span class="n">desc</span><span class="o">=</span><span class="s1">'Collecting outputs..'</span><span class="p">)</span>
-
-        <span class="n">outputs</span> <span class="o">=</span> <span class="nb">set</span><span class="p">()</span>
-        <span class="k">for</span> <span class="n">cnfg</span> <span class="ow">in</span> <span class="n">iterator</span><span class="p">:</span>
-            <span class="k">try</span><span class="p">:</span>
-                <span class="n">model</span> <span class="o">=</span> <span class="bp">cls</span><span class="p">(</span><span class="o">**</span><span class="n">cnfg</span><span class="p">)</span>
-            <span class="k">except</span> <span class="n">InvalidConfig</span><span class="p">:</span>
-                <span class="k">continue</span>
-            <span class="k">else</span><span class="p">:</span>
-                <span class="n">outputs</span> <span class="o">|=</span> <span class="n">model</span><span class="o">.</span><span class="n">outputs</span><span class="p">()</span>
-        <span class="k">return</span> <span class="n">outputs</span> </div>
 
 
 <div class="viewcode-block" id="Module.all_io">
 <a class="viewcode-back" href="../../../api/dcmri.Module.html#dcmri.Module.all_io">[docs]</a>
     <span class="nd">@classmethod</span>
-    <span class="k">def</span><span class="w"> </span><span class="nf">all_io</span><span class="p">(</span><span class="bp">cls</span><span class="p">,</span> <span class="n">verbose</span><span class="o">=</span><span class="mi">0</span><span class="p">,</span> <span class="n">sample</span><span class="p">:</span> <span class="nb">int</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span> <span class="n">seed</span><span class="p">:</span> <span class="nb">int</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span> <span class="n">split</span><span class="o">=</span><span class="kc">True</span><span class="p">):</span>
+    <span class="k">def</span><span class="w"> </span><span class="nf">all_io</span><span class="p">(</span><span class="bp">cls</span><span class="p">,</span> <span class="n">verbose</span><span class="o">=</span><span class="mi">0</span><span class="p">,</span> <span class="n">sample</span><span class="p">:</span> <span class="nb">int</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span> <span class="n">seed</span><span class="p">:</span> <span class="nb">int</span> <span class="o">=</span> <span class="kc">None</span><span class="p">):</span>
 <span class="w">        </span><span class="sd">"""Get every input and output that occurs in any valid configuration.</span>
-
-<span class="sd">        This is faster than calling :meth:`all_inputs` and</span>
-<span class="sd">        :meth:`all_outputs` separately, as each configuration is built</span>
-<span class="sd">        only once. If both ``_all_inputs`` and ``_all_outputs`` are set on</span>
-<span class="sd">        the class, they are returned directly.</span>
 
 <span class="sd">        Args:</span>
 <span class="sd">            verbose (int, optional): If non-zero, show a progress bar and</span>
@@ -1280,24 +961,16 @@
 <span class="sd">                configurations (valid or not) instead of all of them.</span>
 <span class="sd">                The result may then be incomplete.</span>
 <span class="sd">            seed (int, optional): Seed for the random sampling.</span>
-<span class="sd">            split (bool, optional): If True, return inputs and outputs</span>
-<span class="sd">                separately. If False, return their union. Defaults to</span>
-<span class="sd">                True.</span>
 
 <span class="sd">        Returns:</span>
-<span class="sd">            tuple or set: A tuple (inputs, outputs) of sets of names if</span>
-<span class="sd">            ``split`` is True, otherwise a single set with both.</span>
+<span class="sd">            tuple: A tuple (inputs, outputs) of sets.</span>
 <span class="sd">        """</span>
-        <span class="k">if</span> <span class="bp">cls</span><span class="o">.</span><span class="n">_all_inputs</span> <span class="ow">and</span> <span class="bp">cls</span><span class="o">.</span><span class="n">_all_outputs</span><span class="p">:</span>
-            <span class="k">if</span> <span class="ow">not</span> <span class="n">split</span><span class="p">:</span>
-                <span class="k">return</span> <span class="bp">cls</span><span class="o">.</span><span class="n">_all_inputs</span> <span class="o">|</span> <span class="bp">cls</span><span class="o">.</span><span class="n">_all_outputs</span>
-            <span class="k">return</span> <span class="bp">cls</span><span class="o">.</span><span class="n">_all_inputs</span><span class="p">,</span> <span class="bp">cls</span><span class="o">.</span><span class="n">_all_outputs</span>
-
-        <span class="n">keys</span> <span class="o">=</span> <span class="nb">list</span><span class="p">(</span><span class="bp">cls</span><span class="o">.</span><span class="n">configs</span><span class="o">.</span><span class="n">keys</span><span class="p">())</span>
-        <span class="n">value_lists</span> <span class="o">=</span> <span class="p">[</span><span class="nb">list</span><span class="p">(</span><span class="bp">cls</span><span class="o">.</span><span class="n">configs</span><span class="p">[</span><span class="n">key</span><span class="p">])</span> <span class="k">for</span> <span class="n">key</span> <span class="ow">in</span> <span class="n">keys</span><span class="p">]</span>
+        <span class="n">keys</span> <span class="o">=</span> <span class="nb">list</span><span class="p">(</span><span class="bp">cls</span><span class="o">.</span><span class="n">_options</span><span class="o">.</span><span class="n">keys</span><span class="p">())</span>
+        <span class="n">value_lists</span> <span class="o">=</span> <span class="p">[</span><span class="nb">list</span><span class="p">(</span><span class="bp">cls</span><span class="o">.</span><span class="n">_options</span><span class="p">[</span><span class="n">key</span><span class="p">])</span> <span class="k">for</span> <span class="n">key</span> <span class="ow">in</span> <span class="n">keys</span><span class="p">]</span>
 
         <span class="n">inputs</span> <span class="o">=</span> <span class="nb">set</span><span class="p">()</span>
         <span class="n">outputs</span> <span class="o">=</span> <span class="nb">set</span><span class="p">()</span>
+        <span class="n">model</span> <span class="o">=</span> <span class="bp">cls</span><span class="p">()</span>
 
         <span class="k">if</span> <span class="n">sample</span> <span class="ow">is</span> <span class="kc">None</span><span class="p">:</span>
             <span class="n">total</span> <span class="o">=</span> <span class="n">math</span><span class="o">.</span><span class="n">prod</span><span class="p">(</span><span class="nb">len</span><span class="p">(</span><span class="n">v</span><span class="p">)</span> <span class="k">for</span> <span class="n">v</span> <span class="ow">in</span> <span class="n">value_lists</span><span class="p">)</span>
@@ -1308,21 +981,19 @@
 
             <span class="n">cnt</span> <span class="o">=</span> <span class="mi">0</span>
             <span class="k">for</span> <span class="n">combination</span> <span class="ow">in</span> <span class="n">combos</span><span class="p">:</span>
-                <span class="n">cnfg</span> <span class="o">=</span> <span class="nb">dict</span><span class="p">(</span><span class="nb">zip</span><span class="p">(</span><span class="n">keys</span><span class="p">,</span> <span class="n">combination</span><span class="p">))</span>
+                <span class="n">state</span> <span class="o">=</span> <span class="nb">dict</span><span class="p">(</span><span class="nb">zip</span><span class="p">(</span><span class="n">keys</span><span class="p">,</span> <span class="n">combination</span><span class="p">))</span>
                 <span class="k">try</span><span class="p">:</span>
-                    <span class="n">model</span> <span class="o">=</span> <span class="bp">cls</span><span class="p">(</span><span class="o">**</span><span class="n">cnfg</span><span class="p">)</span>
-                <span class="k">except</span> <span class="n">InvalidConfig</span><span class="p">:</span>
+                    <span class="n">model</span><span class="o">.</span><span class="n">set</span><span class="p">(</span><span class="n">state</span><span class="p">)</span>
+                <span class="k">except</span> <span class="n">InvalidState</span><span class="p">:</span>
                     <span class="k">continue</span>
                 <span class="k">else</span><span class="p">:</span>
                     <span class="n">cnt</span> <span class="o">+=</span> <span class="mi">1</span>
-                    <span class="n">inputs</span> <span class="o">|=</span> <span class="n">model</span><span class="o">.</span><span class="n">inputs</span><span class="p">()</span>
-                    <span class="n">outputs</span> <span class="o">|=</span> <span class="n">model</span><span class="o">.</span><span class="n">outputs</span><span class="p">()</span>
+                    <span class="n">inputs</span> <span class="o">|=</span> <span class="n">model</span><span class="o">.</span><span class="n">inputs</span>
+                    <span class="n">outputs</span> <span class="o">|=</span> <span class="n">model</span><span class="o">.</span><span class="n">outputs</span>
 
             <span class="k">if</span> <span class="n">verbose</span><span class="p">:</span>
                 <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s1">'</span><span class="si">{</span><span class="n">cnt</span><span class="si">}</span><span class="s1"> configurations found!'</span><span class="p">)</span>
 
-            <span class="k">if</span> <span class="ow">not</span> <span class="n">split</span><span class="p">:</span>
-                <span class="k">return</span> <span class="n">inputs</span> <span class="o">|</span> <span class="n">outputs</span>
             <span class="k">return</span> <span class="n">inputs</span><span class="p">,</span> <span class="n">outputs</span>
 
         <span class="c1"># Sample requested: draw random combinations directly, never touching the full product.</span>
@@ -1346,19 +1017,19 @@
                 <span class="k">continue</span>  <span class="c1"># avoid duplicate configs, same as original replace=False</span>
             <span class="n">seen</span><span class="o">.</span><span class="n">add</span><span class="p">(</span><span class="n">combination</span><span class="p">)</span>
 
-            <span class="n">cnfg</span> <span class="o">=</span> <span class="nb">dict</span><span class="p">(</span><span class="nb">zip</span><span class="p">(</span><span class="n">keys</span><span class="p">,</span> <span class="n">combination</span><span class="p">))</span>
-            <span class="n">results</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="n">cnfg</span><span class="p">)</span>
+            <span class="n">state</span> <span class="o">=</span> <span class="nb">dict</span><span class="p">(</span><span class="nb">zip</span><span class="p">(</span><span class="n">keys</span><span class="p">,</span> <span class="n">combination</span><span class="p">))</span>
+            <span class="n">results</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="n">state</span><span class="p">)</span>
             <span class="k">if</span> <span class="n">pbar</span><span class="p">:</span>
                 <span class="n">pbar</span><span class="o">.</span><span class="n">update</span><span class="p">(</span><span class="mi">1</span><span class="p">)</span>
 
             <span class="k">try</span><span class="p">:</span>
-                <span class="n">model</span> <span class="o">=</span> <span class="bp">cls</span><span class="p">(</span><span class="o">**</span><span class="n">cnfg</span><span class="p">)</span>
-            <span class="k">except</span> <span class="n">InvalidConfig</span><span class="p">:</span>
+                <span class="n">model</span><span class="o">.</span><span class="n">set</span><span class="p">(</span><span class="n">state</span><span class="p">)</span>
+            <span class="k">except</span> <span class="n">InvalidState</span><span class="p">:</span>
                 <span class="k">continue</span>
             <span class="k">else</span><span class="p">:</span>
                 <span class="n">cnt</span> <span class="o">+=</span> <span class="mi">1</span>
-                <span class="n">inputs</span> <span class="o">|=</span> <span class="n">model</span><span class="o">.</span><span class="n">inputs</span><span class="p">()</span>
-                <span class="n">outputs</span> <span class="o">|=</span> <span class="n">model</span><span class="o">.</span><span class="n">outputs</span><span class="p">()</span>
+                <span class="n">inputs</span> <span class="o">|=</span> <span class="n">model</span><span class="o">.</span><span class="n">inputs</span>
+                <span class="n">outputs</span> <span class="o">|=</span> <span class="n">model</span><span class="o">.</span><span class="n">outputs</span>
 
         <span class="k">if</span> <span class="n">verbose</span><span class="p">:</span>
             <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s1">'</span><span class="si">{</span><span class="n">cnt</span><span class="si">}</span><span class="s1"> configurations found!'</span><span class="p">)</span>
@@ -1366,72 +1037,23 @@
         <span class="k">if</span> <span class="n">pbar</span><span class="p">:</span>
             <span class="n">pbar</span><span class="o">.</span><span class="n">close</span><span class="p">()</span>
 
-        <span class="k">if</span> <span class="ow">not</span> <span class="n">split</span><span class="p">:</span>
-            <span class="k">return</span> <span class="n">inputs</span> <span class="o">|</span> <span class="n">outputs</span>
         <span class="k">return</span> <span class="n">inputs</span><span class="p">,</span> <span class="n">outputs</span></div>
-
-        
-    <span class="c1">#</span>
-    <span class="c1"># The following functions need to be reimplemented</span>
-    <span class="c1">#</span>
-
-    <span class="k">def</span><span class="w"> </span><span class="nf">_call</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="o">*</span><span class="n">args</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">set</span><span class="p">:</span> 
-<span class="w">        </span><span class="sd">"""Compute the outputs from the inputs.</span>
-
-<span class="sd">        Must be implemented by subclasses.</span>
-
-<span class="sd">        Args:</span>
-<span class="sd">            *args: Receives a dictionary of input values keyed by</span>
-<span class="sd">                internal name, plus any extra arguments given to</span>
-<span class="sd">                ``__call__``.</span>
-
-<span class="sd">        Returns:</span>
-<span class="sd">            dict: Output values keyed by internal name.</span>
-<span class="sd">        """</span>
-        <span class="k">raise</span> <span class="ne">NotImplementedError</span><span class="p">(</span><span class="s1">'No _call method defined'</span><span class="p">)</span>
-
-<div class="viewcode-block" id="Module.inputs">
-<a class="viewcode-back" href="../../../api/dcmri.Module.html#dcmri.Module.inputs">[docs]</a>
-    <span class="k">def</span><span class="w"> </span><span class="nf">inputs</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">set</span><span class="p">:</span> <span class="c1"># depends on self._cnfg</span>
-<span class="w">        </span><span class="sd">"""Get the names of the inputs for the current configuration.</span>
-
-<span class="sd">        Must be implemented by subclasses.</span>
-
-<span class="sd">        Returns:</span>
-<span class="sd">            set: Internal input names.</span>
-<span class="sd">        """</span>
-        <span class="k">raise</span> <span class="ne">NotImplementedError</span><span class="p">(</span><span class="s1">'No inputs method defined'</span><span class="p">)</span></div>
-
-    
-<div class="viewcode-block" id="Module.outputs">
-<a class="viewcode-back" href="../../../api/dcmri.Module.html#dcmri.Module.outputs">[docs]</a>
-    <span class="k">def</span><span class="w"> </span><span class="nf">outputs</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">set</span><span class="p">:</span> <span class="c1"># depends on self._cnfg</span>
-<span class="w">        </span><span class="sd">"""Get the names of the outputs for the current configuration.</span>
-
-<span class="sd">        Must be implemented by subclasses.</span>
-
-<span class="sd">        Returns:</span>
-<span class="sd">            set: Internal output names.</span>
-<span class="sd">        """</span>
-        <span class="k">raise</span> <span class="ne">NotImplementedError</span><span class="p">(</span><span class="s1">'No outputs method defined'</span><span class="p">)</span></div>
 </div>
 
-    
 
 
 
-<span class="c1"># Helper function</span>
 
 
-<span class="k">def</span><span class="w"> </span><span class="nf">print_configs</span><span class="p">(</span><span class="n">title</span><span class="p">,</span> <span class="n">configs</span><span class="p">,</span> <span class="n">defaults</span><span class="p">,</span> <span class="n">width</span><span class="o">=</span><span class="mi">100</span><span class="p">):</span>
+<span class="k">def</span><span class="w"> </span><span class="nf">print_states</span><span class="p">(</span><span class="n">title</span><span class="p">,</span> <span class="n">states</span><span class="p">,</span> <span class="n">defaults</span><span class="p">,</span> <span class="n">width</span><span class="o">=</span><span class="mi">100</span><span class="p">):</span>
 
     <span class="k">def</span><span class="w"> </span><span class="nf">format_values</span><span class="p">(</span><span class="n">v</span><span class="p">):</span>
         <span class="k">return</span> <span class="s2">", "</span><span class="o">.</span><span class="n">join</span><span class="p">(</span><span class="nb">str</span><span class="p">(</span><span class="n">x</span><span class="p">)</span> <span class="k">for</span> <span class="n">x</span> <span class="ow">in</span> <span class="nb">sorted</span><span class="p">(</span><span class="n">v</span><span class="p">,</span> <span class="n">key</span><span class="o">=</span><span class="nb">str</span><span class="p">))</span>
 
-    <span class="n">key_w</span> <span class="o">=</span> <span class="nb">max</span><span class="p">((</span><span class="nb">len</span><span class="p">(</span><span class="nb">str</span><span class="p">(</span><span class="n">k</span><span class="p">))</span> <span class="k">for</span> <span class="n">k</span> <span class="ow">in</span> <span class="n">configs</span><span class="p">),</span> <span class="n">default</span><span class="o">=</span><span class="mi">3</span><span class="p">)</span>
+    <span class="n">key_w</span> <span class="o">=</span> <span class="nb">max</span><span class="p">((</span><span class="nb">len</span><span class="p">(</span><span class="nb">str</span><span class="p">(</span><span class="n">k</span><span class="p">))</span> <span class="k">for</span> <span class="n">k</span> <span class="ow">in</span> <span class="n">states</span><span class="p">),</span> <span class="n">default</span><span class="o">=</span><span class="mi">3</span><span class="p">)</span>
     <span class="n">key_w</span> <span class="o">=</span> <span class="nb">max</span><span class="p">(</span><span class="n">key_w</span><span class="p">,</span> <span class="nb">len</span><span class="p">(</span><span class="s2">"Key"</span><span class="p">))</span>
 
-    <span class="n">default_w</span> <span class="o">=</span> <span class="nb">max</span><span class="p">((</span><span class="nb">len</span><span class="p">(</span><span class="nb">str</span><span class="p">(</span><span class="n">defaults</span><span class="p">[</span><span class="n">k</span><span class="p">]))</span> <span class="k">for</span> <span class="n">k</span> <span class="ow">in</span> <span class="n">configs</span><span class="p">),</span> <span class="n">default</span><span class="o">=</span><span class="mi">7</span><span class="p">)</span>
+    <span class="n">default_w</span> <span class="o">=</span> <span class="nb">max</span><span class="p">((</span><span class="nb">len</span><span class="p">(</span><span class="nb">str</span><span class="p">(</span><span class="n">defaults</span><span class="p">[</span><span class="n">k</span><span class="p">]))</span> <span class="k">for</span> <span class="n">k</span> <span class="ow">in</span> <span class="n">states</span><span class="p">),</span> <span class="n">default</span><span class="o">=</span><span class="mi">7</span><span class="p">)</span>
     <span class="n">default_w</span> <span class="o">=</span> <span class="nb">max</span><span class="p">(</span><span class="n">default_w</span><span class="p">,</span> <span class="nb">len</span><span class="p">(</span><span class="s2">"Default"</span><span class="p">))</span>
 
     <span class="k">if</span> <span class="n">width</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span><span class="p">:</span>
@@ -1442,7 +1064,7 @@
         <span class="n">table_width</span> <span class="o">=</span> <span class="n">key_w</span> <span class="o">+</span> <span class="n">val_w</span> <span class="o">+</span> <span class="n">default_w</span> <span class="o">+</span> <span class="mi">10</span>  <span class="c1"># recompute in case val_w was clamped</span>
     <span class="k">else</span><span class="p">:</span>
         <span class="c1"># auto width, as before</span>
-        <span class="n">val_w</span> <span class="o">=</span> <span class="nb">max</span><span class="p">((</span><span class="nb">len</span><span class="p">(</span><span class="n">format_values</span><span class="p">(</span><span class="n">v</span><span class="p">))</span> <span class="k">for</span> <span class="n">v</span> <span class="ow">in</span> <span class="n">configs</span><span class="o">.</span><span class="n">values</span><span class="p">()),</span> <span class="n">default</span><span class="o">=</span><span class="mi">6</span><span class="p">)</span>
+        <span class="n">val_w</span> <span class="o">=</span> <span class="nb">max</span><span class="p">((</span><span class="nb">len</span><span class="p">(</span><span class="n">format_values</span><span class="p">(</span><span class="n">v</span><span class="p">))</span> <span class="k">for</span> <span class="n">v</span> <span class="ow">in</span> <span class="n">states</span><span class="o">.</span><span class="n">values</span><span class="p">()),</span> <span class="n">default</span><span class="o">=</span><span class="mi">6</span><span class="p">)</span>
         <span class="n">val_w</span> <span class="o">=</span> <span class="nb">max</span><span class="p">(</span><span class="n">val_w</span><span class="p">,</span> <span class="nb">len</span><span class="p">(</span><span class="s2">"Values"</span><span class="p">))</span>
         <span class="n">table_width</span> <span class="o">=</span> <span class="n">key_w</span> <span class="o">+</span> <span class="n">val_w</span> <span class="o">+</span> <span class="n">default_w</span> <span class="o">+</span> <span class="mi">10</span>
 
@@ -1462,7 +1084,7 @@
     <span class="n">lines</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="n">row</span><span class="p">(</span><span class="s2">"Key"</span><span class="p">,</span> <span class="s2">"Values"</span><span class="p">,</span> <span class="s2">"Default"</span><span class="p">))</span>
     <span class="n">lines</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="n">divider</span><span class="p">)</span>
 
-    <span class="k">for</span> <span class="n">k</span><span class="p">,</span> <span class="n">v</span> <span class="ow">in</span> <span class="n">configs</span><span class="o">.</span><span class="n">items</span><span class="p">():</span>
+    <span class="k">for</span> <span class="n">k</span><span class="p">,</span> <span class="n">v</span> <span class="ow">in</span> <span class="n">states</span><span class="o">.</span><span class="n">items</span><span class="p">():</span>
         <span class="n">text</span> <span class="o">=</span> <span class="n">format_values</span><span class="p">(</span><span class="n">v</span><span class="p">)</span>
         <span class="n">wrapped</span> <span class="o">=</span> <span class="n">textwrap</span><span class="o">.</span><span class="n">wrap</span><span class="p">(</span><span class="n">text</span><span class="p">,</span> <span class="n">width</span><span class="o">=</span><span class="n">val_w</span><span class="p">,</span> <span class="n">break_long_words</span><span class="o">=</span><span class="kc">False</span><span class="p">,</span> <span class="n">break_on_hyphens</span><span class="o">=</span><span class="kc">False</span><span class="p">)</span>
         <span class="n">wrapped</span> <span class="o">=</span> <span class="n">wrapped</span> <span class="ow">or</span> <span class="p">[</span><span class="s2">""</span><span class="p">]</span>  <span class="c1"># keep empty-set rows visible</span>
@@ -1504,8 +1126,8 @@
   </div>
   
   <!-- Scripts loaded after <body> so the DOM is not blocked -->
-  <script defer src="../../../_static/scripts/bootstrap.js?digest=75c7c72ae941e8b558d8"></script>
-<script defer src="../../../_static/scripts/pydata-sphinx-theme.js?digest=75c7c72ae941e8b558d8"></script>
+  <script defer src="../../../_static/scripts/bootstrap.js?digest=635c5482e65e7b04ff08"></script>
+<script defer src="../../../_static/scripts/pydata-sphinx-theme.js?digest=635c5482e65e7b04ff08"></script>
 
   <footer class="bd-footer">
 <div class="bd-footer__inner bd-page-width">
@@ -1538,7 +1160,7 @@
         <div class="footer-item">
 <p class="theme-version">
   <!-- # L10n: Setting the PST URL as an argument as this does not need to be localized -->
-  Built with the <a href="https://pydata-sphinx-theme.readthedocs.io/en/stable/index.html">PyData Sphinx Theme</a> 0.24.0.
+  Built with the <a href="https://pydata-sphinx-theme.readthedocs.io/en/stable/index.html">PyData Sphinx Theme</a> 0.25.0.
 </p></div>
       
     </div>

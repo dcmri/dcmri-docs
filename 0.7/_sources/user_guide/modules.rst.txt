@@ -4,545 +4,724 @@
 
 A **module** is the basic building block of more complex models in ``dcmri``. 
 It is a *configurable function with named inputs and outputs*: you choose a 
-configuration once, and
-then call it with a dictionary of inputs to get a dictionary of outputs.
+configuration once, and then call it with a dictionary of inputs to 
+get a dictionary of outputs. The inputs and outputs depend on the configuration, 
+and the module can be examined with built-in tools. 
 
-Modules are useful because:
-
-- **Names, not positions.** Inputs and outputs are identified by name, so a
-  module can be called with just the data it needs and ignores everything else.
-- **One class, many variants.** A single module class can describe a whole
-  family of models. The configuration decides which variant you get, and with
-  it which inputs and outputs are needed.
-- **They connect.** The outputs of one module can be renamed to match the
-  inputs of another, and several modules can be wrapped in a new module to
-  build a more complex one.
-- **They describe themselves.** A module can list its configurations, inputs
-  and outputs without being run.
-
-The examples below use toy modules to illustrate these points.
+The examples below use toy modules to illustrate how modules work, and 
+how they can be used and built.
 
 .. contents:: On this page
    :local:
    :depth: 1
 
-.. image:: /_static/module_diagram.svg
-   :alt: A module with inputs, outputs and configuration slots
+
+A simple module
+===============
+ 
+In its simplest form a module is a function that converts 
+inputs into outputs. :numref:`fig-gain-basic` shows a toy module 
+``Gain`` that multiplies a signal ``x`` by a ``gain``. It returns the 
+amplified signal ``y`` and its maximum ``peak``:
+
+.. figure:: /_static/module_diagram_basic_gain.svg
+   :name: fig-gain-basic
+   :alt: The simplest type of module, with inputs and outputs.
    :align: center
-   :width: 600px
+   :width: 300px
 
+   The simplest type of module, with inputs (bottom) and outputs (top).
+ 
+Formally, a module is a subclass of :class:`dcmri.Module`. At minimum 
+it implements three methods:
 
-Defining a module
-=================
- 
-A module is a subclass of :class:`dcmri.Module`. At minimum it implements three
-methods:
- 
-- ``inputs()`` returns the set of input names,
-- ``outputs()`` returns the set of output names,
-- ``_call(p)`` does the computation. It receives a dictionary ``p`` with a value
+- ``_inputs()`` returns the set of input names,
+- ``_outputs()`` returns the set of output names,
+- ``_run()`` does the computation. It receives a dictionary ``p`` with a value
   for each input and returns a dictionary with a value for each output.
+
+Addionally an optional ``_data()`` method can be defined to specify 
+default values for some or all inputs. This is not required to run the module 
+but it is convenient for large modules with large numbers of inputs:
+
+The ``Gain`` module in :numref:`fig-gain-basic` therefore can be 
+built like this:
  
-Here is a toy module that multiplies a signal ``x`` by a ``gain``. It returns
-the amplified signal ``y`` and its maximum ``peak``:
- 
-.. code-block:: python
+.. jupyter-execute::
  
    import numpy as np
-   import dcmri
+   import dcmri as dc
  
-   class Gain(dcmri.Module):
+   class Gain(dc.Module):
+
+      def _inputs(self):
+         return {'x', 'gain'}
+
+      def _outputs(self):
+         return {'y', 'peak'}
+
+      def _run(self, p):
+         y = p['gain'] * p['x']
+         return {'y': y, 'peak': np.max(y)}
+
+      def _data(self):
+         return {'x': 1.0, 'gain': 2.0, 'ymax':5.0}
+
+   
+Running the module is then a matter of passing a dictionary of input 
+``data`` to a ``run()`` method:
  
-       def inputs(self):
-           return {'x', 'gain'}
- 
-       def outputs(self):
-           return {'y', 'peak'}
- 
-       def _call(self, p):
-           y = p['gain'] * p['x']
-           return {'y': y, 'peak': float(np.max(y))}
- 
-Calling the module is then a matter of passing a dictionary:
- 
-.. code-block:: python
+.. jupyter-execute::
  
    x = np.array([1.0, 2.0, 3.0])
+   data = {'x': x, 'gain': 2.0}
+
+   Gain().run(data)
+
+Modules follow the convention that methods and attributes that start with an 
+underscore are only used to define the module and never accessed directly 
+by a user. Conversely, methods and attributes which are visible 
+to the module user never start with an underscore.
+
+Since we have chosen to provide a default ``_data()`` method in the definition, 
+we only need to provide values for the inputs that differ from the default. 
+So this produces the same result:
+
+.. jupyter-execute::
  
-   model = Gain()
-   model({'x': x, 'gain': 2.0})
-   # {'y': array([2., 4., 6.]), 'peak': 6.0}
+   data = {'x': x}
+   Gain().run(data)
  
-Extra entries in the dictionary are ignored, so the same dictionary can be
-passed to many different modules.
+Of course, if this is all you need, it would be much simpler to write a function. 
+This has exactly the same functionality and is much simpler to write 
+and understand:
+
+.. jupyter-execute::
  
+   def amplify(x=1.0, gain=2.0):
+      y = gain * x
+      return {'y': y, 'peak': y.max()}
+
+   amplify(**data)
+
+A key feature of modules is that they can be *configured* to run many 
+different functions with different in- and outputs, as the next section shows.
 
 
 Configuring a module
 ====================
- 
-Many models come in several variants. Instead of writing a separate class for
-each, a module declares its options in the class attribute ``configs``, which
-maps each option to its allowed values, and the default choices in
-``defaults``. The methods ``inputs()``, ``outputs()`` and ``_call()`` can then
-depend on the chosen configuration, which is stored in ``self._config``.
- 
-Let us extend the toy module with two options:
- 
+
+As an example of how a module can be configured, let us extend the 
+toy module ``Gain`` with three optional *settings* (:numref:`fig-gain-config`):
+
+- ``offset`` decides whether or not a constant offset ``c`` is added to 
+  the signal output.
 - ``kind`` chooses between a ``'linear'`` and a ``'saturating'`` gain. The
   saturating variant caps the output at a maximum value, which it needs as an
-  extra input ``xmax``.
+  extra input ``ymax``.
 - ``mode`` chooses whether the module also returns the ``peak`` of the output
   (``'with_peak'``) or only the signal itself (``'plain'``).
+
+.. figure:: /_static/module_diagram_gain_config.svg
+   :name: fig-gain-config
+   :alt: An extension of the Gain module with three optional settings
+   :align: center
+   :width: 400px
+
+   An extension of the Gain module with three optional settings
+
+A dictionary that associates each setting with a possible value is called 
+the *state* of the module instance. The *state* determines which function 
+is executed when the module is run.
  
-.. code-block:: python
+The different options can be implemented by defining the class attribute 
+``_options``, which maps each setting to its allowed values, and the 
+default state in ``_default_state``. 
+The state itself is stored in an internal value ``self._state`` dictionary when the module is 
+instantiated. The methods ``_inputs()``, ``_outputs()`` 
+and ``_run()`` can then depend on the state: 
+
+.. jupyter-execute::
  
-   class Gain(dcmri.Module):
+   class Gain(dc.Module):
+
+      _options = {
+         'offset': {True, False},
+         'kind': {'linear', 'saturating'},
+         'mode': {'plain', 'with_peak'},
+      }
+      _default_state = {
+         'offset': False, 
+         'kind': 'linear', 
+         'mode': 'with_peak'
+      }
+      def _inputs(self):
+         inputs = {'x', 'gain'}
+         if self._state['offset']:
+            inputs |= {'c'}
+         if self._state['kind'] == 'saturating':
+            inputs |= {'ymax'}
+         return inputs
+
+      def _outputs(self):
+         outputs = {'y'}
+         if self._state['mode'] == 'with_peak':
+            outputs |= {'peak'}
+         return outputs
+
+      def _run(self, p):
+         y = p['gain'] * p['x']
+         if self._state['offset']:
+            y += p['c']
+         if self._state['kind'] == 'saturating':
+            y = np.minimum(y, p['ymax'])
+         return {'y': y, 'peak': np.max(y)}
+
+      def _data(self):
+         return {'x': 1.0, 'gain': 2.0, 'c': 3, 'ymax':5}
+
+The settings provide a way of running different 
+models with the same interface. The state determines which inputs are used, 
+how they are processed, and which outputs are created. 
+
+In this example, we have chosen the default configuration equal to the simple version 
+of the ``Gain`` module defined earlier. Building a ``Gain`` model 
+without setting a configuration therefore behaves as the simple version:
+
+.. jupyter-execute::
  
-       configs = {
-           'kind': {'linear', 'saturating'},
-           'mode': {'plain', 'with_peak'},
-       }
-       defaults = {'kind': 'linear', 'mode': 'with_peak'}
+   Gain().run(data)
+
+As before, since we have provided defaults for all parameters, we only need 
+to define the data that are different from the defaults.
+
+The state can be modified with the ``set()`` function after 
+the module is created. 
+
+.. jupyter-execute::
  
-       def inputs(self):
-           if self._config['kind'] == 'linear':
-               return {'x', 'gain'}
-           return {'x', 'gain', 'xmax'}
+   model = Gain().set({'kind':'saturating', 'mode':'plain'})
+
+Since we changed the state, the module now produces a different result 
+on the same data:
+
+.. jupyter-execute::
  
-       def outputs(self):
-           if self._config['mode'] == 'plain':
-               return {'y'}
-           return {'y', 'peak'}
- 
-       def _call(self, p):
-           y = p['gain'] * p['x']
-           if self._config['kind'] == 'saturating':
-               y = np.minimum(y, p['xmax'])
-           if self._config['mode'] == 'plain':
-               return {'y': y}
-           return {'y': y, 'peak': float(np.max(y))}
- 
-The configuration is chosen with keyword arguments when the module is created.
-Note that the choice changes which inputs and outputs the module has:
- 
-.. code-block:: python
- 
-   Gain()({'x': x, 'gain': 2.0})
-   # {'y': array([2., 4., 6.]), 'peak': 6.0}
- 
-   sat = Gain(kind='saturating')
-   sat({'x': x, 'gain': 2.0, 'xmax': 5.0})
-   # {'y': array([2., 4., 5.]), 'peak': 5.0}
- 
-   Gain(mode='plain')({'x': x, 'gain': 2.0})
-   # {'y': array([2., 4., 6.])}
- 
-   sat.config
-   # {'kind': 'saturating', 'mode': 'with_peak'}
- 
-Values that are not listed in ``configs`` are rejected when the module is
-created:
- 
-.. code-block:: python
- 
-   Gain(kind='cubic')    # raises InvalidConfig
- 
-The names of the configuration options can also be changed with the argument
-``cmap``, which maps the internal names to the names you want to use:
- 
-.. code-block:: python
- 
-   Gain(cmap={'kind': 'TYPE'}, type='saturating')
- 
+   model.run(data)
 
 
-Exploring a module
-==================
+For complex modules it is sometimes useful to know what the inputs and 
+outputs are that are required by a module instance in a given state. 
+The ``inputs`` and ``outputs`` properties do exactly that:
+
+.. jupyter-execute::
  
-For a toy module like ``Gain`` it is easy to see what it needs. For a realistic
-module with many configurations it is not. The inputs and outputs change with
-the configuration, so the same class can need a different set of inputs in
-different situations, and it is impossible to keep track of this by reading the
-source. Instead, ask the module. Because the answers come from the same methods
-that the module uses when it runs, they are always correct.
+   model.inputs
+
+.. jupyter-execute::
  
+   model.outputs
+
+As before, if a state variable is all that is needed it would be simpler 
+to extend the function with keyword arguments, and differentiate the 
+different options inside the function.
+
+.. jupyter-execute::
  
-What does this module need?
----------------------------
- 
-The methods ``inputs()`` and ``outputs()`` return the names of the inputs and
-outputs of a module *with its current configuration*:
- 
-.. code-block:: python
- 
-   model = Gain(kind='saturating')
-   sorted(model.inputs())     # ['gain', 'x', 'xmax']
-   sorted(model.outputs())    # ['peak', 'y']
- 
-   sorted(Gain().inputs())    # ['gain', 'x']
- 
-These are the *internal* names. If the module has been created with input or
-output mappings, the names that you actually use when calling it are different.
-These are returned by ``mapped_inputs()`` and ``mapped_outputs()``:
- 
-.. code-block:: python
- 
-   model = Gain(
-       imap={'x': 'SIGNAL', 'gain': 'GAIN2'},
-       omap={'y': 'AMPLIFIED', 'peak': 'MAXIMUM'},
+   def amplify(x=1.0, gain=2.0, c=3.0, ymax=5.0, offset=False, 
+               kind='linear', mode='with_peak'):
+      y = gain * x
+      if offset:
+         y += c
+      if kind == 'saturating':
+         y = np.minimum(y, ymax)
+      if mode == 'with_peak':
+         return {'y': y, 'peak': np.max(y)}
+      else:
+         return {'y': y}
+
+   amplify(**data)
+
+However, a function is not aware of the inputs and outputs that are required 
+by every individual state, which becomes increasingly difficult to track
+manually whne we move beyond toy models. 
+
+The following sections show how modules can naturally be combined to 
+build increasingly complex functionality with the same interface.
+
+Mapping connections
+===================
+
+When a module is defined, the settings, inputs and outputs are 
+identified internally with keys. Sometimes, however, it is useful to be 
+able to access these variables with different keys. 
+
+This can be done 
+by providing a *key mapping* after the module is created. This 
+mapping links *internal* keys (used in the module definition, starting 
+with an underscore) to *external* keys (used by a caller, never start with 
+an underscore). 
+
+Module diagrams show this mapping by listing the external keys at the 
+*exterior* of the module. The diagram below shows a mapping of the 
+``Gain`` module where some keys have been given an index '1':
+
+.. figure:: /_static/module_diagram_mapped_gain.svg
+   :name: fig-gain-mapped
+   :alt: A Gain module with key mappings
+   :align: center
+   :width: 400px
+
+   A Gain module with key mappings
+
+For simplicity, only keys that are mapped are written outside; when 
+no key is shown at the exterior, the internal and external keys are the same. 
+
+The mappings are defined by dictionaries ``smap`` (to map the settings), 
+``imap`` (to map the inputs) and ``omap`` (to map the outputs). The 
+module in the diagram above is created by providing these maps to the 
+``map()`` method:
+
+.. jupyter-execute::
+
+   model = Gain().map(
+      smap = {'offset': 'offset_1', 'mode': 'mode_1'}, 
+      imap = {'x': 'x_1', 'gain': 'gain_1'},
+      omap = {'peak': 'peak_1'}
    )
-   sorted(model.inputs())           # ['gain', 'x']
-   sorted(model.mapped_inputs())    # ['GAIN2', 'SIGNAL']
-   sorted(model.mapped_outputs())   # ['AMPLIFIED', 'MAXIMUM']
- 
-The mapped versions are the keys of the dictionaries that you pass in and get
-back, so they are the ones to use when preparing data for a module or when
-checking whether modules fit together.
- 
-They are also the tools for connecting modules. The inputs that a module still
-needs from the outside are the ones that no earlier module provides. For the
-two ``Gain`` modules from the section below, this is a plain set operation:
- 
-.. code-block:: python
- 
-   first = Gain(mode='plain', omap={'y': 'signal'})
-   second = Gain(mode='plain',
-                 imap={'x': 'signal', 'gain': 'gain2'},
-                 omap={'y': 'out'})
- 
-   needed = second.mapped_inputs() - first.mapped_outputs()
-   sorted(needed)    # ['gain2']
- 
-This is exactly the calculation that the ``Chain`` module further down uses in
-its own ``inputs()``.
- 
-The method ``new_mapped_outputs()`` returns the outputs that are not also
-inputs, i.e. the quantities that the module adds to the data rather than
-overwrites:
- 
-.. code-block:: python
- 
-   model = Gain(omap={'y': 'x'})    # the output overwrites the input
-   sorted(model.mapped_inputs())    # ['gain', 'x']
-   sorted(model.mapped_outputs())   # ['peak', 'x']
-   model.new_mapped_outputs()       # {'peak'}
- 
- 
-Printing a summary
-------------------
- 
-To see what the quantities are, and not only their names, the module can print
-tables of its inputs and outputs, with the properties of each quantity as
-defined in the quantity registry or in the module's own ``quantities``. The same
-information is available as dictionaries:
- 
-.. code-block:: python
- 
-   model = Gain()
-   model.print_inputs()
-   model.print_outputs()
- 
-   model.input_quantities()     # dictionary instead of a table
-   model.output_quantities()
- 
-The configuration that the module currently uses is stored in ``config``, and
-``test_data()`` returns a complete set of inputs with their default values,
-which is a quick way to get a dictionary that the module can be called with:
- 
-.. code-block:: python
- 
-   model.config        # {'kind': 'linear', 'mode': 'with_peak'}
-   model.test_data()   # {'x': 1.0, 'gain': 1.0}
- 
- 
-What can the class do?
-----------------------
- 
-The methods above describe one configured instance. Class methods describe
-everything that a class can do, without creating an instance yourself:
- 
-.. code-block:: python
- 
-   Gain.print_configs()         # all options, their values and defaults
-   Gain.all_configs()           # list of all combinations of options
- 
-   inputs, outputs = Gain.all_io()
-   sorted(inputs)               # ['gain', 'x', 'xmax']
-   sorted(outputs)              # ['peak', 'y']
- 
-``all_inputs()`` and ``all_outputs()`` return the same as the two halves of
-``all_io()``, which does both in one pass and is therefore faster if you need
-both. ``print_all_inputs()``, ``print_all_outputs()`` and ``print_all_io()``
-display them as tables.
- 
-Not every combination of options has to be valid. A module can reject a
-combination when it is created, and ``all_configs(valid=True)`` only returns the
-ones that are accepted:
- 
-.. code-block:: python
- 
-   len(Gain.all_configs())              # 4
-   len(Gain.all_configs(valid=True))    # 4, every combination is allowed here
- 
-.. note::
- 
-   These class methods work by creating every valid configuration, so they can
-   be slow for a module with many options. Use ``verbose=1`` to show a progress
-   bar. If you only need an impression, ``all_configs`` and ``all_io`` accept
-   ``sample`` (the number of random combinations to try) and ``seed``, at the
-   price that a sampled answer may be incomplete:
- 
-   .. code-block:: python
- 
-      Gain.all_configs(sample=2, seed=0)    # two random combinations
- 
-   A module with a very large number of configurations can avoid the
-   enumeration altogether by listing its inputs and outputs in the class
-   attributes ``_all_inputs`` and ``_all_outputs``. The class methods return
-   these directly if they are set.
- 
 
-Renaming inputs and outputs
-===========================
- 
-Inside a module, inputs and outputs have fixed *internal* names, such as ``x``
-and ``y`` above. The names used in the data dictionary you pass in and get back
-are the *external* names. By default they are identical, but they can be mapped
-when the module is created:
- 
-- ``imap`` renames inputs,
-- ``omap`` renames outputs,
-- ``iomap`` applies one mapping to both.
- 
-Each maps an internal name to an external one. Names that are not mentioned
-keep their own name.
- 
-.. code-block:: python
- 
-   model = Gain(imap={'x': 'SIGNAL'}, omap={'y': 'AMPLIFIED'})
-   model({'SIGNAL': x, 'gain': 2.0})
-   # {'AMPLIFIED': array([2., 4., 6.]), 'peak': 6.0}
- 
-The mappings for inputs, outputs and configuration options can be combined.
-Here is the ``Gain`` module with all of its names mapped. The figure shows the
-same module: inside the box are the internal names, outside are the external
-names.
- 
-.. code-block:: python
- 
-   model = Gain(
-       imap={'x': 'SIGNAL', 'gain': 'GAIN2'},
-       omap={'y': 'AMPLIFIED', 'peak': 'MAXIMUM'},
-       cmap={'kind': 'TYPE', 'mode': 'VARIANT'},
-   )
-   model({'SIGNAL': x, 'GAIN2': 2.0})
-   # {'AMPLIFIED': array([2., 4., 6.]), 'MAXIMUM': 6.0}
- 
-   model.config
-   # {'kind': 'linear', 'mode': 'with_peak'}
+The internal keys are hidden to the user: the module state needs to be defined 
+with the external keys, the data dictionary needs to use the external keys, and 
+it produces outputs in the external keys:
 
-Both the figure and the code write the external names in upper case, to make
-them easy to tell apart from the internal ones. This is only a convention, and
-any names can be used.
- 
-Renaming is what makes it possible to connect modules. Suppose we want to
-amplify a signal twice, with a different gain each time. We give the first
-module an output called ``signal``, and tell the second module to read its input
-``x`` from ``signal``, and its ``gain`` from ``gain2``. Both modules produce a
-``peak`` by default, so to avoid two outputs with the same name we use
-``mode='plain'`` and only keep the signal:
- 
-.. code-block:: python
- 
-   first = Gain(mode='plain', omap={'y': 'signal'})
-   second = Gain(mode='plain',
-                 imap={'x': 'signal', 'gain': 'gain2'},
-                 omap={'y': 'out'})
- 
-   data = {'x': x, 'gain': 2.0, 'gain2': 0.5}
-   data.update(first(data))     # adds 'signal' = [2., 4., 6.]
-   data.update(second(data))    # adds 'out' = [1., 2., 3.]
- 
-The dictionary ``data`` is passed along the chain and collects the results of
-each step.
+.. jupyter-execute::
 
+   data = {'x_1': x, 'gain_1': 2.0, 'c': 3, 'ymax': 5.0}
+   model.set({'offset_1':True, 'kind':'saturating'})
+   model.run(data)
 
-Building a larger module
-========================
+The ``inputs`` and ``outputs`` properties also list the external keys:
+
+.. jupyter-execute::
+
+   model.inputs
+
+.. jupyter-execute::
+
+   model.outputs
+
+The mapping mechanism is essential for combining modules into new, 
+larger modules, as shown in the next section.
+
+Combining modules
+=================
 
 Modules can be combined to build more complex modules by linking their 
-inputs and outputs, and connecting new configurations. 
+inputs, outputs, and settings. 
 
-The figure below shows the structure of a composite module ``Chain``. Names inside a
-box are lower case, names outside the Chain are upper case. Only the
-configuration options that the Chain passes on are shown on the inner boxes, so
-the ``mode`` that the Chain fixes to ``'plain'`` has no slot.
+The figure below shows an example of a composite module ``Chain``, built 
+by arranging two ``Gain`` modules in a series, where the second takes the 
+output of the first as input. The ``Chain`` module outputs the ``y`` from 
+the second, as well as the ``peak`` of the second. 
 
-.. image:: /_static/module_chain_diagram.svg
+The ``Chain`` model has 4 different settings. Both modules 
+are of the same ``kind`` but the ``offset`` setting 
+is allowed to be different. Since the first ``Gain`` does not return 
+its maximum, it is fixed to ``plain`` mode. 
+
+The combined ``Chain`` module has 6 control inputs apart from the 
+input signal ``x``: ``gain_1``, ``gain_2``, ``c_1``, ``c_2``, 
+``ymax_1``, ``y_max_2``. The inputs of each ``Gain`` module can 
+therefore be defined independently.
+
+.. figure:: /_static/module_diagram_chain.svg
+   :name: fig-chain
    :alt: A Chain module built from two Gain modules
    :align: center
    :width: 600px
 
-The chain can
-be used like any other module. The helper methods ``mapped_inputs()`` and
-``mapped_outputs()`` return the *external* names of a module, which is what is
-needed to work out the inputs and outputs of the combination.
- 
-The combination also has a configuration of its own. Here, ``kind1`` and
-``kind2`` choose the ``kind`` of the first and the second ``Gain``, and are
-passed on when the sub-modules are created. The ``mode`` of both sub-modules is
-fixed to ``'plain'`` by the Chain, so it is not a configuration option of the
-Chain:
- 
-.. code-block:: python
- 
-   class Chain(dcmri.Module):
- 
-       configs = {
-           'kind1': {'linear', 'saturating'},
-           'kind2': {'linear', 'saturating'},
-       }
-       defaults = {'kind1': 'linear', 'kind2': 'linear'}
- 
-       def set_config(self, config=None, cmap=None):
-           super().set_config(config, cmap)
-           # Build the sub-modules from the chosen configuration
-           self.first = Gain(kind=self._config['kind1'], mode='plain',
-                             omap={'y': 'signal'})
-           self.second = Gain(kind=self._config['kind2'], mode='plain',
-                              imap={'x': 'signal', 'gain': 'gain2'},
-                              omap={'y': 'out'})
-           return self
- 
-       def inputs(self):
-           # The second module gets 'signal' from the first, so it
-           # is not an input of the combination.
-           internal = self.first.mapped_outputs()
-           return (self.first.mapped_inputs()
-                   | (self.second.mapped_inputs() - internal))
- 
-       def outputs(self):
-           return self.first.mapped_outputs() | self.second.mapped_outputs()
- 
-       def _call(self, p):
-           p = p | self.first(p)
-           return p | self.second(p)
- 
-.. code-block:: python
- 
-   chain = Chain()
-   sorted(chain.inputs())     # ['gain', 'gain2', 'x']
-   sorted(chain.outputs())    # ['out', 'signal']
- 
-   data = {'x': x, 'gain': 2.0, 'gain2': 0.5}
-   chain(data)
-   # {'signal': array([2., 4., 6.]), 'out': array([1., 2., 3.])}
- 
-Because the configuration decides how the sub-modules are built, it also decides
-the inputs of the combination. If the second ``Gain`` is made saturating, the
-chain needs the extra input ``xmax``:
- 
-.. code-block:: python
- 
-   sat = Chain(kind2='saturating')
-   sorted(sat.inputs())       # ['gain', 'gain2', 'x', 'xmax']
- 
-   sat({**data, 'xmax': 2.0})
-   # {'signal': array([2., 4., 6.]), 'out': array([1., 2., 2.])}
- 
-The configuration options can be renamed with ``cmap``, exactly as for any other
-module:
- 
-.. code-block:: python
- 
-   Chain(cmap={'kind1': 'type1', 'kind2': 'type2'}, type2='saturating')
- 
-The ``Chain`` is itself a module, so it can also be renamed with ``imap`` and
-``omap``, and it can in turn be used as a building block of an even larger
-module. 
- 
+   A Chain module built from two Gain modules
 
+To define the combined ``Chain`` module we instantiate the 
+submodules in an ``_init()`` method, which is run as a very step when the 
+module is instantiated. We also need to explicitly implement a 
+``_set()`` method which specificies how a change in state is propagated to the 
+submodules:
+
+.. jupyter-execute::
  
-.. note::
+   class Chain(dc.Module):
  
-   The sub-modules are built in ``set_config``, which the constructor calls
-   before it works out the inputs and outputs. They therefore exist by the time
-   ``inputs()`` and ``outputs()`` need them. Because they are rebuilt whenever
-   the configuration is set, they always match the current configuration.
+      _options = {
+         'kind': Gain._options['kind'],
+         'mode': Gain._options['mode'],
+         'offset_1': Gain._options['offset'],
+         'offset_2': Gain._options['offset'],
+      }
+      _default_state = {
+         'kind': Gain._default_state['kind'],
+         'mode': Gain._default_state['mode'],
+         'offset_1': Gain._default_state['offset'],
+         'offset_2': Gain._default_state['offset'],
+      }
+      def _init(self):
+         # Initialise the first Gain
+         self._first = Gain().map(
+               imap = {'gain':'gain_1', 'c':'c_1', 'ymax':'ymax_1'},
+               omap = {'y':'y_1'},
+               smap = {'offset':'offset_1', 'mode': 'fixed'},
+         ).set({'fixed':'plain'})
+
+         # Initialise the second Gain
+         self._second = Gain().map(
+               imap = {'x':'y_1', 'gain':'gain_2', 'c':'c_2', 'ymax':'ymax_2'},
+               smap = {'offset': 'offset_2'},
+         )
+      def _set(self, state):
+         self._first.set(state)
+         self._second.set(state)
+
+      def _inputs(self):
+         # Add the inputs from both modules
+         inputs = self._first.inputs | self._second.inputs
+         # Remove the internal connections
+         inputs -= self._first.outputs
+         return inputs
+
+      def _outputs(self):
+         return self._second.outputs
+
+      def _run(self, data):
+         # Add the outputs from both modules
+         data |= self._first.run(data)
+         data |= self._second.run(data)
+         # No need to filter outputs, Module handles that
+         return data
+
+      def _data(self):
+         return self._first.data() | self._second.data()
+
+This coonstruction illustrates the main power of modules: we have built a 
+more complex new module, without writing any actual functionality. All we need 
+to write is the *plumbing*, i.e. define the connections between modules, 
+and with the external interface. Moreover the final product retains all the 
+additional functionality: it is aware of its in- and outputs, and can run many 
+different states with the same interface.
+
+To show how this works, let's run it with the default state:
  
+.. jupyter-execute::
+ 
+   Chain().run(data)
 
-Default values and quantities
-=============================
+Run it again with both submodules in offset mode:
 
-What happens if an input is missing from the data? Rather than failing, a
-module fills in a **default value** for it. Default values come from the
-package-wide registry of *quantities*, which holds the definition of each
-quantity that ``dcmri`` knows about, such as its name, unit and default value.
+.. jupyter-execute::
+ 
+   model = Chain().set({'offset_1':True, 'offset_2':True})
+   model.run(data)
 
-This means that a module only has to describe quantities that are **not
-already in the registry**. Standard quantities are picked up automatically,
-and a module that uses only those does not need to define anything. If a
-module introduces a new quantity, it declares it in the optional class
-attribute ``quantities``. Our toy inputs are not part of the registry, so we
-declare them:
+All other functionality, such as ``inputs``, remains available to  
+examine the combined module:
 
-.. code-block:: python
+.. jupyter-execute::
 
-   class Gain(dcmri.Module):
-
-       quantities = {
-           'x': {'value': 1.0},
-           'gain': {'value': 1.0},
-           'xmax': {'value': 10.0},
-       }
-
-       # configs, defaults, inputs, outputs and _call as before
-
-With this in place, inputs can be left out of the data:
-
-.. code-block:: python
-
-   Gain()({'x': 2.0})    # {'y': 2.0}, using the default gain of 1.0
-
-Without a default, a missing input raises a ``ValueError``.
-
-Quantities are looked up by their *internal* name, so renaming an input with
-``imap`` does not change which definition is used.
-
-The method ``test_data()`` returns a complete set of inputs filled with default
-values, which is convenient for testing a module:
-
-.. code-block:: python
-
-   Gain().test_data()    # {'x': 1.0, 'gain': 1.0}
+   model.inputs
 
 
-Summary
-=======
+Module hierarchies
+==================
 
-.. list-table::
-   :header-rows: 1
-   :widths: 25 75
+Since the ``Chain`` module is again just a module with in- and outputs, 
+it can be used in its turn to build new models. Let's do this one more 
+time, running a ``Chain`` and a simple ``Gain`` model in parallel and 
+adding their outputs. The model we will implement is summarised in the 
+figure below:
 
-   * - To do this
-     - Use this
-   * - Declare the available options
-     - ``configs`` and ``defaults``
-   * - Declare the inputs and outputs
-     - ``inputs()`` and ``outputs()``
-   * - Implement the computation
-     - ``_call(p)``
-   * - Describe new quantities (optional)
-     - ``quantities``
-   * - Choose a variant
-     - Keyword arguments, e.g. ``Gain(kind='saturating')``
-   * - Rename inputs and outputs
-     - ``imap``, ``omap`` and ``iomap``
-   * - Rename configuration options
-     - ``cmap``
-   * - Explore what a module can do
-     - ``all_configs()``, ``all_inputs()``, ``all_outputs()``
-   * - Combine modules
-     - Wrap them in a new module, using ``mapped_inputs()`` and
-       ``mapped_outputs()``
+.. figure:: /_static/module_diagram_chain_gain.svg
+   :name: fig-chain-gain
+   :alt: Running a Chain and a Gain module in parallel
+   :align: center
+   :width: 600px
+
+   A new module ChainGain built by running a Chain and a Gain in parallel
+
+Note since ``Chain`` is now a module we don't have to worry about its 
+internal structure anymore and just map its in- and outputs, and its 
+configuration options:
+
+.. jupyter-execute::
+ 
+   class ChainGain(dc.Module):
+ 
+      _options = {
+         'mode': Gain._options['mode'],
+         'kind_1': Gain._options['kind'],
+         'kind_2': Gain._options['kind'],
+         'offset_1': Gain._options['offset'],
+         'offset_2': Gain._options['offset'],
+      }
+      _default_state = {
+         'mode': Gain._default_state['mode'],
+         'kind_1': Gain._default_state['kind'],
+         'kind_2': Gain._default_state['kind'],
+         'offset_1': Gain._default_state['offset'],
+         'offset_2': Gain._default_state['offset'],
+      }
+      def _init(self):
+         self._gain = Gain().map(
+            imap = {'gain':'gain_2', 'c':'c_2', 'ymax':'ymax_2'},
+            omap = {'y':'y_2'},
+            smap = {'offset':'offset_2', 'kind': 'kind_2', 'mode': 'fixed'},
+         ).set({'fixed':'plain'})
+
+         self._chain = Chain().map(
+            imap = {'gain_2':'gain_1', 'c_2':'c_1', 'ymax_2':'ymax_1'},
+            omap = {'y':'y_1'},
+            smap = {'kind': 'kind_1', 'mode': 'fixed'},
+         ).set({'fixed':'plain'})
+
+      def _set(self, state):
+         self._gain.set(state)
+         self._chain.set(state)
+
+      def _inputs(self):
+         return self._gain.inputs | self._chain.inputs
+
+      def _outputs(self):
+         outputs = {'y'}
+         if self._state['mode'] == 'with_peak':
+            outputs |= {'peak'}
+         return outputs
+
+      def _run(self, data):
+         # Add y_1 and y_2 to the data
+         data |= self._gain.run(data)
+         data |= self._chain.run(data)
+
+         # Add the sum and the peak
+         y = data['y_1'] + data['y_2']
+         return {'y': y, 'peak': np.max(y)}
+
+      def _data(self):
+         return self._gain.data() | self._chain.data()
+
+Lets set some configurations and run it on the data:
+
+.. jupyter-execute::
+ 
+   state = {'offset_1':True, 'offset_2':True, 'kind_1':'saturating'}
+   ChainGain().set(state).run(data)
+
+Note that while we have depicted the adding step in the diagram as a module, 
+it is not actually implemented as one in the code. The functionality 
+is explcitly written in at the end of the ``_run()`` method. There is no requirement 
+that all the business logic of modules is done by other modules, and 
+sometimes implementing each step as a module comes with more overhead than 
+is needed. 
+
+That being said, it is often preferable to implement atomic 
+functionality as a module too. This means it can be reused in other
+contexts, and it also means the construction of a composite module is reduced 
+to a pure plumbing exercise, which helps with clarity and understanding. 
+
+As an example, let's rewrite the ``ChainGain`` in this spirit. We first 
+define the adding step as a small module on itself:
+
+.. jupyter-execute::
+
+   class Add(dc.Module):
+      _options = {'mode': Gain._options['mode']}
+      _default_state = {'mode': Gain._default_state['mode']}
+
+      def _inputs(self):
+         return {'x_1', 'x_2'}
+
+      def _outputs(self):
+         return {'y'} if self._state['mode']=='plain' else {'y', 'peak'}
+
+      def _run(self, data):
+         y = data['x_1'] + data['x_2']
+         return {'y': y, 'peak': np.max(y)}
+
+Now to define the ``ChainGain`` module we just need to map out the connections:
+
+.. jupyter-execute::
+ 
+   class ChainGain(dc.Module):
+ 
+      _options = {
+         'mode': Gain._options['mode'],
+         'kind_1': Gain._options['kind'],
+         'kind_2': Gain._options['kind'],
+         'offset_1': Gain._options['offset'],
+         'offset_2': Gain._options['offset'],
+      }
+      _default_state = {
+         'mode': Gain._default_state['mode'],
+         'kind_1': Gain._default_state['kind'],
+         'kind_2': Gain._default_state['kind'],
+         'offset_1': Gain._default_state['offset'],
+         'offset_2': Gain._default_state['offset'],
+      }
+      def _init(self):
+         self._gain = Gain().map(
+            imap = {'gain':'gain_2', 'c':'c_2', 'ymax':'ymax_2'},
+            omap = {'y':'y_2'},
+            smap = {'offset':'offset_2', 'kind': 'kind_2', 'mode': 'fixed'},
+         ).set({'fixed':'plain'})
+
+         self._chain = Chain().map(
+            imap = {'gain_2':'gain_1', 'c_2':'c_1', 'ymax_2':'ymax_1'},
+            omap = {'y':'y_1'},
+            smap = {'kind': 'kind_1', 'mode': 'fixed'},
+         ).set({'fixed':'plain'})
+
+         self._add = Add().map(
+            imap = {'x_1': 'y_1', 'x_2': 'y_2'}
+         )
+      def _set(self, state):
+         self._gain.set(state)
+         self._chain.set(state)
+         self._add.set(state)
+
+      def _inputs(self):
+         return self._gain.inputs | self._chain.inputs
+
+      def _outputs(self):
+         return self._add.outputs
+
+      def _run(self, data):
+         data |= self._gain.run(data)
+         data |= self._chain.run(data)
+         return self._add.run(data)
+
+      def _data(self):
+         return self._gain.data() | self._chain.data()
+
+The result should be the same:
+
+.. jupyter-execute::
+ 
+   ChainGain().set(state).run(data)
+
+The power of the modular approach is that complexity can be built 
+up in layers. In our example, the ``ChainGain`` module looks like below, 
+and can be used in a new module in exactly the same way as the 
+simple modules it was built off. All a user 
+really needs to know is what the module needs (inputs), what it produces 
+(outputs) and what different models it can run (configurations):
+
+.. figure:: /_static/module_diagram_chain_gain_box.svg
+   :name: fig-chain-gain-box
+   :alt: An atomic representation of the ChainGain model
+   :align: center
+   :width: 400px
+
+   An atomic representation of the ChainGain model
+
+
+Dynamic configurations
+======================
+
+The combined modules we have looked at so far are *static* in the sense 
+that their configuration does not change. Different states can be set 
+through the ``set()`` function but the basic wiring stays the same: the 
+internal modules are always the same, and so are the connections between 
+them. 
+
+As an example of a module with a *dynamic* configuration, consider the 
+*Toggle* module in the figure below. It consists of two ``ChainGain`` modules 
+and has a ``state`` setting that toggles between a *parallel* and a *serial* 
+arrangement of the two submodules. The other settings, inputs and outputs are 
+the same for both so we will not draw them explicitly for clarity. 
+
+.. figure:: /_static/module_diagram_toggle.svg
+   :name: fig-toggle
+   :alt: A module that toggles between two states
+   :align: center
+   :width: 600px
+
+   A module that toggles between two states: parallel (top) and serial (bottom).
+
+.. jupyter-execute::
+
+   class Toggle(dc.Module):
+      _options = ChainGain._options | {'parallel': {True, False}}
+      _default_state = ChainGain._default_state | {'parallel': True}
+
+      def _init(self):
+         self._first = ChainGain().map(omap={'y': 'y_1'})
+         self._second = ChainGain()
+         self._add = Add().map(imap={'x_1':'y_1', 'x_2':'y_2'})
+
+      def _set(self, state):
+         if state['parallel']:
+               self._second.map(imap={'x': 'x'}, omap={'y': 'y_2'})
+         else:
+               self._second.map(imap={'x': 'y_1'}, omap={'y': 'y'})
+         self._first.set(state)
+         self._second.set(state)
+         self._add.set(state)
+
+      def _inputs(self):
+         return self._first.inputs
+
+      def _outputs(self):
+         if self._state['parallel']:
+               return self._add.outputs
+         else:
+               return self._second.outputs
+
+      def _run(self, data):
+         data |= self._first.run(data)
+         data |= self._second.run(data)
+         if self._state['parallel']:
+               return self._add.run(data)
+         else:
+               return data
+
+      def _data(self):
+         return self._first._data() | self._second._data()
+
+
+Lets run the module in both states and see what the difference is. 
+Parallel is default:
+
+.. jupyter-execute::
+
+   Toggle().run(data)
+
+To run in series we need to set the state:
+
+.. jupyter-execute::
+
+   Toggle().set({'parallel': False}).run(data)
+        
+
+Examining a module
+==================
+
+For more complex models it becomes increasingly difficult, and practically 
+impossible, to keep track of which in- and outputs are needed for each 
+configuration, or indeed what configurations are possible. Fortunately 
+there is no need, because the module can tell you exactly:
+
+.. jupyter-execute::
+ 
+   Toggle().set({'offset_1':True}).inputs
+
+The ``Module`` class also comes with a number of class methods 
+that describe everything that a class can do. For instance, to return 
+all possible inputs and outputs:
+ 
+.. jupyter-execute::
+ 
+   inputs, outputs = ChainGain.all_io()
+   print(inputs)
+
+Or print the configuration options:
+
+.. jupyter-execute::
+ 
+   ChainGain.print_options()  

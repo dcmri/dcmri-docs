@@ -25,12 +25,14 @@
   </noscript>
   
   <!-- Loaded before other Sphinx assets -->
-  <link href="../../../_static/styles/theme.css?digest=75c7c72ae941e8b558d8" rel="stylesheet" />
-<link href="../../../_static/styles/pydata-sphinx-theme.css?digest=75c7c72ae941e8b558d8" rel="stylesheet" />
+  <link href="../../../_static/styles/theme.css?digest=635c5482e65e7b04ff08" rel="stylesheet" />
+<link href="../../../_static/styles/pydata-sphinx-theme.css?digest=635c5482e65e7b04ff08" rel="stylesheet" />
 
     <link rel="stylesheet" type="text/css" href="../../../_static/pygments.css?v=8f2a1f02" />
     <link rel="stylesheet" type="text/css" href="../../../_static/copybutton.css?v=76b2166b" />
     <link rel="stylesheet" type="text/css" href="../../../_static/plot_directive.css" />
+    <link rel="stylesheet" type="text/css" href="../../../_static/jupyter-sphinx.css" />
+    <link rel="stylesheet" type="text/css" href="../../../_static/thebelab.css" />
     <link rel="stylesheet" type="text/css" href="../../../_static/custom.css?v=c7a6860f" />
     <link rel="stylesheet" type="text/css" href="../../../_static/sg_gallery.css?v=c83e6b79" />
     <link rel="stylesheet" type="text/css" href="../../../_static/sg_gallery-binder.css?v=f4aeca0c" />
@@ -39,10 +41,10 @@
     <link rel="stylesheet" type="text/css" href="../../../_static/sphinx-design.min.css?v=6a604523" />
   
   <!-- So that users can add custom icons -->
-  <script defer src="../../../_static/scripts/fontawesome.js?digest=75c7c72ae941e8b558d8"></script>
+  <script defer src="../../../_static/scripts/fontawesome.js?digest=635c5482e65e7b04ff08"></script>
   <!-- Pre-loaded scripts that we'll load fully later -->
-  <link rel="preload" as="script" href="../../../_static/scripts/bootstrap.js?digest=75c7c72ae941e8b558d8" />
-<link rel="preload" as="script" href="../../../_static/scripts/pydata-sphinx-theme.js?digest=75c7c72ae941e8b558d8" />
+  <link rel="preload" as="script" href="../../../_static/scripts/bootstrap.js?digest=635c5482e65e7b04ff08" />
+<link rel="preload" as="script" href="../../../_static/scripts/pydata-sphinx-theme.js?digest=635c5482e65e7b04ff08" />
 
     <script src="../../../_static/documentation_options.js?v=fe7df9b0"></script>
     <script src="../../../_static/doctools.js?v=fd6eb6e6"></script>
@@ -50,7 +52,10 @@
     <script src="../../../_static/clipboard.min.js?v=a7894cd8"></script>
     <script src="../../../_static/copybutton.js?v=f281be69"></script>
     <script src="../../../_static/sg-tags.js?v=d80f6fa4"></script>
+    <script src="../../../_static/thebelab-helper.js"></script>
     <script data-sd-tabs-storage-prefix="sphinx-design-tab-id-" src="../../../_static/design-tabs.js?v=fcb327ea"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/require.js/2.3.4/require.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/@jupyter-widgets/html-manager@^1.0.1/dist/embed-amd.js"></script>
     <script>
                 window.dataLayer = window.dataLayer || [];
                 function gtag(){ dataLayer.push(arguments); }
@@ -70,7 +75,7 @@
             </script>
     <script>DOCUMENTATION_OPTIONS.pagename = '_modules/dcmri/core/quantity';</script>
     <script>
-        DOCUMENTATION_OPTIONS.theme_version = '0.24.0';
+        DOCUMENTATION_OPTIONS.theme_version = '0.25.0';
         DOCUMENTATION_OPTIONS.theme_switcher_json_url = 'https://dcmri.org/switcher.json';
         DOCUMENTATION_OPTIONS.theme_switcher_version_match = '0.7';
         DOCUMENTATION_OPTIONS.show_version_warning_banner =
@@ -569,19 +574,29 @@
             <span class="bp">self</span><span class="o">.</span><span class="n">roi</span> <span class="o">=</span> <span class="n">roi</span>
 
         <span class="c1"># Raise if invalid</span>
-        <span class="k">if</span> <span class="bp">self</span><span class="o">.</span><span class="n">compartment</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span> <span class="ow">and</span> <span class="ow">not</span> <span class="n">_is_valid_compartment</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">compartment</span><span class="p">):</span>
+        <span class="k">if</span> <span class="bp">self</span><span class="o">.</span><span class="n">compartment</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span> <span class="ow">and</span> <span class="ow">not</span> <span class="n">is_valid_compartment</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">compartment</span><span class="p">):</span>
             <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span>
                 <span class="sa">f</span><span class="s2">"'</span><span class="si">{</span><span class="bp">self</span><span class="o">.</span><span class="n">compartment</span><span class="si">}</span><span class="s2">' is not a valid compartment. "</span>
-                <span class="sa">f</span><span class="s2">"Must be one of </span><span class="si">{</span><span class="nb">list</span><span class="p">(</span><span class="n">COMPS</span><span class="p">)</span><span class="si">}</span><span class="s2">, or a pair 'comp1' + '2' + 'comp2' (e.g. 'b2e') with both in </span><span class="si">{</span><span class="nb">list</span><span class="p">(</span><span class="n">COMPS</span><span class="p">)</span><span class="si">}</span><span class="s2">."</span>
+                <span class="sa">f</span><span class="s2">"Must be one of </span><span class="si">{</span><span class="n">COMPS</span><span class="si">}</span><span class="s2">, or a pair 'comp1' + '2' + 'comp2' (e.g. 'b2e') with both in </span><span class="si">{</span><span class="n">COMPS</span><span class="si">}</span><span class="s2">."</span>
             <span class="p">)</span>
         <span class="k">if</span> <span class="bp">self</span><span class="o">.</span><span class="n">roi</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span> <span class="ow">and</span> <span class="bp">self</span><span class="o">.</span><span class="n">roi</span> <span class="ow">not</span> <span class="ow">in</span> <span class="n">ROIS</span><span class="p">:</span>
-            <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="sa">f</span><span class="s2">"'</span><span class="si">{</span><span class="bp">self</span><span class="o">.</span><span class="n">roi</span><span class="si">}</span><span class="s2">' is not a valid roi. Options are </span><span class="si">{</span><span class="nb">list</span><span class="p">(</span><span class="n">ROIS</span><span class="p">)</span><span class="si">}</span><span class="s2">."</span><span class="p">)</span>
+            <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="sa">f</span><span class="s2">"'</span><span class="si">{</span><span class="bp">self</span><span class="o">.</span><span class="n">roi</span><span class="si">}</span><span class="s2">' is not a valid roi. Options are </span><span class="si">{</span><span class="n">ROIS</span><span class="si">}</span><span class="s2">."</span><span class="p">)</span>
         
         <span class="bp">self</span><span class="o">.</span><span class="n">quantities</span> <span class="o">=</span> <span class="n">quantities</span> <span class="c1"># any additional not in QUANTITIES</span>
 
     <span class="nd">@property</span>
     <span class="k">def</span><span class="w"> </span><span class="nf">key</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
-<span class="w">        </span><span class="sd">"""str: Full key, ``name[_index][_compartment][_roi]``."""</span>
+<span class="w">        </span><span class="sd">"""Quantity key.</span>
+
+<span class="sd">        Returns:</span>
+<span class="sd">            str: The key, e.g. 'T1_e_gm'.</span>
+
+<span class="sd">        Example:</span>
+<span class="sd">            &gt;&gt;&gt; Qty('T1', compartment='e', roi='gm').key</span>
+<span class="sd">            'T1_e_gm'</span>
+<span class="sd">            &gt;&gt;&gt; Qty('F', index=1, compartment='b').key</span>
+<span class="sd">            'F_1_b'</span>
+<span class="sd">        """</span>
         <span class="k">return</span> <span class="n">quantity_key</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">name</span><span class="p">,</span> <span class="bp">self</span><span class="o">.</span><span class="n">index</span><span class="p">,</span> <span class="bp">self</span><span class="o">.</span><span class="n">compartment</span><span class="p">,</span> <span class="bp">self</span><span class="o">.</span><span class="n">roi</span><span class="p">)</span>
 
     <span class="nd">@property</span>
@@ -621,13 +636,39 @@
 
     <span class="nd">@property</span>
     <span class="k">def</span><span class="w"> </span><span class="nf">dicom</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
-<span class="w">        </span><span class="sd">"""str or None: Corresponding DICOM keyword."""</span>
+<span class="w">        </span><span class="sd">"""Return the DICOM keyword of a quantity.</span>
+
+<span class="sd">        Returns:</span>
+<span class="sd">            str or None: The DICOM keyword of the quantity, or None if the</span>
+<span class="sd">            quantity has no DICOM equivalent.</span>
+
+<span class="sd">        Example:</span>
+<span class="sd">            &gt;&gt;&gt; Qty('dt').dicom is None</span>
+<span class="sd">            True</span>
+<span class="sd">        """</span>
         <span class="n">dct</span> <span class="o">=</span> <span class="n">quantity_desc</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">key</span><span class="p">,</span> <span class="bp">self</span><span class="o">.</span><span class="n">quantities</span><span class="p">)</span>
         <span class="k">return</span> <span class="n">dct</span><span class="p">[</span><span class="s1">'dicom_key'</span><span class="p">]</span>
 
     <span class="nd">@property</span>
     <span class="k">def</span><span class="w"> </span><span class="nf">osipi</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
-<span class="w">        </span><span class="sd">"""str or None: Corresponding OSIPI CAPLEX code."""</span>
+<span class="w">        </span><span class="sd">"""Return the OSIPI code of a quantity.</span>
+
+<span class="sd">        The codes follow the OSIPI CAPLEX lexicon:</span>
+<span class="sd">        https://osipi.github.io/OSIPI_CAPLEX/</span>
+
+<span class="sd">        Args:</span>
+<span class="sd">            k (str): Symbol of the quantity, e.g. 'BAT'.</span>
+<span class="sd">            **kwargs: Additional keyword arguments, passed on to</span>
+<span class="sd">                :func:`quantity_desc`.</span>
+
+<span class="sd">        Returns:</span>
+<span class="sd">            str or None: The OSIPI code of the quantity, e.g. 'Q.BA1.001',</span>
+<span class="sd">            or None if the quantity has no OSIPI code.</span>
+
+<span class="sd">        Example:</span>
+<span class="sd">            &gt;&gt;&gt; Qty('BAT').osipi</span>
+<span class="sd">            'Q.BA1.001'</span>
+<span class="sd">        """</span>
         <span class="n">dct</span> <span class="o">=</span> <span class="n">quantity_desc</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">key</span><span class="p">,</span> <span class="bp">self</span><span class="o">.</span><span class="n">quantities</span><span class="p">)</span>
         <span class="k">return</span> <span class="n">dct</span><span class="p">[</span><span class="s1">'osipi_key'</span><span class="p">]</span>
 
@@ -669,70 +710,6 @@
 </div>
 
 
-
-
-
-
-<span class="k">def</span><span class="w"> </span><span class="nf">update_bounds</span><span class="p">(</span><span class="n">free</span><span class="p">,</span> <span class="n">quantities</span><span class="p">:</span><span class="nb">dict</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span> <span class="n">value</span><span class="p">:</span><span class="nb">dict</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span> <span class="nb">all</span><span class="o">=</span><span class="kc">True</span><span class="p">):</span>
-    
-    <span class="c1"># --- 2. Boundary Validation ---</span>
-    <span class="n">lexicon</span> <span class="o">=</span> <span class="n">QUANTITIES</span>
-    <span class="k">if</span> <span class="n">quantities</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span><span class="p">:</span>
-        <span class="n">lexicon</span> <span class="o">|=</span> <span class="n">quantities</span>
-
-    <span class="n">bounds_add</span> <span class="o">=</span> <span class="n">select_quantities</span><span class="p">(</span><span class="n">lexicon</span><span class="p">,</span> <span class="n">bounds_type</span><span class="o">=</span><span class="s1">'add'</span><span class="p">)</span>
-    <span class="n">bounds_mult</span> <span class="o">=</span> <span class="n">select_quantities</span><span class="p">(</span><span class="n">lexicon</span><span class="p">,</span> <span class="n">bounds_type</span><span class="o">=</span><span class="s1">'mult'</span><span class="p">)</span>
-
-    <span class="n">new_free</span> <span class="o">=</span> <span class="n">deepcopy</span><span class="p">(</span><span class="n">free</span><span class="p">)</span>
-
-    <span class="k">for</span> <span class="n">p</span><span class="p">,</span> <span class="n">bnds</span> <span class="ow">in</span> <span class="n">free</span><span class="o">.</span><span class="n">items</span><span class="p">():</span>
-        <span class="n">var</span> <span class="o">=</span> <span class="n">parse_quantity</span><span class="p">(</span><span class="n">p</span><span class="p">)[</span><span class="s1">'name'</span><span class="p">]</span>
-        <span class="k">if</span> <span class="n">p</span> <span class="ow">not</span> <span class="ow">in</span> <span class="n">value</span><span class="p">:</span>
-            <span class="k">if</span> <span class="nb">all</span><span class="p">:</span>
-                <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span>
-                    <span class="sa">f</span><span class="s2">"'</span><span class="si">{</span><span class="n">p</span><span class="si">}</span><span class="s2">' is not a valid parameter for this configuration.</span><span class="se">\n</span><span class="s2">"</span>
-                    <span class="sa">f</span><span class="s2">"Use print_params() to print a list of all valid parameters."</span>
-                <span class="p">)</span>
-            <span class="n">new_free</span><span class="o">.</span><span class="n">pop</span><span class="p">(</span><span class="n">p</span><span class="p">)</span>
-
-        <span class="k">elif</span> <span class="n">var</span> <span class="ow">in</span> <span class="n">bounds_add</span><span class="p">:</span>
-            <span class="k">if</span> <span class="p">(</span><span class="n">bnds</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span> <span class="o">&gt;</span> <span class="mi">0</span><span class="p">)</span> <span class="ow">or</span> <span class="p">(</span><span class="n">bnds</span><span class="p">[</span><span class="mi">1</span><span class="p">]</span> <span class="o">&lt;</span> <span class="mi">0</span><span class="p">):</span>
-                <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="sa">f</span><span class="s2">"Bounds on </span><span class="si">{</span><span class="n">p</span><span class="si">}</span><span class="s2"> must be (negative, positive)."</span><span class="p">)</span>
-            <span class="n">new_free</span><span class="p">[</span><span class="n">p</span><span class="p">]</span> <span class="o">=</span> <span class="p">[</span>  
-                <span class="n">np</span><span class="o">.</span><span class="n">min</span><span class="p">(</span><span class="n">value</span><span class="p">[</span><span class="n">p</span><span class="p">])</span> <span class="o">+</span> <span class="n">bnds</span><span class="p">[</span><span class="mi">0</span><span class="p">],</span>
-                <span class="n">np</span><span class="o">.</span><span class="n">max</span><span class="p">(</span><span class="n">value</span><span class="p">[</span><span class="n">p</span><span class="p">])</span> <span class="o">+</span> <span class="n">bnds</span><span class="p">[</span><span class="mi">1</span><span class="p">],</span>
-            <span class="p">]</span>
-            
-        <span class="k">elif</span> <span class="n">var</span> <span class="ow">in</span> <span class="n">bounds_mult</span><span class="p">:</span> 
-            <span class="k">if</span> <span class="ow">not</span> <span class="p">(</span><span class="mi">0</span> <span class="o">&lt;=</span> <span class="n">bnds</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span> <span class="o">&lt;</span> <span class="n">bnds</span><span class="p">[</span><span class="mi">1</span><span class="p">]):</span>
-                <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="sa">f</span><span class="s2">"Invalid bounds on </span><span class="si">{</span><span class="n">p</span><span class="si">}</span><span class="s2">: Bounds are relative and must be positive."</span><span class="p">)</span>
-            <span class="n">new_free</span><span class="p">[</span><span class="n">p</span><span class="p">]</span> <span class="o">=</span> <span class="p">[</span>
-                <span class="n">np</span><span class="o">.</span><span class="n">min</span><span class="p">(</span><span class="n">value</span><span class="p">[</span><span class="n">p</span><span class="p">])</span> <span class="o">*</span> <span class="n">bnds</span><span class="p">[</span><span class="mi">0</span><span class="p">],</span>
-                <span class="n">np</span><span class="o">.</span><span class="n">max</span><span class="p">(</span><span class="n">value</span><span class="p">[</span><span class="n">p</span><span class="p">])</span> <span class="o">*</span> <span class="n">bnds</span><span class="p">[</span><span class="mi">1</span><span class="p">],</span>
-            <span class="p">]</span>
-
-        <span class="k">elif</span> <span class="ow">not</span> <span class="p">(</span><span class="n">bnds</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span> <span class="o">&lt;=</span> <span class="n">np</span><span class="o">.</span><span class="n">min</span><span class="p">(</span><span class="n">value</span><span class="p">[</span><span class="n">p</span><span class="p">])</span> <span class="o">&lt;=</span> <span class="n">np</span><span class="o">.</span><span class="n">max</span><span class="p">(</span><span class="n">value</span><span class="p">[</span><span class="n">p</span><span class="p">])</span> <span class="o">&lt;=</span> <span class="n">bnds</span><span class="p">[</span><span class="mi">1</span><span class="p">]):</span>
-            <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="sa">f</span><span class="s2">"Initial </span><span class="si">{</span><span class="n">p</span><span class="si">}</span><span class="s2"> is out of bounds </span><span class="si">{</span><span class="n">bnds</span><span class="si">}</span><span class="s2">."</span><span class="p">)</span>
-
-    <span class="k">return</span> <span class="n">new_free</span>
-
-
-<span class="k">def</span><span class="w"> </span><span class="nf">select_quantities</span><span class="p">(</span><span class="n">lexicon</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span> <span class="o">**</span><span class="n">kwargs</span><span class="p">):</span>
-<span class="w">    </span><span class="sd">"""Return lexicon parameters with specific properties"""</span>
-    <span class="k">if</span> <span class="n">lexicon</span> <span class="ow">is</span> <span class="kc">None</span><span class="p">:</span>
-        <span class="n">lexicon</span> <span class="o">=</span> <span class="n">QUANTITIES</span>
-    <span class="n">result</span> <span class="o">=</span> <span class="p">{}</span>
-    <span class="k">for</span> <span class="n">p</span> <span class="ow">in</span> <span class="n">lexicon</span><span class="p">:</span>
-        <span class="n">select_p</span> <span class="o">=</span> <span class="kc">True</span>
-        <span class="k">for</span> <span class="n">key</span><span class="p">,</span> <span class="n">val</span> <span class="ow">in</span> <span class="n">kwargs</span><span class="o">.</span><span class="n">items</span><span class="p">():</span>
-            <span class="k">if</span> <span class="n">key</span> <span class="ow">not</span> <span class="ow">in</span> <span class="n">lexicon</span><span class="p">[</span><span class="n">p</span><span class="p">]:</span>
-                <span class="n">select_p</span> <span class="o">=</span> <span class="kc">False</span>
-            <span class="k">elif</span> <span class="n">lexicon</span><span class="p">[</span><span class="n">p</span><span class="p">][</span><span class="n">key</span><span class="p">]</span> <span class="o">!=</span> <span class="n">val</span><span class="p">:</span>
-                <span class="n">select_p</span> <span class="o">=</span> <span class="kc">False</span>
-        <span class="k">if</span> <span class="n">select_p</span><span class="p">:</span>
-            <span class="n">result</span><span class="p">[</span><span class="n">p</span><span class="p">]</span> <span class="o">=</span> <span class="n">deepcopy</span><span class="p">(</span><span class="n">lexicon</span><span class="p">[</span><span class="n">p</span><span class="p">])</span>
-    
-    <span class="k">return</span> <span class="n">result</span>
 
 <div class="viewcode-block" id="all_quantities">
 <a class="viewcode-back" href="../../../api/dcmri.all_quantities.html#dcmri.all_quantities">[docs]</a>
@@ -829,338 +806,70 @@
 
 
 
-
-<span class="k">def</span><span class="w"> </span><span class="nf">quantity_osipi</span><span class="p">(</span><span class="n">k</span><span class="p">,</span> <span class="o">**</span><span class="n">kwargs</span><span class="p">):</span>
-<span class="w">    </span><span class="sd">"""Return the OSIPI code of a quantity.</span>
-
-<span class="sd">    The codes follow the OSIPI CAPLEX lexicon:</span>
-<span class="sd">    https://osipi.github.io/OSIPI_CAPLEX/</span>
-
-<span class="sd">    Args:</span>
-<span class="sd">        k (str): Symbol of the quantity, e.g. 'BAT'.</span>
-<span class="sd">        **kwargs: Additional keyword arguments, passed on to</span>
-<span class="sd">            :func:`quantity_desc`.</span>
-
-<span class="sd">    Returns:</span>
-<span class="sd">        str or None: The OSIPI code of the quantity, e.g. 'Q.BA1.001',</span>
-<span class="sd">        or None if the quantity has no OSIPI code.</span>
-
-<span class="sd">    Example:</span>
-<span class="sd">        &gt;&gt;&gt; quantity_osipi('BAT')</span>
-<span class="sd">        'Q.BA1.001'</span>
-<span class="sd">    """</span>
-    <span class="n">q</span> <span class="o">=</span> <span class="n">quantity_desc</span><span class="p">(</span><span class="n">k</span><span class="p">,</span> <span class="o">**</span><span class="n">kwargs</span><span class="p">)</span>
-    <span class="k">return</span> <span class="n">q</span><span class="p">[</span><span class="s1">'osipi_key'</span><span class="p">]</span>
-
-
-<span class="k">def</span><span class="w"> </span><span class="nf">quantity_dicom</span><span class="p">(</span><span class="n">k</span><span class="p">,</span> <span class="o">**</span><span class="n">kwargs</span><span class="p">):</span>
-<span class="w">    </span><span class="sd">"""Return the DICOM keyword of a quantity.</span>
-
-<span class="sd">    Args:</span>
-<span class="sd">        k (str): Symbol of the quantity, e.g. 'dt'.</span>
-<span class="sd">        **kwargs: Additional keyword arguments, passed on to</span>
-<span class="sd">            :func:`quantity_desc`.</span>
-
-<span class="sd">    Returns:</span>
-<span class="sd">        str or None: The DICOM keyword of the quantity, or None if the</span>
-<span class="sd">        quantity has no DICOM equivalent.</span>
-
-<span class="sd">    Example:</span>
-<span class="sd">        &gt;&gt;&gt; quantity_dicom('dt') is None</span>
-<span class="sd">        True</span>
-<span class="sd">    """</span>
-    <span class="n">q</span> <span class="o">=</span> <span class="n">quantity_desc</span><span class="p">(</span><span class="n">k</span><span class="p">,</span> <span class="o">**</span><span class="n">kwargs</span><span class="p">)</span>
-    <span class="k">return</span> <span class="n">q</span><span class="p">[</span><span class="s1">'dicom_key'</span><span class="p">]</span>
-
-
-<span class="k">def</span><span class="w"> </span><span class="nf">quantity_key</span><span class="p">(</span><span class="n">name</span><span class="p">,</span> <span class="n">index</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span> <span class="n">compartment</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span> <span class="n">roi</span><span class="o">=</span><span class="kc">None</span><span class="p">):</span>
-<span class="w">    </span><span class="sd">"""Build the key of a quantity from its name and optional qualifiers.</span>
-
-<span class="sd">    The key is the name followed by the index, compartment and ROI, in</span>
-<span class="sd">    that order, joined by underscores. Qualifiers that are None are</span>
-<span class="sd">    left out.</span>
-
-<span class="sd">    Args:</span>
-<span class="sd">        name (str): Base name of the quantity, e.g. 'T1' or 'F'. This</span>
-<span class="sd">            is not checked against the quantity registry.</span>
-<span class="sd">        index (int or str, optional): Index to distinguish repeated</span>
-<span class="sd">            quantities, e.g. 1 for the first of several. It is</span>
-<span class="sd">            converted to a string. Defaults to None.</span>
-<span class="sd">        compartment (str, optional): Notation of the subvoxel</span>
-<span class="sd">            compartment the quantity refers to. Must be a key of the</span>
-<span class="sd">            compartment registry (see :func:`all_compartments`), or a</span>
-<span class="sd">            pair of such keys joined by '2' (for example 'b2e', for</span>
-<span class="sd">            exchange from blood to the extracellular space). Defaults</span>
-<span class="sd">            to None.</span>
-<span class="sd">        roi (str, optional): Notation of the tissue region of interest</span>
-<span class="sd">            the quantity refers to. Must be a key of the ROI registry</span>
-<span class="sd">            (see :func:`all_tissues`). Defaults to None.</span>
-
-<span class="sd">    Returns:</span>
-<span class="sd">        str: The key, e.g. 'T1_e_gm'.</span>
-
-<span class="sd">    Raises:</span>
-<span class="sd">        ValueError: If `compartment` or `roi` is not valid.</span>
-
-<span class="sd">    Example:</span>
-<span class="sd">        &gt;&gt;&gt; quantity_key('T1', compartment='e', roi='gm')</span>
-<span class="sd">        'T1_e_gm'</span>
-<span class="sd">        &gt;&gt;&gt; quantity_key('F', index=1, compartment='b')</span>
-<span class="sd">        'F_1_b'</span>
-<span class="sd">    """</span>
-
-
-    <span class="n">parts</span> <span class="o">=</span> <span class="p">[</span><span class="n">name</span><span class="p">]</span>
-    <span class="k">if</span> <span class="n">index</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span><span class="p">:</span>
-        <span class="n">parts</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="nb">str</span><span class="p">(</span><span class="n">index</span><span class="p">))</span>
-    <span class="k">if</span> <span class="n">compartment</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span><span class="p">:</span>
-        <span class="n">parts</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="n">compartment</span><span class="p">)</span>
-    <span class="k">if</span> <span class="n">roi</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span><span class="p">:</span>
-        <span class="n">parts</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="n">roi</span><span class="p">)</span>
-
-    <span class="k">return</span> <span class="s2">"_"</span><span class="o">.</span><span class="n">join</span><span class="p">(</span><span class="n">parts</span><span class="p">)</span>
-
-
-
-<span class="k">def</span><span class="w"> </span><span class="nf">parse_quantity</span><span class="p">(</span><span class="n">k</span><span class="p">):</span>
-<span class="w">    </span><span class="sd">"""Split a quantity key into its name and qualifiers.</span>
-
-<span class="sd">    This is the inverse of :func:`quantity_key`. The key is split at</span>
-<span class="sd">    underscores and read from the end: a trailing ROI notation is</span>
-<span class="sd">    taken first, then a compartment notation, then an integer index.</span>
-<span class="sd">    Whatever remains is the name. Qualifiers that are not present are</span>
-<span class="sd">    returned as None.</span>
-
-<span class="sd">    Args:</span>
-<span class="sd">        k (str): Quantity key, e.g. 'T1_e_gm'.</span>
-
-<span class="sd">    Returns:</span>
-<span class="sd">        dict: A dictionary with the following keys:</span>
-
-<span class="sd">        - ``name`` (str): Base name of the quantity.</span>
-<span class="sd">        - ``index`` (int or None): Index of the quantity.</span>
-<span class="sd">        - ``compartment`` (str or None): Compartment notation.</span>
-<span class="sd">        - ``roi`` (str or None): Tissue ROI notation.</span>
-
-<span class="sd">    Example:</span>
-<span class="sd">        &gt;&gt;&gt; parse_quantity('T1_e_gm')</span>
-<span class="sd">        {'name': 'T1', 'index': None, 'compartment': 'e', 'roi': 'gm'}</span>
-<span class="sd">    """</span>
-    <span class="n">tokens</span> <span class="o">=</span> <span class="n">k</span><span class="o">.</span><span class="n">split</span><span class="p">(</span><span class="s2">"_"</span><span class="p">)</span>
-
-    <span class="n">roi</span> <span class="o">=</span> <span class="kc">None</span>
-    <span class="k">if</span> <span class="nb">len</span><span class="p">(</span><span class="n">tokens</span><span class="p">)</span> <span class="o">&gt;</span> <span class="mi">1</span> <span class="ow">and</span> <span class="n">tokens</span><span class="p">[</span><span class="o">-</span><span class="mi">1</span><span class="p">]</span> <span class="ow">in</span> <span class="n">ROIS</span><span class="p">:</span>
-        <span class="n">roi</span> <span class="o">=</span> <span class="n">tokens</span><span class="o">.</span><span class="n">pop</span><span class="p">()</span>
-
-    <span class="n">compartment</span> <span class="o">=</span> <span class="kc">None</span>
-    <span class="k">if</span> <span class="nb">len</span><span class="p">(</span><span class="n">tokens</span><span class="p">)</span> <span class="o">&gt;</span> <span class="mi">1</span> <span class="ow">and</span> <span class="n">_is_valid_compartment</span><span class="p">(</span><span class="n">tokens</span><span class="p">[</span><span class="o">-</span><span class="mi">1</span><span class="p">]):</span>
-        <span class="n">compartment</span> <span class="o">=</span> <span class="n">tokens</span><span class="o">.</span><span class="n">pop</span><span class="p">()</span>
-
-    <span class="n">index</span> <span class="o">=</span> <span class="kc">None</span>
-    <span class="k">if</span> <span class="nb">len</span><span class="p">(</span><span class="n">tokens</span><span class="p">)</span> <span class="o">&gt;</span> <span class="mi">1</span> <span class="ow">and</span> <span class="n">tokens</span><span class="p">[</span><span class="o">-</span><span class="mi">1</span><span class="p">]</span><span class="o">.</span><span class="n">isdigit</span><span class="p">():</span>
-        <span class="n">index</span> <span class="o">=</span> <span class="nb">int</span><span class="p">(</span><span class="n">tokens</span><span class="o">.</span><span class="n">pop</span><span class="p">())</span>
-
-    <span class="n">name</span> <span class="o">=</span> <span class="s2">"_"</span><span class="o">.</span><span class="n">join</span><span class="p">(</span><span class="n">tokens</span><span class="p">)</span>
-
-    <span class="k">return</span> <span class="p">{</span>
-        <span class="s2">"name"</span><span class="p">:</span> <span class="n">name</span><span class="p">,</span>  <span class="c1"># TODO: rename to key. name is used to refer to full description</span>
-        <span class="s2">"index"</span><span class="p">:</span> <span class="n">index</span><span class="p">,</span>
-        <span class="s2">"compartment"</span><span class="p">:</span> <span class="n">compartment</span><span class="p">,</span>
-        <span class="s2">"roi"</span><span class="p">:</span> <span class="n">roi</span><span class="p">,</span>
-    <span class="p">}</span>
-
-
-<span class="k">def</span><span class="w"> </span><span class="nf">modify_quantity</span><span class="p">(</span><span class="n">k</span><span class="p">,</span> <span class="n">index</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span> <span class="n">compartment</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span> <span class="n">roi</span><span class="o">=</span><span class="kc">None</span><span class="p">):</span>
-<span class="w">    </span><span class="sd">"""Return a quantity key with some of its qualifiers changed.</span>
-
-<span class="sd">    The key is parsed with :func:`parse_quantity`, the qualifiers that</span>
-<span class="sd">    are provided replace the existing ones (or are added if the key</span>
-<span class="sd">    does not have them yet), and the key is rebuilt with</span>
-<span class="sd">    :func:`quantity_key`. Qualifiers that are None are left as they</span>
-<span class="sd">    are in the original key.</span>
-
-<span class="sd">    Args:</span>
-<span class="sd">        k (str): Quantity key to modify, e.g. 'T1_e_gm'.</span>
-<span class="sd">        index (int or str, optional): New index. Defaults to None,</span>
-<span class="sd">            which keeps the current index.</span>
-<span class="sd">        compartment (str, optional): New compartment notation, with</span>
-<span class="sd">            the same restrictions as in :func:`quantity_key`. Defaults</span>
-<span class="sd">            to None, which keeps the current compartment.</span>
-<span class="sd">        roi (str, optional): New tissue ROI notation, with the same</span>
-<span class="sd">            restrictions as in :func:`quantity_key`. Defaults to None,</span>
-<span class="sd">            which keeps the current ROI.</span>
-
-<span class="sd">    Returns:</span>
-<span class="sd">        str: The modified key.</span>
-
-<span class="sd">    Raises:</span>
-<span class="sd">        ValueError: If `compartment` or `roi` is not valid.</span>
-
-<span class="sd">    Example:</span>
-<span class="sd">        &gt;&gt;&gt; modify_quantity('T1_e_gm', compartment='b')</span>
-<span class="sd">        'T1_b_gm'</span>
-<span class="sd">        &gt;&gt;&gt; modify_quantity('T1_e', roi='gm')</span>
-<span class="sd">        'T1_e_gm'</span>
-<span class="sd">    """</span>
-    <span class="n">parsed</span> <span class="o">=</span> <span class="n">parse_quantity</span><span class="p">(</span><span class="n">k</span><span class="p">)</span>
-
-    <span class="k">if</span> <span class="n">index</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span><span class="p">:</span>
-        <span class="n">parsed</span><span class="p">[</span><span class="s1">'index'</span><span class="p">]</span> <span class="o">=</span> <span class="n">index</span>
-    <span class="k">if</span> <span class="n">compartment</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span><span class="p">:</span>
-        <span class="n">parsed</span><span class="p">[</span><span class="s1">'compartment'</span><span class="p">]</span> <span class="o">=</span> <span class="n">compartment</span>
-    <span class="k">if</span> <span class="n">roi</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span><span class="p">:</span>
-        <span class="n">parsed</span><span class="p">[</span><span class="s1">'roi'</span><span class="p">]</span> <span class="o">=</span> <span class="n">roi</span>
-
-    <span class="k">return</span> <span class="n">quantity_key</span><span class="p">(</span>
-        <span class="n">parsed</span><span class="p">[</span><span class="s1">'name'</span><span class="p">],</span>
-        <span class="n">index</span><span class="o">=</span><span class="n">parsed</span><span class="p">[</span><span class="s1">'index'</span><span class="p">],</span>
-        <span class="n">compartment</span><span class="o">=</span><span class="n">parsed</span><span class="p">[</span><span class="s1">'compartment'</span><span class="p">],</span>
-        <span class="n">roi</span><span class="o">=</span><span class="n">parsed</span><span class="p">[</span><span class="s1">'roi'</span><span class="p">],</span>
-    <span class="p">)</span>
-
-<span class="k">def</span><span class="w"> </span><span class="nf">increment_quantity</span><span class="p">(</span><span class="n">k</span><span class="p">,</span> <span class="n">increment</span><span class="o">=</span><span class="mi">1</span><span class="p">):</span>
-<span class="w">    </span><span class="sd">"""Return a quantity key with its index increased.</span>
-
-<span class="sd">    If the key has an index, it is increased by `increment`. If the</span>
-<span class="sd">    key has no index, it is given the index 1, regardless of the value</span>
-<span class="sd">    of `increment`.</span>
-
-<span class="sd">    Args:</span>
-<span class="sd">        k (str): Quantity key, e.g. 'F_1_b'.</span>
-<span class="sd">        increment (int, optional): Amount to add to the existing</span>
-<span class="sd">            index. Defaults to 1.</span>
-
-<span class="sd">    Returns:</span>
-<span class="sd">        str: The key with the new index.</span>
-
-<span class="sd">    Raises:</span>
-<span class="sd">        ValueError: If the compartment or ROI in the key is not valid</span>
-<span class="sd">            (raised by :func:`modify_quantity`).</span>
-
-<span class="sd">    Example:</span>
-<span class="sd">        &gt;&gt;&gt; increment_quantity('F_1_b')</span>
-<span class="sd">        'F_2_b'</span>
-<span class="sd">        &gt;&gt;&gt; increment_quantity('F_1_b', increment=2)</span>
-<span class="sd">        'F_3_b'</span>
-<span class="sd">        &gt;&gt;&gt; increment_quantity('F_b')</span>
-<span class="sd">        'F_1_b'</span>
-<span class="sd">    """</span>
-    <span class="n">parsed</span> <span class="o">=</span> <span class="n">parse_quantity</span><span class="p">(</span><span class="n">k</span><span class="p">)</span>
-    <span class="k">if</span> <span class="n">parsed</span><span class="p">[</span><span class="s1">'index'</span><span class="p">]</span> <span class="ow">is</span> <span class="kc">None</span><span class="p">:</span>
-        <span class="n">new_index</span> <span class="o">=</span> <span class="mi">1</span>
-    <span class="k">else</span><span class="p">:</span>
-        <span class="n">new_index</span> <span class="o">=</span> <span class="n">parsed</span><span class="p">[</span><span class="s1">'index'</span><span class="p">]</span> <span class="o">+</span> <span class="n">increment</span>
-    <span class="k">return</span> <span class="n">modify_quantity</span><span class="p">(</span><span class="n">k</span><span class="p">,</span> <span class="n">index</span><span class="o">=</span><span class="n">new_index</span><span class="p">)</span>
-
-<span class="k">def</span><span class="w"> </span><span class="nf">popindex_quantity</span><span class="p">(</span><span class="n">k</span><span class="p">):</span>
-<span class="w">    </span><span class="sd">"""Return a quantity key with its index removed.</span>
-
-<span class="sd">    The key is parsed with :func:`parse_quantity` and rebuilt with</span>
-<span class="sd">    :func:`quantity_key` without the index. The name, compartment and</span>
-<span class="sd">    ROI are kept. If the key has no index, it is returned unchanged.</span>
-
-<span class="sd">    Args:</span>
-<span class="sd">        k (str): Quantity key, e.g. 'F_1_b'.</span>
-
-<span class="sd">    Returns:</span>
-<span class="sd">        str: The key without the index.</span>
-
-<span class="sd">    Raises:</span>
-<span class="sd">        ValueError: If the compartment or ROI in the key is not valid</span>
-<span class="sd">            (raised by :func:`quantity_key`).</span>
-
-<span class="sd">    Example:</span>
-<span class="sd">        &gt;&gt;&gt; popindex_quantity('F_1_b')</span>
-<span class="sd">        'F_b'</span>
-<span class="sd">        &gt;&gt;&gt; popindex_quantity('F_b')</span>
-<span class="sd">        'F_b'</span>
-<span class="sd">    """</span>
-    <span class="n">parsed</span> <span class="o">=</span> <span class="n">parse_quantity</span><span class="p">(</span><span class="n">k</span><span class="p">)</span>
-    <span class="k">return</span> <span class="n">quantity_key</span><span class="p">(</span>
-        <span class="n">parsed</span><span class="p">[</span><span class="s1">'name'</span><span class="p">],</span>
-        <span class="n">compartment</span><span class="o">=</span><span class="n">parsed</span><span class="p">[</span><span class="s1">'compartment'</span><span class="p">],</span>
-        <span class="n">roi</span><span class="o">=</span><span class="n">parsed</span><span class="p">[</span><span class="s1">'roi'</span><span class="p">],</span>
-    <span class="p">)</span>
-
-
-<span class="k">def</span><span class="w"> </span><span class="nf">quantity_desc</span><span class="p">(</span><span class="n">k</span><span class="p">:</span> <span class="nb">str</span><span class="p">,</span> <span class="n">quantities</span><span class="o">=</span><span class="kc">None</span><span class="p">):</span>
-<span class="w">    </span><span class="sd">"""Return the description of a quantity.</span>
-
-<span class="sd">    The key can be the name of a quantity in the registry (e.g. 'dt'),</span>
-<span class="sd">    or a name with qualifiers added by :func:`quantity_key` (e.g.</span>
-<span class="sd">    'T1_e_gm' or 'F_2_b'). For a qualified key, the description of the</span>
-<span class="sd">    base quantity is copied, and its human-readable name is extended</span>
-<span class="sd">    with the index, compartment and ROI. The initial value and bounds</span>
-<span class="sd">    are replaced by ROI- or compartment-specific values where these</span>
-<span class="sd">    are available.</span>
-
-<span class="sd">    Args:</span>
-<span class="sd">        k (str): Quantity key.</span>
-<span class="sd">        quantities (dict, optional): Additional quantities, in the</span>
-<span class="sd">            same format as the registry returned by</span>
-<span class="sd">            :func:`all_quantities`. These are added to the registry</span>
-<span class="sd">            for this call, and replace registry entries with the same</span>
-<span class="sd">            key. Defaults to None.</span>
-
-<span class="sd">    Returns:</span>
-<span class="sd">        dict: A copy of the metadata dictionary of the quantity, with</span>
-<span class="sd">        the keys described in :func:`all_quantities` (``init``,</span>
-<span class="sd">        ``bounds``, ``name``, ``unit``, ``group``, ``dicom_key``,</span>
-<span class="sd">        ``osipi_key`` and, for some quantities, ``bounds_type``).</span>
-<span class="sd">        For a qualified key, ``name`` is the extended description</span>
-<span class="sd">        (e.g. 'second bolus arrival time in the aorta'), and</span>
-<span class="sd">        ``init`` and ``bounds`` may be specific to the ROI and</span>
-<span class="sd">        compartment. The result is independent of the registry, so</span>
-<span class="sd">        it can be modified freely.</span>
-
-<span class="sd">    Raises:</span>
-<span class="sd">        ValueError: If the base name of the key is not a known</span>
-<span class="sd">            quantity.</span>
-
-<span class="sd">    Example:</span>
-<span class="sd">        &gt;&gt;&gt; quantity_desc('dt')['unit']</span>
-<span class="sd">        'sec'</span>
-<span class="sd">    """</span>
+<span class="k">def</span><span class="w"> </span><span class="nf">update_bounds</span><span class="p">(</span><span class="n">free</span><span class="p">:</span><span class="nb">dict</span><span class="p">,</span> <span class="n">quantities</span><span class="p">:</span><span class="nb">dict</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span> <span class="n">value</span><span class="p">:</span><span class="nb">dict</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span> <span class="nb">all</span><span class="o">=</span><span class="kc">True</span><span class="p">):</span>
+    
+    <span class="c1"># --- 2. Boundary Validation ---</span>
     <span class="n">lexicon</span> <span class="o">=</span> <span class="n">QUANTITIES</span>
     <span class="k">if</span> <span class="n">quantities</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span><span class="p">:</span>
         <span class="n">lexicon</span> <span class="o">|=</span> <span class="n">quantities</span>
 
-    <span class="k">if</span> <span class="n">k</span> <span class="ow">in</span> <span class="n">lexicon</span><span class="p">:</span>
-        <span class="k">return</span> <span class="n">deepcopy</span><span class="p">(</span><span class="n">lexicon</span><span class="p">[</span><span class="n">k</span><span class="p">])</span>
+    <span class="n">bounds_add</span> <span class="o">=</span> <span class="n">select_quantities</span><span class="p">(</span><span class="n">lexicon</span><span class="p">,</span> <span class="n">bounds_type</span><span class="o">=</span><span class="s1">'add'</span><span class="p">)</span>
+    <span class="n">bounds_mult</span> <span class="o">=</span> <span class="n">select_quantities</span><span class="p">(</span><span class="n">lexicon</span><span class="p">,</span> <span class="n">bounds_type</span><span class="o">=</span><span class="s1">'mult'</span><span class="p">)</span>
 
-    <span class="n">parsed</span> <span class="o">=</span> <span class="n">parse_quantity</span><span class="p">(</span><span class="n">k</span><span class="p">)</span>
-    <span class="n">name</span><span class="p">,</span> <span class="n">index</span><span class="p">,</span> <span class="n">compartment</span><span class="p">,</span> <span class="n">roi</span> <span class="o">=</span> <span class="p">(</span>
-        <span class="n">parsed</span><span class="p">[</span><span class="s1">'name'</span><span class="p">],</span> <span class="n">parsed</span><span class="p">[</span><span class="s1">'index'</span><span class="p">],</span> <span class="n">parsed</span><span class="p">[</span><span class="s1">'compartment'</span><span class="p">],</span> <span class="n">parsed</span><span class="p">[</span><span class="s1">'roi'</span><span class="p">]</span>
-    <span class="p">)</span>
+    <span class="n">new_free</span> <span class="o">=</span> <span class="n">deepcopy</span><span class="p">(</span><span class="n">free</span><span class="p">)</span>
 
-    <span class="k">if</span> <span class="n">name</span> <span class="ow">not</span> <span class="ow">in</span> <span class="n">lexicon</span><span class="p">:</span>
-        <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="sa">f</span><span class="s2">"Unknown quantity </span><span class="si">{</span><span class="n">k</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
+    <span class="k">for</span> <span class="n">p</span><span class="p">,</span> <span class="n">bnds</span> <span class="ow">in</span> <span class="n">free</span><span class="o">.</span><span class="n">items</span><span class="p">():</span>
+        <span class="n">var</span> <span class="o">=</span> <span class="n">parse_quantity</span><span class="p">(</span><span class="n">p</span><span class="p">)[</span><span class="s1">'name'</span><span class="p">]</span>
+        <span class="k">if</span> <span class="n">p</span> <span class="ow">not</span> <span class="ow">in</span> <span class="n">value</span><span class="p">:</span>
+            <span class="k">if</span> <span class="nb">all</span><span class="p">:</span>
+                <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span>
+                    <span class="sa">f</span><span class="s2">"'</span><span class="si">{</span><span class="n">p</span><span class="si">}</span><span class="s2">' is not a valid parameter for this configuration.</span><span class="se">\n</span><span class="s2">"</span>
+                    <span class="sa">f</span><span class="s2">"Use print_params() to print a list of all valid parameters."</span>
+                <span class="p">)</span>
+            <span class="n">new_free</span><span class="o">.</span><span class="n">pop</span><span class="p">(</span><span class="n">p</span><span class="p">)</span>
 
-    <span class="n">quant</span> <span class="o">=</span> <span class="n">deepcopy</span><span class="p">(</span><span class="n">lexicon</span><span class="p">[</span><span class="n">name</span><span class="p">])</span>
+        <span class="k">elif</span> <span class="n">var</span> <span class="ow">in</span> <span class="n">bounds_add</span><span class="p">:</span>
+            <span class="k">if</span> <span class="p">(</span><span class="n">bnds</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span> <span class="o">&gt;</span> <span class="mi">0</span><span class="p">)</span> <span class="ow">or</span> <span class="p">(</span><span class="n">bnds</span><span class="p">[</span><span class="mi">1</span><span class="p">]</span> <span class="o">&lt;</span> <span class="mi">0</span><span class="p">):</span>
+                <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="sa">f</span><span class="s2">"Bounds on </span><span class="si">{</span><span class="n">p</span><span class="si">}</span><span class="s2"> must be (negative, positive)."</span><span class="p">)</span>
+            <span class="n">new_free</span><span class="p">[</span><span class="n">p</span><span class="p">]</span> <span class="o">=</span> <span class="p">[</span>  
+                <span class="n">np</span><span class="o">.</span><span class="n">min</span><span class="p">(</span><span class="n">value</span><span class="p">[</span><span class="n">p</span><span class="p">])</span> <span class="o">+</span> <span class="n">bnds</span><span class="p">[</span><span class="mi">0</span><span class="p">],</span>
+                <span class="n">np</span><span class="o">.</span><span class="n">max</span><span class="p">(</span><span class="n">value</span><span class="p">[</span><span class="n">p</span><span class="p">])</span> <span class="o">+</span> <span class="n">bnds</span><span class="p">[</span><span class="mi">1</span><span class="p">],</span>
+            <span class="p">]</span>
+            
+        <span class="k">elif</span> <span class="n">var</span> <span class="ow">in</span> <span class="n">bounds_mult</span><span class="p">:</span> 
+            <span class="k">if</span> <span class="ow">not</span> <span class="p">(</span><span class="mi">0</span> <span class="o">&lt;=</span> <span class="n">bnds</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span> <span class="o">&lt;</span> <span class="n">bnds</span><span class="p">[</span><span class="mi">1</span><span class="p">]):</span>
+                <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="sa">f</span><span class="s2">"Invalid bounds on </span><span class="si">{</span><span class="n">p</span><span class="si">}</span><span class="s2">: Bounds are relative and must be positive."</span><span class="p">)</span>
+            <span class="n">new_free</span><span class="p">[</span><span class="n">p</span><span class="p">]</span> <span class="o">=</span> <span class="p">[</span>
+                <span class="n">np</span><span class="o">.</span><span class="n">min</span><span class="p">(</span><span class="n">value</span><span class="p">[</span><span class="n">p</span><span class="p">])</span> <span class="o">*</span> <span class="n">bnds</span><span class="p">[</span><span class="mi">0</span><span class="p">],</span>
+                <span class="n">np</span><span class="o">.</span><span class="n">max</span><span class="p">(</span><span class="n">value</span><span class="p">[</span><span class="n">p</span><span class="p">])</span> <span class="o">*</span> <span class="n">bnds</span><span class="p">[</span><span class="mi">1</span><span class="p">],</span>
+            <span class="p">]</span>
 
-    <span class="c1"># Build the human-readable description</span>
-    <span class="n">desc</span> <span class="o">=</span> <span class="n">quant</span><span class="p">[</span><span class="s1">'name'</span><span class="p">]</span>
-    <span class="k">if</span> <span class="n">compartment</span><span class="p">:</span>
-        <span class="n">desc</span> <span class="o">=</span> <span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="n">desc</span><span class="si">}</span><span class="s2"> </span><span class="si">{</span><span class="n">_describe_compartment</span><span class="p">(</span><span class="n">compartment</span><span class="p">)</span><span class="si">}</span><span class="s2">"</span>
-    <span class="k">if</span> <span class="n">roi</span><span class="p">:</span>
-        <span class="n">desc</span> <span class="o">=</span> <span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="n">desc</span><span class="si">}</span><span class="s2"> </span><span class="si">{</span><span class="s1">'of'</span><span class="w"> </span><span class="k">if</span><span class="w"> </span><span class="n">compartment</span><span class="w"> </span><span class="k">else</span><span class="w"> </span><span class="s1">'in'</span><span class="si">}</span><span class="s2"> the </span><span class="si">{</span><span class="n">ROIS</span><span class="p">[</span><span class="n">roi</span><span class="p">]</span><span class="si">}</span><span class="s2">"</span>
-    <span class="k">if</span> <span class="n">index</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span><span class="p">:</span>
-        <span class="n">desc</span> <span class="o">=</span> <span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="n">_ordinal</span><span class="p">(</span><span class="n">index</span><span class="p">)</span><span class="si">}</span><span class="s2"> </span><span class="si">{</span><span class="n">desc</span><span class="si">}</span><span class="s2">"</span>
-    <span class="n">quant</span><span class="p">[</span><span class="s1">'name'</span><span class="p">]</span> <span class="o">=</span> <span class="n">desc</span>
+        <span class="k">elif</span> <span class="ow">not</span> <span class="p">(</span><span class="n">bnds</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span> <span class="o">&lt;=</span> <span class="n">np</span><span class="o">.</span><span class="n">min</span><span class="p">(</span><span class="n">value</span><span class="p">[</span><span class="n">p</span><span class="p">])</span> <span class="o">&lt;=</span> <span class="n">np</span><span class="o">.</span><span class="n">max</span><span class="p">(</span><span class="n">value</span><span class="p">[</span><span class="n">p</span><span class="p">])</span> <span class="o">&lt;=</span> <span class="n">bnds</span><span class="p">[</span><span class="mi">1</span><span class="p">]):</span>
+            <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="sa">f</span><span class="s2">"Initial </span><span class="si">{</span><span class="n">p</span><span class="si">}</span><span class="s2"> is out of bounds </span><span class="si">{</span><span class="n">bnds</span><span class="si">}</span><span class="s2">."</span><span class="p">)</span>
 
-    <span class="c1"># Override init/bounds with any roi/compartment-specific data (index doesn't affect data)</span>
-    <span class="n">data_key</span> <span class="o">=</span> <span class="n">quantity_key</span><span class="p">(</span><span class="n">name</span><span class="p">,</span> <span class="n">compartment</span><span class="o">=</span><span class="n">compartment</span><span class="p">,</span> <span class="n">roi</span><span class="o">=</span><span class="n">roi</span><span class="p">)</span>
-    <span class="k">if</span> <span class="n">data_key</span> <span class="ow">in</span> <span class="n">QDATA_ROIS</span><span class="p">:</span>
-        <span class="n">quant</span><span class="p">[</span><span class="s1">'init'</span><span class="p">]</span> <span class="o">=</span> <span class="n">QDATA_ROIS</span><span class="p">[</span><span class="n">data_key</span><span class="p">][</span><span class="s1">'init'</span><span class="p">]</span>
-        <span class="n">quant</span><span class="p">[</span><span class="s1">'bounds'</span><span class="p">]</span> <span class="o">=</span> <span class="n">QDATA_ROIS</span><span class="p">[</span><span class="n">data_key</span><span class="p">][</span><span class="s1">'bounds'</span><span class="p">]</span>
-    <span class="k">elif</span> <span class="n">compartment</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span> <span class="ow">and</span> <span class="n">roi</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span><span class="p">:</span>
-        <span class="n">fallback_key</span> <span class="o">=</span> <span class="n">quantity_key</span><span class="p">(</span><span class="n">name</span><span class="p">,</span> <span class="n">compartment</span><span class="o">=</span><span class="n">compartment</span><span class="p">)</span>
-        <span class="k">if</span> <span class="n">fallback_key</span> <span class="ow">in</span> <span class="n">QDATA_ROIS</span><span class="p">:</span>
-            <span class="n">quant</span><span class="p">[</span><span class="s1">'init'</span><span class="p">]</span> <span class="o">=</span> <span class="n">QDATA_ROIS</span><span class="p">[</span><span class="n">fallback_key</span><span class="p">][</span><span class="s1">'init'</span><span class="p">]</span>
-            <span class="n">quant</span><span class="p">[</span><span class="s1">'bounds'</span><span class="p">]</span> <span class="o">=</span> <span class="n">QDATA_ROIS</span><span class="p">[</span><span class="n">fallback_key</span><span class="p">][</span><span class="s1">'bounds'</span><span class="p">]</span>
+    <span class="k">return</span> <span class="n">new_free</span>
 
-    <span class="k">return</span> <span class="n">quant</span>
 
+<span class="k">def</span><span class="w"> </span><span class="nf">select_quantities</span><span class="p">(</span><span class="n">lexicon</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span> <span class="o">**</span><span class="n">kwargs</span><span class="p">):</span>
+<span class="w">    </span><span class="sd">"""Return lexicon parameters with specific properties"""</span>
+    <span class="k">if</span> <span class="n">lexicon</span> <span class="ow">is</span> <span class="kc">None</span><span class="p">:</span>
+        <span class="n">lexicon</span> <span class="o">=</span> <span class="n">QUANTITIES</span>
+    <span class="n">result</span> <span class="o">=</span> <span class="p">{}</span>
+    <span class="k">for</span> <span class="n">p</span> <span class="ow">in</span> <span class="n">lexicon</span><span class="p">:</span>
+        <span class="n">select_p</span> <span class="o">=</span> <span class="kc">True</span>
+        <span class="k">for</span> <span class="n">key</span><span class="p">,</span> <span class="n">val</span> <span class="ow">in</span> <span class="n">kwargs</span><span class="o">.</span><span class="n">items</span><span class="p">():</span>
+            <span class="k">if</span> <span class="n">key</span> <span class="ow">not</span> <span class="ow">in</span> <span class="n">lexicon</span><span class="p">[</span><span class="n">p</span><span class="p">]:</span>
+                <span class="n">select_p</span> <span class="o">=</span> <span class="kc">False</span>
+            <span class="k">elif</span> <span class="n">lexicon</span><span class="p">[</span><span class="n">p</span><span class="p">][</span><span class="n">key</span><span class="p">]</span> <span class="o">!=</span> <span class="n">val</span><span class="p">:</span>
+                <span class="n">select_p</span> <span class="o">=</span> <span class="kc">False</span>
+        <span class="k">if</span> <span class="n">select_p</span><span class="p">:</span>
+            <span class="n">result</span><span class="p">[</span><span class="n">p</span><span class="p">]</span> <span class="o">=</span> <span class="n">deepcopy</span><span class="p">(</span><span class="n">lexicon</span><span class="p">[</span><span class="n">p</span><span class="p">])</span>
+    
+    <span class="k">return</span> <span class="n">result</span>
+
+
+<span class="k">def</span><span class="w"> </span><span class="nf">quantity_data</span><span class="p">(</span><span class="n">keys</span><span class="p">,</span> <span class="n">quantities</span><span class="o">=</span><span class="kc">None</span><span class="p">):</span>
+    <span class="k">return</span> <span class="p">{</span><span class="n">i</span><span class="p">:</span> <span class="n">Qty</span><span class="p">(</span><span class="n">i</span><span class="p">,</span> <span class="n">quantities</span><span class="o">=</span><span class="n">quantities</span><span class="p">)</span><span class="o">.</span><span class="n">value</span> <span class="k">for</span> <span class="n">i</span> <span class="ow">in</span> <span class="n">keys</span><span class="p">}</span>
 
 <div class="viewcode-block" id="print_quantities">
 <a class="viewcode-back" href="../../../api/dcmri.print_quantities.html#dcmri.print_quantities">[docs]</a>
@@ -1339,7 +1048,7 @@
         <span class="k">return</span> <span class="sa">f</span><span class="s2">"from </span><span class="si">{</span><span class="n">COMPS</span><span class="p">[</span><span class="n">comp1</span><span class="p">]</span><span class="si">}</span><span class="s2"> to </span><span class="si">{</span><span class="n">COMPS</span><span class="p">[</span><span class="n">comp2</span><span class="p">]</span><span class="si">}</span><span class="s2">"</span>
     <span class="k">return</span> <span class="sa">f</span><span class="s2">"in </span><span class="si">{</span><span class="n">COMPS</span><span class="p">[</span><span class="n">compartment</span><span class="p">]</span><span class="si">}</span><span class="s2">"</span>
 
-<span class="k">def</span><span class="w"> </span><span class="nf">_is_valid_compartment</span><span class="p">(</span><span class="n">token</span><span class="p">):</span>
+<span class="k">def</span><span class="w"> </span><span class="nf">is_valid_compartment</span><span class="p">(</span><span class="n">token</span><span class="p">):</span>
     <span class="k">if</span> <span class="n">token</span> <span class="ow">in</span> <span class="n">COMPS</span><span class="p">:</span>
         <span class="k">return</span> <span class="kc">True</span>
     <span class="k">if</span> <span class="s2">"2"</span> <span class="ow">in</span> <span class="n">token</span><span class="p">:</span>
@@ -1411,14 +1120,6 @@
         <span class="k">return</span> <span class="n">obj</span><span class="o">.</span><span class="n">item</span><span class="p">()</span>
     <span class="k">raise</span> <span class="ne">TypeError</span><span class="p">(</span><span class="sa">f</span><span class="s1">'Object of type </span><span class="si">{</span><span class="nb">type</span><span class="p">(</span><span class="n">obj</span><span class="p">)</span><span class="o">.</span><span class="vm">__name__</span><span class="si">}</span><span class="s1"> is not JSON serialisable'</span><span class="p">)</span>
 
-<span class="k">def</span><span class="w"> </span><span class="nf">_decode</span><span class="p">(</span><span class="n">d</span><span class="p">):</span>
-<span class="w">    </span><span class="sd">"""Rebuild arrays from the dicts produced by _encode."""</span>
-    <span class="k">if</span> <span class="s1">'__ndarray__'</span> <span class="ow">in</span> <span class="n">d</span><span class="p">:</span>
-        <span class="n">data</span> <span class="o">=</span> <span class="n">d</span><span class="p">[</span><span class="s1">'__ndarray__'</span><span class="p">]</span>
-        <span class="k">if</span> <span class="nb">isinstance</span><span class="p">(</span><span class="n">data</span><span class="p">,</span> <span class="nb">dict</span><span class="p">):</span>  <span class="c1"># complex array</span>
-            <span class="n">data</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">array</span><span class="p">(</span><span class="n">data</span><span class="p">[</span><span class="s1">'real'</span><span class="p">])</span> <span class="o">+</span> <span class="mi">1</span><span class="n">j</span> <span class="o">*</span> <span class="n">np</span><span class="o">.</span><span class="n">array</span><span class="p">(</span><span class="n">data</span><span class="p">[</span><span class="s1">'imag'</span><span class="p">])</span>
-        <span class="k">return</span> <span class="n">np</span><span class="o">.</span><span class="n">array</span><span class="p">(</span><span class="n">data</span><span class="p">,</span> <span class="n">dtype</span><span class="o">=</span><span class="n">d</span><span class="p">[</span><span class="s1">'dtype'</span><span class="p">])</span><span class="o">.</span><span class="n">reshape</span><span class="p">(</span><span class="n">d</span><span class="p">[</span><span class="s1">'shape'</span><span class="p">])</span>
-    <span class="k">return</span> <span class="n">d</span>
 
 <span class="c1"># make these functions that operate on sets of quantities</span>
 <span class="k">def</span><span class="w"> </span><span class="nf">quantity_to_json</span><span class="p">(</span><span class="n">path</span><span class="p">,</span> <span class="n">dct</span><span class="p">,</span> <span class="n">indent</span><span class="o">=</span><span class="mi">2</span><span class="p">):</span>
@@ -1445,6 +1146,16 @@
 <span class="sd">    """</span>
     <span class="k">with</span> <span class="nb">open</span><span class="p">(</span><span class="n">path</span><span class="p">,</span> <span class="s1">'w'</span><span class="p">)</span> <span class="k">as</span> <span class="n">f</span><span class="p">:</span>
         <span class="n">json</span><span class="o">.</span><span class="n">dump</span><span class="p">(</span><span class="n">dct</span><span class="p">,</span> <span class="n">f</span><span class="p">,</span> <span class="n">default</span><span class="o">=</span><span class="n">_encode</span><span class="p">,</span> <span class="n">indent</span><span class="o">=</span><span class="n">indent</span><span class="p">)</span>
+
+
+<span class="k">def</span><span class="w"> </span><span class="nf">_decode</span><span class="p">(</span><span class="n">d</span><span class="p">):</span>
+<span class="w">    </span><span class="sd">"""Rebuild arrays from the dicts produced by _encode."""</span>
+    <span class="k">if</span> <span class="s1">'__ndarray__'</span> <span class="ow">in</span> <span class="n">d</span><span class="p">:</span>
+        <span class="n">data</span> <span class="o">=</span> <span class="n">d</span><span class="p">[</span><span class="s1">'__ndarray__'</span><span class="p">]</span>
+        <span class="k">if</span> <span class="nb">isinstance</span><span class="p">(</span><span class="n">data</span><span class="p">,</span> <span class="nb">dict</span><span class="p">):</span>  <span class="c1"># complex array</span>
+            <span class="n">data</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">array</span><span class="p">(</span><span class="n">data</span><span class="p">[</span><span class="s1">'real'</span><span class="p">])</span> <span class="o">+</span> <span class="mi">1</span><span class="n">j</span> <span class="o">*</span> <span class="n">np</span><span class="o">.</span><span class="n">array</span><span class="p">(</span><span class="n">data</span><span class="p">[</span><span class="s1">'imag'</span><span class="p">])</span>
+        <span class="k">return</span> <span class="n">np</span><span class="o">.</span><span class="n">array</span><span class="p">(</span><span class="n">data</span><span class="p">,</span> <span class="n">dtype</span><span class="o">=</span><span class="n">d</span><span class="p">[</span><span class="s1">'dtype'</span><span class="p">])</span><span class="o">.</span><span class="n">reshape</span><span class="p">(</span><span class="n">d</span><span class="p">[</span><span class="s1">'shape'</span><span class="p">])</span>
+    <span class="k">return</span> <span class="n">d</span>
 
 <span class="c1"># make these functions that operate on sets of quantities</span>
 <span class="k">def</span><span class="w"> </span><span class="nf">quantity_from_json</span><span class="p">(</span><span class="n">path</span><span class="p">):</span>
@@ -1501,6 +1212,186 @@
         <span class="n">writer</span><span class="o">.</span><span class="n">writerow</span><span class="p">([</span><span class="s1">'key'</span><span class="p">,</span> <span class="s1">'value'</span><span class="p">])</span>
         <span class="k">for</span> <span class="n">key</span><span class="p">,</span> <span class="n">val</span> <span class="ow">in</span> <span class="n">dct</span><span class="o">.</span><span class="n">items</span><span class="p">():</span>
             <span class="n">writer</span><span class="o">.</span><span class="n">writerow</span><span class="p">([</span><span class="n">key</span><span class="p">,</span> <span class="n">val</span><span class="p">])</span>
+
+
+
+<span class="c1"># Basic functions of quantities, only externally exposed via Qty()</span>
+
+
+
+
+
+<span class="k">def</span><span class="w"> </span><span class="nf">quantity_desc</span><span class="p">(</span><span class="n">k</span><span class="p">:</span> <span class="nb">str</span><span class="p">,</span> <span class="n">quantities</span><span class="o">=</span><span class="kc">None</span><span class="p">):</span>
+<span class="w">    </span><span class="sd">"""Return the description of a quantity.</span>
+
+<span class="sd">    The key can be the name of a quantity in the registry (e.g. 'dt'),</span>
+<span class="sd">    or a name with qualifiers added by :func:`quantity_key` (e.g.</span>
+<span class="sd">    'T1_e_gm' or 'F_2_b'). For a qualified key, the description of the</span>
+<span class="sd">    base quantity is copied, and its human-readable name is extended</span>
+<span class="sd">    with the index, compartment and ROI. The initial value and bounds</span>
+<span class="sd">    are replaced by ROI- or compartment-specific values where these</span>
+<span class="sd">    are available.</span>
+
+<span class="sd">    Args:</span>
+<span class="sd">        k (str): Quantity key.</span>
+<span class="sd">        quantities (dict, optional): Additional quantities, in the</span>
+<span class="sd">            same format as the registry returned by</span>
+<span class="sd">            :func:`all_quantities`. These are added to the registry</span>
+<span class="sd">            for this call, and replace registry entries with the same</span>
+<span class="sd">            key. Defaults to None.</span>
+
+<span class="sd">    Returns:</span>
+<span class="sd">        dict: A copy of the metadata dictionary of the quantity, with</span>
+<span class="sd">        the keys described in :func:`all_quantities` (``init``,</span>
+<span class="sd">        ``bounds``, ``name``, ``unit``, ``group``, ``dicom_key``,</span>
+<span class="sd">        ``osipi_key`` and, for some quantities, ``bounds_type``).</span>
+<span class="sd">        For a qualified key, ``name`` is the extended description</span>
+<span class="sd">        (e.g. 'second bolus arrival time in the aorta'), and</span>
+<span class="sd">        ``init`` and ``bounds`` may be specific to the ROI and</span>
+<span class="sd">        compartment. The result is independent of the registry, so</span>
+<span class="sd">        it can be modified freely.</span>
+
+<span class="sd">    Raises:</span>
+<span class="sd">        ValueError: If the base name of the key is not a known</span>
+<span class="sd">            quantity.</span>
+
+<span class="sd">    Example:</span>
+<span class="sd">        &gt;&gt;&gt; quantity_desc('dt')['unit']</span>
+<span class="sd">        'sec'</span>
+<span class="sd">    """</span>
+    <span class="n">lexicon</span> <span class="o">=</span> <span class="n">QUANTITIES</span>
+    <span class="k">if</span> <span class="n">quantities</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span><span class="p">:</span>
+        <span class="n">lexicon</span> <span class="o">|=</span> <span class="n">quantities</span>
+
+    <span class="k">if</span> <span class="n">k</span> <span class="ow">in</span> <span class="n">lexicon</span><span class="p">:</span>
+        <span class="k">return</span> <span class="n">deepcopy</span><span class="p">(</span><span class="n">lexicon</span><span class="p">[</span><span class="n">k</span><span class="p">])</span>
+
+    <span class="n">parsed</span> <span class="o">=</span> <span class="n">parse_quantity</span><span class="p">(</span><span class="n">k</span><span class="p">)</span>
+    <span class="n">name</span><span class="p">,</span> <span class="n">index</span><span class="p">,</span> <span class="n">compartment</span><span class="p">,</span> <span class="n">roi</span> <span class="o">=</span> <span class="p">(</span>
+        <span class="n">parsed</span><span class="p">[</span><span class="s1">'name'</span><span class="p">],</span> <span class="n">parsed</span><span class="p">[</span><span class="s1">'index'</span><span class="p">],</span> <span class="n">parsed</span><span class="p">[</span><span class="s1">'compartment'</span><span class="p">],</span> <span class="n">parsed</span><span class="p">[</span><span class="s1">'roi'</span><span class="p">]</span>
+    <span class="p">)</span>
+
+    <span class="k">if</span> <span class="n">name</span> <span class="ow">not</span> <span class="ow">in</span> <span class="n">lexicon</span><span class="p">:</span>
+        <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="sa">f</span><span class="s2">"Unknown quantity </span><span class="si">{</span><span class="n">k</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
+
+    <span class="n">quant</span> <span class="o">=</span> <span class="n">deepcopy</span><span class="p">(</span><span class="n">lexicon</span><span class="p">[</span><span class="n">name</span><span class="p">])</span>
+
+    <span class="c1"># Build the human-readable description</span>
+    <span class="n">desc</span> <span class="o">=</span> <span class="n">quant</span><span class="p">[</span><span class="s1">'name'</span><span class="p">]</span>
+    <span class="k">if</span> <span class="n">compartment</span><span class="p">:</span>
+        <span class="n">desc</span> <span class="o">=</span> <span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="n">desc</span><span class="si">}</span><span class="s2"> </span><span class="si">{</span><span class="n">_describe_compartment</span><span class="p">(</span><span class="n">compartment</span><span class="p">)</span><span class="si">}</span><span class="s2">"</span>
+    <span class="k">if</span> <span class="n">roi</span><span class="p">:</span>
+        <span class="n">desc</span> <span class="o">=</span> <span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="n">desc</span><span class="si">}</span><span class="s2"> </span><span class="si">{</span><span class="s1">'of'</span><span class="w"> </span><span class="k">if</span><span class="w"> </span><span class="n">compartment</span><span class="w"> </span><span class="k">else</span><span class="w"> </span><span class="s1">'in'</span><span class="si">}</span><span class="s2"> the </span><span class="si">{</span><span class="n">ROIS</span><span class="p">[</span><span class="n">roi</span><span class="p">]</span><span class="si">}</span><span class="s2">"</span>
+    <span class="k">if</span> <span class="n">index</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span><span class="p">:</span>
+        <span class="n">desc</span> <span class="o">=</span> <span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="n">_ordinal</span><span class="p">(</span><span class="n">index</span><span class="p">)</span><span class="si">}</span><span class="s2"> </span><span class="si">{</span><span class="n">desc</span><span class="si">}</span><span class="s2">"</span>
+    <span class="n">quant</span><span class="p">[</span><span class="s1">'name'</span><span class="p">]</span> <span class="o">=</span> <span class="n">desc</span>
+
+    <span class="c1"># Override init/bounds with any roi/compartment-specific data (index doesn't affect data)</span>
+    <span class="n">data_key</span> <span class="o">=</span> <span class="n">quantity_key</span><span class="p">(</span><span class="n">name</span><span class="p">,</span> <span class="n">compartment</span><span class="o">=</span><span class="n">compartment</span><span class="p">,</span> <span class="n">roi</span><span class="o">=</span><span class="n">roi</span><span class="p">)</span>
+    <span class="k">if</span> <span class="n">data_key</span> <span class="ow">in</span> <span class="n">QDATA_ROIS</span><span class="p">:</span>
+        <span class="n">quant</span><span class="p">[</span><span class="s1">'init'</span><span class="p">]</span> <span class="o">=</span> <span class="n">QDATA_ROIS</span><span class="p">[</span><span class="n">data_key</span><span class="p">][</span><span class="s1">'init'</span><span class="p">]</span>
+        <span class="n">quant</span><span class="p">[</span><span class="s1">'bounds'</span><span class="p">]</span> <span class="o">=</span> <span class="n">QDATA_ROIS</span><span class="p">[</span><span class="n">data_key</span><span class="p">][</span><span class="s1">'bounds'</span><span class="p">]</span>
+    <span class="k">elif</span> <span class="n">compartment</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span> <span class="ow">and</span> <span class="n">roi</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span><span class="p">:</span>
+        <span class="n">fallback_key</span> <span class="o">=</span> <span class="n">quantity_key</span><span class="p">(</span><span class="n">name</span><span class="p">,</span> <span class="n">compartment</span><span class="o">=</span><span class="n">compartment</span><span class="p">)</span>
+        <span class="k">if</span> <span class="n">fallback_key</span> <span class="ow">in</span> <span class="n">QDATA_ROIS</span><span class="p">:</span>
+            <span class="n">quant</span><span class="p">[</span><span class="s1">'init'</span><span class="p">]</span> <span class="o">=</span> <span class="n">QDATA_ROIS</span><span class="p">[</span><span class="n">fallback_key</span><span class="p">][</span><span class="s1">'init'</span><span class="p">]</span>
+            <span class="n">quant</span><span class="p">[</span><span class="s1">'bounds'</span><span class="p">]</span> <span class="o">=</span> <span class="n">QDATA_ROIS</span><span class="p">[</span><span class="n">fallback_key</span><span class="p">][</span><span class="s1">'bounds'</span><span class="p">]</span>
+
+    <span class="k">return</span> <span class="n">quant</span>
+
+
+<span class="k">def</span><span class="w"> </span><span class="nf">quantity_key</span><span class="p">(</span><span class="n">name</span><span class="p">,</span> <span class="n">index</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span> <span class="n">compartment</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span> <span class="n">roi</span><span class="o">=</span><span class="kc">None</span><span class="p">):</span>
+<span class="w">    </span><span class="sd">"""Build the key of a quantity from its name and optional qualifiers.</span>
+
+<span class="sd">    The key is the name followed by the index, compartment and ROI, in</span>
+<span class="sd">    that order, joined by underscores. Qualifiers that are None are</span>
+<span class="sd">    left out.</span>
+
+<span class="sd">    Args:</span>
+<span class="sd">        name (str): Base name of the quantity, e.g. 'T1' or 'F'. This</span>
+<span class="sd">            is not checked against the quantity registry.</span>
+<span class="sd">        index (int or str, optional): Index to distinguish repeated</span>
+<span class="sd">            quantities, e.g. 1 for the first of several. It is</span>
+<span class="sd">            converted to a string. Defaults to None.</span>
+<span class="sd">        compartment (str, optional): Notation of the subvoxel</span>
+<span class="sd">            compartment the quantity refers to. Must be a key of the</span>
+<span class="sd">            compartment registry (see :func:`all_compartments`), or a</span>
+<span class="sd">            pair of such keys joined by '2' (for example 'b2e', for</span>
+<span class="sd">            exchange from blood to the extracellular space). Defaults</span>
+<span class="sd">            to None.</span>
+<span class="sd">        roi (str, optional): Notation of the tissue region of interest</span>
+<span class="sd">            the quantity refers to. Must be a key of the ROI registry</span>
+<span class="sd">            (see :func:`all_tissues`). Defaults to None.</span>
+
+<span class="sd">    Returns:</span>
+<span class="sd">        str: The key, e.g. 'T1_e_gm'.</span>
+
+<span class="sd">    Raises:</span>
+<span class="sd">        ValueError: If `compartment` or `roi` is not valid.</span>
+
+<span class="sd">    Example:</span>
+<span class="sd">        &gt;&gt;&gt; quantity_key('T1', compartment='e', roi='gm')</span>
+<span class="sd">        'T1_e_gm'</span>
+<span class="sd">        &gt;&gt;&gt; quantity_key('F', index=1, compartment='b')</span>
+<span class="sd">        'F_1_b'</span>
+<span class="sd">    """</span>
+    <span class="n">parts</span> <span class="o">=</span> <span class="p">[</span><span class="n">name</span><span class="p">]</span>
+    <span class="k">if</span> <span class="n">index</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span><span class="p">:</span>
+        <span class="n">parts</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="nb">str</span><span class="p">(</span><span class="n">index</span><span class="p">))</span>
+    <span class="k">if</span> <span class="n">compartment</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span><span class="p">:</span>
+        <span class="n">parts</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="n">compartment</span><span class="p">)</span>
+    <span class="k">if</span> <span class="n">roi</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span><span class="p">:</span>
+        <span class="n">parts</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="n">roi</span><span class="p">)</span>
+
+    <span class="k">return</span> <span class="s2">"_"</span><span class="o">.</span><span class="n">join</span><span class="p">(</span><span class="n">parts</span><span class="p">)</span>
+
+
+<span class="k">def</span><span class="w"> </span><span class="nf">parse_quantity</span><span class="p">(</span><span class="n">k</span><span class="p">):</span>
+<span class="w">    </span><span class="sd">"""Split a quantity key into its name and qualifiers.</span>
+
+<span class="sd">    This is the inverse of :func:`quantity_key`. The key is split at</span>
+<span class="sd">    underscores and read from the end: a trailing ROI notation is</span>
+<span class="sd">    taken first, then a compartment notation, then an integer index.</span>
+<span class="sd">    Whatever remains is the name. Qualifiers that are not present are</span>
+<span class="sd">    returned as None.</span>
+
+<span class="sd">    Args:</span>
+<span class="sd">        k (str): Quantity key, e.g. 'T1_e_gm'.</span>
+
+<span class="sd">    Returns:</span>
+<span class="sd">        dict: A dictionary with the following keys:</span>
+
+<span class="sd">        - ``name`` (str): Base name of the quantity.</span>
+<span class="sd">        - ``index`` (int or None): Index of the quantity.</span>
+<span class="sd">        - ``compartment`` (str or None): Compartment notation.</span>
+<span class="sd">        - ``roi`` (str or None): Tissue ROI notation.</span>
+
+<span class="sd">    Example:</span>
+<span class="sd">        &gt;&gt;&gt; parse_quantity('T1_e_gm')</span>
+<span class="sd">        {'name': 'T1', 'index': None, 'compartment': 'e', 'roi': 'gm'}</span>
+<span class="sd">    """</span>
+    <span class="n">tokens</span> <span class="o">=</span> <span class="n">k</span><span class="o">.</span><span class="n">split</span><span class="p">(</span><span class="s2">"_"</span><span class="p">)</span>
+
+    <span class="n">roi</span> <span class="o">=</span> <span class="kc">None</span>
+    <span class="k">if</span> <span class="nb">len</span><span class="p">(</span><span class="n">tokens</span><span class="p">)</span> <span class="o">&gt;</span> <span class="mi">1</span> <span class="ow">and</span> <span class="n">tokens</span><span class="p">[</span><span class="o">-</span><span class="mi">1</span><span class="p">]</span> <span class="ow">in</span> <span class="n">ROIS</span><span class="p">:</span>
+        <span class="n">roi</span> <span class="o">=</span> <span class="n">tokens</span><span class="o">.</span><span class="n">pop</span><span class="p">()</span>
+
+    <span class="n">compartment</span> <span class="o">=</span> <span class="kc">None</span>
+    <span class="k">if</span> <span class="nb">len</span><span class="p">(</span><span class="n">tokens</span><span class="p">)</span> <span class="o">&gt;</span> <span class="mi">1</span> <span class="ow">and</span> <span class="n">is_valid_compartment</span><span class="p">(</span><span class="n">tokens</span><span class="p">[</span><span class="o">-</span><span class="mi">1</span><span class="p">]):</span>
+        <span class="n">compartment</span> <span class="o">=</span> <span class="n">tokens</span><span class="o">.</span><span class="n">pop</span><span class="p">()</span>
+
+    <span class="n">index</span> <span class="o">=</span> <span class="kc">None</span>
+    <span class="k">if</span> <span class="nb">len</span><span class="p">(</span><span class="n">tokens</span><span class="p">)</span> <span class="o">&gt;</span> <span class="mi">1</span> <span class="ow">and</span> <span class="n">tokens</span><span class="p">[</span><span class="o">-</span><span class="mi">1</span><span class="p">]</span><span class="o">.</span><span class="n">isdigit</span><span class="p">():</span>
+        <span class="n">index</span> <span class="o">=</span> <span class="nb">int</span><span class="p">(</span><span class="n">tokens</span><span class="o">.</span><span class="n">pop</span><span class="p">())</span>
+
+    <span class="n">name</span> <span class="o">=</span> <span class="s2">"_"</span><span class="o">.</span><span class="n">join</span><span class="p">(</span><span class="n">tokens</span><span class="p">)</span>
+
+    <span class="k">return</span> <span class="p">{</span>
+        <span class="s2">"name"</span><span class="p">:</span> <span class="n">name</span><span class="p">,</span>  <span class="c1"># TODO: rename to key. name is used to refer to full description</span>
+        <span class="s2">"index"</span><span class="p">:</span> <span class="n">index</span><span class="p">,</span>
+        <span class="s2">"compartment"</span><span class="p">:</span> <span class="n">compartment</span><span class="p">,</span>
+        <span class="s2">"roi"</span><span class="p">:</span> <span class="n">roi</span><span class="p">,</span>
+    <span class="p">}</span>
 </pre></div>
 
                 </article>
@@ -1530,8 +1421,8 @@
   </div>
   
   <!-- Scripts loaded after <body> so the DOM is not blocked -->
-  <script defer src="../../../_static/scripts/bootstrap.js?digest=75c7c72ae941e8b558d8"></script>
-<script defer src="../../../_static/scripts/pydata-sphinx-theme.js?digest=75c7c72ae941e8b558d8"></script>
+  <script defer src="../../../_static/scripts/bootstrap.js?digest=635c5482e65e7b04ff08"></script>
+<script defer src="../../../_static/scripts/pydata-sphinx-theme.js?digest=635c5482e65e7b04ff08"></script>
 
   <footer class="bd-footer">
 <div class="bd-footer__inner bd-page-width">
@@ -1564,7 +1455,7 @@
         <div class="footer-item">
 <p class="theme-version">
   <!-- # L10n: Setting the PST URL as an argument as this does not need to be localized -->
-  Built with the <a href="https://pydata-sphinx-theme.readthedocs.io/en/stable/index.html">PyData Sphinx Theme</a> 0.24.0.
+  Built with the <a href="https://pydata-sphinx-theme.readthedocs.io/en/stable/index.html">PyData Sphinx Theme</a> 0.25.0.
 </p></div>
       
     </div>

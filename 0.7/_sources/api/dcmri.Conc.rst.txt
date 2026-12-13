@@ -1,20 +1,15 @@
 ﻿dcmri.Conc
 ==========
 
-
 .. currentmodule:: dcmri
-
 
 
 .. autoclass:: Conc
     :show-inheritance:
-    :special-members: __call__
-
 
 
 
 
 .. minigallery:: dcmri.Conc
    :add-heading:
-
 

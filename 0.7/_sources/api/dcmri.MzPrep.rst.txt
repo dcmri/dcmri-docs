@@ -1,20 +1,15 @@
 ﻿dcmri.MzPrep
 ============
 
-
 .. currentmodule:: dcmri
-
 
 
 .. autoclass:: MzPrep
     :show-inheritance:
-    :special-members: __call__
-
 
 
 
 
 .. minigallery:: dcmri.MzPrep
    :add-heading:
-
 

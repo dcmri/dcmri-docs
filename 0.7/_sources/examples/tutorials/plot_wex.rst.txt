@@ -63,10 +63,10 @@ the constants that will be fixed throughout.
     import dcmri as dc
 
     # Generate a synthetic AIF with default settings
-    aif = dc.Parker()()
+    aif = dc.Parker().run()
 
     # Store input concentration as c_ar
-    aif['c_ar'] = aif['C'] # TODO rename 'C' - to'C_ao' in Parker()?
+    aif['c_ar'] = aif['C'] # TODO: Parker() should return C_ao
 
 
 
@@ -90,7 +90,7 @@ Let's first generate a tissue without water exchange across either barrier:
 .. code-block:: Python
 
 
-    tissue_nn = dc.TissueX(water_exchange='NN') # TODO remove Forward from name, keep only inverse
+    tissue_nn = dc.TissueX().set({'water_exchange':'NN'}) 
     tissue_nn.plot(aif)
 
 
@@ -126,7 +126,7 @@ for the water permeabilities):
 .. code-block:: Python
 
 
-    tissue_ff = dc.TissueX(water_exchange='FF')
+    tissue_ff = dc.TissueX().set({'water_exchange':'FF'})
     tissue_ff.plot(aif)
 
 
@@ -166,7 +166,7 @@ high transendothelial water exchange and no transcytolemmal water exchange:
 .. code-block:: Python
 
 
-    tissue_fn = dc.TissueX(water_exchange='FN')
+    tissue_fn = dc.TissueX().set({'water_exchange':'FN'})
     tissue_fn.plot(aif)
 
 
@@ -192,7 +192,7 @@ case is similar:
 .. code-block:: Python
 
 
-    tissue_nf = dc.TissueX(water_exchange='NF')
+    tissue_nf = dc.TissueX().set({'water_exchange':'NF'})
     tissue_nf.plot(aif)
 
 
@@ -232,14 +232,14 @@ reference we also include a tissue with intermediate water exchange:
 
 
     # Build a tissue in an intermediate water exchange regime
-    tissue_rr = dc.TissueX(water_exchange='RR')
-    rr = tissue_rr(aif | {'PSe': 1, 'PSc': 2})
+    tissue_rr = dc.TissueX().set({'water_exchange':'RR'})
+    rr = tissue_rr.run(aif | {'PSe': 1, 'PSc': 2})
 
     # Generate signals in all regimes
-    ff = tissue_ff(aif)
-    nn = tissue_nn(aif)
-    fn = tissue_fn(aif)
-    nf = tissue_nf(aif)
+    ff = tissue_ff.run(aif)
+    nn = tissue_nn.run(aif)
+    fn = tissue_fn.run(aif)
+    nf = tissue_nf.run(aif)
 
     # Plot signals against extremes
     fig, ax = plt.subplots(1,3, figsize=(15,5))
@@ -294,9 +294,9 @@ has a more significant impact on the signal:
 .. code-block:: Python
 
 
-    nx = tissue_rr(aif | {'PS': 0})
-    ix = tissue_rr(aif | {'PS': 1e-3})
-    fx = tissue_rr(aif | {'PS': 1e3})
+    nx = tissue_rr.run(aif | {'PS': 0})
+    ix = tissue_rr.run(aif | {'PS': 1e-3})
+    fx = tissue_rr.run(aif | {'PS': 1e3})
 
     # Plot signals 
     fig, ax = plt.subplots(1,1,figsize=(6,5))
@@ -343,7 +343,7 @@ fast water exchange:
 
 
     # Train a NN tissue on the fast-exchange signal and plot results
-    inverse_nn = dc.InverseTissueX(water_exchange='NN')
+    inverse_nn = dc.InverseTissueX().set({'water_exchange':'NN'})
     inverse_nn.plot(aif | ff)
 
 
@@ -369,8 +369,8 @@ exchange tissue, and the reconstructed parameters are biased:
 .. code-block:: Python
 
 
-    recon = inverse_nn(aif | ff)
-    truth = tissue_ff.init()
+    recon = inverse_nn.run(aif | ff)
+    truth = tissue_ff.data()
     inverse_nn.print(recon, truth)
 
 
@@ -384,11 +384,11 @@ exchange tissue, and the reconstructed parameters are biased:
     +-----------+------------+---------------+-------+---------+
     | Parameter | Unit       | Reconstructed | Truth | Error   |
     +-----------+------------+---------------+-------+---------+
-    | T_ar      | sec        | 0.9769        | 0     | inf     |
-    | PS        | mL/sec/cm3 | 0.00272       | 0.003 | -9.3 %  |
-    | v_i       | mL/cm3     | 0.3309        | 0.3   | 10.3 %  |
-    | F_b       | mL/sec/cm3 | 0.05006       | 0.02  | 150.3 % |
-    | v_b       | mL/cm3     | 0.109         | 0.1   | 9.0 %   |
+    | PS        | mL/sec/cm3 | 0.002406      | 0.003 | -19.8 % |
+    | T_ar      | sec        | 1.5           | 0     | inf     |
+    | v_b       | mL/cm3     | 0.1332        | 0.1   | 33.2 %  |
+    | F_b       | mL/sec/cm3 | 0.08651       | 0.02  | 332.5 % |
+    | v_i       | mL/cm3     | 0.3612        | 0.3   | 20.4 %  |
     +-----------+------------+---------------+-------+---------+
 
 
@@ -409,7 +409,7 @@ exchange. Let's try this and look at the results again:
 
 
     # Train an RR tissue and plot again
-    inverse_rr = dc.InverseTissueX(water_exchange='RR')
+    inverse_rr = dc.InverseTissueX().set({'water_exchange':'RR'})
     inverse_rr.plot(aif | ff)
 
 
@@ -435,8 +435,8 @@ Also the measurements of the kinetic parameters are more accurate:
 .. code-block:: Python
 
 
-    recon = inverse_rr(aif | ff)
-    truth = tissue_ff.init() | {'PSe': np.inf, 'PSc': np.inf}
+    recon = inverse_rr.run(aif | ff)
+    truth = tissue_ff.data() | {'PSe': np.inf, 'PSc': np.inf}
     inverse_rr.print(recon, truth)
 
 
@@ -450,13 +450,13 @@ Also the measurements of the kinetic parameters are more accurate:
     +-----------+------------+---------------+-------+--------+
     | Parameter | Unit       | Reconstructed | Truth | Error  |
     +-----------+------------+---------------+-------+--------+
+    | PS        | mL/sec/cm3 | 0.002997      | 0.003 | -0.1 % |
+    | T_ar      | sec        | 0.02163       | 0     | inf    |
     | PSc       | mL/sec/cm3 | 100           | inf   | nan    |
-    | T_ar      | sec        | 0.02678       | 0     | inf    |
-    | PS        | mL/sec/cm3 | 0.002999      | 0.003 | -0.0 % |
-    | v_i       | mL/cm3     | 0.3012        | 0.3   | 0.4 %  |
     | PSe       | mL/sec/cm3 | 100           | inf   | nan    |
-    | F_b       | mL/sec/cm3 | 0.02039       | 0.02  | 2.0 %  |
-    | v_b       | mL/cm3     | 0.09999       | 0.1   | -0.0 % |
+    | v_b       | mL/cm3     | 0.1001        | 0.1   | 0.1 %  |
+    | F_b       | mL/sec/cm3 | 0.02031       | 0.02  | 1.6 %  |
+    | v_i       | mL/cm3     | 0.3011        | 0.3   | 0.4 %  |
     +-----------+------------+---------------+-------+--------+
 
 
@@ -496,7 +496,7 @@ extremes of fast and no exchange:
 
 
     # Generate tissue
-    rr = tissue_rr(aif | {'PSe': 0.05, 'PSc': 1.5})
+    rr = tissue_rr.run(aif | {'PSe': 0.05, 'PSc': 1.5})
 
     # Plot signals 
     fig, ax = plt.subplots(1,1,figsize=(6,5))
@@ -545,7 +545,7 @@ confounder.
 
 .. rst-class:: sphx-glr-timing
 
-   **Total running time of the script:** (0 minutes 9.174 seconds)
+   **Total running time of the script:** (0 minutes 9.492 seconds)
 
 
 .. _sphx_glr_download_examples_tutorials_plot_wex.py:

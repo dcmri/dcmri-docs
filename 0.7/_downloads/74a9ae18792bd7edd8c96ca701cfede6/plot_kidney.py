@@ -21,12 +21,11 @@ import dcmri as dc
 # We'll use a 2-compartment filtration model for the kidney and 
 # assume acquisition with a 3D-SPGR-SS sequence:
 
-kidney = dc.InverseKidney(
-    kinetics='2CFU',
-    sequence='ZTE-3D-SPGR-SS', 
-    t2s_relaxation=None,
-    aif='measured',
-)
+kidney = dc.InverseKidney().set({
+    'kinetics':'2CFU',
+    'sequence':'ZTE-3D-SPGR-SS', 
+    'aif':'measured',
+})
 
 # %%
 # Let's see what input parameters are needed for this model:
@@ -42,7 +41,7 @@ dc.print_quantities(data)
 # Train the Kidney model
 # ----------------------
 # --- Train the kidney model on the data
-result = kidney(data)
+result = kidney.run(data)
 
 # --- Check that the model has fitted the data
 kidney.plot(data, result)

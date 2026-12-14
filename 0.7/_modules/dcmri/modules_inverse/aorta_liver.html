@@ -514,9 +514,11 @@
 
 <span class="kn">from</span><span class="w"> </span><span class="nn">dcmri.core.module</span><span class="w"> </span><span class="kn">import</span> <span class="n">Module</span>
 <span class="kn">from</span><span class="w"> </span><span class="nn">dcmri.core.quantity</span><span class="w"> </span><span class="kn">import</span> <span class="n">Qty</span><span class="p">,</span> <span class="n">quantity_data</span><span class="p">,</span> <span class="n">update_bounds</span>
+
 <span class="kn">from</span><span class="w"> </span><span class="nn">dcmri.functions_utils.fit</span><span class="w"> </span><span class="kn">import</span> <span class="n">train_brute</span><span class="p">,</span> <span class="n">save_results</span><span class="p">,</span> <span class="n">read_results</span><span class="p">,</span> <span class="n">plot_pcov</span><span class="p">,</span> <span class="n">plot_pvar</span>
-<span class="kn">from</span><span class="w"> </span><span class="nn">dcmri.functions_kinetics.liver</span><span class="w"> </span><span class="kn">import</span> <span class="n">dpars_liver</span>
 <span class="kn">from</span><span class="w"> </span><span class="nn">dcmri.functions_inverse</span><span class="w"> </span><span class="kn">import</span> <span class="n">estimate_bat</span>
+
+<span class="kn">from</span><span class="w"> </span><span class="nn">dcmri.modules_tissues.liver</span><span class="w"> </span><span class="kn">import</span> <span class="n">KineticsLiver</span>
 <span class="kn">from</span><span class="w"> </span><span class="nn">dcmri.modules_forward.aorta_liver</span><span class="w"> </span><span class="kn">import</span> <span class="n">AortaLiver</span> <span class="k">as</span> <span class="n">ForwardModel</span>
 
 <span class="n">options</span> <span class="o">=</span> <span class="n">deepcopy</span><span class="p">(</span><span class="n">ForwardModel</span><span class="o">.</span><span class="n">_options</span><span class="p">)</span> <span class="o">|</span> <span class="p">{</span><span class="s1">'estimate_bat'</span><span class="p">:</span> <span class="p">{</span><span class="s1">'none'</span><span class="p">,</span> <span class="s1">'ttp'</span><span class="p">,</span> <span class="s1">'custom'</span><span class="p">}}</span>
@@ -533,9 +535,11 @@
     <span class="n">_default_state</span> <span class="o">=</span> <span class="n">default_state</span>
 
     <span class="k">def</span><span class="w"> </span><span class="nf">_init</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">_dpars</span> <span class="o">=</span> <span class="n">KineticsLiver</span><span class="p">()</span><span class="o">.</span><span class="n">map</span><span class="p">(</span><span class="n">smap</span><span class="o">=</span><span class="p">{</span><span class="s1">'kinetics'</span><span class="p">:</span><span class="s1">'liver'</span><span class="p">})</span><span class="o">.</span><span class="n">set</span><span class="p">({</span><span class="s1">'whole_body'</span><span class="p">:</span> <span class="kc">True</span><span class="p">})</span>
         <span class="bp">self</span><span class="o">.</span><span class="n">_forward</span> <span class="o">=</span> <span class="n">ForwardModel</span><span class="p">()</span>
 
     <span class="k">def</span><span class="w"> </span><span class="nf">_set</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">state</span><span class="p">:</span><span class="nb">dict</span><span class="o">=</span><span class="kc">None</span><span class="p">):</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">_dpars</span><span class="o">.</span><span class="n">set</span><span class="p">(</span><span class="n">state</span><span class="p">)</span>
         <span class="bp">self</span><span class="o">.</span><span class="n">_forward</span><span class="o">.</span><span class="n">set</span><span class="p">(</span><span class="n">state</span><span class="p">)</span>
 
     <span class="k">def</span><span class="w"> </span><span class="nf">_predict</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">p</span><span class="p">):</span>
@@ -578,7 +582,7 @@
     
     <span class="k">def</span><span class="w"> </span><span class="nf">_pder</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">data</span><span class="p">:</span><span class="nb">dict</span><span class="p">):</span>
         <span class="n">p</span> <span class="o">=</span> <span class="p">{</span><span class="n">k</span><span class="p">:</span> <span class="n">v</span> <span class="k">for</span> <span class="n">k</span><span class="p">,</span> <span class="n">v</span> <span class="ow">in</span> <span class="n">data</span><span class="o">.</span><span class="n">items</span><span class="p">()</span> <span class="k">if</span> <span class="n">Qty</span><span class="p">(</span><span class="n">k</span><span class="p">)</span><span class="o">.</span><span class="n">group</span> <span class="ow">in</span> <span class="p">[</span><span class="s1">'physiological'</span><span class="p">,</span> <span class="s1">'whole-body'</span><span class="p">]}</span>
-        <span class="n">p</span> <span class="o">=</span> <span class="n">dpars_liver</span><span class="p">(</span><span class="n">p</span><span class="p">,</span> <span class="n">kinetics</span><span class="o">=</span><span class="bp">self</span><span class="o">.</span><span class="n">_state</span><span class="p">[</span><span class="s1">'liver'</span><span class="p">])</span>
+        <span class="n">p</span> <span class="o">|=</span> <span class="bp">self</span><span class="o">.</span><span class="n">_dpars</span><span class="o">.</span><span class="n">run</span><span class="p">(</span><span class="n">p</span><span class="p">)</span>
 
         <span class="c1"># Add BAT</span>
         <span class="n">p_bat</span> <span class="o">=</span> <span class="p">{</span><span class="n">k</span><span class="p">:</span> <span class="n">v</span> <span class="k">for</span> <span class="n">k</span><span class="p">,</span> <span class="n">v</span> <span class="ow">in</span> <span class="n">data</span><span class="o">.</span><span class="n">items</span><span class="p">()</span> <span class="k">if</span> <span class="n">k</span> <span class="o">==</span> <span class="s1">'BAT'</span><span class="p">}</span>

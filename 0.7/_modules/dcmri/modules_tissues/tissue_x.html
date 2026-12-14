@@ -491,6 +491,7 @@
     <span class="k">else</span><span class="p">:</span>
         <span class="k">return</span> <span class="n">a</span> <span class="k">if</span> <span class="n">b</span> <span class="o">!=</span> <span class="mi">0</span> <span class="k">else</span> <span class="n">np</span><span class="o">.</span><span class="n">nan</span>
 
+
 <div class="viewcode-block" id="KineticsTissueX">
 <a class="viewcode-back" href="../../../api/dcmri.KineticsTissueX.html#dcmri.KineticsTissueX">[docs]</a>
 <span class="k">class</span><span class="w"> </span><span class="nc">KineticsTissueX</span><span class="p">(</span><span class="n">Module</span><span class="p">):</span>
@@ -501,6 +502,7 @@
         <span class="s1">'kinetics'</span><span class="p">:</span> <span class="s1">'2CX'</span><span class="p">,</span> 
     <span class="p">}</span>
     <span class="k">def</span><span class="w"> </span><span class="nf">_run</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">p</span><span class="p">):</span>
+
         <span class="k">if</span> <span class="bp">self</span><span class="o">.</span><span class="n">_state</span><span class="p">[</span><span class="s1">'kinetics'</span><span class="p">]</span> <span class="o">==</span> <span class="s1">'2CX'</span><span class="p">:</span>
             <span class="n">p</span><span class="p">[</span><span class="s1">'v_bi'</span><span class="p">]</span> <span class="o">=</span> <span class="n">p</span><span class="p">[</span><span class="s1">'v_b'</span><span class="p">]</span> <span class="o">+</span> <span class="n">p</span><span class="p">[</span><span class="s1">'v_i'</span><span class="p">]</span>
             <span class="n">p</span><span class="p">[</span><span class="s1">'v_c'</span><span class="p">]</span> <span class="o">=</span> <span class="mi">1</span> <span class="o">-</span> <span class="n">p</span><span class="p">[</span><span class="s1">'v_bi'</span><span class="p">]</span>
@@ -562,7 +564,7 @@
         <span class="k">return</span> <span class="n">p</span>
 
     <span class="k">def</span><span class="w"> </span><span class="nf">_inputs</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">set</span><span class="p">:</span>
-        <span class="k">return</span> <span class="n">pk_tissue</span><span class="o">.</span><span class="n">CONC_PARAMETERS</span><span class="p">[</span><span class="bp">self</span><span class="o">.</span><span class="n">_state</span><span class="p">[</span><span class="s1">'kinetics'</span><span class="p">]]</span>
+        <span class="k">return</span> <span class="nb">set</span><span class="p">(</span><span class="n">pk_tissue</span><span class="o">.</span><span class="n">CONC_PARAMETERS</span><span class="p">[</span><span class="bp">self</span><span class="o">.</span><span class="n">_state</span><span class="p">[</span><span class="s1">'kinetics'</span><span class="p">]])</span>
 
     <span class="k">def</span><span class="w"> </span><span class="nf">_outputs</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">set</span><span class="p">:</span>
         <span class="k">if</span> <span class="bp">self</span><span class="o">.</span><span class="n">_state</span><span class="p">[</span><span class="s1">'kinetics'</span><span class="p">]</span> <span class="o">==</span> <span class="s1">'2CX'</span><span class="p">:</span>
@@ -587,7 +589,10 @@
         <span class="k">if</span> <span class="bp">self</span><span class="o">.</span><span class="n">_state</span><span class="p">[</span><span class="s1">'kinetics'</span><span class="p">]</span> <span class="o">==</span> <span class="s1">'NXP'</span><span class="p">:</span>
             <span class="k">return</span> <span class="p">{</span><span class="s1">'T_b'</span><span class="p">}</span>
         <span class="k">if</span> <span class="bp">self</span><span class="o">.</span><span class="n">_state</span><span class="p">[</span><span class="s1">'kinetics'</span><span class="p">]</span> <span class="o">==</span> <span class="s1">'U'</span><span class="p">:</span>
-            <span class="k">return</span> <span class="p">{}</span></div>
+            <span class="k">return</span> <span class="p">{}</span>
+
+    <span class="k">def</span><span class="w"> </span><span class="nf">_data</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
+        <span class="k">return</span> <span class="n">quantity_data</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">_inputs</span><span class="p">())</span></div>
 
 
 

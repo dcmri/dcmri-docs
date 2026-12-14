@@ -722,8 +722,20 @@
             <span class="k">if</span> <span class="n">external_key</span> <span class="ow">in</span> <span class="n">state</span><span class="p">:</span>
                  <span class="n">mapped_state</span><span class="p">[</span><span class="n">internal_key</span><span class="p">]</span> <span class="o">=</span> <span class="n">state</span><span class="p">[</span><span class="n">external_key</span><span class="p">]</span>
         <span class="k">return</span> <span class="n">mapped_state</span>
+
+    <span class="k">def</span><span class="w"> </span><span class="nf">_map_inputs</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">data</span><span class="p">:</span> <span class="nb">dict</span> <span class="o">|</span> <span class="kc">None</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">dict</span><span class="p">:</span>
+        <span class="k">if</span> <span class="n">data</span> <span class="ow">is</span> <span class="kc">None</span><span class="p">:</span>
+            <span class="k">return</span> <span class="kc">None</span>
+        <span class="n">mapped_data</span> <span class="o">=</span> <span class="p">{}</span>
+        <span class="k">for</span> <span class="n">internal_key</span><span class="p">,</span> <span class="n">value</span> <span class="ow">in</span> <span class="n">data</span><span class="o">.</span><span class="n">items</span><span class="p">():</span>
+            <span class="k">if</span> <span class="n">internal_key</span> <span class="ow">in</span> <span class="bp">self</span><span class="o">.</span><span class="n">_imap</span><span class="p">:</span>
+                <span class="n">external_key</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">_imap</span><span class="p">[</span><span class="n">internal_key</span><span class="p">]</span>
+            <span class="k">else</span><span class="p">:</span>
+                <span class="n">external_key</span> <span class="o">=</span> <span class="n">internal_key</span>
+            <span class="n">mapped_data</span><span class="p">[</span><span class="n">external_key</span><span class="p">]</span> <span class="o">=</span> <span class="n">value</span>
+        <span class="k">return</span> <span class="n">mapped_data</span>
     
-    <span class="k">def</span><span class="w"> </span><span class="nf">_map_data</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">data</span><span class="p">:</span> <span class="nb">dict</span> <span class="o">|</span> <span class="kc">None</span><span class="p">,</span> <span class="n">to</span><span class="o">=</span><span class="s1">'internal'</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">dict</span><span class="p">:</span>
+    <span class="k">def</span><span class="w"> </span><span class="nf">_map_data</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">data</span><span class="p">:</span> <span class="nb">dict</span> <span class="o">|</span> <span class="kc">None</span><span class="p">,</span> <span class="n">to</span><span class="o">=</span><span class="s1">'internal'</span><span class="p">,</span> <span class="nb">all</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">dict</span><span class="p">:</span>
 <span class="w">        </span><span class="sd">"""Translate external data to a dictionary with internal input names.</span>
 
 <span class="sd">        Args:</span>
@@ -750,7 +762,7 @@
                 <span class="c1"># Map from external to internal</span>
                 <span class="k">if</span> <span class="n">external_key</span> <span class="ow">in</span> <span class="n">data</span><span class="p">:</span>
                     <span class="n">mapped_data</span><span class="p">[</span><span class="n">internal_key</span><span class="p">]</span> <span class="o">=</span> <span class="n">data</span><span class="p">[</span><span class="n">external_key</span><span class="p">]</span>
-                <span class="k">else</span><span class="p">:</span>
+                <span class="k">elif</span> <span class="nb">all</span><span class="p">:</span>
                     <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="sa">f</span><span class="s1">'Missing input </span><span class="si">{</span><span class="n">external_key</span><span class="si">}</span><span class="s1"> in Module </span><span class="si">{</span><span class="bp">self</span><span class="o">.</span><span class="vm">__class__</span><span class="o">.</span><span class="vm">__name__</span><span class="si">}</span><span class="s1">'</span><span class="p">)</span>
             <span class="k">else</span><span class="p">:</span>
                 <span class="c1"># Map from internal to external</span>
@@ -762,7 +774,7 @@
         <span class="k">return</span> <span class="n">mapped_data</span>
 
 
-    <span class="k">def</span><span class="w"> </span><span class="nf">_map_results</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">results</span><span class="p">:</span> <span class="nb">dict</span> <span class="o">|</span> <span class="kc">None</span><span class="p">,</span> <span class="n">to</span><span class="o">=</span><span class="s1">'external'</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">dict</span><span class="p">:</span>
+    <span class="k">def</span><span class="w"> </span><span class="nf">_map_results</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">results</span><span class="p">:</span> <span class="nb">dict</span> <span class="o">|</span> <span class="kc">None</span><span class="p">,</span> <span class="n">to</span><span class="o">=</span><span class="s1">'external'</span><span class="p">,</span> <span class="nb">all</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">dict</span><span class="p">:</span>
 <span class="w">        </span><span class="sd">"""Translate internal results to a dictionary with external output names.</span>
 
 <span class="sd">        Args:</span>
@@ -785,7 +797,7 @@
             <span class="k">if</span> <span class="n">to</span><span class="o">==</span><span class="s1">'external'</span><span class="p">:</span>
                 <span class="k">if</span> <span class="n">internal_key</span> <span class="ow">in</span> <span class="n">results</span><span class="p">:</span>
                     <span class="n">mapped_results</span><span class="p">[</span><span class="n">external_key</span><span class="p">]</span> <span class="o">=</span> <span class="n">results</span><span class="p">[</span><span class="n">internal_key</span><span class="p">]</span>
-                <span class="k">else</span><span class="p">:</span>
+                <span class="k">elif</span> <span class="nb">all</span><span class="p">:</span>
                     <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="sa">f</span><span class="s1">'Output </span><span class="si">{</span><span class="n">internal_key</span><span class="si">}</span><span class="s1"> not returned by </span><span class="si">{</span><span class="bp">self</span><span class="o">.</span><span class="vm">__class__</span><span class="o">.</span><span class="vm">__name__</span><span class="si">}</span><span class="s1">._run().'</span><span class="p">)</span>
             <span class="c1"># Map from external to internal</span>
             <span class="k">else</span><span class="p">:</span>
@@ -831,7 +843,7 @@
 
     <span class="k">def</span><span class="w"> </span><span class="nf">_plot</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">data</span><span class="p">:</span> <span class="nb">dict</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span> <span class="n">results</span><span class="p">:</span> <span class="nb">dict</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span> <span class="o">**</span><span class="n">kwargs</span><span class="p">):</span>
 <span class="w">        </span><span class="sd">"""Optional plotting function"""</span>
-        <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s1">'No _plot() function defined in Module </span><span class="si">{</span><span class="bp">self</span><span class="o">.</span><span class="vm">__class__</span><span class="o">.</span><span class="vm">__name__</span><span class="si">}</span><span class="s1">'</span><span class="p">)</span>
+        <span class="k">return</span>
 
 
     <span class="k">def</span><span class="w"> </span><span class="nf">_inputs</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">set</span><span class="p">:</span> 

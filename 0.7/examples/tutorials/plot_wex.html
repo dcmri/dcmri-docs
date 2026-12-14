@@ -694,11 +694,11 @@ exchange tissue, and the reconstructed parameters are biased:</p>
 <div class="sphx-glr-script-out highlight-none notranslate"><div class="highlight"><pre><span></span>+-----------+------------+---------------+-------+---------+
 | Parameter | Unit       | Reconstructed | Truth | Error   |
 +-----------+------------+---------------+-------+---------+
-| PS        | mL/sec/cm3 | 0.002406      | 0.003 | -19.8 % |
-| T_ar      | sec        | 1.5           | 0     | inf     |
-| v_b       | mL/cm3     | 0.1332        | 0.1   | 33.2 %  |
-| F_b       | mL/sec/cm3 | 0.08651       | 0.02  | 332.5 % |
 | v_i       | mL/cm3     | 0.3612        | 0.3   | 20.4 %  |
+| PS        | mL/sec/cm3 | 0.002406      | 0.003 | -19.8 % |
+| v_b       | mL/cm3     | 0.1332        | 0.1   | 33.2 %  |
+| T_ar      | sec        | 1.5           | 0     | inf     |
+| F_b       | mL/sec/cm3 | 0.08651       | 0.02  | 332.5 % |
 +-----------+------------+---------------+-------+---------+
 </pre></div>
 </div>
@@ -723,13 +723,13 @@ Also the measurements of the kinetic parameters are more accurate:</p>
 <div class="sphx-glr-script-out highlight-none notranslate"><div class="highlight"><pre><span></span>+-----------+------------+---------------+-------+--------+
 | Parameter | Unit       | Reconstructed | Truth | Error  |
 +-----------+------------+---------------+-------+--------+
-| PS        | mL/sec/cm3 | 0.002997      | 0.003 | -0.1 % |
-| T_ar      | sec        | 0.02163       | 0     | inf    |
+| v_i       | mL/cm3     | 0.3011        | 0.3   | 0.4 %  |
 | PSc       | mL/sec/cm3 | 100           | inf   | nan    |
 | PSe       | mL/sec/cm3 | 100           | inf   | nan    |
+| PS        | mL/sec/cm3 | 0.002997      | 0.003 | -0.1 % |
 | v_b       | mL/cm3     | 0.1001        | 0.1   | 0.1 %  |
+| T_ar      | sec        | 0.02163       | 0     | inf    |
 | F_b       | mL/sec/cm3 | 0.02031       | 0.02  | 1.6 %  |
-| v_i       | mL/cm3     | 0.3011        | 0.3   | 0.4 %  |
 +-----------+------------+---------------+-------+--------+
 </pre></div>
 </div>
@@ -783,7 +783,7 @@ these effects should be taken into account when
 optimizing the scan protocol. Water exchange sensitivity should be maximized
 for studies that aim to measure it, and minimized for studies where it is a
 confounder.</p>
-<p class="sphx-glr-timing"><strong>Total running time of the script:</strong> (0 minutes 9.492 seconds)</p>
+<p class="sphx-glr-timing"><strong>Total running time of the script:</strong> (0 minutes 3.614 seconds)</p>
 <div class="sphx-glr-footer sphx-glr-footer-example docutils container" id="sphx-glr-download-examples-tutorials-plot-wex-py">
 <div class="sphx-glr-download sphx-glr-download-jupyter docutils container">
 <p><a class="reference download internal" download="" href="../../_downloads/ef1ca4fe91d6e5ef237e90271df6f79f/plot_wex.ipynb"><code class="xref download docutils literal notranslate"><span class="pre">Download</span> <span class="pre">Jupyter</span> <span class="pre">notebook:</span> <span class="pre">plot_wex.ipynb</span></code></a></p>

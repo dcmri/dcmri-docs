@@ -121,17 +121,14 @@ plt.show()
 # `dcmri.Kidney`. Let's run it on the left kidney and see what we get:
 
 kidney = dc.InverseKidney().set({
-    # TODO: imap does not work here because popt is not mapped in return
-    # Need to map popt everywhere before returning
-    # TODO: pfree need mapping to if provided at input
     'kinetics':'2CF',
     'sequence':'ZTE-3D-SPGR-SS', 
     'aif':'measured',
-})
-data |= {
-    'tS_ki': data['tS_lk'], 
-    'S_ki': data['S_lk']
-}
+}).map({'tS_ki': 'tS_lk', 'S_ki': 'S_lk' })
+# data |= {
+#     'tS_ki': data['tS_lk'], 
+#     'S_ki': data['S_lk']
+# }
 result = kidney.run(data) 
 kidney.plot(data, result)
 
@@ -176,7 +173,7 @@ kidney = dc.InverseKidney().set({
     'kinetics':'2CF',
     'sequence':'ZTE-3D-SPGR-SS', 
     'aif':'fixed',
-})
+}).map({'tS_ki': 'tS_lk', 'S_ki': 'S_lk' })
 
 # %%
 # There are no input function models available for minipigs so 
@@ -238,14 +235,9 @@ aorta = dc.InverseAorta().set({
     'baseline': 'measured',
     'tof_corr': False,
     'sequence': 'ZTE-3D-SPGR-SS', 
-})
+}).map({'tS':'tS_ao', 'S': 'S_ao'}) # TODO not consistent - aorta should take named inputs like the others
 
-# missing_data = aorta.inputs() - data.keys()
-# dc.print_quantities(missing_data)
-
-data.pop('pfree') # TODO fails because some pfree not model params - not consistent. function shoudld just ignore invalid pfree parameters
-data['tS'] = data['tS_ao'] # TODO not consistent - aorta should take named inputs like the others
-data['S'] = data['S_ao']
+data.pop('pfree') 
 
 result = aorta.run(data) 
 aorta.plot(data, result)
@@ -257,13 +249,7 @@ dc.print_quantities(result['popt'])
 # This fits the signals well but produces unphysical CO at the ceiling of 500 mL/sec. 
 # Let's try this again, but this time with inflow correction:
 
-aorta = dc.InverseAorta().set({
-    'heartlung': 'chain', 
-    'organs': 'comp', 
-    'baseline': 'measured',
-    'tof_corr': True,
-    'sequence': 'ZTE-3D-SPGR-SS', 
-})
+aorta.set({'tof_corr': True})
 result = aorta.run(data)
 aorta.plot(data, result)
 
@@ -299,10 +285,7 @@ dc.print_quantities(result['pars'], digits=2, title='Functional kidney (left)')
 # Let's run it on the right kidney as well so we can compare 
 # parameters:
 
-data |= {
-    'tS_ki': data['tS_rk'], 
-    'S_ki': data['S_rk']
-}
+kidney.map({'tS_ki': 'tS_rk', 'S_ki': 'S_rk' })
 result = kidney.run(data)
 kidney.plot(data, result)
 

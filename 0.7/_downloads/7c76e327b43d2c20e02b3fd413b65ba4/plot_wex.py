@@ -209,7 +209,7 @@ inverse_nn.plot(aif | ff)
 
 recon = inverse_nn.run(aif | ff)
 truth = tissue_ff.data()
-inverse_nn.print(recon, truth)
+inverse_nn.print(truth, recon)
 
 # %% 
 # Removing water exchange bias
@@ -230,7 +230,7 @@ inverse_rr.plot(aif | ff)
 
 recon = inverse_rr.run(aif | ff)
 truth = tissue_ff.data() | {'PSe': np.inf, 'PSc': np.inf}
-inverse_rr.print(recon, truth)
+inverse_rr.print(truth, recon)
 
 # %%
 # The relative error in the water permeabilities PSe and PSc can not 

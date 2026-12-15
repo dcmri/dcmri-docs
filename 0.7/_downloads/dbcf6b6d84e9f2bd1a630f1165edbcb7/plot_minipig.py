@@ -125,10 +125,7 @@ kidney = dc.InverseKidney().set({
     'sequence':'ZTE-3D-SPGR-SS', 
     'aif':'measured',
 }).map({'tS_ki': 'tS_lk', 'S_ki': 'S_lk' })
-# data |= {
-#     'tS_ki': data['tS_lk'], 
-#     'S_ki': data['S_lk']
-# }
+
 result = kidney.run(data) 
 kidney.plot(data, result)
 
@@ -150,7 +147,6 @@ data['pfree'] = kidney.pfree() | {
     'F_p_ki':[0, 1],  
     'v_p_ki': [0, 1], 
 }
-
 result = kidney.run(data)
 kidney.plot(data, result)
 
@@ -238,12 +234,11 @@ aorta = dc.InverseAorta().set({
 }).map({'tS':'tS_ao', 'S': 'S_ao'}) # TODO not consistent - aorta should take named inputs like the others
 
 data.pop('pfree') 
-
 result = aorta.run(data) 
 aorta.plot(data, result)
 
 # %%
-dc.print_quantities(result['popt'])
+dc.print_quantities(result['popt'], digits=2)
 
 # %%
 # This fits the signals well but produces unphysical CO at the ceiling of 500 mL/sec. 
@@ -254,7 +249,7 @@ result = aorta.run(data)
 aorta.plot(data, result)
 
 # %%
-dc.print_quantities(result['popt'])
+dc.print_quantities(result['popt'], digits=2)
 
 # %%
 # This produces a good fit to the data and also reasonable 
@@ -278,7 +273,7 @@ result = kidney.run(data)
 kidney.plot(data, result)
 
 # %%
-dc.print_quantities(result['pars'], digits=2, title='Functional kidney (left)')
+dc.print_quantities(result['popt'], digits=2, title='Functional kidney (left)')
 
 # %%
 # This now gives a good fit with reasonable values for all parameters. 
@@ -290,7 +285,7 @@ result = kidney.run(data)
 kidney.plot(data, result)
 
 # %%
-dc.print_quantities(result['pars'], digits=2, title='Fibrotic kidney (right)')
+dc.print_quantities(result['popt'], digits=2, title='Fibrotic kidney (right)')
 
 # %%
 # The right (fibrotic) kidney now shows a substantially lower 
@@ -330,7 +325,7 @@ result = aorta_kidneys.run(data)
 aorta_kidneys.plot(data, result)
 
 # %%
-dc.print_quantities(result['popt'] | result['pars'], digits=3, title='Joint Aorta-Kidneys fit')
+dc.print_quantities(result['popt'], digits=3, title='Joint Aorta-Kidneys fit')
 
 # %%
 # This produces all results for aorta and kidneys in one go, which 

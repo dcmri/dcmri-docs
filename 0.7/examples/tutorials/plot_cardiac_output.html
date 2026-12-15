@@ -556,35 +556,35 @@ relaxation so we don’t have to rely on preset literature values:</p>
 part of the aif, so we only need to provide values for the missing
 inputs. Let’s see what they are:</p>
 <div class="highlight-Python notranslate"><div class="highlight"><pre><a class="sphx-glr-backref-module-builtins sphx-glr-backref-type-py-class sphx-glr-backref-instance reference external" href="https://docs.python.org/3/builtins/stdtypes.html#set" title="set"><span class="n">missing_data</span></a> <span class="o">=</span> <a class="sphx-glr-backref-module-dcmri sphx-glr-backref-type-py-attribute reference internal" href="../../api/dcmri.Module.html#dcmri.Module.inputs" title="dcmri.Module.inputs"><span class="n">aorta</span><span class="o">.</span><span class="n">inputs</span></a> <span class="o">-</span> <a class="sphx-glr-backref-module-builtins sphx-glr-backref-type-py-class sphx-glr-backref-instance reference external" href="https://docs.python.org/3/builtins/stdtypes.html#dict" title="dict"><span class="n">aif</span></a><span class="o">.</span><span class="n">keys</span><span class="p">(</span><span class="p">)</span><span class="w">
-</span><a class="sphx-glr-backref-module-dcmri sphx-glr-backref-type-py-function reference internal" href="../../api/dcmri.print_quantities.html#dcmri.print_quantities" title="dcmri.print_quantities"><span class="n">dc</span><span class="o">.</span><span class="n">print_quantities</span></a><span class="p">(</span><a class="sphx-glr-backref-module-builtins sphx-glr-backref-type-py-class sphx-glr-backref-instance reference external" href="https://docs.python.org/3/builtins/stdtypes.html#set" title="set"><span class="n">missing_data</span></a><span class="p">)</span><span class="w">
+</span><a class="sphx-glr-backref-module-dcmri sphx-glr-backref-type-py-function reference internal" href="../../api/dcmri.print_quantities.html#dcmri.print_quantities" title="dcmri.print_quantities"><span class="n">dc</span><span class="o">.</span><span class="n">print_quantities</span></a><span class="p">(</span><a class="sphx-glr-backref-module-builtins sphx-glr-backref-type-py-class sphx-glr-backref-instance reference external" href="https://docs.python.org/3/builtins/stdtypes.html#set" title="set"><span class="n">missing_data</span></a><span class="p">,</span> <span class="n">digits</span><span class="o">=</span><span class="mi">2</span><span class="p">)</span><span class="w">
 </span></pre></div></div>
-<div class="sphx-glr-script-out highlight-none notranslate"><div class="highlight"><pre><span></span>+-------------------------------------------------------------------------------------------------------------------------------------------------+
-|                                                                    Quantities                                                                   |
-+----------------+-------+----------+--------------------------------------------------------+-----------------+--------------+-------+-----------+
-| Key            | Value | Unit     | Name                                                   | Group           | Bounds       | DICOM | OSIPI     |
-+----------------+-------+----------+--------------------------------------------------------+-----------------+--------------+-------+-----------+
-| B1corr         | 1     |          | B1-correction factor                                   | electromagnetic | (0, 5)       |       |           |
-| me             | 1     | A cm2/mL | equilibrium magnetization                              | electromagnetic | (0, 5)       |       |           |
-| r2             | 4000  | Hz/M     | transverse contrast agent relaxivity                   | electromagnetic | (0, 10000.0) |       | Q.EL1.016 |
-| R2b            | 20    | Hz       | precontrast tissue R2                                  | electromagnetic | (0, 100)     |       | Q.EL1.005 |
-+----------------+-------+----------+--------------------------------------------------------+-----------------+--------------+-------+-----------+
-| dose_tolerance | 0.1   |          | dose tolerance                                         | hyperparameters |              |       |           |
-+----------------+-------+----------+--------------------------------------------------------+-----------------+--------------+-------+-----------+
-| J_ao           | 1     | mmol/sec | indicator flux in the aorta                            | indicator       | (0, 10)      |       |           |
-+----------------+-------+----------+--------------------------------------------------------+-----------------+--------------+-------+-----------+
-| pfree          | None  | a.u.     | set of free parameters                                 | inverse problem |              |       |           |
-+----------------+-------+----------+--------------------------------------------------------+-----------------+--------------+-------+-----------+
-| CO             | 100   | mL/sec   | cardiac output                                         | physiological   | (0, 500)     |       |           |
-| D_hl           | 0.2   |          | transit time dispersion in the heart and Lungs         | physiological   | (0.01, 0.99) |       |           |
-| E_or           | 0.15  |          | extraction fraction in the organs                      | physiological   | (0, 0.5)     |       | Q.PH1.005 |
-| T_ao           | 30    | sec      | mean transit time in the aorta                         | physiological   | (0.0, 60)    |       | Q.PH1.006 |
-| T_b_or         | 20    | sec      | mean transit time in blood of the organs               | physiological   | (0, 60)      |       | Q.PH1.006 |
-| T_e_or         | 120   | sec      | mean transit time in extracellular space of the organs | physiological   | (0, 800)     |       | Q.PH1.006 |
-| T_hl           | 10    | sec      | mean transit time in the heart and Lungs               | physiological   | (0, 30)      |       | Q.PH1.006 |
-| vr_or          | 0.9   |          | Venous return in the organs                            | physiological   | (0, 1)       |       |           |
-+----------------+-------+----------+--------------------------------------------------------+-----------------+--------------+-------+-----------+
-| nb             | 1     | a.u.     | number of baseline time points                         | signal          |              |       |           |
-+-------------------------------------------------------------------------------------------------------------------------------------------------+
+<div class="sphx-glr-script-out highlight-none notranslate"><div class="highlight"><pre><span></span>+--------------------------------------------------------------------------------------------------------------------------------------------------+
+|                                                                    Quantities                                                                    |
++----------------+--------+----------+--------------------------------------------------------+-----------------+--------------+-------+-----------+
+| Key            | Value  | Unit     | Name                                                   | Group           | Bounds       | DICOM | OSIPI     |
++----------------+--------+----------+--------------------------------------------------------+-----------------+--------------+-------+-----------+
+| B1corr         | 1.0    |          | B1-correction factor                                   | electromagnetic | (0, 5)       |       |           |
+| me             | 1.0    | A cm2/mL | equilibrium magnetization                              | electromagnetic | (0, 5)       |       |           |
+| r2             | 4000.0 | Hz/M     | transverse contrast agent relaxivity                   | electromagnetic | (0, 10000.0) |       | Q.EL1.016 |
+| R2b            | 20.0   | Hz       | precontrast tissue R2                                  | electromagnetic | (0, 100)     |       | Q.EL1.005 |
++----------------+--------+----------+--------------------------------------------------------+-----------------+--------------+-------+-----------+
+| dose_tolerance | 0.1    |          | dose tolerance                                         | hyperparameters |              |       |           |
++----------------+--------+----------+--------------------------------------------------------+-----------------+--------------+-------+-----------+
+| J_ao           | 1.0    | mmol/sec | indicator flux in the aorta                            | indicator       | (0, 10)      |       |           |
++----------------+--------+----------+--------------------------------------------------------+-----------------+--------------+-------+-----------+
+| pfree          | None   | a.u.     | set of free parameters                                 | inverse problem |              |       |           |
++----------------+--------+----------+--------------------------------------------------------+-----------------+--------------+-------+-----------+
+| CO             | 100.0  | mL/sec   | cardiac output                                         | physiological   | (0, 500)     |       |           |
+| D_hl           | 0.2    |          | transit time dispersion in the heart and Lungs         | physiological   | (0.01, 0.99) |       |           |
+| E_or           | 0.15   |          | extraction fraction in the organs                      | physiological   | (0, 0.5)     |       | Q.PH1.005 |
+| T_ao           | 30.0   | sec      | mean transit time in the aorta                         | physiological   | (0.0, 60)    |       | Q.PH1.006 |
+| T_b_or         | 20.0   | sec      | mean transit time in blood of the organs               | physiological   | (0, 60)      |       | Q.PH1.006 |
+| T_e_or         | 120.0  | sec      | mean transit time in extracellular space of the organs | physiological   | (0, 800)     |       | Q.PH1.006 |
+| T_hl           | 10.0   | sec      | mean transit time in the heart and Lungs               | physiological   | (0, 30)      |       | Q.PH1.006 |
+| vr_or          | 0.9    |          | Venous return in the organs                            | physiological   | (0, 1)       |       |           |
++----------------+--------+----------+--------------------------------------------------------+-----------------+--------------+-------+-----------+
+| nb             | 1.0    | a.u.     | number of baseline time points                         | signal          |              |       |           |
++--------------------------------------------------------------------------------------------------------------------------------------------------+
 </pre></div>
 </div>
 <p>The physiological parameters will be derived by the function, so we
@@ -601,24 +601,24 @@ and then plot it with the ground truth concentrations as reference:</p>
 </span></pre></div></div>
 <img src="../../_images/sphx_glr_plot_cardiac_output_001.png" srcset="../../_images/sphx_glr_plot_cardiac_output_001.png" alt="MRI Signal Prediction, Concentration Reconstruction" class = "sphx-glr-single-img"/><p>The fit looks good so we can interpret the results. Let’s
 print them out:</p>
-<div class="highlight-Python notranslate"><div class="highlight"><pre><a class="sphx-glr-backref-module-dcmri sphx-glr-backref-type-py-function reference internal" href="../../api/dcmri.print_quantities.html#dcmri.print_quantities" title="dcmri.print_quantities"><span class="n">dc</span><span class="o">.</span><span class="n">print_quantities</span></a><span class="p">(</span><a class="sphx-glr-backref-module-builtins sphx-glr-backref-type-py-class sphx-glr-backref-instance reference external" href="https://docs.python.org/3/builtins/stdtypes.html#dict" title="dict"><span class="n">result</span></a><span class="p">[</span><span class="s1">'</span><span class="s1">popt</span><span class="s1">'</span><span class="p">]</span><span class="p">)</span><span class="w">
+<div class="highlight-Python notranslate"><div class="highlight"><pre><a class="sphx-glr-backref-module-dcmri sphx-glr-backref-type-py-function reference internal" href="../../api/dcmri.print_quantities.html#dcmri.print_quantities" title="dcmri.print_quantities"><span class="n">dc</span><span class="o">.</span><span class="n">print_quantities</span></a><span class="p">(</span><a class="sphx-glr-backref-module-builtins sphx-glr-backref-type-py-class sphx-glr-backref-instance reference external" href="https://docs.python.org/3/builtins/stdtypes.html#dict" title="dict"><span class="n">result</span></a><span class="p">[</span><span class="s1">'</span><span class="s1">popt</span><span class="s1">'</span><span class="p">]</span><span class="p">,</span> <span class="n">digits</span><span class="o">=</span><span class="mi">2</span><span class="p">)</span><span class="w">
 </span></pre></div></div>
-<div class="sphx-glr-script-out highlight-none notranslate"><div class="highlight"><pre><span></span>+-----------------------------------------------------------------------------------------------------------------------------------------------------+
-|                                                                      Quantities                                                                     |
-+--------+---------------------+--------+--------------------------------------------------------+-----------------+--------------+-------+-----------+
-| Key    | Value               | Unit   | Name                                                   | Group           | Bounds       | DICOM | OSIPI     |
-+--------+---------------------+--------+--------------------------------------------------------+-----------------+--------------+-------+-----------+
-| BAT    | 25.284993143729743  | sec    | bolus arrival time                                     | indicator       | (-30, 30)    |       | Q.BA1.001 |
-+--------+---------------------+--------+--------------------------------------------------------+-----------------+--------------+-------+-----------+
-| CO     | 116.60356189065877  | mL/sec | cardiac output                                         | physiological   | (0, 500)     |       |           |
-| D_hl   | 0.07914074813379465 |        | transit time dispersion in the heart and Lungs         | physiological   | (0.01, 0.99) |       |           |
-| E_or   | 0.4340758418185774  |        | extraction fraction in the organs                      | physiological   | (0, 0.5)     |       | Q.PH1.005 |
-| T_ao   | 30.0                | sec    | mean transit time in the aorta                         | physiological   | (0.0, 60)    |       | Q.PH1.006 |
-| T_b_or | 12.513380974513112  | sec    | mean transit time in blood of the organs               | physiological   | (0, 60)      |       | Q.PH1.006 |
-| T_e_or | 20.46731907284167   | sec    | mean transit time in extracellular space of the organs | physiological   | (0, 800)     |       | Q.PH1.006 |
-| T_hl   | 12.121416261948774  | sec    | mean transit time in the heart and Lungs               | physiological   | (0, 30)      |       | Q.PH1.006 |
-| vr_or  | 0.8780791525914164  |        | Venous return in the organs                            | physiological   | (0, 1)       |       |           |
-+-----------------------------------------------------------------------------------------------------------------------------------------------------+
+<div class="sphx-glr-script-out highlight-none notranslate"><div class="highlight"><pre><span></span>+---------------------------------------------------------------------------------------------------------------------------------------+
+|                                                               Quantities                                                              |
++--------+-------+--------+--------------------------------------------------------+-----------------+--------------+-------+-----------+
+| Key    | Value | Unit   | Name                                                   | Group           | Bounds       | DICOM | OSIPI     |
++--------+-------+--------+--------------------------------------------------------+-----------------+--------------+-------+-----------+
+| BAT    | 25.0  | sec    | bolus arrival time                                     | indicator       | (-30, 30)    |       | Q.BA1.001 |
++--------+-------+--------+--------------------------------------------------------+-----------------+--------------+-------+-----------+
+| CO     | 120.0 | mL/sec | cardiac output                                         | physiological   | (0, 500)     |       |           |
+| D_hl   | 0.079 |        | transit time dispersion in the heart and Lungs         | physiological   | (0.01, 0.99) |       |           |
+| E_or   | 0.43  |        | extraction fraction in the organs                      | physiological   | (0, 0.5)     |       | Q.PH1.005 |
+| T_ao   | 40.0  | sec    | mean transit time in the aorta                         | physiological   | (0.0, 60)    |       | Q.PH1.006 |
+| T_b_or | 13.0  | sec    | mean transit time in blood of the organs               | physiological   | (0, 60)      |       | Q.PH1.006 |
+| T_e_or | 20.0  | sec    | mean transit time in extracellular space of the organs | physiological   | (0, 800)     |       | Q.PH1.006 |
+| T_hl   | 12.0  | sec    | mean transit time in the heart and Lungs               | physiological   | (0, 30)      |       | Q.PH1.006 |
+| vr_or  | 0.88  |        | Venous return in the organs                            | physiological   | (0, 1)       |       |           |
++---------------------------------------------------------------------------------------------------------------------------------------+
 </pre></div>
 </div>
 <p>The measured cardiac output is high: a value of 220 mL/sec
@@ -627,7 +627,7 @@ value in healthy volunteers. This is in fact a known property of
 this particular population-average AIF. It has been observed before by
 <a class="reference external" href="https://onlinelibrary.wiley.com/doi/10.1002/mrm.21912">Yang et al (2009)</a>,
 though their exact estimate was less elevated (10.5 L/min).</p>
-<p class="sphx-glr-timing"><strong>Total running time of the script:</strong> (0 minutes 4.225 seconds)</p>
+<p class="sphx-glr-timing"><strong>Total running time of the script:</strong> (0 minutes 2.188 seconds)</p>
 <div class="sphx-glr-footer sphx-glr-footer-example docutils container" id="sphx-glr-download-examples-tutorials-plot-cardiac-output-py">
 <div class="sphx-glr-download sphx-glr-download-jupyter docutils container">
 <p><a class="reference download internal" download="" href="../../_downloads/c86da4b803c6a0e996d25d214875dd0b/plot_cardiac_output.ipynb"><code class="xref download docutils literal notranslate"><span class="pre">Download</span> <span class="pre">Jupyter</span> <span class="pre">notebook:</span> <span class="pre">plot_cardiac_output.ipynb</span></code></a></p>

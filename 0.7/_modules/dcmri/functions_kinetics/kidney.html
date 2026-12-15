@@ -482,18 +482,20 @@
 <span class="kn">import</span><span class="w"> </span><span class="nn">dcmri.functions_kinetics.blocks</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">pk</span>
 
 
+<span class="c1"># TODO ki notations</span>
+
 <span class="n">PARAMETERS</span> <span class="o">=</span> <span class="p">{</span>
-    <span class="s1">'2CF'</span><span class="p">:</span> <span class="p">[</span><span class="s1">'F_p'</span><span class="p">,</span> <span class="s1">'v_p'</span><span class="p">,</span> <span class="s1">'FF'</span><span class="p">,</span> <span class="s1">'T_u'</span><span class="p">],</span>
-    <span class="s1">'2PF'</span><span class="p">:</span> <span class="p">[</span><span class="s1">'F_p'</span><span class="p">,</span> <span class="s1">'v_p'</span><span class="p">,</span> <span class="s1">'FF'</span><span class="p">,</span> <span class="s1">'T_u'</span><span class="p">],</span>
-    <span class="s1">'CCF'</span><span class="p">:</span> <span class="p">[</span><span class="s1">'F_p'</span><span class="p">,</span> <span class="s1">'v_p'</span><span class="p">,</span> <span class="s1">'D_p'</span><span class="p">,</span> <span class="s1">'FF'</span><span class="p">,</span> <span class="s1">'T_u'</span><span class="p">],</span>
-    <span class="s1">'PCCF'</span><span class="p">:</span> <span class="p">[</span><span class="s1">'F_p'</span><span class="p">,</span> <span class="s1">'v_p'</span><span class="p">,</span> <span class="s1">'D_p'</span><span class="p">,</span> <span class="s1">'FF'</span><span class="p">,</span> <span class="s1">'T_u'</span><span class="p">],</span>
-    <span class="s1">'PCF'</span><span class="p">:</span> <span class="p">[</span><span class="s1">'F_p'</span><span class="p">,</span> <span class="s1">'v_p'</span><span class="p">,</span> <span class="s1">'FF'</span><span class="p">,</span> <span class="s1">'T_u'</span><span class="p">],</span>
-    <span class="s1">'CPF'</span><span class="p">:</span> <span class="p">[</span><span class="s1">'F_p'</span><span class="p">,</span> <span class="s1">'v_p'</span><span class="p">,</span> <span class="s1">'FF'</span><span class="p">,</span> <span class="s1">'T_u'</span><span class="p">],</span>
-    <span class="s1">'2CFU'</span><span class="p">:</span> <span class="p">[</span><span class="s1">'F_p'</span><span class="p">,</span> <span class="s1">'v_p'</span><span class="p">,</span> <span class="s1">'FF'</span><span class="p">],</span>
-    <span class="s1">'2PFU'</span><span class="p">:</span> <span class="p">[</span><span class="s1">'F_p'</span><span class="p">,</span> <span class="s1">'v_p'</span><span class="p">,</span> <span class="s1">'FF'</span><span class="p">],</span>
-    <span class="s1">'FN'</span><span class="p">:</span> <span class="p">[</span><span class="s1">'F_p'</span><span class="p">,</span> <span class="s1">'v_p'</span><span class="p">,</span> <span class="s1">'FF'</span><span class="p">,</span> <span class="s1">'h_u'</span><span class="p">],</span>
-    <span class="s1">'HF'</span><span class="p">:</span> <span class="p">[</span><span class="s1">'v_p'</span><span class="p">,</span> <span class="s1">'F_u'</span><span class="p">,</span> <span class="s1">'T_u'</span><span class="p">],</span>
-    <span class="s1">'HFU'</span><span class="p">:</span> <span class="p">[</span><span class="s1">'v_p'</span><span class="p">,</span> <span class="s1">'F_u'</span><span class="p">],</span>
+    <span class="s1">'CCF'</span><span class="p">:</span> <span class="p">[</span><span class="s1">'F_p_ki'</span><span class="p">,</span> <span class="s1">'v_p_ki'</span><span class="p">,</span> <span class="s1">'FF'</span><span class="p">,</span> <span class="s1">'T_u'</span><span class="p">,</span> <span class="s1">'D_p_ki'</span><span class="p">],</span>
+    <span class="s1">'PCCF'</span><span class="p">:</span> <span class="p">[</span><span class="s1">'F_p_ki'</span><span class="p">,</span> <span class="s1">'v_p_ki'</span><span class="p">,</span> <span class="s1">'FF'</span><span class="p">,</span> <span class="s1">'T_u'</span><span class="p">,</span> <span class="s1">'D_p_ki'</span><span class="p">],</span>
+    <span class="s1">'2CF'</span><span class="p">:</span> <span class="p">[</span><span class="s1">'F_p_ki'</span><span class="p">,</span> <span class="s1">'v_p_ki'</span><span class="p">,</span> <span class="s1">'FF'</span><span class="p">,</span> <span class="s1">'T_u'</span><span class="p">],</span>
+    <span class="s1">'2PF'</span><span class="p">:</span> <span class="p">[</span><span class="s1">'F_p_ki'</span><span class="p">,</span> <span class="s1">'v_p_ki'</span><span class="p">,</span> <span class="s1">'FF'</span><span class="p">,</span> <span class="s1">'T_u'</span><span class="p">],</span>
+    <span class="s1">'PCF'</span><span class="p">:</span> <span class="p">[</span><span class="s1">'F_p_ki'</span><span class="p">,</span> <span class="s1">'v_p_ki'</span><span class="p">,</span> <span class="s1">'FF'</span><span class="p">,</span> <span class="s1">'T_u'</span><span class="p">],</span>
+    <span class="s1">'CPF'</span><span class="p">:</span> <span class="p">[</span><span class="s1">'F_p_ki'</span><span class="p">,</span> <span class="s1">'v_p_ki'</span><span class="p">,</span> <span class="s1">'FF'</span><span class="p">,</span> <span class="s1">'T_u'</span><span class="p">],</span>
+    <span class="s1">'2CFU'</span><span class="p">:</span> <span class="p">[</span><span class="s1">'F_p_ki'</span><span class="p">,</span> <span class="s1">'v_p_ki'</span><span class="p">,</span> <span class="s1">'FF'</span><span class="p">],</span>
+    <span class="s1">'2PFU'</span><span class="p">:</span> <span class="p">[</span><span class="s1">'F_p_ki'</span><span class="p">,</span> <span class="s1">'v_p_ki'</span><span class="p">,</span> <span class="s1">'FF'</span><span class="p">],</span>
+    <span class="s1">'FN'</span><span class="p">:</span> <span class="p">[</span><span class="s1">'F_p_ki'</span><span class="p">,</span> <span class="s1">'v_p_ki'</span><span class="p">,</span> <span class="s1">'FF'</span><span class="p">,</span> <span class="s1">'h_u'</span><span class="p">],</span>
+    <span class="s1">'HF'</span><span class="p">:</span> <span class="p">[</span><span class="s1">'v_p_ki'</span><span class="p">,</span> <span class="s1">'F_u'</span><span class="p">,</span> <span class="s1">'T_u'</span><span class="p">],</span>
+    <span class="s1">'HFU'</span><span class="p">:</span> <span class="p">[</span><span class="s1">'v_p_ki'</span><span class="p">,</span> <span class="s1">'F_u'</span><span class="p">],</span>
 <span class="p">}</span>
 
 <span class="n">VASCULAR_MODEL</span> <span class="o">=</span> <span class="p">{</span>
@@ -511,101 +513,14 @@
 <span class="p">}</span>
 
 <span class="n">CM_PARAMETERS</span> <span class="o">=</span> <span class="p">{</span>
-    <span class="s1">'7C'</span><span class="p">:</span> <span class="p">{</span><span class="s1">'F_p'</span><span class="p">,</span> <span class="s1">'E_ki'</span><span class="p">,</span> <span class="s1">'ffc'</span><span class="p">,</span> <span class="s1">'T_gc'</span><span class="p">,</span> <span class="s1">'T_pcv'</span><span class="p">,</span> <span class="s1">'T_pt'</span><span class="p">,</span> <span class="s1">'T_lh'</span><span class="p">,</span> <span class="s1">'T_dt'</span><span class="p">,</span> <span class="s1">'T_cd'</span><span class="p">},</span>
+    <span class="s1">'7C'</span><span class="p">:</span> <span class="p">{</span><span class="s1">'F_p_ki'</span><span class="p">,</span> <span class="s1">'E_ki'</span><span class="p">,</span> <span class="s1">'ffc'</span><span class="p">,</span> <span class="s1">'T_gc'</span><span class="p">,</span> <span class="s1">'T_pcv'</span><span class="p">,</span> <span class="s1">'T_pt'</span><span class="p">,</span> <span class="s1">'T_lh'</span><span class="p">,</span> <span class="s1">'T_dt'</span><span class="p">,</span> <span class="s1">'T_cd'</span><span class="p">},</span>
 <span class="p">}</span>
-
-
-<span class="k">def</span><span class="w"> </span><span class="nf">_div</span><span class="p">(</span><span class="n">a</span><span class="p">,</span> <span class="n">b</span><span class="p">):</span>
-    <span class="k">with</span> <span class="n">np</span><span class="o">.</span><span class="n">errstate</span><span class="p">(</span><span class="n">divide</span><span class="o">=</span><span class="s1">'ignore'</span><span class="p">,</span> <span class="n">invalid</span><span class="o">=</span><span class="s1">'ignore'</span><span class="p">):</span>
-        <span class="k">return</span> <span class="n">np</span><span class="o">.</span><span class="n">divide</span><span class="p">(</span><span class="n">a</span><span class="p">,</span> <span class="n">b</span><span class="p">)</span>
-    
-
-<span class="k">def</span><span class="w"> </span><span class="nf">dpars_kidney</span><span class="p">(</span><span class="n">p</span><span class="p">,</span> <span class="n">kinetics</span><span class="o">=</span><span class="s1">'2CF'</span><span class="p">,</span> <span class="n">H</span><span class="o">=</span><span class="mf">0.45</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">dict</span><span class="p">:</span>
-
-    <span class="n">p</span> <span class="o">=</span> <span class="n">copy</span><span class="o">.</span><span class="n">deepcopy</span><span class="p">(</span><span class="n">p</span><span class="p">)</span>
-
-    <span class="k">if</span> <span class="p">{</span><span class="s1">'F_p'</span><span class="p">}</span><span class="o">.</span><span class="n">issubset</span><span class="p">(</span><span class="n">p</span><span class="p">):</span>
-        <span class="n">p</span><span class="p">[</span><span class="s1">'F_b'</span><span class="p">]</span> <span class="o">=</span> <span class="n">_div</span><span class="p">(</span><span class="n">p</span><span class="p">[</span><span class="s1">'F_p'</span><span class="p">],</span> <span class="mi">1</span> <span class="o">-</span> <span class="n">H</span><span class="p">)</span>
-
-    <span class="k">if</span> <span class="p">{</span><span class="s1">'v_p'</span><span class="p">,</span> <span class="s1">'F_p'</span><span class="p">,</span> <span class="s1">'T_u'</span><span class="p">}</span><span class="o">.</span><span class="n">issubset</span><span class="p">(</span><span class="n">p</span><span class="p">):</span>
-        <span class="n">p</span><span class="p">[</span><span class="s1">'T_p'</span><span class="p">]</span> <span class="o">=</span> <span class="n">_div</span><span class="p">(</span><span class="n">p</span><span class="p">[</span><span class="s1">'v_p'</span><span class="p">],</span> <span class="n">p</span><span class="p">[</span><span class="s1">'F_p'</span><span class="p">]</span><span class="o">+</span><span class="n">p</span><span class="p">[</span><span class="s1">'F_u'</span><span class="p">])</span>
-
-    <span class="k">if</span> <span class="p">{</span><span class="s1">'v_p'</span><span class="p">,</span> <span class="s1">'F_p'</span><span class="p">}</span><span class="o">.</span><span class="n">issubset</span><span class="p">(</span><span class="n">p</span><span class="p">):</span>
-        <span class="n">p</span><span class="p">[</span><span class="s1">'T_b'</span><span class="p">]</span> <span class="o">=</span> <span class="n">_div</span><span class="p">(</span><span class="n">p</span><span class="p">[</span><span class="s1">'v_p'</span><span class="p">],</span> <span class="n">p</span><span class="p">[</span><span class="s1">'F_p'</span><span class="p">])</span>
-
-    <span class="k">if</span> <span class="p">{</span><span class="s1">'FF'</span><span class="p">,</span> <span class="s1">'F_p'</span><span class="p">}</span><span class="o">.</span><span class="n">issubset</span><span class="p">(</span><span class="n">p</span><span class="p">):</span>
-        <span class="n">p</span><span class="p">[</span><span class="s1">'F_u'</span><span class="p">]</span> <span class="o">=</span> <span class="n">p</span><span class="p">[</span><span class="s1">'FF'</span><span class="p">]</span> <span class="o">*</span> <span class="n">p</span><span class="p">[</span><span class="s1">'F_p'</span><span class="p">]</span>
-        <span class="n">p</span><span class="p">[</span><span class="s1">'E_ki'</span><span class="p">]</span> <span class="o">=</span> <span class="n">_div</span><span class="p">(</span><span class="n">p</span><span class="p">[</span><span class="s1">'F_u'</span><span class="p">],</span> <span class="n">p</span><span class="p">[</span><span class="s1">'F_u'</span><span class="p">]</span> <span class="o">+</span> <span class="n">p</span><span class="p">[</span><span class="s1">'F_p'</span><span class="p">])</span>
-        
-    <span class="k">if</span> <span class="p">{</span><span class="s1">'F_u'</span><span class="p">,</span> <span class="s1">'vol_ki'</span><span class="p">}</span><span class="o">.</span><span class="n">issubset</span><span class="p">(</span><span class="n">p</span><span class="p">):</span>
-        <span class="n">p</span><span class="p">[</span><span class="s1">'GFR'</span><span class="p">]</span> <span class="o">=</span> <span class="n">p</span><span class="p">[</span><span class="s1">'F_u'</span><span class="p">]</span> <span class="o">*</span> <span class="n">p</span><span class="p">[</span><span class="s1">'vol_ki'</span><span class="p">]</span>  
-
-    <span class="k">if</span> <span class="p">{</span><span class="s1">'F_p'</span><span class="p">,</span> <span class="s1">'vol_ki'</span><span class="p">}</span><span class="o">.</span><span class="n">issubset</span><span class="p">(</span><span class="n">p</span><span class="p">):</span>
-        <span class="n">p</span><span class="p">[</span><span class="s1">'BF_ki'</span><span class="p">]</span> <span class="o">=</span> <span class="n">_div</span><span class="p">(</span><span class="n">p</span><span class="p">[</span><span class="s1">'F_p'</span><span class="p">]</span> <span class="o">*</span> <span class="n">p</span><span class="p">[</span><span class="s1">'vol_ki'</span><span class="p">],</span> <span class="mi">1</span><span class="o">-</span><span class="n">H</span><span class="p">)</span>
-        <span class="n">p</span><span class="p">[</span><span class="s1">'PF_ki'</span><span class="p">]</span> <span class="o">=</span> <span class="n">p</span><span class="p">[</span><span class="s1">'F_p'</span><span class="p">]</span><span class="o">*</span><span class="n">p</span><span class="p">[</span><span class="s1">'vol_ki'</span><span class="p">]</span>
-
-    <span class="k">if</span> <span class="p">{</span><span class="s1">'FF'</span><span class="p">}</span><span class="o">.</span><span class="n">issubset</span><span class="p">(</span><span class="n">p</span><span class="p">):</span>
-        <span class="n">p</span><span class="p">[</span><span class="s1">'E_ki'</span><span class="p">]</span> <span class="o">=</span> <span class="n">p</span><span class="p">[</span><span class="s1">'FF'</span><span class="p">]</span> <span class="o">/</span> <span class="p">(</span><span class="mi">1</span> <span class="o">+</span> <span class="n">p</span><span class="p">[</span><span class="s1">'FF'</span><span class="p">])</span>
-
-    <span class="k">if</span> <span class="p">{</span><span class="s1">'ffc'</span><span class="p">,</span> <span class="s1">'E_ki'</span><span class="p">,</span> <span class="s1">'F_p'</span><span class="p">}</span><span class="o">.</span><span class="n">issubset</span><span class="p">(</span><span class="n">p</span><span class="p">):</span>
-        <span class="n">p</span><span class="p">[</span><span class="s1">'F_b_km'</span><span class="p">]</span> <span class="o">=</span> <span class="p">(</span><span class="mi">1</span> <span class="o">-</span> <span class="n">p</span><span class="p">[</span><span class="s1">'ffc'</span><span class="p">])</span> <span class="o">*</span> <span class="p">(</span><span class="mi">1</span> <span class="o">-</span> <span class="n">p</span><span class="p">[</span><span class="s1">'E_ki'</span><span class="p">])</span> <span class="o">*</span> <span class="n">p</span><span class="p">[</span><span class="s1">'F_p'</span><span class="p">]</span> <span class="o">/</span> <span class="p">(</span><span class="mi">1</span> <span class="o">-</span> <span class="n">H</span><span class="p">)</span>
-
-    <span class="k">if</span> <span class="p">{</span><span class="s1">'F_b_km'</span><span class="p">,</span> <span class="s1">'vol_km'</span><span class="p">}</span><span class="o">.</span><span class="n">issubset</span><span class="p">(</span><span class="n">p</span><span class="p">):</span>
-        <span class="n">p</span><span class="p">[</span><span class="s1">'BF_km'</span><span class="p">]</span> <span class="o">=</span> <span class="n">p</span><span class="p">[</span><span class="s1">'F_b_km'</span><span class="p">]</span> <span class="o">*</span> <span class="n">p</span><span class="p">[</span><span class="s1">'vol_km'</span><span class="p">]</span>
-
-    <span class="k">if</span> <span class="p">{</span><span class="s1">'FF'</span><span class="p">,</span> <span class="s1">'F_p_ki'</span><span class="p">}</span><span class="o">.</span><span class="n">issubset</span><span class="p">(</span><span class="n">p</span><span class="p">):</span>
-        <span class="n">p</span><span class="p">[</span><span class="s1">'F_u_ki'</span><span class="p">]</span> <span class="o">=</span> <span class="n">p</span><span class="p">[</span><span class="s1">'FF'</span><span class="p">]</span> <span class="o">*</span> <span class="n">p</span><span class="p">[</span><span class="s1">'F_p_ki'</span><span class="p">]</span>
-
-    <span class="k">if</span> <span class="p">{</span><span class="s1">'FF'</span><span class="p">,</span> <span class="s1">'F_p_ki'</span><span class="p">,</span> <span class="s1">'vol_ki'</span><span class="p">}</span><span class="o">.</span><span class="n">issubset</span><span class="p">(</span><span class="n">p</span><span class="p">):</span>
-        <span class="n">p</span><span class="p">[</span><span class="s1">'GFR'</span><span class="p">]</span> <span class="o">=</span> <span class="n">p</span><span class="p">[</span><span class="s1">'FF'</span><span class="p">]</span> <span class="o">*</span> <span class="n">p</span><span class="p">[</span><span class="s1">'F_p_ki'</span><span class="p">]</span> <span class="o">*</span> <span class="n">p</span><span class="p">[</span><span class="s1">'vol_ki'</span><span class="p">]</span>
-
-    <span class="k">if</span> <span class="p">{</span><span class="s1">'fCO_ki'</span><span class="p">,</span> <span class="s1">'CO'</span><span class="p">}</span><span class="o">.</span><span class="n">issubset</span><span class="p">(</span><span class="n">p</span><span class="p">):</span>
-        <span class="n">p</span><span class="p">[</span><span class="s1">'PF_ki'</span><span class="p">]</span> <span class="o">=</span> <span class="p">(</span><span class="mi">1</span> <span class="o">-</span> <span class="n">p</span><span class="p">[</span><span class="s1">'H'</span><span class="p">])</span> <span class="o">*</span> <span class="n">p</span><span class="p">[</span><span class="s1">'fCO_ki'</span><span class="p">]</span> <span class="o">*</span> <span class="n">p</span><span class="p">[</span><span class="s1">'CO'</span><span class="p">]</span>
-
-    <span class="c1"># Left and right</span>
-
-    <span class="k">if</span> <span class="p">{</span><span class="s1">'DRPF'</span><span class="p">,</span> <span class="s1">'PF_ki'</span><span class="p">}</span><span class="o">.</span><span class="n">issubset</span><span class="p">(</span><span class="n">p</span><span class="p">):</span>
-        <span class="n">p</span><span class="p">[</span><span class="s1">'PF_lk'</span><span class="p">]</span> <span class="o">=</span> <span class="n">p</span><span class="p">[</span><span class="s1">'DRPF'</span><span class="p">]</span> <span class="o">*</span> <span class="n">p</span><span class="p">[</span><span class="s1">'PF_ki'</span><span class="p">]</span>
-        <span class="n">p</span><span class="p">[</span><span class="s1">'PF_rk'</span><span class="p">]</span> <span class="o">=</span> <span class="p">(</span><span class="mi">1</span> <span class="o">-</span> <span class="n">p</span><span class="p">[</span><span class="s1">'DRPF'</span><span class="p">])</span> <span class="o">*</span> <span class="n">p</span><span class="p">[</span><span class="s1">'PF_ki'</span><span class="p">]</span>
-
-    <span class="k">if</span> <span class="p">{</span><span class="s1">'FF_lk'</span><span class="p">,</span> <span class="s1">'PF_lk'</span><span class="p">}</span><span class="o">.</span><span class="n">issubset</span><span class="p">(</span><span class="n">p</span><span class="p">):</span>
-        <span class="n">p</span><span class="p">[</span><span class="s1">'GFR_lk'</span><span class="p">]</span> <span class="o">=</span> <span class="n">p</span><span class="p">[</span><span class="s1">'FF_lk'</span><span class="p">]</span> <span class="o">*</span> <span class="n">p</span><span class="p">[</span><span class="s1">'PF_lk'</span><span class="p">]</span>
-
-    <span class="k">if</span> <span class="p">{</span><span class="s1">'FF_rk'</span><span class="p">,</span> <span class="s1">'PF_rk'</span><span class="p">}</span><span class="o">.</span><span class="n">issubset</span><span class="p">(</span><span class="n">p</span><span class="p">):</span>
-        <span class="n">p</span><span class="p">[</span><span class="s1">'GFR_rk'</span><span class="p">]</span> <span class="o">=</span> <span class="n">p</span><span class="p">[</span><span class="s1">'FF_rk'</span><span class="p">]</span> <span class="o">*</span> <span class="n">p</span><span class="p">[</span><span class="s1">'PF_rk'</span><span class="p">]</span>
-
-    <span class="k">if</span> <span class="p">{</span><span class="s1">'PF_lk'</span><span class="p">,</span> <span class="s1">'vol_lk'</span><span class="p">}</span><span class="o">.</span><span class="n">issubset</span><span class="p">(</span><span class="n">p</span><span class="p">):</span>
-        <span class="n">p</span><span class="p">[</span><span class="s1">'F_p_lk'</span><span class="p">]</span> <span class="o">=</span> <span class="n">p</span><span class="p">[</span><span class="s1">'PF_lk'</span><span class="p">]</span> <span class="o">/</span> <span class="n">p</span><span class="p">[</span><span class="s1">'vol_lk'</span><span class="p">]</span>
-
-    <span class="k">if</span> <span class="p">{</span><span class="s1">'PF_rk'</span><span class="p">,</span> <span class="s1">'vol_rk'</span><span class="p">}</span><span class="o">.</span><span class="n">issubset</span><span class="p">(</span><span class="n">p</span><span class="p">):</span>
-        <span class="n">p</span><span class="p">[</span><span class="s1">'F_p_rk'</span><span class="p">]</span> <span class="o">=</span> <span class="n">p</span><span class="p">[</span><span class="s1">'PF_rk'</span><span class="p">]</span> <span class="o">/</span> <span class="n">p</span><span class="p">[</span><span class="s1">'vol_rk'</span><span class="p">]</span>
-
-    <span class="k">if</span> <span class="p">{</span><span class="s1">'v_p_lk'</span><span class="p">,</span> <span class="s1">'F_p_lk'</span><span class="p">}</span><span class="o">.</span><span class="n">issubset</span><span class="p">(</span><span class="n">p</span><span class="p">):</span>
-        <span class="n">p</span><span class="p">[</span><span class="s1">'T_p_lk'</span><span class="p">]</span> <span class="o">=</span> <span class="n">p</span><span class="p">[</span><span class="s1">'v_p_lk'</span><span class="p">]</span> <span class="o">/</span> <span class="n">p</span><span class="p">[</span><span class="s1">'F_p_lk'</span><span class="p">]</span>
-
-    <span class="k">if</span> <span class="p">{</span><span class="s1">'v_p_rk'</span><span class="p">,</span> <span class="s1">'F_p_rk'</span><span class="p">}</span><span class="o">.</span><span class="n">issubset</span><span class="p">(</span><span class="n">p</span><span class="p">):</span>
-        <span class="n">p</span><span class="p">[</span><span class="s1">'T_p_rk'</span><span class="p">]</span> <span class="o">=</span> <span class="n">p</span><span class="p">[</span><span class="s1">'v_p_rk'</span><span class="p">]</span> <span class="o">/</span> <span class="n">p</span><span class="p">[</span><span class="s1">'F_p_rk'</span><span class="p">]</span>
-
-    <span class="k">if</span> <span class="p">{</span><span class="s1">'FF_lk'</span><span class="p">}</span><span class="o">.</span><span class="n">issubset</span><span class="p">(</span><span class="n">p</span><span class="p">):</span>
-        <span class="n">p</span><span class="p">[</span><span class="s1">'E_lk'</span><span class="p">]</span> <span class="o">=</span> <span class="n">p</span><span class="p">[</span><span class="s1">'FF_lk'</span><span class="p">]</span> <span class="o">/</span> <span class="p">(</span><span class="mi">1</span> <span class="o">+</span> <span class="n">p</span><span class="p">[</span><span class="s1">'FF_lk'</span><span class="p">])</span>
-
-    <span class="k">if</span> <span class="p">{</span><span class="s1">'FF_rk'</span><span class="p">}</span><span class="o">.</span><span class="n">issubset</span><span class="p">(</span><span class="n">p</span><span class="p">):</span>
-        <span class="n">p</span><span class="p">[</span><span class="s1">'E_rk'</span><span class="p">]</span> <span class="o">=</span> <span class="n">p</span><span class="p">[</span><span class="s1">'FF_rk'</span><span class="p">]</span> <span class="o">/</span> <span class="p">(</span><span class="mi">1</span> <span class="o">+</span> <span class="n">p</span><span class="p">[</span><span class="s1">'FF_rk'</span><span class="p">])</span>
-
-    <span class="k">if</span> <span class="p">{</span><span class="s1">'PF_rk'</span><span class="p">,</span> <span class="s1">'PF_lk'</span><span class="p">}</span><span class="o">.</span><span class="n">issubset</span><span class="p">(</span><span class="n">p</span><span class="p">):</span>
-        <span class="n">p</span><span class="p">[</span><span class="s1">'PF_ki'</span><span class="p">]</span> <span class="o">=</span> <span class="n">p</span><span class="p">[</span><span class="s1">'PF_rk'</span><span class="p">]</span> <span class="o">+</span> <span class="n">p</span><span class="p">[</span><span class="s1">'PF_lk'</span><span class="p">]</span>
-
-    <span class="k">if</span> <span class="p">{</span><span class="s1">'GFR_rk'</span><span class="p">,</span> <span class="s1">'GFR_lk'</span><span class="p">}</span><span class="o">.</span><span class="n">issubset</span><span class="p">(</span><span class="n">p</span><span class="p">):</span>
-        <span class="n">p</span><span class="p">[</span><span class="s1">'GFR'</span><span class="p">]</span> <span class="o">=</span> <span class="n">p</span><span class="p">[</span><span class="s1">'GFR_rk'</span><span class="p">]</span> <span class="o">+</span> <span class="n">p</span><span class="p">[</span><span class="s1">'GFR_lk'</span><span class="p">]</span>
-        <span class="n">p</span><span class="p">[</span><span class="s1">'DRF'</span><span class="p">]</span> <span class="o">=</span> <span class="n">p</span><span class="p">[</span><span class="s1">'GFR_lk'</span><span class="p">]</span> <span class="o">/</span> <span class="n">p</span><span class="p">[</span><span class="s1">'GFR'</span><span class="p">]</span>
-
-    <span class="k">return</span> <span class="n">p</span>
 
 
 
 <div class="viewcode-block" id="conc_kidney_2cf">
 <a class="viewcode-back" href="../../../api/dcmri.conc_kidney_2cf.html#dcmri.conc_kidney_2cf">[docs]</a>
-<span class="k">def</span><span class="w"> </span><span class="nf">conc_kidney_2cf</span><span class="p">(</span><span class="n">ca</span><span class="p">,</span> <span class="n">t</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span> <span class="n">dt</span><span class="o">=</span><span class="mf">1.0</span><span class="p">,</span> <span class="n">F_p</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span> <span class="n">v_p</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span> <span class="n">FF</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span> <span class="n">T_u</span><span class="o">=</span><span class="kc">None</span><span class="p">):</span>
+<span class="k">def</span><span class="w"> </span><span class="nf">conc_kidney_2cf</span><span class="p">(</span><span class="n">ca</span><span class="p">,</span> <span class="n">t</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span> <span class="n">dt</span><span class="o">=</span><span class="mf">1.0</span><span class="p">,</span> <span class="n">F_p_ki</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span> <span class="n">v_p_ki</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span> <span class="n">FF</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span> <span class="n">T_u</span><span class="o">=</span><span class="kc">None</span><span class="p">):</span>
 <span class="w">    </span><span class="sd">"""</span>
 <span class="sd">    Two-compartment filtration model for kidney tissue concentration.</span>
 
@@ -626,13 +541,13 @@
 <span class="sd">    dt : float, optional</span>
 <span class="sd">        Spacing between time points for uniformly spaced data (sec). This </span>
 <span class="sd">        parameter is ignored if `t` is explicitly provided. Defaults to 1.0.</span>
-<span class="sd">    F_p : float, optional</span>
+<span class="sd">    F_p_ki : float, optional</span>
 <span class="sd">        Plasma flow (mL/sec/cm3). Defaults to None.</span>
-<span class="sd">    v_p : float, optional</span>
+<span class="sd">    v_p_ki : float, optional</span>
 <span class="sd">        Plasma volume fraction. Defaults to None.</span>
 <span class="sd">    FF : float, optional</span>
 <span class="sd">        Filtration fraction (dimensionless fraction between 0.0 and 1.0), representing </span>
-<span class="sd">        the ratio of glomerular filtration rate (GFR) to plasma flow (F_p). </span>
+<span class="sd">        the ratio of glomerular filtration rate (GFR) to plasma flow (F_p_ki). </span>
 <span class="sd">        Defaults to None.</span>
 <span class="sd">    T_u : float, optional</span>
 <span class="sd">        Tubular transit time (sec). Defaults to None.</span>
@@ -655,33 +570,33 @@
 <span class="sd">    &gt;&gt;&gt; import dcmri as dc</span>
 <span class="sd">    &gt;&gt;&gt; t = [0, 5, 15, 30, 60]</span>
 <span class="sd">    &gt;&gt;&gt; ca = [1, 2, 3, 3, 2]</span>
-<span class="sd">    &gt;&gt;&gt; dc.conc_kidney_2cf(ca, t=t, F_p=0.05, v_p=0.15, FF=0.2, T_u=25.0)</span>
+<span class="sd">    &gt;&gt;&gt; dc.conc_kidney_2cf(ca, t=t, F_p_ki=0.05, v_p_ki=0.15, FF=0.2, T_u=25.0)</span>
 <span class="sd">    array([[0.        , 0.17904154, 0.34302271, 0.37492074, 0.2604166 ],</span>
 <span class="sd">           [0.        , 0.02794652, 0.16515698, 0.36177205, 0.46591827]])</span>
 <span class="sd">    """</span>
     <span class="n">ca</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">array</span><span class="p">(</span><span class="n">ca</span><span class="p">)</span>
-    <span class="n">F_u</span> <span class="o">=</span> <span class="n">FF</span> <span class="o">*</span> <span class="n">F_p</span>
-    <span class="n">T_p</span> <span class="o">=</span> <span class="n">v_p</span> <span class="o">/</span> <span class="p">(</span><span class="n">F_p</span> <span class="o">+</span> <span class="n">F_u</span><span class="p">)</span>
-    <span class="n">Cp</span> <span class="o">=</span> <span class="n">pk</span><span class="o">.</span><span class="n">conc_comp</span><span class="p">(</span><span class="n">F_p</span> <span class="o">*</span> <span class="n">ca</span><span class="p">,</span> <span class="n">t</span><span class="o">=</span><span class="n">t</span><span class="p">,</span> <span class="n">dt</span><span class="o">=</span><span class="n">dt</span><span class="p">,</span> <span class="n">T</span><span class="o">=</span><span class="n">T_p</span><span class="p">)</span>
-    <span class="n">cp</span> <span class="o">=</span> <span class="n">Cp</span><span class="o">/</span><span class="n">v_p</span>
+    <span class="n">F_u</span> <span class="o">=</span> <span class="n">FF</span> <span class="o">*</span> <span class="n">F_p_ki</span>
+    <span class="n">T_p</span> <span class="o">=</span> <span class="n">v_p_ki</span> <span class="o">/</span> <span class="p">(</span><span class="n">F_p_ki</span> <span class="o">+</span> <span class="n">F_u</span><span class="p">)</span>
+    <span class="n">Cp</span> <span class="o">=</span> <span class="n">pk</span><span class="o">.</span><span class="n">conc_comp</span><span class="p">(</span><span class="n">F_p_ki</span> <span class="o">*</span> <span class="n">ca</span><span class="p">,</span> <span class="n">t</span><span class="o">=</span><span class="n">t</span><span class="p">,</span> <span class="n">dt</span><span class="o">=</span><span class="n">dt</span><span class="p">,</span> <span class="n">T</span><span class="o">=</span><span class="n">T_p</span><span class="p">)</span>
+    <span class="n">cp</span> <span class="o">=</span> <span class="n">Cp</span><span class="o">/</span><span class="n">v_p_ki</span>
     <span class="n">Ct</span> <span class="o">=</span> <span class="n">pk</span><span class="o">.</span><span class="n">conc_comp</span><span class="p">(</span><span class="n">F_u</span> <span class="o">*</span> <span class="n">cp</span><span class="p">,</span> <span class="n">t</span><span class="o">=</span><span class="n">t</span><span class="p">,</span> <span class="n">dt</span><span class="o">=</span><span class="n">dt</span><span class="p">,</span> <span class="n">T</span><span class="o">=</span><span class="n">T_u</span><span class="p">)</span>
     <span class="k">return</span> <span class="n">np</span><span class="o">.</span><span class="n">stack</span><span class="p">((</span><span class="n">Cp</span><span class="p">,</span> <span class="n">Ct</span><span class="p">))</span></div>
 
 
-<span class="c1"># def conc_kidney_3cf(ca, t=None, dt=1.0, F_p=None, vgp=None, v_pp=None, FF=None, T_u=None):</span>
+<span class="c1"># def conc_kidney_3cf(ca, t=None, dt=1.0, F_p_ki=None, vgp=None, v_p_kip=None, FF=None, T_u=None):</span>
 <span class="c1">#     ca = np.array(ca)</span>
-<span class="c1">#     F_u = FF * F_p # Tubular flow</span>
-<span class="c1">#     E = F_u / (F_u + F_p)</span>
-<span class="c1">#     Jgp = F_p * ca # influx in glomerular plasma</span>
+<span class="c1">#     F_u = FF * F_p_ki # Tubular flow</span>
+<span class="c1">#     E = F_u / (F_u + F_p_ki)</span>
+<span class="c1">#     Jgp = F_p_ki * ca # influx in glomerular plasma</span>
     
 <span class="c1">#     # Concentration at the peritubular inlet</span>
-<span class="c1">#     Tg = vgp / (F_p - F_u)</span>
+<span class="c1">#     Tg = vgp / (F_p_ki - F_u)</span>
 <span class="c1">#     Cgp = (1 - E) * pk.conc_comp(Jgp, Tg, t=t, dt=dt)</span>
 <span class="c1">#     cgp = Cgp / vgp </span>
 
 <span class="c1">#     # Peritubular concentration</span>
-<span class="c1">#     Tpp = v_pp / F_p</span>
-<span class="c1">#     Jpp = (F_p - F_u) * cgp</span>
+<span class="c1">#     Tpp = v_p_kip / F_p_ki</span>
+<span class="c1">#     Jpp = (F_p_ki - F_u) * cgp</span>
 <span class="c1">#     Cpp = pk.conc_comp(Jpp, Tpp, t=t, dt=dt)</span>
 
 <span class="c1">#     # Concentration at the tubular inlet</span>
@@ -696,7 +611,7 @@
 
 <div class="viewcode-block" id="conc_kidney_2pf">
 <a class="viewcode-back" href="../../../api/dcmri.conc_kidney_2pf.html#dcmri.conc_kidney_2pf">[docs]</a>
-<span class="k">def</span><span class="w"> </span><span class="nf">conc_kidney_2pf</span><span class="p">(</span><span class="n">ca</span><span class="p">,</span> <span class="n">t</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span> <span class="n">dt</span><span class="o">=</span><span class="mf">1.0</span><span class="p">,</span> <span class="n">F_p</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span> <span class="n">v_p</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span> <span class="n">FF</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span> <span class="n">T_u</span><span class="o">=</span><span class="kc">None</span><span class="p">):</span>
+<span class="k">def</span><span class="w"> </span><span class="nf">conc_kidney_2pf</span><span class="p">(</span><span class="n">ca</span><span class="p">,</span> <span class="n">t</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span> <span class="n">dt</span><span class="o">=</span><span class="mf">1.0</span><span class="p">,</span> <span class="n">F_p_ki</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span> <span class="n">v_p_ki</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span> <span class="n">FF</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span> <span class="n">T_u</span><span class="o">=</span><span class="kc">None</span><span class="p">):</span>
 <span class="w">    </span><span class="sd">"""</span>
 <span class="sd">    Two-plug flow filtration model for kidney tissue concentration.</span>
 
@@ -719,13 +634,13 @@
 <span class="sd">    dt : float, optional</span>
 <span class="sd">        Spacing between time points for uniformly spaced data (sec). This </span>
 <span class="sd">        parameter is ignored if `t` is explicitly provided. Defaults to 1.0.</span>
-<span class="sd">    F_p : float, optional</span>
+<span class="sd">    F_p_ki : float, optional</span>
 <span class="sd">        Plasma flow (mL/sec/cm3). Defaults to None.</span>
-<span class="sd">    v_p : float, optional</span>
+<span class="sd">    v_p_ki : float, optional</span>
 <span class="sd">        Plasma volume fraction. Defaults to None.</span>
 <span class="sd">    FF : float, optional</span>
 <span class="sd">        Filtration fraction (dimensionless fraction between 0.0 and 1.0), representing </span>
-<span class="sd">        the ratio of glomerular filtration rate (GFR) to plasma flow (F_p). </span>
+<span class="sd">        the ratio of glomerular filtration rate (GFR) to plasma flow (F_p_ki). </span>
 <span class="sd">        Defaults to None.</span>
 <span class="sd">    T_u : float, optional</span>
 <span class="sd">        Tubular transit time (sec). Defaults to None.</span>
@@ -748,22 +663,22 @@
 <span class="sd">    &gt;&gt;&gt; import dcmri as dc</span>
 <span class="sd">    &gt;&gt;&gt; t = [0, 5, 15, 30, 60]</span>
 <span class="sd">    &gt;&gt;&gt; ca = [1, 2, 3, 3, 2]</span>
-<span class="sd">    &gt;&gt;&gt; dc.conc_kidney_2pf(ca, t=t, F_p=0.05, v_p=0.15, FF=0.2, T_u=25.0)</span>
+<span class="sd">    &gt;&gt;&gt; dc.conc_kidney_2pf(ca, t=t, F_p_ki=0.05, v_p_ki=0.15, FF=0.2, T_u=25.0)</span>
 <span class="sd">    array([[0.        , 0.1875    , 0.375     , 0.46875   , 0.40625   ],</span>
 <span class="sd">           [0.        , 0.03125   , 0.21875   , 0.546875  , 0.77604167]])</span>
 <span class="sd">    """</span>
     <span class="n">ca</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">array</span><span class="p">(</span><span class="n">ca</span><span class="p">)</span>
-    <span class="n">F_u</span> <span class="o">=</span> <span class="n">FF</span> <span class="o">*</span> <span class="n">F_p</span>
-    <span class="n">T_p</span> <span class="o">=</span> <span class="n">v_p</span> <span class="o">/</span> <span class="p">(</span><span class="n">F_p</span> <span class="o">+</span> <span class="n">F_u</span><span class="p">)</span>
-    <span class="n">Cp</span> <span class="o">=</span> <span class="n">pk</span><span class="o">.</span><span class="n">conc_plug</span><span class="p">(</span><span class="n">F_p</span> <span class="o">*</span> <span class="n">ca</span><span class="p">,</span> <span class="n">t</span><span class="o">=</span><span class="n">t</span><span class="p">,</span> <span class="n">dt</span><span class="o">=</span><span class="n">dt</span><span class="p">,</span> <span class="n">T</span><span class="o">=</span><span class="n">T_p</span><span class="p">)</span>
-    <span class="n">cp</span> <span class="o">=</span> <span class="n">Cp</span><span class="o">/</span><span class="n">v_p</span>
+    <span class="n">F_u</span> <span class="o">=</span> <span class="n">FF</span> <span class="o">*</span> <span class="n">F_p_ki</span>
+    <span class="n">T_p</span> <span class="o">=</span> <span class="n">v_p_ki</span> <span class="o">/</span> <span class="p">(</span><span class="n">F_p_ki</span> <span class="o">+</span> <span class="n">F_u</span><span class="p">)</span>
+    <span class="n">Cp</span> <span class="o">=</span> <span class="n">pk</span><span class="o">.</span><span class="n">conc_plug</span><span class="p">(</span><span class="n">F_p_ki</span> <span class="o">*</span> <span class="n">ca</span><span class="p">,</span> <span class="n">t</span><span class="o">=</span><span class="n">t</span><span class="p">,</span> <span class="n">dt</span><span class="o">=</span><span class="n">dt</span><span class="p">,</span> <span class="n">T</span><span class="o">=</span><span class="n">T_p</span><span class="p">)</span>
+    <span class="n">cp</span> <span class="o">=</span> <span class="n">Cp</span><span class="o">/</span><span class="n">v_p_ki</span>
     <span class="n">Ct</span> <span class="o">=</span> <span class="n">pk</span><span class="o">.</span><span class="n">conc_plug</span><span class="p">(</span><span class="n">F_u</span> <span class="o">*</span> <span class="n">cp</span><span class="p">,</span> <span class="n">t</span><span class="o">=</span><span class="n">t</span><span class="p">,</span> <span class="n">dt</span><span class="o">=</span><span class="n">dt</span><span class="p">,</span> <span class="n">T</span><span class="o">=</span><span class="n">T_u</span><span class="p">)</span>
     <span class="k">return</span> <span class="n">np</span><span class="o">.</span><span class="n">stack</span><span class="p">((</span><span class="n">Cp</span><span class="p">,</span> <span class="n">Ct</span><span class="p">))</span></div>
 
 
 <div class="viewcode-block" id="conc_kidney_ccf">
 <a class="viewcode-back" href="../../../api/dcmri.conc_kidney_ccf.html#dcmri.conc_kidney_ccf">[docs]</a>
-<span class="k">def</span><span class="w"> </span><span class="nf">conc_kidney_ccf</span><span class="p">(</span><span class="n">ca</span><span class="p">,</span> <span class="n">t</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span> <span class="n">dt</span><span class="o">=</span><span class="mf">1.0</span><span class="p">,</span> <span class="n">F_p</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span> <span class="n">v_p</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span> <span class="n">D_p</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span> <span class="n">FF</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span> <span class="n">T_u</span><span class="o">=</span><span class="kc">None</span><span class="p">):</span>
+<span class="k">def</span><span class="w"> </span><span class="nf">conc_kidney_ccf</span><span class="p">(</span><span class="n">ca</span><span class="p">,</span> <span class="n">t</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span> <span class="n">dt</span><span class="o">=</span><span class="mf">1.0</span><span class="p">,</span> <span class="n">F_p_ki</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span> <span class="n">v_p_ki</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span> <span class="n">D_p_ki</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span> <span class="n">FF</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span> <span class="n">T_u</span><span class="o">=</span><span class="kc">None</span><span class="p">):</span>
 <span class="w">    </span><span class="sd">"""</span>
 <span class="sd">    Chain-compartment filtration model for kidney tissue concentration.</span>
 
@@ -784,15 +699,15 @@
 <span class="sd">    dt : float, optional</span>
 <span class="sd">        Spacing between time points for uniformly spaced data (sec). This </span>
 <span class="sd">        parameter is ignored if `t` is explicitly provided. Defaults to 1.0.</span>
-<span class="sd">    F_p : float, optional</span>
+<span class="sd">    F_p_ki : float, optional</span>
 <span class="sd">        Plasma flow (mL/sec/cm3). Defaults to None.</span>
-<span class="sd">    v_p : float, optional</span>
+<span class="sd">    v_p_ki : float, optional</span>
 <span class="sd">        Plasma volume fraction. Defaults to None.</span>
-<span class="sd">    D_p : float, optional</span>
+<span class="sd">    D_p_ki : float, optional</span>
 <span class="sd">        Plasma dispersion. Defaults to None.</span>
 <span class="sd">    FF : float, optional</span>
 <span class="sd">        Filtration fraction (dimensionless fraction between 0.0 and 1.0), representing </span>
-<span class="sd">        the ratio of glomerular filtration rate (GFR) to plasma flow (F_p). </span>
+<span class="sd">        the ratio of glomerular filtration rate (GFR) to plasma flow (F_p_ki). </span>
 <span class="sd">        Defaults to None.</span>
 <span class="sd">    T_u : float, optional</span>
 <span class="sd">        Tubular transit time (sec). Defaults to None.</span>
@@ -815,22 +730,22 @@
 <span class="sd">    &gt;&gt;&gt; import dcmri as dc</span>
 <span class="sd">    &gt;&gt;&gt; t = [0, 5, 15, 30, 60]</span>
 <span class="sd">    &gt;&gt;&gt; ca = [1, 2, 3, 3, 2]</span>
-<span class="sd">    &gt;&gt;&gt; dc.conc_kidney_2cf(ca, t=t, F_p=0.05, v_p=0.15, FF=0.2, T_u=25.0)</span>
+<span class="sd">    &gt;&gt;&gt; dc.conc_kidney_2cf(ca, t=t, F_p_ki=0.05, v_p_ki=0.15, FF=0.2, T_u=25.0)</span>
 <span class="sd">    array([[0.        , 0.17904154, 0.34302271, 0.37492074, 0.2604166 ],</span>
 <span class="sd">           [0.        , 0.02794652, 0.16515698, 0.36177205, 0.46591827]])</span>
 <span class="sd">    """</span>
     <span class="n">ca</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">array</span><span class="p">(</span><span class="n">ca</span><span class="p">)</span>
-    <span class="n">F_u</span> <span class="o">=</span> <span class="n">FF</span> <span class="o">*</span> <span class="n">F_p</span>
-    <span class="n">T_p</span> <span class="o">=</span> <span class="n">v_p</span> <span class="o">/</span> <span class="p">(</span><span class="n">F_p</span> <span class="o">+</span> <span class="n">F_u</span><span class="p">)</span>
-    <span class="n">Cp</span> <span class="o">=</span> <span class="n">pk</span><span class="o">.</span><span class="n">conc_chain</span><span class="p">(</span><span class="n">F_p</span> <span class="o">*</span> <span class="n">ca</span><span class="p">,</span> <span class="n">t</span><span class="o">=</span><span class="n">t</span><span class="p">,</span> <span class="n">dt</span><span class="o">=</span><span class="n">dt</span><span class="p">,</span> <span class="n">T</span><span class="o">=</span><span class="n">T_p</span><span class="p">,</span> <span class="n">D</span><span class="o">=</span><span class="n">D_p</span><span class="p">)</span>
-    <span class="n">cp</span> <span class="o">=</span> <span class="n">Cp</span> <span class="o">/</span> <span class="n">v_p</span>
+    <span class="n">F_u</span> <span class="o">=</span> <span class="n">FF</span> <span class="o">*</span> <span class="n">F_p_ki</span>
+    <span class="n">T_p</span> <span class="o">=</span> <span class="n">v_p_ki</span> <span class="o">/</span> <span class="p">(</span><span class="n">F_p_ki</span> <span class="o">+</span> <span class="n">F_u</span><span class="p">)</span>
+    <span class="n">Cp</span> <span class="o">=</span> <span class="n">pk</span><span class="o">.</span><span class="n">conc_chain</span><span class="p">(</span><span class="n">F_p_ki</span> <span class="o">*</span> <span class="n">ca</span><span class="p">,</span> <span class="n">t</span><span class="o">=</span><span class="n">t</span><span class="p">,</span> <span class="n">dt</span><span class="o">=</span><span class="n">dt</span><span class="p">,</span> <span class="n">T</span><span class="o">=</span><span class="n">T_p</span><span class="p">,</span> <span class="n">D</span><span class="o">=</span><span class="n">D_p_ki</span><span class="p">)</span>
+    <span class="n">cp</span> <span class="o">=</span> <span class="n">Cp</span> <span class="o">/</span> <span class="n">v_p_ki</span>
     <span class="n">Ct</span> <span class="o">=</span> <span class="n">pk</span><span class="o">.</span><span class="n">conc_comp</span><span class="p">(</span><span class="n">F_u</span> <span class="o">*</span> <span class="n">cp</span><span class="p">,</span> <span class="n">t</span><span class="o">=</span><span class="n">t</span><span class="p">,</span> <span class="n">dt</span><span class="o">=</span><span class="n">dt</span><span class="p">,</span> <span class="n">T</span><span class="o">=</span><span class="n">T_u</span><span class="p">)</span>
     <span class="k">return</span> <span class="n">np</span><span class="o">.</span><span class="n">stack</span><span class="p">((</span><span class="n">Cp</span><span class="p">,</span> <span class="n">Ct</span><span class="p">))</span></div>
 
 
 <div class="viewcode-block" id="conc_kidney_pccf">
 <a class="viewcode-back" href="../../../api/dcmri.conc_kidney_pccf.html#dcmri.conc_kidney_pccf">[docs]</a>
-<span class="k">def</span><span class="w"> </span><span class="nf">conc_kidney_pccf</span><span class="p">(</span><span class="n">ca</span><span class="p">,</span> <span class="n">t</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span> <span class="n">dt</span><span class="o">=</span><span class="mf">1.0</span><span class="p">,</span> <span class="n">F_p</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span> <span class="n">v_p</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span> <span class="n">D_p</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span> <span class="n">FF</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span> <span class="n">T_u</span><span class="o">=</span><span class="kc">None</span><span class="p">):</span>
+<span class="k">def</span><span class="w"> </span><span class="nf">conc_kidney_pccf</span><span class="p">(</span><span class="n">ca</span><span class="p">,</span> <span class="n">t</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span> <span class="n">dt</span><span class="o">=</span><span class="mf">1.0</span><span class="p">,</span> <span class="n">F_p_ki</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span> <span class="n">v_p_ki</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span> <span class="n">D_p_ki</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span> <span class="n">FF</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span> <span class="n">T_u</span><span class="o">=</span><span class="kc">None</span><span class="p">):</span>
 <span class="w">    </span><span class="sd">"""</span>
 <span class="sd">    Chain-compartment filtration model for kidney tissue concentration.</span>
 
@@ -851,15 +766,15 @@
 <span class="sd">    dt : float, optional</span>
 <span class="sd">        Spacing between time points for uniformly spaced data (sec). This </span>
 <span class="sd">        parameter is ignored if `t` is explicitly provided. Defaults to 1.0.</span>
-<span class="sd">    F_p : float, optional</span>
+<span class="sd">    F_p_ki : float, optional</span>
 <span class="sd">        Plasma flow (mL/sec/cm3). Defaults to None.</span>
-<span class="sd">    v_p : float, optional</span>
+<span class="sd">    v_p_ki : float, optional</span>
 <span class="sd">        Plasma volume fraction. Defaults to None.</span>
-<span class="sd">    D_p : float, optional</span>
+<span class="sd">    D_p_ki : float, optional</span>
 <span class="sd">        Plasma dispersion. Defaults to None.</span>
 <span class="sd">    FF : float, optional</span>
 <span class="sd">        Filtration fraction (dimensionless fraction between 0.0 and 1.0), representing </span>
-<span class="sd">        the ratio of glomerular filtration rate (GFR) to plasma flow (F_p). </span>
+<span class="sd">        the ratio of glomerular filtration rate (GFR) to plasma flow (F_p_ki). </span>
 <span class="sd">        Defaults to None.</span>
 <span class="sd">    T_u : float, optional</span>
 <span class="sd">        Tubular transit time (sec). Defaults to None.</span>
@@ -882,22 +797,22 @@
 <span class="sd">    &gt;&gt;&gt; import dcmri as dc</span>
 <span class="sd">    &gt;&gt;&gt; t = [0, 5, 15, 30, 60]</span>
 <span class="sd">    &gt;&gt;&gt; ca = [1, 2, 3, 3, 2]</span>
-<span class="sd">    &gt;&gt;&gt; dc.conc_kidney_2cf(ca, t=t, F_p=0.05, v_p=0.15, FF=0.2, T_u=25.0)</span>
+<span class="sd">    &gt;&gt;&gt; dc.conc_kidney_2cf(ca, t=t, F_p_ki=0.05, v_p_ki=0.15, FF=0.2, T_u=25.0)</span>
 <span class="sd">    array([[0.        , 0.17904154, 0.34302271, 0.37492074, 0.2604166 ],</span>
 <span class="sd">           [0.        , 0.02794652, 0.16515698, 0.36177205, 0.46591827]])</span>
 <span class="sd">    """</span>
     <span class="n">ca</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">array</span><span class="p">(</span><span class="n">ca</span><span class="p">)</span>
-    <span class="n">F_u</span> <span class="o">=</span> <span class="n">FF</span> <span class="o">*</span> <span class="n">F_p</span>
-    <span class="n">T_p</span> <span class="o">=</span> <span class="n">v_p</span> <span class="o">/</span> <span class="p">(</span><span class="n">F_p</span> <span class="o">+</span> <span class="n">F_u</span><span class="p">)</span>
-    <span class="n">Cp</span> <span class="o">=</span> <span class="n">pk</span><span class="o">.</span><span class="n">conc_pfcomp</span><span class="p">(</span><span class="n">F_p</span> <span class="o">*</span> <span class="n">ca</span><span class="p">,</span> <span class="n">t</span><span class="o">=</span><span class="n">t</span><span class="p">,</span> <span class="n">dt</span><span class="o">=</span><span class="n">dt</span><span class="p">,</span> <span class="n">T</span><span class="o">=</span><span class="n">T_p</span><span class="p">,</span> <span class="n">D</span><span class="o">=</span><span class="n">D_p</span><span class="p">)</span>
-    <span class="n">cp</span> <span class="o">=</span> <span class="n">Cp</span> <span class="o">/</span> <span class="n">v_p</span>
+    <span class="n">F_u</span> <span class="o">=</span> <span class="n">FF</span> <span class="o">*</span> <span class="n">F_p_ki</span>
+    <span class="n">T_p</span> <span class="o">=</span> <span class="n">v_p_ki</span> <span class="o">/</span> <span class="p">(</span><span class="n">F_p_ki</span> <span class="o">+</span> <span class="n">F_u</span><span class="p">)</span>
+    <span class="n">Cp</span> <span class="o">=</span> <span class="n">pk</span><span class="o">.</span><span class="n">conc_pfcomp</span><span class="p">(</span><span class="n">F_p_ki</span> <span class="o">*</span> <span class="n">ca</span><span class="p">,</span> <span class="n">t</span><span class="o">=</span><span class="n">t</span><span class="p">,</span> <span class="n">dt</span><span class="o">=</span><span class="n">dt</span><span class="p">,</span> <span class="n">T</span><span class="o">=</span><span class="n">T_p</span><span class="p">,</span> <span class="n">D</span><span class="o">=</span><span class="n">D_p_ki</span><span class="p">)</span>
+    <span class="n">cp</span> <span class="o">=</span> <span class="n">Cp</span> <span class="o">/</span> <span class="n">v_p_ki</span>
     <span class="n">Ct</span> <span class="o">=</span> <span class="n">pk</span><span class="o">.</span><span class="n">conc_comp</span><span class="p">(</span><span class="n">F_u</span> <span class="o">*</span> <span class="n">cp</span><span class="p">,</span> <span class="n">t</span><span class="o">=</span><span class="n">t</span><span class="p">,</span> <span class="n">dt</span><span class="o">=</span><span class="n">dt</span><span class="p">,</span> <span class="n">T</span><span class="o">=</span><span class="n">T_u</span><span class="p">)</span>
     <span class="k">return</span> <span class="n">np</span><span class="o">.</span><span class="n">stack</span><span class="p">((</span><span class="n">Cp</span><span class="p">,</span> <span class="n">Ct</span><span class="p">))</span></div>
 
 
 <div class="viewcode-block" id="conc_kidney_cpf">
 <a class="viewcode-back" href="../../../api/dcmri.conc_kidney_cpf.html#dcmri.conc_kidney_cpf">[docs]</a>
-<span class="k">def</span><span class="w"> </span><span class="nf">conc_kidney_cpf</span><span class="p">(</span><span class="n">ca</span><span class="p">,</span> <span class="n">t</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span> <span class="n">dt</span><span class="o">=</span><span class="mf">1.0</span><span class="p">,</span> <span class="n">F_p</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span> <span class="n">v_p</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span> <span class="n">FF</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span> <span class="n">T_u</span><span class="o">=</span><span class="kc">None</span><span class="p">):</span>
+<span class="k">def</span><span class="w"> </span><span class="nf">conc_kidney_cpf</span><span class="p">(</span><span class="n">ca</span><span class="p">,</span> <span class="n">t</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span> <span class="n">dt</span><span class="o">=</span><span class="mf">1.0</span><span class="p">,</span> <span class="n">F_p_ki</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span> <span class="n">v_p_ki</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span> <span class="n">FF</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span> <span class="n">T_u</span><span class="o">=</span><span class="kc">None</span><span class="p">):</span>
 <span class="w">    </span><span class="sd">"""</span>
 <span class="sd">    Compact parallel filtration model for kidney tissue concentration.</span>
 
@@ -919,13 +834,13 @@
 <span class="sd">    dt : float, optional</span>
 <span class="sd">        Spacing between time points for uniformly spaced data (sec). This </span>
 <span class="sd">        parameter is ignored if `t` is explicitly provided. Defaults to 1.0.</span>
-<span class="sd">    F_p : float, optional</span>
+<span class="sd">    F_p_ki : float, optional</span>
 <span class="sd">        Plasma flow (mL/sec/cm3). Defaults to None.</span>
-<span class="sd">    v_p : float, optional</span>
+<span class="sd">    v_p_ki : float, optional</span>
 <span class="sd">        Plasma volume fraction. Defaults to None.</span>
 <span class="sd">    FF : float, optional</span>
 <span class="sd">        Filtration fraction (dimensionless fraction between 0.0 and 1.0), representing </span>
-<span class="sd">        the ratio of glomerular filtration rate (GFR) to plasma flow (F_p). </span>
+<span class="sd">        the ratio of glomerular filtration rate (GFR) to plasma flow (F_p_ki). </span>
 <span class="sd">        Defaults to None.</span>
 <span class="sd">    T_u : float, optional</span>
 <span class="sd">        Tubular transit time (sec). Defaults to None.</span>
@@ -948,22 +863,22 @@
 <span class="sd">    &gt;&gt;&gt; import dcmri as dc</span>
 <span class="sd">    &gt;&gt;&gt; t = [0, 5, 15, 30, 60]</span>
 <span class="sd">    &gt;&gt;&gt; ca = [1, 2, 3, 3, 2]</span>
-<span class="sd">    &gt;&gt;&gt; dc.conc_kidney_cpf(ca, t=t, F_p=0.05, v_p=0.15, FF=0.2, T_u=25.0)</span>
+<span class="sd">    &gt;&gt;&gt; dc.conc_kidney_cpf(ca, t=t, F_p_ki=0.05, v_p_ki=0.15, FF=0.2, T_u=25.0)</span>
 <span class="sd">    array([[0.        , 0.17904154, 0.34302271, 0.37492074, 0.2604166 ],</span>
 <span class="sd">           [0.        , 0.02984026, 0.20386168, 0.47331263, 0.57377171]])</span>
 <span class="sd">    """</span>
     <span class="n">ca</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">array</span><span class="p">(</span><span class="n">ca</span><span class="p">)</span>
-    <span class="n">F_u</span> <span class="o">=</span> <span class="n">FF</span> <span class="o">*</span> <span class="n">F_p</span>
-    <span class="n">T_p</span> <span class="o">=</span> <span class="n">v_p</span> <span class="o">/</span> <span class="p">(</span><span class="n">F_p</span> <span class="o">+</span> <span class="n">F_u</span><span class="p">)</span>
-    <span class="n">Cp</span> <span class="o">=</span> <span class="n">pk</span><span class="o">.</span><span class="n">conc_comp</span><span class="p">(</span><span class="n">F_p</span> <span class="o">*</span> <span class="n">ca</span><span class="p">,</span> <span class="n">t</span><span class="o">=</span><span class="n">t</span><span class="p">,</span> <span class="n">dt</span><span class="o">=</span><span class="n">dt</span><span class="p">,</span> <span class="n">T</span><span class="o">=</span><span class="n">T_p</span><span class="p">)</span>
-    <span class="n">cp</span> <span class="o">=</span> <span class="n">Cp</span><span class="o">/</span><span class="n">v_p</span>
+    <span class="n">F_u</span> <span class="o">=</span> <span class="n">FF</span> <span class="o">*</span> <span class="n">F_p_ki</span>
+    <span class="n">T_p</span> <span class="o">=</span> <span class="n">v_p_ki</span> <span class="o">/</span> <span class="p">(</span><span class="n">F_p_ki</span> <span class="o">+</span> <span class="n">F_u</span><span class="p">)</span>
+    <span class="n">Cp</span> <span class="o">=</span> <span class="n">pk</span><span class="o">.</span><span class="n">conc_comp</span><span class="p">(</span><span class="n">F_p_ki</span> <span class="o">*</span> <span class="n">ca</span><span class="p">,</span> <span class="n">t</span><span class="o">=</span><span class="n">t</span><span class="p">,</span> <span class="n">dt</span><span class="o">=</span><span class="n">dt</span><span class="p">,</span> <span class="n">T</span><span class="o">=</span><span class="n">T_p</span><span class="p">)</span>
+    <span class="n">cp</span> <span class="o">=</span> <span class="n">Cp</span><span class="o">/</span><span class="n">v_p_ki</span>
     <span class="n">Ct</span> <span class="o">=</span> <span class="n">pk</span><span class="o">.</span><span class="n">conc_plug</span><span class="p">(</span><span class="n">F_u</span> <span class="o">*</span> <span class="n">cp</span><span class="p">,</span> <span class="n">t</span><span class="o">=</span><span class="n">t</span><span class="p">,</span> <span class="n">dt</span><span class="o">=</span><span class="n">dt</span><span class="p">,</span> <span class="n">T</span><span class="o">=</span><span class="n">T_u</span><span class="p">)</span>
     <span class="k">return</span> <span class="n">np</span><span class="o">.</span><span class="n">stack</span><span class="p">((</span><span class="n">Cp</span><span class="p">,</span> <span class="n">Ct</span><span class="p">))</span></div>
 
 
 <div class="viewcode-block" id="conc_kidney_pcf">
 <a class="viewcode-back" href="../../../api/dcmri.conc_kidney_pcf.html#dcmri.conc_kidney_pcf">[docs]</a>
-<span class="k">def</span><span class="w"> </span><span class="nf">conc_kidney_pcf</span><span class="p">(</span><span class="n">ca</span><span class="p">,</span> <span class="n">t</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span> <span class="n">dt</span><span class="o">=</span><span class="mf">1.0</span><span class="p">,</span> <span class="n">F_p</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span> <span class="n">v_p</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span> <span class="n">FF</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span> <span class="n">T_u</span><span class="o">=</span><span class="kc">None</span><span class="p">):</span>
+<span class="k">def</span><span class="w"> </span><span class="nf">conc_kidney_pcf</span><span class="p">(</span><span class="n">ca</span><span class="p">,</span> <span class="n">t</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span> <span class="n">dt</span><span class="o">=</span><span class="mf">1.0</span><span class="p">,</span> <span class="n">F_p_ki</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span> <span class="n">v_p_ki</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span> <span class="n">FF</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span> <span class="n">T_u</span><span class="o">=</span><span class="kc">None</span><span class="p">):</span>
 <span class="w">    </span><span class="sd">"""</span>
 <span class="sd">    Compact parallel filtration model for kidney tissue concentration.</span>
 
@@ -985,13 +900,13 @@
 <span class="sd">    dt : float, optional</span>
 <span class="sd">        Spacing between time points for uniformly spaced data (sec). This </span>
 <span class="sd">        parameter is ignored if `t` is explicitly provided. Defaults to 1.0.</span>
-<span class="sd">    F_p : float, optional</span>
+<span class="sd">    F_p_ki : float, optional</span>
 <span class="sd">        Plasma flow (mL/sec/cm3). Defaults to None.</span>
-<span class="sd">    v_p : float, optional</span>
+<span class="sd">    v_p_ki : float, optional</span>
 <span class="sd">        Plasma volume fraction. Defaults to None.</span>
 <span class="sd">    FF : float, optional</span>
 <span class="sd">        Filtration fraction (dimensionless fraction between 0.0 and 1.0), representing </span>
-<span class="sd">        the ratio of glomerular filtration rate (GFR) to plasma flow (F_p). </span>
+<span class="sd">        the ratio of glomerular filtration rate (GFR) to plasma flow (F_p_ki). </span>
 <span class="sd">        Defaults to None.</span>
 <span class="sd">    T_u : float, optional</span>
 <span class="sd">        Tubular transit time (sec). Defaults to None.</span>
@@ -1014,22 +929,22 @@
 <span class="sd">    &gt;&gt;&gt; import dcmri as dc</span>
 <span class="sd">    &gt;&gt;&gt; t = [0, 5, 15, 30, 60]</span>
 <span class="sd">    &gt;&gt;&gt; ca = [1, 2, 3, 3, 2]</span>
-<span class="sd">    &gt;&gt;&gt; dc.conc_kidney_cpf(ca, t=t, F_p=0.05, v_p=0.15, FF=0.2, T_u=25.0)</span>
+<span class="sd">    &gt;&gt;&gt; dc.conc_kidney_cpf(ca, t=t, F_p_ki=0.05, v_p_ki=0.15, FF=0.2, T_u=25.0)</span>
 <span class="sd">    array([[0.        , 0.17904154, 0.34302271, 0.37492074, 0.2604166 ],</span>
 <span class="sd">           [0.        , 0.02984026, 0.20386168, 0.47331263, 0.57377171]])</span>
 <span class="sd">    """</span>
     <span class="n">ca</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">array</span><span class="p">(</span><span class="n">ca</span><span class="p">)</span>
-    <span class="n">F_u</span> <span class="o">=</span> <span class="n">FF</span> <span class="o">*</span> <span class="n">F_p</span>
-    <span class="n">T_p</span> <span class="o">=</span> <span class="n">v_p</span> <span class="o">/</span> <span class="p">(</span><span class="n">F_p</span> <span class="o">+</span> <span class="n">F_u</span><span class="p">)</span>
-    <span class="n">Cp</span> <span class="o">=</span> <span class="n">pk</span><span class="o">.</span><span class="n">conc_plug</span><span class="p">(</span><span class="n">F_p</span> <span class="o">*</span> <span class="n">ca</span><span class="p">,</span> <span class="n">t</span><span class="o">=</span><span class="n">t</span><span class="p">,</span> <span class="n">dt</span><span class="o">=</span><span class="n">dt</span><span class="p">,</span> <span class="n">T</span><span class="o">=</span><span class="n">T_p</span><span class="p">)</span>
-    <span class="n">cp</span> <span class="o">=</span> <span class="n">Cp</span><span class="o">/</span><span class="n">v_p</span>
+    <span class="n">F_u</span> <span class="o">=</span> <span class="n">FF</span> <span class="o">*</span> <span class="n">F_p_ki</span>
+    <span class="n">T_p</span> <span class="o">=</span> <span class="n">v_p_ki</span> <span class="o">/</span> <span class="p">(</span><span class="n">F_p_ki</span> <span class="o">+</span> <span class="n">F_u</span><span class="p">)</span>
+    <span class="n">Cp</span> <span class="o">=</span> <span class="n">pk</span><span class="o">.</span><span class="n">conc_plug</span><span class="p">(</span><span class="n">F_p_ki</span> <span class="o">*</span> <span class="n">ca</span><span class="p">,</span> <span class="n">t</span><span class="o">=</span><span class="n">t</span><span class="p">,</span> <span class="n">dt</span><span class="o">=</span><span class="n">dt</span><span class="p">,</span> <span class="n">T</span><span class="o">=</span><span class="n">T_p</span><span class="p">)</span>
+    <span class="n">cp</span> <span class="o">=</span> <span class="n">Cp</span><span class="o">/</span><span class="n">v_p_ki</span>
     <span class="n">Ct</span> <span class="o">=</span> <span class="n">pk</span><span class="o">.</span><span class="n">conc_comp</span><span class="p">(</span><span class="n">F_u</span> <span class="o">*</span> <span class="n">cp</span><span class="p">,</span> <span class="n">t</span><span class="o">=</span><span class="n">t</span><span class="p">,</span> <span class="n">dt</span><span class="o">=</span><span class="n">dt</span><span class="p">,</span> <span class="n">T</span><span class="o">=</span><span class="n">T_u</span><span class="p">)</span>
     <span class="k">return</span> <span class="n">np</span><span class="o">.</span><span class="n">stack</span><span class="p">((</span><span class="n">Cp</span><span class="p">,</span> <span class="n">Ct</span><span class="p">))</span></div>
 
 
 <div class="viewcode-block" id="conc_kidney_2pfu">
 <a class="viewcode-back" href="../../../api/dcmri.conc_kidney_2pfu.html#dcmri.conc_kidney_2pfu">[docs]</a>
-<span class="k">def</span><span class="w"> </span><span class="nf">conc_kidney_2pfu</span><span class="p">(</span><span class="n">ca</span><span class="p">,</span> <span class="n">t</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span> <span class="n">dt</span><span class="o">=</span><span class="mf">1.0</span><span class="p">,</span> <span class="n">F_p</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span> <span class="n">v_p</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span> <span class="n">FF</span><span class="o">=</span><span class="kc">None</span><span class="p">):</span>
+<span class="k">def</span><span class="w"> </span><span class="nf">conc_kidney_2pfu</span><span class="p">(</span><span class="n">ca</span><span class="p">,</span> <span class="n">t</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span> <span class="n">dt</span><span class="o">=</span><span class="mf">1.0</span><span class="p">,</span> <span class="n">F_p_ki</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span> <span class="n">v_p_ki</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span> <span class="n">FF</span><span class="o">=</span><span class="kc">None</span><span class="p">):</span>
 <span class="w">    </span><span class="sd">"""</span>
 <span class="sd">    Two-plug flow filtration model with uptake for kidney tissue concentration.</span>
 
@@ -1052,14 +967,14 @@
 <span class="sd">    dt : float, optional</span>
 <span class="sd">        Spacing between time points for uniformly spaced data (sec). This </span>
 <span class="sd">        parameter is ignored if `t` is explicitly provided. Defaults to 1.0.</span>
-<span class="sd">    F_p : float, optional</span>
+<span class="sd">    F_p_ki : float, optional</span>
 <span class="sd">        Plasma flow (mL/sec/cm3). Defaults to None.</span>
-<span class="sd">    v_p : float, optional</span>
+<span class="sd">    v_p_ki : float, optional</span>
 <span class="sd">        Plasma volume fraction. Defaults to None.</span>
 <span class="sd">    FF : float, optional</span>
 <span class="sd">        Filtration fraction (dimensionless fraction between 0.0 and 1.0), </span>
 <span class="sd">        representing the ratio of glomerular filtration (or irreversible tissue </span>
-<span class="sd">        uptake) rate to the plasma flow (`F_p`). Defaults to None.</span>
+<span class="sd">        uptake) rate to the plasma flow (`F_p_ki`). Defaults to None.</span>
 
 <span class="sd">    Returns</span>
 <span class="sd">    -------</span>
@@ -1080,22 +995,22 @@
 <span class="sd">    &gt;&gt;&gt; import numpy as np</span>
 <span class="sd">    &gt;&gt;&gt; t = [0, 5, 15, 30, 60]</span>
 <span class="sd">    &gt;&gt;&gt; ca = [1, 2, 3, 3, 2]</span>
-<span class="sd">    &gt;&gt;&gt; dc.conc_kidney_2pfu(ca, t=t, F_p=0.05, v_p=0.15, FF=0.2)</span>
+<span class="sd">    &gt;&gt;&gt; dc.conc_kidney_2pfu(ca, t=t, F_p_ki=0.05, v_p_ki=0.15, FF=0.2)</span>
 <span class="sd">    array([[0.      , 0.1875  , 0.375   , 0.46875 , 0.40625 ],</span>
 <span class="sd">           [0.      , 0.03125 , 0.21875 , 0.640625, 1.515625]])</span>
 <span class="sd">    """</span>
     <span class="n">ca</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">array</span><span class="p">(</span><span class="n">ca</span><span class="p">)</span>
-    <span class="n">F_u</span> <span class="o">=</span> <span class="n">FF</span> <span class="o">*</span> <span class="n">F_p</span>
-    <span class="n">T_p</span> <span class="o">=</span> <span class="n">v_p</span> <span class="o">/</span> <span class="p">(</span><span class="n">F_p</span> <span class="o">+</span> <span class="n">F_u</span><span class="p">)</span>
-    <span class="n">Cp</span> <span class="o">=</span> <span class="n">pk</span><span class="o">.</span><span class="n">conc_plug</span><span class="p">(</span><span class="n">F_p</span> <span class="o">*</span> <span class="n">ca</span><span class="p">,</span> <span class="n">t</span><span class="o">=</span><span class="n">t</span><span class="p">,</span> <span class="n">dt</span><span class="o">=</span><span class="n">dt</span><span class="p">,</span> <span class="n">T</span><span class="o">=</span><span class="n">T_p</span><span class="p">)</span>
-    <span class="n">cp</span> <span class="o">=</span> <span class="n">Cp</span><span class="o">/</span><span class="n">v_p</span>
+    <span class="n">F_u</span> <span class="o">=</span> <span class="n">FF</span> <span class="o">*</span> <span class="n">F_p_ki</span>
+    <span class="n">T_p</span> <span class="o">=</span> <span class="n">v_p_ki</span> <span class="o">/</span> <span class="p">(</span><span class="n">F_p_ki</span> <span class="o">+</span> <span class="n">F_u</span><span class="p">)</span>
+    <span class="n">Cp</span> <span class="o">=</span> <span class="n">pk</span><span class="o">.</span><span class="n">conc_plug</span><span class="p">(</span><span class="n">F_p_ki</span> <span class="o">*</span> <span class="n">ca</span><span class="p">,</span> <span class="n">t</span><span class="o">=</span><span class="n">t</span><span class="p">,</span> <span class="n">dt</span><span class="o">=</span><span class="n">dt</span><span class="p">,</span> <span class="n">T</span><span class="o">=</span><span class="n">T_p</span><span class="p">)</span>
+    <span class="n">cp</span> <span class="o">=</span> <span class="n">Cp</span><span class="o">/</span><span class="n">v_p_ki</span>
     <span class="n">Ct</span> <span class="o">=</span> <span class="n">pk</span><span class="o">.</span><span class="n">conc_trap</span><span class="p">(</span><span class="n">F_u</span> <span class="o">*</span> <span class="n">cp</span><span class="p">,</span> <span class="n">t</span><span class="o">=</span><span class="n">t</span><span class="p">,</span> <span class="n">dt</span><span class="o">=</span><span class="n">dt</span><span class="p">)</span>
     <span class="k">return</span> <span class="n">np</span><span class="o">.</span><span class="n">stack</span><span class="p">((</span><span class="n">Cp</span><span class="p">,</span> <span class="n">Ct</span><span class="p">))</span></div>
 
 
 <div class="viewcode-block" id="conc_kidney_2cfu">
 <a class="viewcode-back" href="../../../api/dcmri.conc_kidney_2cfu.html#dcmri.conc_kidney_2cfu">[docs]</a>
-<span class="k">def</span><span class="w"> </span><span class="nf">conc_kidney_2cfu</span><span class="p">(</span><span class="n">ca</span><span class="p">,</span> <span class="n">t</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span> <span class="n">dt</span><span class="o">=</span><span class="mf">1.0</span><span class="p">,</span> <span class="n">F_p</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span> <span class="n">v_p</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span> <span class="n">FF</span><span class="o">=</span><span class="kc">None</span><span class="p">):</span>
+<span class="k">def</span><span class="w"> </span><span class="nf">conc_kidney_2cfu</span><span class="p">(</span><span class="n">ca</span><span class="p">,</span> <span class="n">t</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span> <span class="n">dt</span><span class="o">=</span><span class="mf">1.0</span><span class="p">,</span> <span class="n">F_p_ki</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span> <span class="n">v_p_ki</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span> <span class="n">FF</span><span class="o">=</span><span class="kc">None</span><span class="p">):</span>
 <span class="w">    </span><span class="sd">"""</span>
 <span class="sd">    Two-compartment filtration model with uptake for kidney tissue concentration.</span>
 
@@ -1118,14 +1033,14 @@
 <span class="sd">    dt : float, optional</span>
 <span class="sd">        Spacing between time points for uniformly spaced data (sec). This </span>
 <span class="sd">        parameter is ignored if `t` is explicitly provided. Defaults to 1.0.</span>
-<span class="sd">    F_p : float, optional</span>
+<span class="sd">    F_p_ki : float, optional</span>
 <span class="sd">        Plasma flow (mL/sec/cm3). Defaults to None.</span>
-<span class="sd">    v_p : float, optional</span>
+<span class="sd">    v_p_ki : float, optional</span>
 <span class="sd">        Plasma volume fraction. Defaults to None.</span>
 <span class="sd">    FF : float, optional</span>
 <span class="sd">        Filtration fraction (dimensionless fraction between 0.0 and 1.0), </span>
 <span class="sd">        representing the ratio of glomerular filtration (or irreversible tissue </span>
-<span class="sd">        uptake) rate to the plasma flow (`F_p`). Defaults to None.</span>
+<span class="sd">        uptake) rate to the plasma flow (`F_p_ki`). Defaults to None.</span>
 
 <span class="sd">    Returns</span>
 <span class="sd">    -------</span>
@@ -1146,22 +1061,22 @@
 <span class="sd">    &gt;&gt;&gt; import numpy as np</span>
 <span class="sd">    &gt;&gt;&gt; t = [0, 5, 15, 30, 60]</span>
 <span class="sd">    &gt;&gt;&gt; ca = [1, 2, 3, 3, 2]</span>
-<span class="sd">    &gt;&gt;&gt; dc.conc_kidney_2cfu(ca, t=t, F_p=0.05, v_p=0.15, FF=0.2)</span>
+<span class="sd">    &gt;&gt;&gt; dc.conc_kidney_2cfu(ca, t=t, F_p_ki=0.05, v_p_ki=0.15, FF=0.2)</span>
 <span class="sd">    array([[0.        , 0.17904154, 0.34302271, 0.37492074, 0.2604166 ],</span>
 <span class="sd">           [0.        , 0.02984026, 0.20386168, 0.5628334 , 1.19817074]])</span>
 <span class="sd">    """</span>
     <span class="n">ca</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">array</span><span class="p">(</span><span class="n">ca</span><span class="p">)</span>
-    <span class="n">F_u</span> <span class="o">=</span> <span class="n">FF</span> <span class="o">*</span> <span class="n">F_p</span>
-    <span class="n">T_p</span> <span class="o">=</span> <span class="n">v_p</span> <span class="o">/</span> <span class="p">(</span><span class="n">F_p</span> <span class="o">+</span> <span class="n">F_u</span><span class="p">)</span>
-    <span class="n">Cp</span> <span class="o">=</span> <span class="n">pk</span><span class="o">.</span><span class="n">conc_comp</span><span class="p">(</span><span class="n">F_p</span> <span class="o">*</span> <span class="n">ca</span><span class="p">,</span> <span class="n">t</span><span class="o">=</span><span class="n">t</span><span class="p">,</span> <span class="n">dt</span><span class="o">=</span><span class="n">dt</span><span class="p">,</span> <span class="n">T</span><span class="o">=</span><span class="n">T_p</span><span class="p">)</span>
-    <span class="n">cp</span> <span class="o">=</span> <span class="n">Cp</span><span class="o">/</span><span class="n">v_p</span>
+    <span class="n">F_u</span> <span class="o">=</span> <span class="n">FF</span> <span class="o">*</span> <span class="n">F_p_ki</span>
+    <span class="n">T_p</span> <span class="o">=</span> <span class="n">v_p_ki</span> <span class="o">/</span> <span class="p">(</span><span class="n">F_p_ki</span> <span class="o">+</span> <span class="n">F_u</span><span class="p">)</span>
+    <span class="n">Cp</span> <span class="o">=</span> <span class="n">pk</span><span class="o">.</span><span class="n">conc_comp</span><span class="p">(</span><span class="n">F_p_ki</span> <span class="o">*</span> <span class="n">ca</span><span class="p">,</span> <span class="n">t</span><span class="o">=</span><span class="n">t</span><span class="p">,</span> <span class="n">dt</span><span class="o">=</span><span class="n">dt</span><span class="p">,</span> <span class="n">T</span><span class="o">=</span><span class="n">T_p</span><span class="p">)</span>
+    <span class="n">cp</span> <span class="o">=</span> <span class="n">Cp</span><span class="o">/</span><span class="n">v_p_ki</span>
     <span class="n">Ct</span> <span class="o">=</span> <span class="n">pk</span><span class="o">.</span><span class="n">conc_trap</span><span class="p">(</span><span class="n">F_u</span> <span class="o">*</span> <span class="n">cp</span><span class="p">,</span> <span class="n">t</span><span class="o">=</span><span class="n">t</span><span class="p">,</span> <span class="n">dt</span><span class="o">=</span><span class="n">dt</span><span class="p">)</span>
     <span class="k">return</span> <span class="n">np</span><span class="o">.</span><span class="n">stack</span><span class="p">((</span><span class="n">Cp</span><span class="p">,</span> <span class="n">Ct</span><span class="p">))</span></div>
 
 
 <div class="viewcode-block" id="conc_kidney_hf">
 <a class="viewcode-back" href="../../../api/dcmri.conc_kidney_hf.html#dcmri.conc_kidney_hf">[docs]</a>
-<span class="k">def</span><span class="w"> </span><span class="nf">conc_kidney_hf</span><span class="p">(</span><span class="n">ca</span><span class="p">,</span> <span class="n">t</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span> <span class="n">dt</span><span class="o">=</span><span class="mf">1.0</span><span class="p">,</span> <span class="n">v_p</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span> <span class="n">F_u</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span> <span class="n">T_u</span><span class="o">=</span><span class="kc">None</span><span class="p">):</span>
+<span class="k">def</span><span class="w"> </span><span class="nf">conc_kidney_hf</span><span class="p">(</span><span class="n">ca</span><span class="p">,</span> <span class="n">t</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span> <span class="n">dt</span><span class="o">=</span><span class="mf">1.0</span><span class="p">,</span> <span class="n">v_p_ki</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span> <span class="n">F_u</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span> <span class="n">T_u</span><span class="o">=</span><span class="kc">None</span><span class="p">):</span>
 <span class="w">    </span><span class="sd">"""</span>
 <span class="sd">    High-flow filtration model for kidney tissue concentration.</span>
 
@@ -1183,7 +1098,7 @@
 <span class="sd">    dt : float, optional</span>
 <span class="sd">        Spacing between time points for uniformly spaced data (sec). This </span>
 <span class="sd">        parameter is ignored if `t` is explicitly provided. Defaults to 1.0.</span>
-<span class="sd">    v_p : float, optional</span>
+<span class="sd">    v_p_ki : float, optional</span>
 <span class="sd">        Plasma volume fraction. Defaults to None.</span>
 <span class="sd">    F_u : float, optional</span>
 <span class="sd">        Tubular clearance rate or flow (mL/sec/cm3). Corresponds to the </span>
@@ -1211,19 +1126,19 @@
 <span class="sd">    &gt;&gt;&gt; import numpy as np</span>
 <span class="sd">    &gt;&gt;&gt; t = [0, 5, 15, 30, 60]</span>
 <span class="sd">    &gt;&gt;&gt; ca = [1, 2, 3, 3, 2]</span>
-<span class="sd">    &gt;&gt;&gt; dc.conc_kidney_hf(ca, t=t, v_p=0.15, F_u=0.01, T_u=25.0)</span>
+<span class="sd">    &gt;&gt;&gt; dc.conc_kidney_hf(ca, t=t, v_p_ki=0.15, F_u=0.01, T_u=25.0)</span>
 <span class="sd">    array([[0.15      , 0.3       , 0.45      , 0.45      , 0.3       ],</span>
 <span class="sd">           [0.        , 0.06873075, 0.25486161, 0.47826229, 0.56373871]])</span>
 <span class="sd">    """</span>
     <span class="n">ca</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">array</span><span class="p">(</span><span class="n">ca</span><span class="p">)</span>
-    <span class="n">Cp</span> <span class="o">=</span> <span class="n">v_p</span> <span class="o">*</span> <span class="n">ca</span>
+    <span class="n">Cp</span> <span class="o">=</span> <span class="n">v_p_ki</span> <span class="o">*</span> <span class="n">ca</span>
     <span class="n">Ct</span> <span class="o">=</span> <span class="n">pk</span><span class="o">.</span><span class="n">conc_comp</span><span class="p">(</span><span class="n">F_u</span> <span class="o">*</span> <span class="n">ca</span><span class="p">,</span> <span class="n">t</span><span class="o">=</span><span class="n">t</span><span class="p">,</span> <span class="n">dt</span><span class="o">=</span><span class="n">dt</span><span class="p">,</span> <span class="n">T</span><span class="o">=</span><span class="n">T_u</span><span class="p">)</span>
     <span class="k">return</span> <span class="n">np</span><span class="o">.</span><span class="n">stack</span><span class="p">((</span><span class="n">Cp</span><span class="p">,</span> <span class="n">Ct</span><span class="p">))</span></div>
 
 
 <div class="viewcode-block" id="conc_kidney_hfu">
 <a class="viewcode-back" href="../../../api/dcmri.conc_kidney_hfu.html#dcmri.conc_kidney_hfu">[docs]</a>
-<span class="k">def</span><span class="w"> </span><span class="nf">conc_kidney_hfu</span><span class="p">(</span><span class="n">ca</span><span class="p">,</span> <span class="n">t</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span> <span class="n">dt</span><span class="o">=</span><span class="mf">1.0</span><span class="p">,</span> <span class="n">v_p</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span> <span class="n">F_u</span><span class="o">=</span><span class="kc">None</span><span class="p">):</span>
+<span class="k">def</span><span class="w"> </span><span class="nf">conc_kidney_hfu</span><span class="p">(</span><span class="n">ca</span><span class="p">,</span> <span class="n">t</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span> <span class="n">dt</span><span class="o">=</span><span class="mf">1.0</span><span class="p">,</span> <span class="n">v_p_ki</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span> <span class="n">F_u</span><span class="o">=</span><span class="kc">None</span><span class="p">):</span>
 <span class="w">    </span><span class="sd">"""</span>
 <span class="sd">    High-flow filtration model with uptake for kidney tissue concentration.</span>
 
@@ -1245,7 +1160,7 @@
 <span class="sd">    dt : float, optional</span>
 <span class="sd">        Spacing between time points for uniformly spaced data (sec). This </span>
 <span class="sd">        parameter is ignored if `t` is explicitly provided. Defaults to 1.0.</span>
-<span class="sd">    v_p : float, optional</span>
+<span class="sd">    v_p_ki : float, optional</span>
 <span class="sd">        Plasma volume fraction. Defaults to None.</span>
 <span class="sd">    F_u : float, optional</span>
 <span class="sd">        Tubular clearance or uptake rate (mL/sec/cm3). Corresponds to the </span>
@@ -1271,19 +1186,19 @@
 <span class="sd">    &gt;&gt;&gt; import numpy as np</span>
 <span class="sd">    &gt;&gt;&gt; t = [0, 5, 15, 30, 60]</span>
 <span class="sd">    &gt;&gt;&gt; ca = [1, 2, 3, 3, 2]</span>
-<span class="sd">    &gt;&gt;&gt; dc.conc_kidney_hfu(ca, t=t, v_p=0.15, F_u=0.01)</span>
+<span class="sd">    &gt;&gt;&gt; dc.conc_kidney_hfu(ca, t=t, v_p_ki=0.15, F_u=0.01)</span>
 <span class="sd">    array([[0.15 , 0.3  , 0.45 , 0.45 , 0.3  ],</span>
 <span class="sd">           [0.   , 0.075, 0.325, 0.775, 1.525]])</span>
 <span class="sd">    """</span>
     <span class="n">ca</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">array</span><span class="p">(</span><span class="n">ca</span><span class="p">)</span>
-    <span class="n">Cp</span> <span class="o">=</span> <span class="n">v_p</span> <span class="o">*</span> <span class="n">ca</span>
+    <span class="n">Cp</span> <span class="o">=</span> <span class="n">v_p_ki</span> <span class="o">*</span> <span class="n">ca</span>
     <span class="n">Ct</span> <span class="o">=</span> <span class="n">pk</span><span class="o">.</span><span class="n">conc_trap</span><span class="p">(</span><span class="n">F_u</span><span class="o">*</span><span class="n">ca</span><span class="p">,</span> <span class="n">t</span><span class="o">=</span><span class="n">t</span><span class="p">,</span> <span class="n">dt</span><span class="o">=</span><span class="n">dt</span><span class="p">)</span>
     <span class="k">return</span> <span class="n">np</span><span class="o">.</span><span class="n">stack</span><span class="p">((</span><span class="n">Cp</span><span class="p">,</span> <span class="n">Ct</span><span class="p">))</span></div>
 
 
 <div class="viewcode-block" id="conc_kidney_fn">
 <a class="viewcode-back" href="../../../api/dcmri.conc_kidney_fn.html#dcmri.conc_kidney_fn">[docs]</a>
-<span class="k">def</span><span class="w"> </span><span class="nf">conc_kidney_fn</span><span class="p">(</span><span class="n">ca</span><span class="p">,</span> <span class="n">t</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span> <span class="n">dt</span><span class="o">=</span><span class="mf">1.0</span><span class="p">,</span> <span class="n">h_u</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span> <span class="n">TT</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span> <span class="n">F_p</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span> <span class="n">v_p</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span> <span class="n">FF</span><span class="o">=</span><span class="kc">None</span><span class="p">):</span>
+<span class="k">def</span><span class="w"> </span><span class="nf">conc_kidney_fn</span><span class="p">(</span><span class="n">ca</span><span class="p">,</span> <span class="n">t</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span> <span class="n">dt</span><span class="o">=</span><span class="mf">1.0</span><span class="p">,</span> <span class="n">h_u</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span> <span class="n">TT</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span> <span class="n">F_p_ki</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span> <span class="n">v_p_ki</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span> <span class="n">FF</span><span class="o">=</span><span class="kc">None</span><span class="p">):</span>
 <span class="w">    </span><span class="sd">"""</span>
 <span class="sd">    Free nephron filtration model for kidney tissue concentration.</span>
 
@@ -1312,13 +1227,13 @@
 <span class="sd">        If None, it is automatically generated as a linear space spanning from </span>
 <span class="sd">        0 to the maximum time point, containing one more element than `h_u`. </span>
 <span class="sd">        Defaults to None.</span>
-<span class="sd">    F_p : float, optional</span>
+<span class="sd">    F_p_ki : float, optional</span>
 <span class="sd">        Plasma flow (mL/sec/cm3). Defaults to None.</span>
-<span class="sd">    v_p : float, optional</span>
+<span class="sd">    v_p_ki : float, optional</span>
 <span class="sd">        Plasma volume fraction. Defaults to None.</span>
 <span class="sd">    FF : float, optional</span>
 <span class="sd">        Filtration fraction (dimensionless fraction between 0.0 and 1.0), representing </span>
-<span class="sd">        the ratio of glomerular filtration rate (GFR) to plasma flow (F_p). </span>
+<span class="sd">        the ratio of glomerular filtration rate (GFR) to plasma flow (F_p_ki). </span>
 <span class="sd">        Defaults to None.</span>
 <span class="sd">    h_u : array_like, optional</span>
 <span class="sd">        The histogram heigh_us representing the relative distribution of transit </span>
@@ -1344,7 +1259,7 @@
 <span class="sd">    &gt;&gt;&gt; t = [0, 5, 15, 30, 60]</span>
 <span class="sd">    &gt;&gt;&gt; ca = [1, 2, 3, 3, 2]</span>
 <span class="sd">    &gt;&gt;&gt; h_u = [0.1, 0.4, 0.3, 0.2] # Histogram of tubular transit times</span>
-<span class="sd">    &gt;&gt;&gt; dc.conc_kidney_fn(ca, t=t, F_p=0.05, v_p=0.15, FF=0.2, h_u=h_u)</span>
+<span class="sd">    &gt;&gt;&gt; dc.conc_kidney_fn(ca, t=t, F_p_ki=0.05, v_p_ki=0.15, FF=0.2, h_u=h_u)</span>
 <span class="sd">    array([[0.        , 0.1875    , 0.375     , 0.46875   , 0.40625   ],</span>
 <span class="sd">           [0.        , 0.00625   , 0.021875  , 0.040625  , 0.05260417]])</span>
 <span class="sd">    """</span>
@@ -1357,10 +1272,10 @@
         <span class="n">nTT</span> <span class="o">=</span> <span class="mi">1</span> <span class="o">+</span> <span class="n">np</span><span class="o">.</span><span class="n">size</span><span class="p">(</span><span class="n">h_u</span><span class="p">)</span>
         <span class="n">TT</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">linspace</span><span class="p">(</span><span class="mi">0</span><span class="p">,</span> <span class="n">tmax</span><span class="p">,</span> <span class="n">nTT</span><span class="p">)</span>
     <span class="n">ca</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">array</span><span class="p">(</span><span class="n">ca</span><span class="p">)</span>
-    <span class="n">F_u</span> <span class="o">=</span> <span class="n">FF</span> <span class="o">*</span> <span class="n">F_p</span>
-    <span class="n">T_p</span> <span class="o">=</span> <span class="n">v_p</span> <span class="o">/</span> <span class="p">(</span><span class="n">F_p</span> <span class="o">+</span> <span class="n">F_u</span><span class="p">)</span>
-    <span class="n">Cp</span> <span class="o">=</span> <span class="n">pk</span><span class="o">.</span><span class="n">conc_comp</span><span class="p">(</span><span class="n">F_p</span> <span class="o">*</span> <span class="n">ca</span><span class="p">,</span> <span class="n">t</span><span class="o">=</span><span class="n">t</span><span class="p">,</span> <span class="n">dt</span><span class="o">=</span><span class="n">dt</span><span class="p">,</span> <span class="n">T</span><span class="o">=</span><span class="n">T_p</span><span class="p">)</span>
-    <span class="n">cp</span> <span class="o">=</span> <span class="n">Cp</span><span class="o">/</span><span class="n">v_p</span>
+    <span class="n">F_u</span> <span class="o">=</span> <span class="n">FF</span> <span class="o">*</span> <span class="n">F_p_ki</span>
+    <span class="n">T_p</span> <span class="o">=</span> <span class="n">v_p_ki</span> <span class="o">/</span> <span class="p">(</span><span class="n">F_p_ki</span> <span class="o">+</span> <span class="n">F_u</span><span class="p">)</span>
+    <span class="n">Cp</span> <span class="o">=</span> <span class="n">pk</span><span class="o">.</span><span class="n">conc_comp</span><span class="p">(</span><span class="n">F_p_ki</span> <span class="o">*</span> <span class="n">ca</span><span class="p">,</span> <span class="n">t</span><span class="o">=</span><span class="n">t</span><span class="p">,</span> <span class="n">dt</span><span class="o">=</span><span class="n">dt</span><span class="p">,</span> <span class="n">T</span><span class="o">=</span><span class="n">T_p</span><span class="p">)</span>
+    <span class="n">cp</span> <span class="o">=</span> <span class="n">Cp</span><span class="o">/</span><span class="n">v_p_ki</span>
     <span class="n">Ct</span> <span class="o">=</span> <span class="n">pk</span><span class="o">.</span><span class="n">conc_free</span><span class="p">(</span><span class="n">F_u</span> <span class="o">*</span> <span class="n">cp</span><span class="p">,</span> <span class="n">dt</span><span class="o">=</span><span class="n">dt</span><span class="p">,</span> <span class="n">h</span><span class="o">=</span><span class="n">h_u</span><span class="p">,</span> <span class="n">TT</span><span class="o">=</span><span class="n">TT</span><span class="p">,</span> <span class="n">solver</span><span class="o">=</span><span class="s1">'step'</span><span class="p">)</span>
     <span class="k">return</span> <span class="n">np</span><span class="o">.</span><span class="n">stack</span><span class="p">((</span><span class="n">Cp</span><span class="p">,</span> <span class="n">Ct</span><span class="p">))</span></div>
 
@@ -1369,7 +1284,7 @@
 
 <div class="viewcode-block" id="conc_kidney_cm9">
 <a class="viewcode-back" href="../../../api/dcmri.conc_kidney_cm9.html#dcmri.conc_kidney_cm9">[docs]</a>
-<span class="k">def</span><span class="w"> </span><span class="nf">conc_kidney_cm9</span><span class="p">(</span><span class="n">ca</span><span class="p">,</span> <span class="n">t</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span> <span class="n">dt</span><span class="o">=</span><span class="mf">1.0</span><span class="p">,</span> <span class="n">F_p</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span> <span class="n">E_ki</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span> <span class="n">ffc</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span> 
+<span class="k">def</span><span class="w"> </span><span class="nf">conc_kidney_cm9</span><span class="p">(</span><span class="n">ca</span><span class="p">,</span> <span class="n">t</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span> <span class="n">dt</span><span class="o">=</span><span class="mf">1.0</span><span class="p">,</span> <span class="n">F_p_ki</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span> <span class="n">E_ki</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span> <span class="n">ffc</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span> 
                     <span class="n">T_gc</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span> <span class="n">T_pcv</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span> <span class="n">T_pt</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span> <span class="n">T_lh</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span> 
                     <span class="n">T_dt</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span> <span class="n">T_cd</span><span class="o">=</span><span class="kc">None</span><span class="p">):</span>
 <span class="w">    </span><span class="sd">"""</span>
@@ -1392,7 +1307,7 @@
 <span class="sd">    dt : float, optional</span>
 <span class="sd">        Spacing between time points for uniformly spaced data (sec). This </span>
 <span class="sd">        parameter is ignored if `t` is explicitly provided. Defaults to 1.0.</span>
-<span class="sd">    F_p : float, optional</span>
+<span class="sd">    F_p_ki : float, optional</span>
 <span class="sd">        Total renal plasma flow (mL/sec/cm3). Defaults to None.</span>
 <span class="sd">    E_ki : float, optional</span>
 <span class="sd">        Glomerular extraction fraction (dimensionless fraction between 0.0 and 1.0), </span>
@@ -1446,7 +1361,7 @@
 <span class="sd">    &gt;&gt;&gt; t = [0, 5, 15, 30, 60]</span>
 <span class="sd">    &gt;&gt;&gt; ca = [1, 2, 3, 3, 2]</span>
 <span class="sd">    &gt;&gt;&gt; params = {</span>
-<span class="sd">    ...     'F_p': 0.05, 'E_ki': 0.2, 'ffc': 0.8,</span>
+<span class="sd">    ...     'F_p_ki': 0.05, 'E_ki': 0.2, 'ffc': 0.8,</span>
 <span class="sd">    ...     'T_gc': 2.0, 'T_pcv': 5.0, 'T_pt': 10.0,</span>
 <span class="sd">    ...     'T_lh': 15.0, 'T_dt': 8.0, 'T_cd': 20.0</span>
 <span class="sd">    ... }</span>
@@ -1464,7 +1379,7 @@
     <span class="n">ca</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">array</span><span class="p">(</span><span class="n">ca</span><span class="p">)</span>
     
     <span class="c1"># Flux out of the glomeruli and arterial tree</span>
-    <span class="n">Jg</span> <span class="o">=</span> <span class="n">pk</span><span class="o">.</span><span class="n">flux_comp</span><span class="p">(</span><span class="n">F_p</span> <span class="o">*</span> <span class="n">ca</span><span class="p">,</span> <span class="n">t</span><span class="o">=</span><span class="n">t</span><span class="p">,</span> <span class="n">dt</span><span class="o">=</span><span class="n">dt</span><span class="p">,</span> <span class="n">T</span><span class="o">=</span><span class="n">T_gc</span><span class="p">)</span>
+    <span class="n">Jg</span> <span class="o">=</span> <span class="n">pk</span><span class="o">.</span><span class="n">flux_comp</span><span class="p">(</span><span class="n">F_p_ki</span> <span class="o">*</span> <span class="n">ca</span><span class="p">,</span> <span class="n">t</span><span class="o">=</span><span class="n">t</span><span class="p">,</span> <span class="n">dt</span><span class="o">=</span><span class="n">dt</span><span class="p">,</span> <span class="n">T</span><span class="o">=</span><span class="n">T_gc</span><span class="p">)</span>
 
     <span class="c1"># Flux out of the peritubular capillaries and venous system</span>
     <span class="n">Jv</span> <span class="o">=</span> <span class="n">pk</span><span class="o">.</span><span class="n">flux_comp</span><span class="p">((</span><span class="mi">1</span> <span class="o">-</span> <span class="n">E_ki</span><span class="p">)</span> <span class="o">*</span> <span class="n">Jg</span><span class="p">,</span> <span class="n">t</span><span class="o">=</span><span class="n">t</span><span class="p">,</span> <span class="n">dt</span><span class="o">=</span><span class="n">dt</span><span class="p">,</span> <span class="n">T</span><span class="o">=</span><span class="n">T_pcv</span><span class="p">)</span>

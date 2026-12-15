@@ -30,7 +30,7 @@ aol = dc.InverseAortaLiver().set({
 # %%
 # Let's see what input parameters are needed for this model:
 
-dc.print_quantities(aol.inputs)
+dc.print_quantities(aol.inputs, digits=3)
 
 # %%
 # Fitting the model
@@ -56,8 +56,8 @@ aol.plot(visit_2_data, visit_2_result)
 # %%
 # The model first the data well, so we can now consider the 
 # values for the derived parameters
-dc.print_quantities(visit_1_result['pars'], 'control', digits=2)
-dc.print_quantities(visit_2_result['pars'], 'drug', digits=2)
+dc.print_quantities(visit_1_result['popt'], 'control', digits=2)
+dc.print_quantities(visit_2_result['popt'], 'drug', digits=2)
 
 # sphinx_gallery_start_ignore
 # sphinx_gallery_thumbnail_number = -1

@@ -689,16 +689,30 @@ accuracy. However, the reconstructed magnetization is incorrect for fast
 exchange tissue, and the reconstructed parameters are biased:</p>
 <div class="highlight-Python notranslate"><div class="highlight"><pre><a class="sphx-glr-backref-module-builtins sphx-glr-backref-type-py-class sphx-glr-backref-instance reference external" href="https://docs.python.org/3/builtins/stdtypes.html#dict" title="dict"><span class="n">recon</span></a> <span class="o">=</span> <a class="sphx-glr-backref-module-dcmri sphx-glr-backref-type-py-method reference internal" href="../../api/dcmri.Module.html#dcmri.Module.run" title="dcmri.Module.run"><span class="n">inverse_nn</span><span class="o">.</span><span class="n">run</span></a><span class="p">(</span><a class="sphx-glr-backref-module-builtins sphx-glr-backref-type-py-class sphx-glr-backref-instance reference external" href="https://docs.python.org/3/builtins/stdtypes.html#dict" title="dict"><span class="n">aif</span></a> <span class="o">|</span> <a class="sphx-glr-backref-module-builtins sphx-glr-backref-type-py-class sphx-glr-backref-instance reference external" href="https://docs.python.org/3/builtins/stdtypes.html#dict" title="dict"><span class="n">ff</span></a><span class="p">)</span><span class="w">
 </span><a class="sphx-glr-backref-module-builtins sphx-glr-backref-type-py-class sphx-glr-backref-instance reference external" href="https://docs.python.org/3/builtins/stdtypes.html#dict" title="dict"><span class="n">truth</span></a> <span class="o">=</span> <a class="sphx-glr-backref-module-dcmri sphx-glr-backref-type-py-method reference internal" href="../../api/dcmri.Module.html#dcmri.Module.data" title="dcmri.Module.data"><span class="n">tissue_ff</span><span class="o">.</span><span class="n">data</span></a><span class="p">(</span><span class="p">)</span><span class="w">
-</span><a class="sphx-glr-backref-module-dcmri sphx-glr-backref-type-py-class sphx-glr-backref-instance reference internal" href="../../api/dcmri.InverseTissueX.html#dcmri.InverseTissueX" title="dcmri.InverseTissueX"><span class="n">inverse_nn</span></a><span class="o">.</span><span class="n">print</span><span class="p">(</span><a class="sphx-glr-backref-module-builtins sphx-glr-backref-type-py-class sphx-glr-backref-instance reference external" href="https://docs.python.org/3/builtins/stdtypes.html#dict" title="dict"><span class="n">recon</span></a><span class="p">,</span> <a class="sphx-glr-backref-module-builtins sphx-glr-backref-type-py-class sphx-glr-backref-instance reference external" href="https://docs.python.org/3/builtins/stdtypes.html#dict" title="dict"><span class="n">truth</span></a><span class="p">)</span><span class="w">
+</span><a class="sphx-glr-backref-module-dcmri sphx-glr-backref-type-py-class sphx-glr-backref-instance reference internal" href="../../api/dcmri.InverseTissueX.html#dcmri.InverseTissueX" title="dcmri.InverseTissueX"><span class="n">inverse_nn</span></a><span class="o">.</span><span class="n">print</span><span class="p">(</span><a class="sphx-glr-backref-module-builtins sphx-glr-backref-type-py-class sphx-glr-backref-instance reference external" href="https://docs.python.org/3/builtins/stdtypes.html#dict" title="dict"><span class="n">truth</span></a><span class="p">,</span> <a class="sphx-glr-backref-module-builtins sphx-glr-backref-type-py-class sphx-glr-backref-instance reference external" href="https://docs.python.org/3/builtins/stdtypes.html#dict" title="dict"><span class="n">recon</span></a><span class="p">)</span><span class="w">
 </span></pre></div></div>
 <div class="sphx-glr-script-out highlight-none notranslate"><div class="highlight"><pre><span></span>+-----------+------------+---------------+-------+---------+
 | Parameter | Unit       | Reconstructed | Truth | Error   |
 +-----------+------------+---------------+-------+---------+
+| H         |            | 0.45          | 0.45  | 0.0 %   |
+| T_ar      | sec        | 1.5           | 0     | inf     |
 | v_i       | mL/cm3     | 0.3612        | 0.3   | 20.4 %  |
+| F_b       | mL/sec/cm3 | 0.08651       | 0.02  | 332.5 % |
 | PS        | mL/sec/cm3 | 0.002406      | 0.003 | -19.8 % |
 | v_b       | mL/cm3     | 0.1332        | 0.1   | 33.2 %  |
-| T_ar      | sec        | 1.5           | 0     | inf     |
-| F_b       | mL/sec/cm3 | 0.08651       | 0.02  | 332.5 % |
+| E         |            | 0.04814       |       |         |
+| F_p       | mL/sec/cm3 | 0.04758       |       |         |
+| Ktrans    | mL/sec/cm3 | 0.002291      |       |         |
+| T_b       | sec        | 1.54          |       |         |
+| T_i       | sec        | 150.1         |       |         |
+| T_p       | sec        | 1.466         |       |         |
+| kep       | 1/sec      | 0.006662      |       |         |
+| v_bc      | mL/cm3     | 0.6388        |       |         |
+| v_bi      | mL/cm3     | 0.4945        |       |         |
+| v_c       | mL/cm3     | 0.5055        |       |         |
+| v_e       | mL/cm3     | 0.4345        |       |         |
+| v_ic      | mL/cm3     | 0.8668        |       |         |
+| v_p       | mL/cm3     | 0.07329       |       |         |
 +-----------+------------+---------------+-------+---------+
 </pre></div>
 </div>
@@ -718,18 +732,32 @@ magnetization is correctly transferred to the tissue cells.
 Also the measurements of the kinetic parameters are more accurate:</p>
 <div class="highlight-Python notranslate"><div class="highlight"><pre><a class="sphx-glr-backref-module-builtins sphx-glr-backref-type-py-class sphx-glr-backref-instance reference external" href="https://docs.python.org/3/builtins/stdtypes.html#dict" title="dict"><span class="n">recon</span></a> <span class="o">=</span> <a class="sphx-glr-backref-module-dcmri sphx-glr-backref-type-py-method reference internal" href="../../api/dcmri.Module.html#dcmri.Module.run" title="dcmri.Module.run"><span class="n">inverse_rr</span><span class="o">.</span><span class="n">run</span></a><span class="p">(</span><a class="sphx-glr-backref-module-builtins sphx-glr-backref-type-py-class sphx-glr-backref-instance reference external" href="https://docs.python.org/3/builtins/stdtypes.html#dict" title="dict"><span class="n">aif</span></a> <span class="o">|</span> <a class="sphx-glr-backref-module-builtins sphx-glr-backref-type-py-class sphx-glr-backref-instance reference external" href="https://docs.python.org/3/builtins/stdtypes.html#dict" title="dict"><span class="n">ff</span></a><span class="p">)</span><span class="w">
 </span><a class="sphx-glr-backref-module-builtins sphx-glr-backref-type-py-class sphx-glr-backref-instance reference external" href="https://docs.python.org/3/builtins/stdtypes.html#dict" title="dict"><span class="n">truth</span></a> <span class="o">=</span> <a class="sphx-glr-backref-module-dcmri sphx-glr-backref-type-py-method reference internal" href="../../api/dcmri.Module.html#dcmri.Module.data" title="dcmri.Module.data"><span class="n">tissue_ff</span><span class="o">.</span><span class="n">data</span></a><span class="p">(</span><span class="p">)</span> <span class="o">|</span> <span class="p">{</span><span class="s1">'</span><span class="s1">PSe</span><span class="s1">'</span><span class="p">:</span> <a class="sphx-glr-backref-module-builtins sphx-glr-backref-type-py-class sphx-glr-backref-instance reference external" href="https://docs.python.org/3/builtins/functions.html#float" title="float"><span class="n">np</span><span class="o">.</span><span class="n">inf</span></a><span class="p">,</span> <span class="s1">'</span><span class="s1">PSc</span><span class="s1">'</span><span class="p">:</span> <a class="sphx-glr-backref-module-builtins sphx-glr-backref-type-py-class sphx-glr-backref-instance reference external" href="https://docs.python.org/3/builtins/functions.html#float" title="float"><span class="n">np</span><span class="o">.</span><span class="n">inf</span></a><span class="p">}</span><span class="w">
-</span><a class="sphx-glr-backref-module-dcmri sphx-glr-backref-type-py-class sphx-glr-backref-instance reference internal" href="../../api/dcmri.InverseTissueX.html#dcmri.InverseTissueX" title="dcmri.InverseTissueX"><span class="n">inverse_rr</span></a><span class="o">.</span><span class="n">print</span><span class="p">(</span><a class="sphx-glr-backref-module-builtins sphx-glr-backref-type-py-class sphx-glr-backref-instance reference external" href="https://docs.python.org/3/builtins/stdtypes.html#dict" title="dict"><span class="n">recon</span></a><span class="p">,</span> <a class="sphx-glr-backref-module-builtins sphx-glr-backref-type-py-class sphx-glr-backref-instance reference external" href="https://docs.python.org/3/builtins/stdtypes.html#dict" title="dict"><span class="n">truth</span></a><span class="p">)</span><span class="w">
+</span><a class="sphx-glr-backref-module-dcmri sphx-glr-backref-type-py-class sphx-glr-backref-instance reference internal" href="../../api/dcmri.InverseTissueX.html#dcmri.InverseTissueX" title="dcmri.InverseTissueX"><span class="n">inverse_rr</span></a><span class="o">.</span><span class="n">print</span><span class="p">(</span><a class="sphx-glr-backref-module-builtins sphx-glr-backref-type-py-class sphx-glr-backref-instance reference external" href="https://docs.python.org/3/builtins/stdtypes.html#dict" title="dict"><span class="n">truth</span></a><span class="p">,</span> <a class="sphx-glr-backref-module-builtins sphx-glr-backref-type-py-class sphx-glr-backref-instance reference external" href="https://docs.python.org/3/builtins/stdtypes.html#dict" title="dict"><span class="n">recon</span></a><span class="p">)</span><span class="w">
 </span></pre></div></div>
 <div class="sphx-glr-script-out highlight-none notranslate"><div class="highlight"><pre><span></span>+-----------+------------+---------------+-------+--------+
 | Parameter | Unit       | Reconstructed | Truth | Error  |
 +-----------+------------+---------------+-------+--------+
+| H         |            | 0.45          | 0.45  | 0.0 %  |
+| T_ar      | sec        | 0.02163       | 0     | inf    |
 | v_i       | mL/cm3     | 0.3011        | 0.3   | 0.4 %  |
-| PSc       | mL/sec/cm3 | 100           | inf   | nan    |
-| PSe       | mL/sec/cm3 | 100           | inf   | nan    |
+| F_b       | mL/sec/cm3 | 0.02031       | 0.02  | 1.6 %  |
 | PS        | mL/sec/cm3 | 0.002997      | 0.003 | -0.1 % |
 | v_b       | mL/cm3     | 0.1001        | 0.1   | 0.1 %  |
-| T_ar      | sec        | 0.02163       | 0     | inf    |
-| F_b       | mL/sec/cm3 | 0.02031       | 0.02  | 1.6 %  |
+| PSe       | mL/sec/cm3 | 100           | inf   | nan    |
+| PSc       | mL/sec/cm3 | 100           | inf   | nan    |
+| E         |            | 0.2115        |       |        |
+| F_p       | mL/sec/cm3 | 0.01117       |       |        |
+| Ktrans    | mL/sec/cm3 | 0.002363      |       |        |
+| T_b       | sec        | 4.927         |       |        |
+| T_i       | sec        | 100.5         |       |        |
+| T_p       | sec        | 3.885         |       |        |
+| kep       | 1/sec      | 0.009951      |       |        |
+| v_bc      | mL/cm3     | 0.6989        |       |        |
+| v_bi      | mL/cm3     | 0.4012        |       |        |
+| v_c       | mL/cm3     | 0.5988        |       |        |
+| v_e       | mL/cm3     | 0.3562        |       |        |
+| v_ic      | mL/cm3     | 0.8999        |       |        |
+| v_p       | mL/cm3     | 0.05505       |       |        |
 +-----------+------------+---------------+-------+--------+
 </pre></div>
 </div>
@@ -783,7 +811,7 @@ these effects should be taken into account when
 optimizing the scan protocol. Water exchange sensitivity should be maximized
 for studies that aim to measure it, and minimized for studies where it is a
 confounder.</p>
-<p class="sphx-glr-timing"><strong>Total running time of the script:</strong> (0 minutes 3.614 seconds)</p>
+<p class="sphx-glr-timing"><strong>Total running time of the script:</strong> (0 minutes 11.374 seconds)</p>
 <div class="sphx-glr-footer sphx-glr-footer-example docutils container" id="sphx-glr-download-examples-tutorials-plot-wex-py">
 <div class="sphx-glr-download sphx-glr-download-jupyter docutils container">
 <p><a class="reference download internal" download="" href="../../_downloads/ef1ca4fe91d6e5ef237e90271df6f79f/plot_wex.ipynb"><code class="xref download docutils literal notranslate"><span class="pre">Download</span> <span class="pre">Jupyter</span> <span class="pre">notebook:</span> <span class="pre">plot_wex.ipynb</span></code></a></p>

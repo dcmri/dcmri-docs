@@ -49,7 +49,7 @@ aorta = dc.InverseAorta().set({
 # part of the aif, so we only need to provide values for the missing 
 # inputs. Let's see what they are:
 missing_data = aorta.inputs - aif.keys()
-dc.print_quantities(missing_data)
+dc.print_quantities(missing_data, digits=2)
 
 # %%
 # The physiological parameters will be derived by the function, so we 
@@ -70,7 +70,7 @@ aorta.plot(aif, result)
 # %%
 # The fit looks good so we can interpret the results. Let's 
 # print them out:
-dc.print_quantities(result['popt'])
+dc.print_quantities(result['popt'], digits=2)
 
 # %%
 # The measured cardiac output is high: a value of 220 mL/sec 

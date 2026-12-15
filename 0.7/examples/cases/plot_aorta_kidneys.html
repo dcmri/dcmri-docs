@@ -538,85 +538,168 @@ fit signals measured in aorta and both kidneys simultaneously.</p>
 </span>    <span class="s1">'</span><span class="s1">estimate_bat</span><span class="s1">'</span><span class="p">:</span><span class="s1">'</span><span class="s1">custom</span><span class="s1">'</span><span class="p">,</span>      <span class="c1"># Use the dedicated BAT estimator</span><span class="w">
 </span><span class="p">}</span><span class="p">)</span><span class="w">
 </span><span class="w">
-</span><span class="c1">#aok.print_inputs()</span><span class="w">
+</span><a class="sphx-glr-backref-module-dcmri sphx-glr-backref-type-py-function reference internal" href="../../api/dcmri.print_quantities.html#dcmri.print_quantities" title="dcmri.print_quantities"><span class="n">dc</span><span class="o">.</span><span class="n">print_quantities</span></a><span class="p">(</span><a class="sphx-glr-backref-module-dcmri sphx-glr-backref-type-py-attribute reference internal" href="../../api/dcmri.Module.html#dcmri.Module.inputs" title="dcmri.Module.inputs"><span class="n">aok</span><span class="o">.</span><span class="n">inputs</span></a><span class="p">,</span> <span class="n">digits</span><span class="o">=</span><span class="mi">3</span><span class="p">)</span><span class="w">
 </span><span class="w">
 </span><span class="c1">#data = dc.load_kruk('061', 'pre')</span><span class="w">
 </span><a class="sphx-glr-backref-module-builtins sphx-glr-backref-type-py-class sphx-glr-backref-instance reference external" href="https://docs.python.org/3/builtins/stdtypes.html#dict" title="dict"><span class="n">data</span></a> <span class="o">=</span> <a class="sphx-glr-backref-module-dcmri sphx-glr-backref-type-py-function reference internal" href="../../api/dcmri.load_kruk.html#dcmri.load_kruk" title="dcmri.load_kruk"><span class="n">dc</span><span class="o">.</span><span class="n">load_kruk</span></a><span class="p">(</span><span class="s1">'</span><span class="s1">008</span><span class="s1">'</span><span class="p">,</span> <span class="s1">'</span><span class="s1">pre</span><span class="s1">'</span><span class="p">)</span><span class="w">
 </span><span class="w">
 </span><a class="sphx-glr-backref-module-builtins sphx-glr-backref-type-py-class sphx-glr-backref-instance reference external" href="https://docs.python.org/3/builtins/stdtypes.html#dict" title="dict"><span class="n">result</span></a> <span class="o">=</span> <a class="sphx-glr-backref-module-dcmri sphx-glr-backref-type-py-method reference internal" href="../../api/dcmri.Module.html#dcmri.Module.run" title="dcmri.Module.run"><span class="n">aok</span><span class="o">.</span><span class="n">run</span></a><span class="p">(</span><a class="sphx-glr-backref-module-builtins sphx-glr-backref-type-py-class sphx-glr-backref-instance reference external" href="https://docs.python.org/3/builtins/stdtypes.html#dict" title="dict"><span class="n">data</span></a><span class="p">,</span> <span class="n">verbose</span><span class="o">=</span><span class="mi">2</span><span class="p">)</span><span class="w">
 </span></pre></div></div>
-<div class="sphx-glr-script-out highlight-none notranslate"><div class="highlight"><pre><span></span>   Iteration     Total nfev        Cost      Cost reduction    Step norm     Optimality
-       0              1         2.7438e+02                                    2.71e+03
-       1              2         5.4017e+01      2.20e+02       2.39e-01       3.81e+02
-       2              3         2.2921e+01      3.11e+01       2.90e-01       3.37e+01
-       3              4         2.0808e+01      2.11e+00       2.30e-01       8.96e+01
-       4              5         2.0214e+01      5.95e-01       8.09e-02       1.92e+01
-       5              6         2.0019e+01      1.95e-01       1.05e-01       1.40e+01
-       6              7         1.9970e+01      4.94e-02       5.15e-02       2.52e+00
-       7              8         1.9948e+01      2.16e-02       5.11e-02       1.97e+00
-       8              9         1.9940e+01      8.73e-03       3.16e-02       1.22e+00
-       9             13         1.9938e+01      1.44e-03       1.40e-03       3.87e-01
-      10             16         1.9938e+01      1.50e-04       1.88e-04       2.43e+00
-      11             20         1.9938e+01      1.14e-05       6.30e-06       3.75e-01
-      12             21         1.9938e+01      5.10e-06       5.77e-06       3.78e-01
-      13             24         1.9938e+01      2.39e-07       7.22e-07       2.37e+00
-      14             25         1.9938e+01      4.82e-08       7.87e-07       3.75e-01
-      15             26         1.9938e+01      1.59e-07       1.80e-07       3.75e-01
+<div class="sphx-glr-script-out highlight-none notranslate"><div class="highlight"><pre><span></span>+------------------------------------------------------------------------------------------------------------------------------------------------------------------------+
+|                                                                               Quantities                                                                               |
++----------------+------------+----------+---------------------------------------------------------+-----------------+---------------+-----------------------+-----------+
+| Key            | Value      | Unit     | Name                                                    | Group           | Bounds        | DICOM                 | OSIPI     |
++----------------+------------+----------+---------------------------------------------------------+-----------------+---------------+-----------------------+-----------+
+| B1corr_ao      | 1.0        |          | B1-correction factor in the aorta                       | electromagnetic | (0, 5)        |                       |           |
+| B1corr_lk      | 1.0        |          | B1-correction factor in the left kidney                 | electromagnetic | (0, 5)        |                       |           |
+| B1corr_rk      | 1.0        |          | B1-correction factor in the right kidney                | electromagnetic | (0, 5)        |                       |           |
+| me             | 1.0        | A cm2/mL | equilibrium magnetization                               | electromagnetic | (0, 5)        |                       |           |
+| R1_b           | 0.65       | Hz       | tissue R1 in the blood                                  | electromagnetic | (0, 5)        |                       | Q.EL1.001 |
+| R1_ki          | 0.65       | Hz       | tissue R1 in the kidney                                 | electromagnetic | (0, 5)        |                       | Q.EL1.001 |
+| r2             | 4000.0     | Hz/M     | transverse contrast agent relaxivity                    | electromagnetic | (0, 10000.0)  |                       | Q.EL1.016 |
+| R2b            | 20.0       | Hz       | precontrast tissue R2                                   | electromagnetic | (0, 100)      |                       | Q.EL1.005 |
+| r2s            | 20000.0    | Hz/M     | transverse contrast agent relaxivity                    | electromagnetic | (0, 100000.0) |                       | Q.EL1.017 |
+| R2sb           | 20.0       | Hz       | precontrast tissue R2*                                  | electromagnetic | (0, 100)      |                       | Q.EL1.008 |
++----------------+------------+----------+---------------------------------------------------------+-----------------+---------------+-----------------------+-----------+
+| dose_tolerance | 0.1        |          | dose tolerance                                          | hyperparameters |               |                       |           |
+| dt             | 0.5        | sec      | pseudo-continuous time step                             | hyperparameters |               |                       |           |
++----------------+------------+----------+---------------------------------------------------------+-----------------+---------------+-----------------------+-----------+
+| agent          | gadoterate |          | contrast agent generic name                             | indicator       |               |                       |           |
+| dose           | 0.1        | mL/kg    | contrast agent dose                                     | indicator       | (0, 0.2)      |                       |           |
+| rate           | 1.0        | mL/sec   | injection rate                                          | indicator       | (0, 10)       |                       |           |
++----------------+------------+----------+---------------------------------------------------------+-----------------+---------------+-----------------------+-----------+
+| pfree          | None       | a.u.     | set of free parameters                                  | inverse problem |               |                       |           |
++----------------+------------+----------+---------------------------------------------------------+-----------------+---------------+-----------------------+-----------+
+| CO             | 100.0      | mL/sec   | cardiac output                                          | physiological   | (0, 500)      |                       |           |
+| D_hl           | 0.2        |          | transit time dispersion in the heart and Lungs          | physiological   | (0.01, 0.99)  |                       |           |
+| DRPF           | 0.5        |          | Differential renal plasma flow                          | physiological   | (0, 1)        |                       |           |
+| E_li           | 0.1        |          | extraction fraction in the liver                        | physiological   | (0.0, 1.0)    |                       | Q.PH1.005 |
+| E_or           | 0.15       |          | extraction fraction in the organs                       | physiological   | (0, 0.5)      |                       | Q.PH1.005 |
+| fCO_ki         | 0.1        |          | fraction of the cardiac output in the kidney            | physiological   | (0, 0.5)      |                       |           |
+| FF_lk          | 0.1        |          | filtration fraction in the left kidney                  | physiological   | (0, 0.5)      |                       |           |
+| FF_rk          | 0.1        |          | filtration fraction in the right kidney                 | physiological   | (0, 0.5)      |                       |           |
+| H              | 0.45       |          | hematocrit                                              | physiological   | (0, 1)        |                       | Q.PH1.012 |
+| T_b_or         | 20.0       | sec      | mean transit time in blood of the organs                | physiological   | (0, 60)       |                       | Q.PH1.006 |
+| T_e_or         | 120.0      | sec      | mean transit time in extracellular space of the organs  | physiological   | (0, 800)      |                       | Q.PH1.006 |
+| T_hl           | 10.0       | sec      | mean transit time in the heart and Lungs                | physiological   | (0, 30)       |                       | Q.PH1.006 |
+| T_lka          | 0.0        | sec      | mean transit time in the left kidney artery             | physiological   | (0, 5)        |                       | Q.PH1.006 |
+| T_rka          | 0.0        | sec      | mean transit time in the right kidney artery            | physiological   | (0, 5)        |                       | Q.PH1.006 |
+| T_u_lk         | 120.0      | sec      | mean transit time in tubuli of the left kidney          | physiological   | (30, 600)     |                       | Q.PH1.006 |
+| T_u_rk         | 120.0      | sec      | mean transit time in tubuli of the right kidney         | physiological   | (30, 600)     |                       | Q.PH1.006 |
+| v_ki           | 1.0        | mL/cm3   | volume fraction in the kidney                           | physiological   | (0, 1)        |                       | Q.PH1.001 |
+| v_p_lk         | 0.15       | mL/cm3   | volume fraction in plasma of the left kidney            | physiological   | (0, 0.3)      |                       | Q.PH1.001 |
+| v_p_rk         | 0.15       | mL/cm3   | volume fraction in plasma of the right kidney           | physiological   | (0, 0.3)      |                       | Q.PH1.001 |
++----------------+------------+----------+---------------------------------------------------------+-----------------+---------------+-----------------------+-----------+
+| FA             | 15.0       | deg      | flip angle                                              | sequence        | (0, 180)      | FlipAngle             | Q.MS1.007 |
+| field_strength | 3.0        | T        | magnetic field strength                                 | sequence        | (0, 20)       | MagneticFieldStrength |           |
+| Nk0            | 64.0       |          | number of acquired phase lines to the center of k-space | sequence        | (0, 1000)     |                       | Q.MS1.011 |
+| Nph            | 128.0      |          | number of acquired phase lines in k-space               | sequence        | (0, 1000)     |                       | Q.MS1.012 |
+| TR             | 0.005      | sec      | repetition time                                         | sequence        | (0, 1)        | RepetitionTime        | Q.MS1.006 |
++----------------+------------+----------+---------------------------------------------------------+-----------------+---------------+-----------------------+-----------+
+| nb             | 1.0        | a.u.     | number of baseline time points                          | signal          |               |                       |           |
+| NSR_ao         | 0.0        |          | noise-to-signal ratio in the aorta                      | signal          | (0, 100000.0) |                       |           |
+| NSR_lk         | 0.0        |          | noise-to-signal ratio in the left kidney                | signal          | (0, 100000.0) |                       |           |
+| NSR_rk         | 0.0        |          | noise-to-signal ratio in the right kidney               | signal          | (0, 100000.0) |                       |           |
+| S_ao           | 1.0        | a.u.     | signal in the aorta                                     | signal          | (0, 5)        |                       | Q.MS1.001 |
+| S_lk           | 1.0        | a.u.     | signal in the left kidney                               | signal          | (0, 5)        |                       | Q.MS1.001 |
+| S_rk           | 1.0        | a.u.     | signal in the right kidney                              | signal          | (0, 5)        |                       | Q.MS1.001 |
+| tS_ao          | 0.0        | sec      | signal time points in the aorta                         | signal          |               |                       |           |
+| tS_lk          | 0.0        | sec      | signal time points in the left kidney                   | signal          |               |                       |           |
+| tS_rk          | 0.0        | sec      | signal time points in the right kidney                  | signal          |               |                       |           |
++----------------+------------+----------+---------------------------------------------------------+-----------------+---------------+-----------------------+-----------+
+| vol_ao         | 1.0        | cm3      | ROI volume in the aorta                                 | whole-body      | (0.0, 1000)   |                       |           |
+| vol_lk         | 150.0      | cm3      | ROI volume in the left kidney                           | whole-body      | (0.0, 1000)   |                       |           |
+| vol_rk         | 150.0      | cm3      | ROI volume in the right kidney                          | whole-body      | (0.0, 1000)   |                       |           |
+| weight         | 70.0       | kg       | body weight                                             | whole-body      | (0, 300)      | PatientWeight         |           |
++------------------------------------------------------------------------------------------------------------------------------------------------------------------------+
+
+   Iteration     Total nfev        Cost      Cost reduction    Step norm     Optimality
+       0              1         2.7581e+02                                    2.73e+03
+       1              2         5.4283e+01      2.22e+02       2.36e-01       3.84e+02
+       2              3         2.2959e+01      3.13e+01       2.93e-01       3.26e+01
+       3              4         2.0851e+01      2.11e+00       2.31e-01       9.38e+01
+       4              5         2.0209e+01      6.42e-01       8.35e-02       1.84e+01
+       5              6         2.0013e+01      1.96e-01       1.11e-01       1.37e+01
+       6              7         1.9961e+01      5.26e-02       5.36e-02       2.60e+00
+       7              8         1.9945e+01      1.55e-02       5.17e-02       1.07e+00
+       8              9         1.9941e+01      3.64e-03       4.29e-02       8.67e-01
+       9             10         1.9937e+01      4.33e-03       2.55e-02       1.69e+00
+      10             11         1.9936e+01      8.97e-04       6.16e-03       1.96e-01
+      11             12         1.9934e+01      2.10e-03       7.43e-03       4.75e-01
+      12             15         1.9933e+01      1.18e-03       2.05e-03       2.16e-01
+      13             17         1.9933e+01      2.43e-04       9.57e-04       3.00e+00
+      14             20         1.9932e+01      2.64e-04       6.83e-05       5.63e-01
+      15             23         1.9932e+01      5.94e-06       6.81e-06       2.34e+00
+      16             25         1.9932e+01      7.71e-07       2.14e-06       5.34e-01
+      17             26         1.9932e+01      5.90e-07       4.26e-07       5.31e-01
+      18             27         1.9932e+01      1.17e-06       8.51e-07       5.26e-01
+      19             30         1.9932e+01      1.46e-07       1.06e-07       5.25e-01
 `ftol` termination condition is satisfied.
-Function evaluations 26, initial cost 2.7438e+02, final cost 1.9938e+01, first-order optimality 3.75e-01.
+Function evaluations 30, initial cost 2.7581e+02, final cost 1.9932e+01, first-order optimality 5.25e-01.
 </pre></div>
 </div>
-<div class="highlight-Python notranslate"><div class="highlight"><pre><a class="sphx-glr-backref-module-dcmri sphx-glr-backref-type-py-function reference internal" href="../../api/dcmri.print_quantities.html#dcmri.print_quantities" title="dcmri.print_quantities"><span class="n">dc</span><span class="o">.</span><span class="n">print_quantities</span></a><span class="p">(</span><a class="sphx-glr-backref-module-builtins sphx-glr-backref-type-py-class sphx-glr-backref-instance reference external" href="https://docs.python.org/3/builtins/stdtypes.html#dict" title="dict"><span class="n">result</span></a><span class="p">[</span><span class="s1">'</span><span class="s1">pars</span><span class="s1">'</span><span class="p">]</span><span class="p">,</span> <span class="n">digits</span><span class="o">=</span><span class="mi">3</span><span class="p">)</span><span class="w">
+<div class="highlight-Python notranslate"><div class="highlight"><pre><a class="sphx-glr-backref-module-dcmri sphx-glr-backref-type-py-function reference internal" href="../../api/dcmri.print_quantities.html#dcmri.print_quantities" title="dcmri.print_quantities"><span class="n">dc</span><span class="o">.</span><span class="n">print_quantities</span></a><span class="p">(</span><a class="sphx-glr-backref-module-builtins sphx-glr-backref-type-py-class sphx-glr-backref-instance reference external" href="https://docs.python.org/3/builtins/stdtypes.html#dict" title="dict"><span class="n">result</span></a><span class="p">[</span><span class="s1">'</span><span class="s1">popt</span><span class="s1">'</span><span class="p">]</span><span class="p">,</span> <span class="n">digits</span><span class="o">=</span><span class="mi">3</span><span class="p">)</span><span class="w">
 </span></pre></div></div>
-<div class="sphx-glr-script-out highlight-none notranslate"><div class="highlight"><pre><span></span>+----------------------------------------------------------------------------------------------------------------------------------------------------+
-|                                                                     Quantities                                                                     |
-+--------+--------+------------+--------------------------------------------------------+-----------------+--------------+---------------+-----------+
-| Key    | Value  | Unit       | Name                                                   | Group           | Bounds       | DICOM         | OSIPI     |
-+--------+--------+------------+--------------------------------------------------------+-----------------+--------------+---------------+-----------+
-| BAT    | 20.5   | sec        | bolus arrival time                                     | indicator       | (-30, 30)    |               | Q.BA1.001 |
-+--------+--------+------------+--------------------------------------------------------+-----------------+--------------+---------------+-----------+
-| CO     | 157.0  | mL/sec     | cardiac output                                         | physiological   | (0, 500)     |               |           |
-| D_hl   | 0.13   |            | transit time dispersion in the heart and Lungs         | physiological   | (0.01, 0.99) |               |           |
-| DRF    | 0.363  |            | Differential renal function                            | physiological   | (0, 1)       |               |           |
-| DRPF   | 0.458  |            | Differential renal plasma flow                         | physiological   | (0, 1)       |               |           |
-| E_li   | 0.0    |            | extraction fraction in the liver                       | physiological   | (0.0, 1.0)   |               | Q.PH1.005 |
-| E_lk   | 0.134  |            | extraction fraction in the left kidney                 | physiological   | (0, 1)       |               | Q.PH1.005 |
-| E_or   | 0.212  |            | extraction fraction in the organs                      | physiological   | (0, 0.5)     |               | Q.PH1.005 |
-| E_rk   | 0.187  |            | extraction fraction in the right kidney                | physiological   | (0, 1)       |               | Q.PH1.005 |
-| F_p_lk | 0.0184 | mL/sec/cm3 | flow per unit tissue in plasma of the left kidney      | physiological   | (0, 0.1)     |               |           |
-| F_p_rk | 0.0212 | mL/sec/cm3 | flow per unit tissue in plasma of the right kidney     | physiological   | (0, 0.1)     |               |           |
-| fCO_ki | 0.0763 |            | fraction of the cardiac output in the kidney           | physiological   | (0, 0.5)     |               |           |
-| FF_lk  | 0.155  |            | filtration fraction in the left kidney                 | physiological   | (0, 0.5)     |               |           |
-| FF_rk  | 0.23   |            | filtration fraction in the right kidney                | physiological   | (0, 0.5)     |               |           |
-| GFR    | 1.29   | mL/sec     | glomerular filtration rate                             | physiological   | (0, 10)      |               |           |
-| GFR_lk | 0.466  | mL/sec     | glomerular filtration rate in the left kidney          | physiological   | (0, 20)      |               |           |
-| GFR_rk | 0.819  | mL/sec     | glomerular filtration rate in the right kidney         | physiological   | (0, 20)      |               |           |
-| H      | 0.45   |            | hematocrit                                             | physiological   | (0, 1)       |               | Q.PH1.012 |
-| PF_ki  | 6.58   | mL/sec     | plasma flow in the kidney                              | physiological   | (0, 100)     |               |           |
-| PF_lk  | 3.01   | mL/sec     | plasma flow in the left kidney                         | physiological   | (0, 100)     |               |           |
-| PF_rk  | 3.56   | mL/sec     | plasma flow in the right kidney                        | physiological   | (0, 100)     |               |           |
-| T_b_or | 29.1   | sec        | mean transit time in blood of the organs               | physiological   | (0, 60)      |               | Q.PH1.006 |
-| T_e_or | 251.0  | sec        | mean transit time in extracellular space of the organs | physiological   | (0, 800)     |               | Q.PH1.006 |
-| T_hl   | 12.8   | sec        | mean transit time in the heart and Lungs               | physiological   | (0, 30)      |               | Q.PH1.006 |
-| T_lka  | 0.192  | sec        | mean transit time in the left kidney artery            | physiological   | (0, 5)       |               | Q.PH1.006 |
-| T_p_lk | 15.9   | sec        | mean transit time in plasma of the left kidney         | physiological   | (0, 30)      |               | Q.PH1.006 |
-| T_p_rk | 14.0   | sec        | mean transit time in plasma of the right kidney        | physiological   | (0, 30)      |               | Q.PH1.006 |
-| T_rka  | 0.168  | sec        | mean transit time in the right kidney artery           | physiological   | (0, 5)       |               | Q.PH1.006 |
-| T_u_lk | 135.0  | sec        | mean transit time in tubuli of the left kidney         | physiological   | (30, 600)    |               | Q.PH1.006 |
-| T_u_rk | 103.0  | sec        | mean transit time in tubuli of the right kidney        | physiological   | (30, 600)    |               | Q.PH1.006 |
-| v_ki   | 1.0    | mL/cm3     | volume fraction in the kidney                          | physiological   | (0, 1)       |               | Q.PH1.001 |
-| v_p_lk | 0.293  | mL/cm3     | volume fraction in plasma of the left kidney           | physiological   | (0, 0.3)     |               | Q.PH1.001 |
-| v_p_rk | 0.297  | mL/cm3     | volume fraction in plasma of the right kidney          | physiological   | (0, 0.3)     |               | Q.PH1.001 |
-+--------+--------+------------+--------------------------------------------------------+-----------------+--------------+---------------+-----------+
-| vol_ao | 1.0    | cm3        | ROI volume in the aorta                                | whole-body      | (0.0, 1000)  |               |           |
-| vol_lk | 164.0  | cm3        | ROI volume in the left kidney                          | whole-body      | (0.0, 1000)  |               |           |
-| vol_rk | 168.0  | cm3        | ROI volume in the right kidney                         | whole-body      | (0.0, 1000)  |               |           |
-| weight | 70.0   | kg         | body weight                                            | whole-body      | (0, 300)     | PatientWeight |           |
-+----------------------------------------------------------------------------------------------------------------------------------------------------+
+<div class="sphx-glr-script-out highlight-none notranslate"><div class="highlight"><pre><span></span>+-----------------------------------------------------------------------------------------------------------------------------------------------------+
+|                                                                      Quantities                                                                     |
++--------+---------+------------+--------------------------------------------------------+-----------------+--------------+---------------+-----------+
+| Key    | Value   | Unit       | Name                                                   | Group           | Bounds       | DICOM         | OSIPI     |
++--------+---------+------------+--------------------------------------------------------+-----------------+--------------+---------------+-----------+
+| BAT    | 20.0    | sec        | bolus arrival time                                     | indicator       | (-30, 30)    |               | Q.BA1.001 |
++--------+---------+------------+--------------------------------------------------------+-----------------+--------------+---------------+-----------+
+| BF_ki  | 11.9    | mL/sec     | blood flow in the kidney                               | physiological   | (0, 100)     |               |           |
+| BF_lk  | 5.43    | mL/sec     | blood flow in the left kidney                          | physiological   | (0, 100)     |               |           |
+| BF_rk  | 6.46    | mL/sec     | blood flow in the right kidney                         | physiological   | (0, 100)     |               |           |
+| CO     | 156.0   | mL/sec     | cardiac output                                         | physiological   | (0, 500)     |               |           |
+| D_hl   | 0.121   |            | transit time dispersion in the heart and Lungs         | physiological   | (0.01, 0.99) |               |           |
+| DRF    | 0.355   |            | Differential renal function                            | physiological   | (0, 1)       |               |           |
+| DRPF   | 0.457   |            | Differential renal plasma flow                         | physiological   | (0, 1)       |               |           |
+| E_li   | 0.0     |            | extraction fraction in the liver                       | physiological   | (0.0, 1.0)   |               | Q.PH1.005 |
+| E_lk   | 0.13    |            | extraction fraction in the left kidney                 | physiological   | (0, 1)       |               | Q.PH1.005 |
+| E_or   | 0.209   |            | extraction fraction in the organs                      | physiological   | (0, 0.5)     |               | Q.PH1.005 |
+| E_rk   | 0.185   |            | extraction fraction in the right kidney                | physiological   | (0, 1)       |               | Q.PH1.005 |
+| F_b_lk | 0.0331  | mL/sec/cm3 | flow per unit tissue in blood of the left kidney       | physiological   | (0, 0.1)     |               |           |
+| F_b_rk | 0.0384  | mL/sec/cm3 | flow per unit tissue in blood of the right kidney      | physiological   | (0, 0.1)     |               |           |
+| F_p_lk | 0.0182  | mL/sec/cm3 | flow per unit tissue in plasma of the left kidney      | physiological   | (0, 0.1)     |               |           |
+| F_p_rk | 0.0211  | mL/sec/cm3 | flow per unit tissue in plasma of the right kidney     | physiological   | (0, 0.1)     |               |           |
+| F_u_lk | 0.00271 | mL/sec/cm3 | flow per unit tissue in tubuli of the left kidney      | physiological   | (0, 0.05)    |               |           |
+| F_u_rk | 0.0048  | mL/sec/cm3 | flow per unit tissue in tubuli of the right kidney     | physiological   | (0, 0.05)    |               |           |
+| fCO_ki | 0.0762  |            | fraction of the cardiac output in the kidney           | physiological   | (0, 0.5)     |               |           |
+| fCO_lk | 0.0348  |            | fraction of the cardiac output in the left kidney      | physiological   | (0, 0.5)     |               |           |
+| fCO_rk | 0.0414  |            | fraction of the cardiac output in the right kidney     | physiological   | (0, 0.5)     |               |           |
+| FF_lk  | 0.149   |            | filtration fraction in the left kidney                 | physiological   | (0, 0.5)     |               |           |
+| FF_rk  | 0.227   |            | filtration fraction in the right kidney                | physiological   | (0, 0.5)     |               |           |
+| GFR    | 1.25    | mL/sec     | glomerular filtration rate                             | physiological   | (0, 10)      |               |           |
+| GFR_lk | 0.444   | mL/sec     | glomerular filtration rate in the left kidney          | physiological   | (0, 20)      |               |           |
+| GFR_rk | 0.807   | mL/sec     | glomerular filtration rate in the right kidney         | physiological   | (0, 20)      |               |           |
+| H      | 0.45    |            | hematocrit                                             | physiological   | (0, 1)       |               | Q.PH1.012 |
+| PF_ki  | 6.54    | mL/sec     | plasma flow in the kidney                              | physiological   | (0, 100)     |               |           |
+| PF_lk  | 2.99    | mL/sec     | plasma flow in the left kidney                         | physiological   | (0, 100)     |               |           |
+| PF_rk  | 3.55    | mL/sec     | plasma flow in the right kidney                        | physiological   | (0, 100)     |               |           |
+| T_b_lk | 16.4    | sec        | mean transit time in blood of the left kidney          | physiological   | (0.1, 60)    |               | Q.PH1.006 |
+| T_b_or | 29.2    | sec        | mean transit time in blood of the organs               | physiological   | (0, 60)      |               | Q.PH1.006 |
+| T_b_rk | 14.2    | sec        | mean transit time in blood of the right kidney         | physiological   | (0.1, 60)    |               | Q.PH1.006 |
+| T_e_or | 268.0   | sec        | mean transit time in extracellular space of the organs | physiological   | (0, 800)     |               | Q.PH1.006 |
+| T_hl   | 13.3    | sec        | mean transit time in the heart and Lungs               | physiological   | (0, 30)      |               | Q.PH1.006 |
+| T_lka  | 0.166   | sec        | mean transit time in the left kidney artery            | physiological   | (0, 5)       |               | Q.PH1.006 |
+| T_p_lk | 14.2    | sec        | mean transit time in plasma of the left kidney         | physiological   | (0, 30)      |               | Q.PH1.006 |
+| T_p_rk | 11.6    | sec        | mean transit time in plasma of the right kidney        | physiological   | (0, 30)      |               | Q.PH1.006 |
+| T_rka  | 0.165   | sec        | mean transit time in the right kidney artery           | physiological   | (0, 5)       |               | Q.PH1.006 |
+| T_u_lk | 140.0   | sec        | mean transit time in tubuli of the left kidney         | physiological   | (30, 600)    |               | Q.PH1.006 |
+| T_u_rk | 103.0   | sec        | mean transit time in tubuli of the right kidney        | physiological   | (30, 600)    |               | Q.PH1.006 |
+| v_ki   | 1.0     | mL/cm3     | volume fraction in the kidney                          | physiological   | (0, 1)       |               | Q.PH1.001 |
+| v_p_lk | 0.298   | mL/cm3     | volume fraction in plasma of the left kidney           | physiological   | (0, 0.3)     |               | Q.PH1.001 |
+| v_p_rk | 0.3     | mL/cm3     | volume fraction in plasma of the right kidney          | physiological   | (0, 0.3)     |               | Q.PH1.001 |
++--------+---------+------------+--------------------------------------------------------+-----------------+--------------+---------------+-----------+
+| vol_ao | 1.0     | cm3        | ROI volume in the aorta                                | whole-body      | (0.0, 1000)  |               |           |
+| vol_lk | 164.0   | cm3        | ROI volume in the left kidney                          | whole-body      | (0.0, 1000)  |               |           |
+| vol_rk | 168.0   | cm3        | ROI volume in the right kidney                         | whole-body      | (0.0, 1000)  |               |           |
+| weight | 70.0    | kg         | body weight                                            | whole-body      | (0, 300)     | PatientWeight |           |
++-----------------------------------------------------------------------------------------------------------------------------------------------------+
 </pre></div>
 </div>
 <div class="highlight-Python notranslate"><div class="highlight"><pre><a class="sphx-glr-backref-module-builtins sphx-glr-backref-type-py-class sphx-glr-backref-instance reference external" href="https://docs.python.org/3/builtins/functions.html#int" title="int"><span class="n">iso_lk</span></a><span class="p">,</span> <a class="sphx-glr-backref-module-builtins sphx-glr-backref-type-py-class sphx-glr-backref-instance reference external" href="https://docs.python.org/3/builtins/functions.html#int" title="int"><span class="n">iso_rk</span></a> <span class="o">=</span> <span class="nb">round</span><span class="p">(</span><span class="mi">60</span> <span class="o">*</span> <a class="sphx-glr-backref-module-builtins sphx-glr-backref-type-py-class sphx-glr-backref-instance reference external" href="https://docs.python.org/3/builtins/stdtypes.html#dict" title="dict"><span class="n">data</span></a><span class="p">[</span><span class="s1">'</span><span class="s1">nmGFR_lk</span><span class="s1">'</span><span class="p">]</span><span class="p">)</span><span class="p">,</span> <span class="nb">round</span><span class="p">(</span><span class="mi">60</span> <span class="o">*</span> <a class="sphx-glr-backref-module-builtins sphx-glr-backref-type-py-class sphx-glr-backref-instance reference external" href="https://docs.python.org/3/builtins/stdtypes.html#dict" title="dict"><span class="n">data</span></a><span class="p">[</span><span class="s1">'</span><span class="s1">nmGFR_rk</span><span class="s1">'</span><span class="p">]</span><span class="p">)</span><span class="w">
-</span><a class="sphx-glr-backref-module-builtins sphx-glr-backref-type-py-class sphx-glr-backref-instance reference external" href="https://docs.python.org/3/builtins/functions.html#int" title="int"><span class="n">mrr_lk</span></a><span class="p">,</span> <a class="sphx-glr-backref-module-builtins sphx-glr-backref-type-py-class sphx-glr-backref-instance reference external" href="https://docs.python.org/3/builtins/functions.html#int" title="int"><span class="n">mrr_rk</span></a> <span class="o">=</span> <span class="nb">round</span><span class="p">(</span><span class="mi">60</span> <span class="o">*</span> <a class="sphx-glr-backref-module-builtins sphx-glr-backref-type-py-class sphx-glr-backref-instance reference external" href="https://docs.python.org/3/builtins/stdtypes.html#dict" title="dict"><span class="n">result</span></a><span class="p">[</span><span class="s1">'</span><span class="s1">pars</span><span class="s1">'</span><span class="p">]</span><span class="p">[</span><span class="s1">'</span><span class="s1">GFR_lk</span><span class="s1">'</span><span class="p">]</span><span class="p">)</span><span class="p">,</span> <span class="nb">round</span><span class="p">(</span><span class="mi">60</span> <span class="o">*</span> <a class="sphx-glr-backref-module-builtins sphx-glr-backref-type-py-class sphx-glr-backref-instance reference external" href="https://docs.python.org/3/builtins/stdtypes.html#dict" title="dict"><span class="n">result</span></a><span class="p">[</span><span class="s1">'</span><span class="s1">pars</span><span class="s1">'</span><span class="p">]</span><span class="p">[</span><span class="s1">'</span><span class="s1">GFR_rk</span><span class="s1">'</span><span class="p">]</span><span class="p">)</span><span class="w">
+</span><a class="sphx-glr-backref-module-builtins sphx-glr-backref-type-py-class sphx-glr-backref-instance reference external" href="https://docs.python.org/3/builtins/functions.html#int" title="int"><span class="n">mrr_lk</span></a><span class="p">,</span> <a class="sphx-glr-backref-module-builtins sphx-glr-backref-type-py-class sphx-glr-backref-instance reference external" href="https://docs.python.org/3/builtins/functions.html#int" title="int"><span class="n">mrr_rk</span></a> <span class="o">=</span> <span class="nb">round</span><span class="p">(</span><span class="mi">60</span> <span class="o">*</span> <a class="sphx-glr-backref-module-builtins sphx-glr-backref-type-py-class sphx-glr-backref-instance reference external" href="https://docs.python.org/3/builtins/stdtypes.html#dict" title="dict"><span class="n">result</span></a><span class="p">[</span><span class="s1">'</span><span class="s1">popt</span><span class="s1">'</span><span class="p">]</span><span class="p">[</span><span class="s1">'</span><span class="s1">GFR_lk</span><span class="s1">'</span><span class="p">]</span><span class="p">)</span><span class="p">,</span> <span class="nb">round</span><span class="p">(</span><span class="mi">60</span> <span class="o">*</span> <a class="sphx-glr-backref-module-builtins sphx-glr-backref-type-py-class sphx-glr-backref-instance reference external" href="https://docs.python.org/3/builtins/stdtypes.html#dict" title="dict"><span class="n">result</span></a><span class="p">[</span><span class="s1">'</span><span class="s1">popt</span><span class="s1">'</span><span class="p">]</span><span class="p">[</span><span class="s1">'</span><span class="s1">GFR_rk</span><span class="s1">'</span><span class="p">]</span><span class="p">)</span><span class="w">
 </span><span class="w">
 </span><span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;</span><span class="si">{</span><span class="s1">'</span><span class="s1">GFR (mL/min)</span><span class="s1">'</span><span class="si">:</span><span class="s2">&lt;14</span><span class="si">}</span><span class="si">{</span><span class="s1">'</span><span class="s1">Radio-isotope</span><span class="s1">'</span><span class="si">:</span><span class="s2">&gt;15</span><span class="si">}</span><span class="si">{</span><span class="s1">'</span><span class="s1">MRR</span><span class="s1">'</span><span class="si">:</span><span class="s2">&gt;8</span><span class="si">}</span><span class="s2">&quot;</span><span class="p">)</span><span class="w">
 </span><span class="nb">print</span><span class="p">(</span><span class="s2">&quot;</span><span class="s2">-</span><span class="s2">&quot;</span> <span class="o">*</span> <span class="mi">37</span><span class="p">)</span><span class="w">
@@ -625,13 +708,13 @@ Function evaluations 26, initial cost 2.7438e+02, final cost 1.9938e+01, first-o
 </span></pre></div></div>
 <div class="sphx-glr-script-out highlight-none notranslate"><div class="highlight"><pre><span></span>GFR (mL/min)    Radio-isotope     MRR
 -------------------------------------
-Left kidney                31      28
-Right kidney               36      49
+Left kidney                31      27
+Right kidney               36      48
 </pre></div>
 </div>
 <div class="highlight-Python notranslate"><div class="highlight"><pre><a class="sphx-glr-backref-module-dcmri sphx-glr-backref-type-py-method reference internal" href="../../api/dcmri.Module.html#dcmri.Module.plot" title="dcmri.Module.plot"><span class="n">aok</span><span class="o">.</span><span class="n">plot</span></a><span class="p">(</span><a class="sphx-glr-backref-module-builtins sphx-glr-backref-type-py-class sphx-glr-backref-instance reference external" href="https://docs.python.org/3/builtins/stdtypes.html#dict" title="dict"><span class="n">data</span></a><span class="p">,</span> <a class="sphx-glr-backref-module-builtins sphx-glr-backref-type-py-class sphx-glr-backref-instance reference external" href="https://docs.python.org/3/builtins/stdtypes.html#dict" title="dict"><span class="n">result</span></a><span class="p">,</span> <span class="n">xlim</span><span class="o">=</span><span class="kc">None</span><span class="p">)</span><span class="w">
 </span></pre></div></div>
-<img src="../../_images/sphx_glr_plot_aorta_kidneys_001.png" srcset="../../_images/sphx_glr_plot_aorta_kidneys_001.png" alt="MRI Signal Prediction, Concentration" class = "sphx-glr-single-img"/><p class="sphx-glr-timing"><strong>Total running time of the script:</strong> (0 minutes 2.743 seconds)</p>
+<img src="../../_images/sphx_glr_plot_aorta_kidneys_001.png" srcset="../../_images/sphx_glr_plot_aorta_kidneys_001.png" alt="MRI Signal Prediction, Concentration" class = "sphx-glr-single-img"/><p class="sphx-glr-timing"><strong>Total running time of the script:</strong> (0 minutes 4.905 seconds)</p>
 <div class="sphx-glr-footer sphx-glr-footer-example docutils container" id="sphx-glr-download-examples-cases-plot-aorta-kidneys-py">
 <div class="sphx-glr-download sphx-glr-download-jupyter docutils container">
 <p><a class="reference download internal" download="" href="../../_downloads/4bf23d6b881d35b323ee03bfe5380a3c/plot_aorta_kidneys.ipynb"><code class="xref download docutils literal notranslate"><span class="pre">Download</span> <span class="pre">Jupyter</span> <span class="pre">notebook:</span> <span class="pre">plot_aorta_kidneys.ipynb</span></code></a></p>

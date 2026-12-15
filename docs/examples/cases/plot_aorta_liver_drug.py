@@ -63,7 +63,7 @@ model.plot(data, result)
 # %%
 # The model first the data well, so we can now consider the 
 # values for the derived parameters
-dc.print_quantities(result['pars'], 'Drug effects', digits=2)
+dc.print_quantities(result['popt'], 'Drug effects', digits=2)
 
 # sphinx_gallery_start_ignore
 # sphinx_gallery_thumbnail_number = -1

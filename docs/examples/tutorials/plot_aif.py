@@ -105,8 +105,8 @@ B = tissue.run(data_B)
 def print_params(title, truth, A, B):
     rows = [
         ("Ground truth",         truth['v_b'],     truth['F_b']),
-        ("Tissue params (A)",    A['pars']['v_b'], A['pars']['F_b']),
-        ("Tissue params (B)",    B['pars']['v_b'], B['pars']['F_b']),
+        ("Tissue params (A)",    A['popt']['v_b'], A['popt']['F_b']),
+        ("Tissue params (B)",    B['popt']['v_b'], B['popt']['F_b']),
     ]
     width = 40
     if title:

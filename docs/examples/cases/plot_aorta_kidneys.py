@@ -24,7 +24,7 @@ aok = dc.InverseAortaKidneys().set({
     'estimate_bat':'custom',      # Use the dedicated BAT estimator
 })
 
-#aok.print_inputs()
+dc.print_quantities(aok.inputs, digits=3)
 
 #data = dc.load_kruk('061', 'pre')
 data = dc.load_kruk('008', 'pre')
@@ -33,12 +33,12 @@ result = aok.run(data, verbose=2)
 
 # %%
 
-dc.print_quantities(result['pars'], digits=3)
+dc.print_quantities(result['popt'], digits=3)
 
 # %%
 
 iso_lk, iso_rk = round(60 * data['nmGFR_lk']), round(60 * data['nmGFR_rk'])
-mrr_lk, mrr_rk = round(60 * result['pars']['GFR_lk']), round(60 * result['pars']['GFR_rk'])
+mrr_lk, mrr_rk = round(60 * result['popt']['GFR_lk']), round(60 * result['popt']['GFR_rk'])
 
 print(f"{'GFR (mL/min)':<14}{'Radio-isotope':>15}{'MRR':>8}")
 print("-" * 37)

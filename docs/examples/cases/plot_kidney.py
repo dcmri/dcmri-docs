@@ -35,7 +35,7 @@ kidney = dc.InverseKidney().set({
 # --- The dataset to be analysed
 data = dc.load_kruk('061', 'pre', 'RK')
 
-dc.print_quantities(data)
+dc.print_quantities(data, digits=2)
 
 # %%
 # Train the Kidney model
@@ -55,7 +55,7 @@ dc.print_quantities(result, digits=2)
 #%%
 # Compare the measured SK-GFR to the 
 # radio-isotope reference value:
-mrr_sk_gfr = result['pars']['F_u_ki'] * data['vol_ki']
+mrr_sk_gfr = result['popt']['F_u'] * data['vol_ki']
 iso_sk_gfr = data['nmGFR']
 
 print(f"Radio-isotope SK-GFR: {round(60 * iso_sk_gfr)} mL/min")

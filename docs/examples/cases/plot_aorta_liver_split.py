@@ -33,7 +33,7 @@ model = dc.InverseAortaLiverSplit().set({
 # %%
 # Let's see what input parameters are needed for this model:
 
-dc.print_quantities(model.inputs)
+dc.print_quantities(model.inputs, digits=3)
 
 # %%
 # Fitting the model
@@ -58,8 +58,8 @@ model.plot(visit_2_data, visit_2_result)
 # %%
 # The model first the data well, so we can now consider the 
 # values for the derived parameters
-dc.print_quantities(visit_1_result['pars'], 'Control visit', digits=2)
-dc.print_quantities(visit_2_result['pars'], 'Drug visit', digits=2)
+dc.print_quantities(visit_1_result['popt'], 'Control visit', digits=2)
+dc.print_quantities(visit_2_result['popt'], 'Drug visit', digits=2)
 
 # sphinx_gallery_start_ignore
 # sphinx_gallery_thumbnail_number = -1

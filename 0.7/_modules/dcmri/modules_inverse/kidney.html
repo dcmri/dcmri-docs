@@ -6,7 +6,7 @@
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>dcmri.modules_inverse.kidney &#8212; dcmri 0.7.0 documentation</title>
+    <title>dcmri.modules_inverse.kidney &#8212; dcmri documentation</title>
   
   
   
@@ -159,8 +159,8 @@
       
     
     
-    <img src="../../../_static/dcmri-logo.png" class="logo__image only-light" alt="dcmri 0.7.0 documentation - Home"/>
-    <img src="../../../_static/dcmri-logo.png" class="logo__image only-dark pst-js-only" alt="dcmri 0.7.0 documentation - Home"/>
+    <img src="../../../_static/dcmri-logo.png" class="logo__image only-light" alt="dcmri documentation - Home"/>
+    <img src="../../../_static/dcmri-logo.png" class="logo__image only-dark pst-js-only" alt="dcmri documentation - Home"/>
   
   
 </a></div>
@@ -589,7 +589,7 @@
         <span class="s1">'T_ar'</span><span class="p">:</span> <span class="p">{</span><span class="s1">'init'</span><span class="p">:</span> <span class="mi">0</span><span class="p">,</span> <span class="s1">'bounds'</span><span class="p">:</span> <span class="p">(</span><span class="mf">0.0</span><span class="p">,</span> <span class="mi">10</span><span class="p">),</span> <span class="s1">'name'</span><span class="p">:</span> <span class="s1">'arterial mean transit time'</span><span class="p">,</span> <span class="s1">'unit'</span><span class="p">:</span> <span class="s1">'sec'</span><span class="p">,</span> <span class="s1">'group'</span><span class="p">:</span> <span class="s1">'physiological'</span><span class="p">,</span> <span class="s1">'dicom_key'</span><span class="p">:</span> <span class="kc">None</span><span class="p">,</span> <span class="s1">'osipi_key'</span><span class="p">:</span> <span class="kc">None</span><span class="p">},</span>
     <span class="p">}</span>
     <span class="k">def</span><span class="w"> </span><span class="nf">_init</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
-        <span class="bp">self</span><span class="o">.</span><span class="n">_dpars</span> <span class="o">=</span> <span class="n">KineticsKidney</span><span class="p">()</span><span class="o">.</span><span class="n">map</span><span class="p">(</span><span class="n">smap</span><span class="o">=</span><span class="p">{</span><span class="s1">'kinetics'</span><span class="p">:</span><span class="s1">'kidneys'</span><span class="p">})</span> <span class="c1">#  +set WB</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">_dpars</span> <span class="o">=</span> <span class="n">KineticsKidney</span><span class="p">()</span><span class="c1">#.map(smap={'kinetics':'kidneys'}) </span>
         <span class="bp">self</span><span class="o">.</span><span class="n">_forward</span> <span class="o">=</span> <span class="n">ForwardModel</span><span class="p">()</span>
         <span class="bp">self</span><span class="o">.</span><span class="n">_sig2conc</span> <span class="o">=</span> <span class="n">SignalToConc</span><span class="p">()</span>
 

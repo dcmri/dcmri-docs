@@ -1,3 +1,5 @@
+.. _modules-guide:
+
 #############
 🧩 Modules
 #############
@@ -244,7 +246,7 @@ different options inside the function.
 
 However, a function is not aware of the inputs and outputs that are required 
 by every individual state, which becomes increasingly difficult to track
-manually whne we move beyond toy models. 
+manually when we move beyond toy models. 
 
 The following sections show how modules can naturally be combined to 
 build increasingly complex functionality with the same interface.

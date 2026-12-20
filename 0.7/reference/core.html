@@ -7,7 +7,7 @@
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="viewport" content="width=device-width, initial-scale=1" />
 
-    <title>Core classes &#8212; dcmri 0.7.0 documentation</title>
+    <title>Core functions and classes &#8212; dcmri documentation</title>
   
   
   
@@ -85,7 +85,7 @@
     <script>DOCUMENTATION_OPTIONS.search_as_you_type = false;</script>
     <link rel="index" title="Index" href="../genindex.html" />
     <link rel="search" title="Search" href="../search.html" />
-    <link rel="next" title="dcmri.Qty" href="../api/dcmri.Qty.html" />
+    <link rel="next" title="dcmri.Module" href="../api/dcmri.Module.html" />
     <link rel="prev" title="Reference" href="index.html" />
   <meta name="viewport" content="width=device-width, initial-scale=1"/>
   <meta name="color-scheme" content="light dark"/>
@@ -162,8 +162,8 @@
       
     
     
-    <img src="../_static/dcmri-logo.png" class="logo__image only-light" alt="dcmri 0.7.0 documentation - Home"/>
-    <img src="../_static/dcmri-logo.png" class="logo__image only-dark pst-js-only" alt="dcmri 0.7.0 documentation - Home"/>
+    <img src="../_static/dcmri-logo.png" class="logo__image only-light" alt="dcmri documentation - Home"/>
+    <img src="../_static/dcmri-logo.png" class="logo__image only-dark pst-js-only" alt="dcmri documentation - Home"/>
   
   
 </a></div>
@@ -439,15 +439,25 @@
      aria-label="Section Navigation">
   <p class="bd-links__title" role="heading" aria-level="1">Section Navigation</p>
   <div class="bd-toc-item navbar-nav"><ul class="current nav bd-sidenav">
-<li class="toctree-l1 current active has-children"><a aria-current="page" class="current reference internal" href="#">Core classes</a><details open="open"><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
-<li class="toctree-l2"><a class="reference internal" href="../api/dcmri.Qty.html">dcmri.Qty</a></li>
+<li class="toctree-l1 current active has-children"><a aria-current="page" class="current reference internal" href="#">Core functions and classes</a><details open="open"><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
 <li class="toctree-l2"><a class="reference internal" href="../api/dcmri.Module.html">dcmri.Module</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../api/dcmri.Qty.html">dcmri.Qty</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../api/dcmri.all_quantities.html">dcmri.all_quantities</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../api/dcmri.all_groups.html">dcmri.all_groups</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../api/dcmri.all_tissues.html">dcmri.all_tissues</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../api/dcmri.all_compartments.html">dcmri.all_compartments</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../api/dcmri.print_quantities.html">dcmri.print_quantities</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../api/dcmri.all_sequences.html">dcmri.all_sequences</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../api/dcmri.all_contrast_agents.html">dcmri.all_contrast_agents</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../api/dcmri.sequence_channels.html">dcmri.sequence_channels</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../api/dcmri.sequence_readout_pulses.html">dcmri.sequence_readout_pulses</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../api/dcmri.sequence_readout_time.html">dcmri.sequence_readout_time</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../api/dcmri.sequence_repetition_time.html">dcmri.sequence_repetition_time</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../api/dcmri.sequence_acquisition_times.html">dcmri.sequence_acquisition_times</a></li>
 </ul>
 </details></li>
-<li class="toctree-l1"><a class="reference internal" href="lexicon.html">Lexicon</a></li>
 <li class="toctree-l1"><a class="reference internal" href="tissues.html">Tissue properties</a></li>
 <li class="toctree-l1"><a class="reference internal" href="e2e.html">End-to-end models</a></li>
-<li class="toctree-l1"><a class="reference internal" href="forward.html">End-to-end models: Forward</a></li>
 <li class="toctree-l1"><a class="reference internal" href="kinetics.html">Tracer-kinetic models</a></li>
 <li class="toctree-l1"><a class="reference internal" href="relaxivity.html">Relaxivity</a></li>
 <li class="toctree-l1"><a class="reference internal" href="bloch.html">Magnetization</a></li>
@@ -497,7 +507,7 @@
     
     <li class="breadcrumb-item"><a href="index.html" class="nav-link">Reference</a></li>
     
-    <li class="breadcrumb-item active" aria-current="page"><span class="ellipsis">Core classes</span></li>
+    <li class="breadcrumb-item active" aria-current="page"><span class="ellipsis">Core functions and classes</span></li>
   </ul>
 </nav>
 </div>
@@ -514,19 +524,104 @@
 <div id="searchbox"></div>
                 <article class="bd-article">
                   
-  <section id="core-classes">
-<span id="core"></span><h1>Core classes<a class="headerlink" href="#core-classes" title="Link to this heading">#</a></h1>
+  <section id="core-functions-and-classes">
+<span id="core"></span><h1>Core functions and classes<a class="headerlink" href="#core-functions-and-classes" title="Link to this heading">#</a></h1>
+<section id="modules">
+<h2>Modules<a class="headerlink" href="#modules" title="Link to this heading">#</a></h2>
+<div class="pst-scrollable-table-container"><table class="autosummary longtable table">
+<tbody>
+<tr class="row-odd"><td><p><a class="reference internal" href="../api/dcmri.Module.html#dcmri.Module" title="dcmri.Module"><code class="xref py py-obj docutils literal notranslate"><span class="pre">Module</span></code></a>()</p></td>
+<td><p>Abstract base class for configurable and modular model functions</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+</section>
+<section id="quantities">
+<h2>Quantities<a class="headerlink" href="#quantities" title="Link to this heading">#</a></h2>
+<section id="data-type">
+<h3>Data type<a class="headerlink" href="#data-type" title="Link to this heading">#</a></h3>
 <div class="pst-scrollable-table-container"><table class="autosummary longtable table">
 <tbody>
 <tr class="row-odd"><td><p><a class="reference internal" href="../api/dcmri.Qty.html#dcmri.Qty" title="dcmri.Qty"><code class="xref py py-obj docutils literal notranslate"><span class="pre">Qty</span></code></a>([key, name, index, compartment, roi, ...])</p></td>
 <td><p>A quantity identified by a key, with its definition and qualifiers.</p></td>
 </tr>
-<tr class="row-even"><td><p><a class="reference internal" href="../api/dcmri.Module.html#dcmri.Module" title="dcmri.Module"><code class="xref py py-obj docutils literal notranslate"><span class="pre">Module</span></code></a>()</p></td>
+</tbody>
+</table>
+</div>
+</section>
+<section id="dictionaries">
+<h3>Dictionaries<a class="headerlink" href="#dictionaries" title="Link to this heading">#</a></h3>
+<div class="pst-scrollable-table-container"><table class="autosummary longtable table">
+<tbody>
+<tr class="row-odd"><td><p><a class="reference internal" href="../api/dcmri.all_quantities.html#dcmri.all_quantities" title="dcmri.all_quantities"><code class="xref py py-obj docutils literal notranslate"><span class="pre">all_quantities</span></code></a>()</p></td>
+<td><p>Return the registry of all quantities known to the package.</p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference internal" href="../api/dcmri.all_groups.html#dcmri.all_groups" title="dcmri.all_groups"><code class="xref py py-obj docutils literal notranslate"><span class="pre">all_groups</span></code></a>()</p></td>
+<td><p>Return the names of all quantity groups.</p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference internal" href="../api/dcmri.all_tissues.html#dcmri.all_tissues" title="dcmri.all_tissues"><code class="xref py py-obj docutils literal notranslate"><span class="pre">all_tissues</span></code></a>()</p></td>
+<td><p>Return the notations for all tissue regions of interest (ROIs).</p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference internal" href="../api/dcmri.all_compartments.html#dcmri.all_compartments" title="dcmri.all_compartments"><code class="xref py py-obj docutils literal notranslate"><span class="pre">all_compartments</span></code></a>()</p></td>
+<td><p>Return the notations for all subvoxel compartments.</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+</section>
+<section id="input-output">
+<h3>Input / output<a class="headerlink" href="#input-output" title="Link to this heading">#</a></h3>
+<div class="pst-scrollable-table-container"><table class="autosummary longtable table">
+<tbody>
+<tr class="row-odd"><td><p><a class="reference internal" href="../api/dcmri.print_quantities.html#dcmri.print_quantities" title="dcmri.print_quantities"><code class="xref py py-obj docutils literal notranslate"><span class="pre">print_quantities</span></code></a>(q[, title, decimals, ...])</p></td>
+<td><p>Print a table of quantities with their descriptions.</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+</section>
+</section>
+<section id="pulse-sequences">
+<h2>Pulse sequences<a class="headerlink" href="#pulse-sequences" title="Link to this heading">#</a></h2>
+<section id="id1">
+<h3>Dictionaries<a class="headerlink" href="#id1" title="Link to this heading">#</a></h3>
+<div class="pst-scrollable-table-container"><table class="autosummary longtable table">
+<tbody>
+<tr class="row-odd"><td><p><a class="reference internal" href="../api/dcmri.all_sequences.html#dcmri.all_sequences" title="dcmri.all_sequences"><code class="xref py py-obj docutils literal notranslate"><span class="pre">all_sequences</span></code></a>()</p></td>
+<td><p></p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference internal" href="../api/dcmri.all_contrast_agents.html#dcmri.all_contrast_agents" title="dcmri.all_contrast_agents"><code class="xref py py-obj docutils literal notranslate"><span class="pre">all_contrast_agents</span></code></a>()</p></td>
 <td><p></p></td>
 </tr>
 </tbody>
 </table>
 </div>
+</section>
+<section id="properties">
+<h3>Properties<a class="headerlink" href="#properties" title="Link to this heading">#</a></h3>
+<div class="pst-scrollable-table-container"><table class="autosummary longtable table">
+<tbody>
+<tr class="row-odd"><td><p><a class="reference internal" href="../api/dcmri.sequence_channels.html#dcmri.sequence_channels" title="dcmri.sequence_channels"><code class="xref py py-obj docutils literal notranslate"><span class="pre">sequence_channels</span></code></a>(sequence)</p></td>
+<td><p></p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference internal" href="../api/dcmri.sequence_readout_pulses.html#dcmri.sequence_readout_pulses" title="dcmri.sequence_readout_pulses"><code class="xref py py-obj docutils literal notranslate"><span class="pre">sequence_readout_pulses</span></code></a>(sequence, p)</p></td>
+<td><p></p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference internal" href="../api/dcmri.sequence_readout_time.html#dcmri.sequence_readout_time" title="dcmri.sequence_readout_time"><code class="xref py py-obj docutils literal notranslate"><span class="pre">sequence_readout_time</span></code></a>(sequence, p)</p></td>
+<td><p></p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference internal" href="../api/dcmri.sequence_repetition_time.html#dcmri.sequence_repetition_time" title="dcmri.sequence_repetition_time"><code class="xref py py-obj docutils literal notranslate"><span class="pre">sequence_repetition_time</span></code></a>(sequence, p)</p></td>
+<td><p></p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference internal" href="../api/dcmri.sequence_acquisition_times.html#dcmri.sequence_acquisition_times" title="dcmri.sequence_acquisition_times"><code class="xref py py-obj docutils literal notranslate"><span class="pre">sequence_acquisition_times</span></code></a>(sequence, p, tacq)</p></td>
+<td><p></p></td>
+</tr>
+</tbody>
+</table>
+</div>
+</section>
+</section>
 </section>
 
 
@@ -549,11 +644,11 @@
       </div>
     </a>
     <a class="right-next"
-       href="../api/dcmri.Qty.html"
+       href="../api/dcmri.Module.html"
        title="next page">
       <div class="prev-next-info">
         <p class="prev-next-subtitle">next</p>
-        <p class="prev-next-title">dcmri.Qty</p>
+        <p class="prev-next-title">dcmri.Module</p>
       </div>
       <i class="fa-solid fa-angle-right"></i>
     </a>
@@ -567,6 +662,29 @@
                 <dialog id="pst-secondary-sidebar-modal" tabindex="-1"></dialog>
                 <div id="pst-secondary-sidebar" class="bd-sidebar-secondary bd-toc"><div class="sidebar-secondary-items sidebar-secondary__inner">
 
+
+  <div class="sidebar-secondary-item">
+<div
+    id="pst-page-navigation-heading-2"
+    class="page-toc tocsection onthispage">
+    <i class="fa-solid fa-list"></i> On this page
+  </div>
+  <nav id="pst-page-toc-nav" class="page-toc" aria-labelledby="pst-page-navigation-heading-2">
+    <ul class="pst-show_toc_level nav section-nav flex-column">
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#modules">Modules</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#quantities">Quantities</a><ul class="nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#data-type">Data type</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#dictionaries">Dictionaries</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#input-output">Input / output</a></li>
+</ul>
+</li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#pulse-sequences">Pulse sequences</a><ul class="nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#id1">Dictionaries</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#properties">Properties</a></li>
+</ul>
+</li>
+</ul>
+  </nav></div>
 
   <div class="sidebar-secondary-item">
 

@@ -7,7 +7,7 @@
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="viewport" content="width=device-width, initial-scale=1" />
 
-    <title>Tissue properties &#8212; dcmri 0.7.0 documentation</title>
+    <title>Tissue properties &#8212; dcmri documentation</title>
   
   
   
@@ -162,8 +162,8 @@
       
     
     
-    <img src="../_static/dcmri-logo.png" class="logo__image only-light" alt="dcmri 0.7.0 documentation - Home"/>
-    <img src="../_static/dcmri-logo.png" class="logo__image only-dark pst-js-only" alt="dcmri 0.7.0 documentation - Home"/>
+    <img src="../_static/dcmri-logo.png" class="logo__image only-light" alt="dcmri documentation - Home"/>
+    <img src="../_static/dcmri-logo.png" class="logo__image only-dark pst-js-only" alt="dcmri documentation - Home"/>
   
   
 </a></div>
@@ -439,13 +439,15 @@
      aria-label="Section Navigation">
   <p class="bd-links__title" role="heading" aria-level="1">Section Navigation</p>
   <div class="bd-toc-item navbar-nav"><ul class="current nav bd-sidenav">
-<li class="toctree-l1"><a class="reference internal" href="core.html">Core classes</a></li>
-<li class="toctree-l1"><a class="reference internal" href="lexicon.html">Lexicon</a></li>
+<li class="toctree-l1"><a class="reference internal" href="core.html">Core functions and classes</a></li>
 <li class="toctree-l1 current active has-children"><a aria-current="page" class="current reference internal" href="#">Tissue properties</a><details open="open"><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
 <li class="toctree-l2"><a class="reference internal" href="../api/dcmri.RelaxivityGeneric.html">dcmri.RelaxivityGeneric</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../api/dcmri.WaterExchangeGeneric.html">dcmri.WaterExchangeGeneric</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../api/dcmri.RelaxivityArtery.html">dcmri.RelaxivityArtery</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../api/dcmri.WaterExchangeArtery.html">dcmri.WaterExchangeArtery</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../api/dcmri.KineticsKidney.html">dcmri.KineticsKidney</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../api/dcmri.KineticsKidneys.html">dcmri.KineticsKidneys</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../api/dcmri.KineticsCortMed.html">dcmri.KineticsCortMed</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../api/dcmri.RelaxivityKidney.html">dcmri.RelaxivityKidney</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../api/dcmri.WaterExchangeKidney.html">dcmri.WaterExchangeKidney</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../api/dcmri.RelaxivityLiver.html">dcmri.RelaxivityLiver</a></li>
@@ -456,7 +458,6 @@
 </ul>
 </details></li>
 <li class="toctree-l1"><a class="reference internal" href="e2e.html">End-to-end models</a></li>
-<li class="toctree-l1"><a class="reference internal" href="forward.html">End-to-end models: Forward</a></li>
 <li class="toctree-l1"><a class="reference internal" href="kinetics.html">Tracer-kinetic models</a></li>
 <li class="toctree-l1"><a class="reference internal" href="relaxivity.html">Relaxivity</a></li>
 <li class="toctree-l1"><a class="reference internal" href="bloch.html">Magnetization</a></li>
@@ -557,10 +558,19 @@
 <h2>Kidney<a class="headerlink" href="#kidney" title="Link to this heading">#</a></h2>
 <div class="pst-scrollable-table-container"><table class="autosummary longtable table">
 <tbody>
-<tr class="row-odd"><td><p><a class="reference internal" href="../api/dcmri.RelaxivityKidney.html#dcmri.RelaxivityKidney" title="dcmri.RelaxivityKidney"><code class="xref py py-obj docutils literal notranslate"><span class="pre">RelaxivityKidney</span></code></a>()</p></td>
+<tr class="row-odd"><td><p><a class="reference internal" href="../api/dcmri.KineticsKidney.html#dcmri.KineticsKidney" title="dcmri.KineticsKidney"><code class="xref py py-obj docutils literal notranslate"><span class="pre">KineticsKidney</span></code></a>()</p></td>
 <td><p></p></td>
 </tr>
-<tr class="row-even"><td><p><a class="reference internal" href="../api/dcmri.WaterExchangeKidney.html#dcmri.WaterExchangeKidney" title="dcmri.WaterExchangeKidney"><code class="xref py py-obj docutils literal notranslate"><span class="pre">WaterExchangeKidney</span></code></a>()</p></td>
+<tr class="row-even"><td><p><a class="reference internal" href="../api/dcmri.KineticsKidneys.html#dcmri.KineticsKidneys" title="dcmri.KineticsKidneys"><code class="xref py py-obj docutils literal notranslate"><span class="pre">KineticsKidneys</span></code></a>()</p></td>
+<td><p></p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference internal" href="../api/dcmri.KineticsCortMed.html#dcmri.KineticsCortMed" title="dcmri.KineticsCortMed"><code class="xref py py-obj docutils literal notranslate"><span class="pre">KineticsCortMed</span></code></a>()</p></td>
+<td><p></p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference internal" href="../api/dcmri.RelaxivityKidney.html#dcmri.RelaxivityKidney" title="dcmri.RelaxivityKidney"><code class="xref py py-obj docutils literal notranslate"><span class="pre">RelaxivityKidney</span></code></a>()</p></td>
+<td><p></p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference internal" href="../api/dcmri.WaterExchangeKidney.html#dcmri.WaterExchangeKidney" title="dcmri.WaterExchangeKidney"><code class="xref py py-obj docutils literal notranslate"><span class="pre">WaterExchangeKidney</span></code></a>()</p></td>
 <td><p></p></td>
 </tr>
 </tbody>

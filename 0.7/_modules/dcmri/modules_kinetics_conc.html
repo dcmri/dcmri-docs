@@ -6,7 +6,7 @@
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>dcmri.modules_kinetics_conc &#8212; dcmri 0.7.0 documentation</title>
+    <title>dcmri.modules_kinetics_conc &#8212; dcmri documentation</title>
   
   
   
@@ -159,8 +159,8 @@
       
     
     
-    <img src="../../_static/dcmri-logo.png" class="logo__image only-light" alt="dcmri 0.7.0 documentation - Home"/>
-    <img src="../../_static/dcmri-logo.png" class="logo__image only-dark pst-js-only" alt="dcmri 0.7.0 documentation - Home"/>
+    <img src="../../_static/dcmri-logo.png" class="logo__image only-light" alt="dcmri documentation - Home"/>
+    <img src="../../_static/dcmri-logo.png" class="logo__image only-dark pst-js-only" alt="dcmri documentation - Home"/>
   
   
 </a></div>
@@ -675,6 +675,7 @@
         <span class="c1"># Model parameters and function</span>
         <span class="n">kin</span><span class="p">,</span> <span class="n">ns</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">_state</span><span class="p">[</span><span class="s1">'kinetics'</span><span class="p">],</span> <span class="bp">self</span><span class="o">.</span><span class="n">_state</span><span class="p">[</span><span class="s1">'non_stationary'</span><span class="p">]</span>
         <span class="n">params</span> <span class="o">=</span> <span class="p">{</span><span class="n">k</span><span class="p">:</span> <span class="n">v</span> <span class="k">for</span> <span class="n">k</span><span class="p">,</span> <span class="n">v</span> <span class="ow">in</span> <span class="n">data</span><span class="o">.</span><span class="n">items</span><span class="p">()</span> <span class="k">if</span> <span class="n">k</span> <span class="ow">in</span> <span class="n">pk_liver</span><span class="o">.</span><span class="n">PARAMETERS</span><span class="p">[</span><span class="n">kin</span><span class="p">,</span> <span class="n">ns</span><span class="p">]}</span>
+        <span class="n">params</span><span class="p">[</span><span class="s1">'dt'</span><span class="p">]</span> <span class="o">=</span> <span class="n">data</span><span class="p">[</span><span class="s1">'dt'</span><span class="p">]</span>
 
         <span class="n">func</span> <span class="o">=</span> <span class="s1">'conc_liver_'</span> <span class="o">+</span> <span class="n">kin</span><span class="o">.</span><span class="n">lower</span><span class="p">()</span><span class="o">.</span><span class="n">replace</span><span class="p">(</span><span class="s1">'-'</span><span class="p">,</span> <span class="s1">'_'</span><span class="p">)</span>
         <span class="k">if</span> <span class="n">ns</span> <span class="o">!=</span> <span class="kc">None</span><span class="p">:</span>
@@ -763,7 +764,7 @@
             <span class="n">Fp</span> <span class="o">=</span> <span class="n">data</span><span class="p">[</span><span class="s1">'fCO_li'</span><span class="p">]</span> <span class="o">*</span> <span class="n">data</span><span class="p">[</span><span class="s1">'CO'</span><span class="p">]</span> <span class="o">*</span> <span class="p">(</span><span class="mi">1</span> <span class="o">-</span> <span class="n">data</span><span class="p">[</span><span class="s1">'H'</span><span class="p">])</span> <span class="o">/</span> <span class="n">data</span><span class="p">[</span><span class="s1">'vol_li'</span><span class="p">]</span>
             <span class="n">El</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">_E_li</span><span class="p">(</span><span class="n">data</span> <span class="o">|</span> <span class="p">{</span><span class="s1">'F_p_li'</span><span class="p">:</span> <span class="n">Fp</span><span class="p">})</span>    
             
-            <span class="c1"># Compute aorta flux</span>
+            <span class="c1"># Data required by aorta flux and liver conc</span>
             <span class="n">data</span> <span class="o">|=</span> <span class="p">{</span>
                 <span class="s1">'vr_li'</span><span class="p">:</span> <span class="n">data</span><span class="p">[</span><span class="s1">'fCO_li'</span><span class="p">]</span> <span class="o">*</span> <span class="p">(</span><span class="mi">1</span> <span class="o">-</span> <span class="n">El</span><span class="p">),</span>
                 <span class="s1">'vr_or'</span><span class="p">:</span> <span class="p">(</span><span class="mi">1</span> <span class="o">-</span> <span class="n">data</span><span class="p">[</span><span class="s1">'fCO_li'</span><span class="p">])</span> <span class="o">*</span> <span class="p">(</span><span class="mi">1</span> <span class="o">-</span> <span class="n">data</span><span class="p">[</span><span class="s1">'E_ki'</span><span class="p">]),</span>
@@ -772,9 +773,9 @@
                 <span class="c1"># by Fp instead of (k_e2h + Fp)</span>
                 <span class="s1">'T_e_li'</span><span class="p">:</span> <span class="n">data</span><span class="p">[</span><span class="s1">'v_e_li'</span><span class="p">]</span> <span class="o">/</span> <span class="n">Fp</span><span class="p">,</span>
 
-                <span class="c1"># Extra outputs - not required by flux_aorta</span>
+                <span class="c1"># Extra outputs - Fp required by liver conc</span>
                 <span class="s1">'F_p_li'</span><span class="p">:</span> <span class="n">Fp</span><span class="p">,</span>
-                <span class="s1">'F_b_li'</span><span class="p">:</span> <span class="n">Fp</span> <span class="o">/</span> <span class="p">(</span><span class="mi">1</span> <span class="o">-</span> <span class="n">data</span><span class="p">[</span><span class="s1">'H'</span><span class="p">]),</span>
+                <span class="s1">'F_b_li'</span><span class="p">:</span> <span class="n">Fp</span> <span class="o">/</span> <span class="p">(</span><span class="mi">1</span> <span class="o">-</span> <span class="n">data</span><span class="p">[</span><span class="s1">'H'</span><span class="p">]),</span> <span class="c1"># Needed?</span>
             <span class="p">}</span>
 
         <span class="n">data</span> <span class="o">|=</span> <span class="bp">self</span><span class="o">.</span><span class="n">_flux_aorta</span><span class="o">.</span><span class="n">run</span><span class="p">(</span><span class="n">data</span><span class="p">)</span>

@@ -6,7 +6,7 @@
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>dcmri.modules_tissues.liver &#8212; dcmri 0.7.0 documentation</title>
+    <title>dcmri.modules_tissues.liver &#8212; dcmri documentation</title>
   
   
   
@@ -159,8 +159,8 @@
       
     
     
-    <img src="../../../_static/dcmri-logo.png" class="logo__image only-light" alt="dcmri 0.7.0 documentation - Home"/>
-    <img src="../../../_static/dcmri-logo.png" class="logo__image only-dark pst-js-only" alt="dcmri 0.7.0 documentation - Home"/>
+    <img src="../../../_static/dcmri-logo.png" class="logo__image only-light" alt="dcmri documentation - Home"/>
+    <img src="../../../_static/dcmri-logo.png" class="logo__image only-dark pst-js-only" alt="dcmri documentation - Home"/>
   
   
 </a></div>
@@ -602,6 +602,9 @@
             <span class="n">p</span><span class="p">[</span><span class="s1">'F_p_la'</span><span class="p">]</span> <span class="o">=</span> <span class="n">p</span><span class="p">[</span><span class="s1">'ffa'</span><span class="p">]</span> <span class="o">*</span> <span class="n">p</span><span class="p">[</span><span class="s1">'F_p_li'</span><span class="p">]</span>
             <span class="n">p</span><span class="p">[</span><span class="s1">'F_p_pv'</span><span class="p">]</span> <span class="o">=</span> <span class="p">(</span><span class="mi">1</span> <span class="o">-</span> <span class="n">p</span><span class="p">[</span><span class="s1">'ffa'</span><span class="p">])</span> <span class="o">*</span> <span class="n">p</span><span class="p">[</span><span class="s1">'F_p_li'</span><span class="p">]</span>
 
+        <span class="k">if</span> <span class="p">{</span><span class="s1">'k_e2h'</span><span class="p">,</span> <span class="s1">'vol_li'</span><span class="p">}</span><span class="o">.</span><span class="n">issubset</span><span class="p">(</span><span class="n">p</span><span class="p">):</span>
+            <span class="n">p</span><span class="p">[</span><span class="s1">'CL_p'</span><span class="p">]</span> <span class="o">=</span> <span class="n">p</span><span class="p">[</span><span class="s1">'k_e2h'</span><span class="p">]</span> <span class="o">*</span> <span class="n">p</span><span class="p">[</span><span class="s1">'vol_li'</span><span class="p">]</span>
+
         <span class="k">return</span> <span class="n">p</span>
 
     <span class="k">def</span><span class="w"> </span><span class="nf">_outputs</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">set</span><span class="p">:</span>
@@ -649,6 +652,9 @@
 
         <span class="k">if</span> <span class="bp">self</span><span class="o">.</span><span class="n">_state</span><span class="p">[</span><span class="s1">'kinetics'</span><span class="p">]</span> <span class="ow">in</span> <span class="p">[</span><span class="s1">'2I-EC'</span><span class="p">,</span> <span class="s1">'2I-IC'</span><span class="p">,</span> <span class="s1">'2I-IC-U'</span><span class="p">]:</span>
             <span class="n">o</span> <span class="o">|=</span> <span class="p">{</span><span class="s1">'F_p_la'</span><span class="p">,</span> <span class="s1">'F_p_pv'</span><span class="p">}</span>
+
+        <span class="k">if</span> <span class="p">{</span><span class="s1">'k_e2h'</span><span class="p">,</span> <span class="s1">'vol_li'</span><span class="p">}</span><span class="o">.</span><span class="n">issubset</span><span class="p">(</span><span class="n">i</span> <span class="o">|</span> <span class="n">o</span><span class="p">):</span>
+            <span class="n">o</span> <span class="o">|=</span> <span class="p">{</span><span class="s1">'CL_p'</span><span class="p">}</span>
 
         <span class="k">return</span> <span class="n">o</span>
 

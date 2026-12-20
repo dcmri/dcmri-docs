@@ -21,18 +21,7 @@ what they are and what they do.
 
       ⚙️ **core**
       ^^^
-      Core classes for dcmri
-
-   .. grid-item-card:: Lexicon
-      :link: lexicon
-      :link-type: doc
-      :text-align: center
-      :class-card: reference-card
-      :class-title: sd-bg-secondary sd-text-white sd-font-weight-bold
-
-      📖 **lexicon**
-      ^^^
-      Nomenclature for dcmri quantities
+      Core classes for dcmri.
 
    .. grid-item-card:: Tissues
       :link: tissues
@@ -43,29 +32,18 @@ what they are and what they do.
 
       🔬 **tissues**
       ^^^
-      Tissue properties
+      Tissue properties.
 
-   .. grid-item-card:: Inverse Models
+   .. grid-item-card:: End-to-end Models
       :link: e2e
       :link-type: doc
       :text-align: center
       :class-card: reference-card
       :class-title: sd-bg-success sd-text-white sd-font-weight-bold
 
-      ⏪ **e2e**
+      🔄 **e2e**
       ^^^
-      Inverse signal models.
-
-   .. grid-item-card:: Forward Models
-      :link: forward
-      :link-type: doc
-      :text-align: center
-      :class-card: reference-card
-      :class-title: sd-bg-info sd-text-white sd-font-weight-bold
-
-      ⏩ **forward**
-      ^^^
-      Forward signal models.
+      Forward and inverse signal models.
 
    .. grid-item-card:: Tracer Kinetics
       :link: kinetics
@@ -118,7 +96,7 @@ what they are and what they do.
       :class-card: reference-card
       :class-title: dcmri-bg-purple sd-text-white sd-font-weight-bold
 
-      🔄 **inverse**
+      ⏪ **inverse**
       ^^^
       Optimization, parameter estimation, and fitting routines.
 
@@ -139,10 +117,8 @@ what they are and what they do.
    :hidden:
 
    core
-   lexicon
    tissues
    e2e
-   forward
    kinetics
    relaxivity
    bloch

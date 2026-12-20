@@ -7,7 +7,7 @@
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="viewport" content="width=device-width, initial-scale=1" />
 
-    <title>🧩 Modules &#8212; dcmri 0.7.0 documentation</title>
+    <title>🧩 Modules &#8212; dcmri documentation</title>
   
   
   
@@ -162,8 +162,8 @@
       
     
     
-    <img src="../_static/dcmri-logo.png" class="logo__image only-light" alt="dcmri 0.7.0 documentation - Home"/>
-    <img src="../_static/dcmri-logo.png" class="logo__image only-dark pst-js-only" alt="dcmri 0.7.0 documentation - Home"/>
+    <img src="../_static/dcmri-logo.png" class="logo__image only-light" alt="dcmri documentation - Home"/>
+    <img src="../_static/dcmri-logo.png" class="logo__image only-dark pst-js-only" alt="dcmri documentation - Home"/>
   
   
 </a></div>
@@ -507,7 +507,7 @@
                 <article class="bd-article">
                   
   <section id="modules">
-<h1>🧩 Modules<a class="headerlink" href="#modules" title="Link to this heading">#</a></h1>
+<span id="modules-guide"></span><h1>🧩 Modules<a class="headerlink" href="#modules" title="Link to this heading">#</a></h1>
 <p>A <strong>module</strong> is the basic building block of more complex models in <code class="docutils literal notranslate"><span class="pre">dcmri</span></code>.
 It is a <em>configurable function with named inputs and outputs</em>: you choose a
 configuration once, and then call it with a dictionary of inputs to
@@ -811,7 +811,7 @@ different options inside the function.</p>
 </div>
 <p>However, a function is not aware of the inputs and outputs that are required
 by every individual state, which becomes increasingly difficult to track
-manually whne we move beyond toy models.</p>
+manually when we move beyond toy models.</p>
 <p>The following sections show how modules can naturally be combined to
 build increasingly complex functionality with the same interface.</p>
 </section>
@@ -1365,7 +1365,7 @@ all possible inputs and outputs:</p>
 </div>
 </div>
 <div class="cell_output docutils container">
-<div class="output stream highlight-none notranslate"><div class="highlight"><pre><span></span>{'ymax_1', 'gain_2', 'ymax_2', 'gain_1', 'c_2', 'x', 'c_1'}
+<div class="output stream highlight-none notranslate"><div class="highlight"><pre><span></span>{'gain_2', 'ymax_1', 'c_1', 'ymax_2', 'x', 'c_2', 'gain_1'}
 </pre></div>
 </div>
 </div>

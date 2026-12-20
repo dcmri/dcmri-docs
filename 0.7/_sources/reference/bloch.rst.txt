@@ -6,8 +6,8 @@ Magnetization
 **************
 
 
-Magnetization - modules
-***********************
+Modules
+*******
 
 .. autosummary::
    :toctree: ../api/
@@ -19,22 +19,8 @@ Magnetization - modules
    MzInflowPrep
 
 
-Sequences: properties
-*********************
-
-.. autosummary::
-   :toctree: ../api/
-   :template: autosummary.rst
-
-   sequence_channels
-   sequence_readout_pulses
-   sequence_readout_time
-   sequence_repetition_time
-   sequence_acquisition_times
-
-
-Sequences: magnetization
-************************
+Functions
+*********
 
 .. autosummary::
    :toctree: ../api/
@@ -50,8 +36,8 @@ Sequences: magnetization
    Mz_prop_pr_spgr_vectorized
 
 
-Dynamic sequences: magnetization (k-space center)
-*************************************************
+Dynamics (k-space center)
+*************************
 
 .. autosummary::
    :toctree: ../api/
@@ -68,8 +54,8 @@ Dynamic sequences: magnetization (k-space center)
    Mz_dyn_ss_k0
    
    
-Dynamic sequences: magnetization (all k-space)
-**********************************************
+Dynamic (all k-space)
+*********************
 
 .. autosummary::
    :toctree: ../api/

@@ -1,4 +1,4 @@
-.. _utils:
+.. _utilities:
 
 .. currentmodule:: dcmri
    

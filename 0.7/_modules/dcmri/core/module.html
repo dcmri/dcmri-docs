@@ -6,7 +6,7 @@
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>dcmri.core.module &#8212; dcmri 0.7.0 documentation</title>
+    <title>dcmri.core.module &#8212; dcmri documentation</title>
   
   
   
@@ -159,8 +159,8 @@
       
     
     
-    <img src="../../../_static/dcmri-logo.png" class="logo__image only-light" alt="dcmri 0.7.0 documentation - Home"/>
-    <img src="../../../_static/dcmri-logo.png" class="logo__image only-dark pst-js-only" alt="dcmri 0.7.0 documentation - Home"/>
+    <img src="../../../_static/dcmri-logo.png" class="logo__image only-light" alt="dcmri documentation - Home"/>
+    <img src="../../../_static/dcmri-logo.png" class="logo__image only-dark pst-js-only" alt="dcmri documentation - Home"/>
   
   
 </a></div>
@@ -493,15 +493,40 @@
 <div class="viewcode-block" id="Module">
 <a class="viewcode-back" href="../../../api/dcmri.Module.html#dcmri.Module">[docs]</a>
 <span class="k">class</span><span class="w"> </span><span class="nc">Module</span><span class="p">:</span>
+<span class="w">    </span><span class="sd">"""Abstract base class for configurable and modular model functions</span>
+
+<span class="sd">    See :ref:`modules-guide` for more detail on modules, what they are for</span>
+<span class="sd">    and how to use them.</span>
+
+<span class="sd">    Example</span>
+<span class="sd">    -------</span>
+<span class="sd">    Define a module that adds two numbers:</span>
+
+<span class="sd">    .. jupyter-execute::</span>
+
+<span class="sd">        import dcmri as dc</span>
+
+<span class="sd">        class Add(dc.Module):</span>
+<span class="sd">            def _inputs(self):</span>
+<span class="sd">                return {'x_1', 'x_2'}</span>
+<span class="sd">            def _outputs(self):</span>
+<span class="sd">                return {'y'}</span>
+<span class="sd">            def _run(self, data):</span>
+<span class="sd">                return {'y': data['x_1'] + data['x_2']}</span>
+
+<span class="sd">    Run the module on data:</span>
+
+<span class="sd">    .. jupyter-execute::</span>
+
+<span class="sd">        data = {'x_1': 1, 'x_2': 2}</span>
+<span class="sd">        Add().run(data)</span>
+<span class="sd">    """</span>
+
     <span class="c1">#: Required: dictionary of valid state options.</span>
     <span class="n">_options</span> <span class="o">=</span> <span class="p">{}</span>
 
     <span class="c1">#: Required: Dictionary with default state.</span>
     <span class="n">_default_state</span> <span class="o">=</span> <span class="p">{}</span>
-
-    <span class="c1"># # Required: Sets of all in- and outputs</span>
-    <span class="c1"># _all_inputs = {}</span>
-    <span class="c1"># _all_outputs = {}</span>
 
     <span class="k">def</span><span class="w"> </span><span class="fm">__init__</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
         <span class="c1"># Maps and states are not available to use in init</span>

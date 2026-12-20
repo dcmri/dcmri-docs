@@ -6,7 +6,7 @@
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>dcmri.modules_tissues.kidney &#8212; dcmri 0.7.0 documentation</title>
+    <title>dcmri.modules_tissues.kidney &#8212; dcmri documentation</title>
   
   
   
@@ -159,8 +159,8 @@
       
     
     
-    <img src="../../../_static/dcmri-logo.png" class="logo__image only-light" alt="dcmri 0.7.0 documentation - Home"/>
-    <img src="../../../_static/dcmri-logo.png" class="logo__image only-dark pst-js-only" alt="dcmri 0.7.0 documentation - Home"/>
+    <img src="../../../_static/dcmri-logo.png" class="logo__image only-light" alt="dcmri documentation - Home"/>
+    <img src="../../../_static/dcmri-logo.png" class="logo__image only-dark pst-js-only" alt="dcmri documentation - Home"/>
   
   
 </a></div>
@@ -494,6 +494,8 @@
         <span class="k">return</span> <span class="n">a</span> <span class="k">if</span> <span class="n">b</span> <span class="o">!=</span> <span class="mi">0</span> <span class="k">else</span> <span class="n">np</span><span class="o">.</span><span class="n">nan</span>
 
 
+<div class="viewcode-block" id="KineticsCortMed">
+<a class="viewcode-back" href="../../../api/dcmri.KineticsCortMed.html#dcmri.KineticsCortMed">[docs]</a>
 <span class="k">class</span><span class="w"> </span><span class="nc">KineticsCortMed</span><span class="p">(</span><span class="n">Module</span><span class="p">):</span>
     <span class="n">_options</span> <span class="o">=</span> <span class="p">{</span>
         <span class="s1">'kinetics'</span><span class="p">:</span> <span class="nb">set</span><span class="p">(</span><span class="n">CM_PARAMETERS</span><span class="o">.</span><span class="n">keys</span><span class="p">()),</span>
@@ -520,9 +522,12 @@
         <span class="k">return</span> <span class="p">{</span><span class="s1">'F_b_ki'</span><span class="p">,</span> <span class="s1">'FF'</span><span class="p">,</span> <span class="s1">'F_u'</span><span class="p">,</span> <span class="s1">'F_b_km'</span><span class="p">}</span>
 
     <span class="k">def</span><span class="w"> </span><span class="nf">_data</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
-        <span class="k">return</span> <span class="n">quantity_data</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">_inputs</span><span class="p">())</span>
+        <span class="k">return</span> <span class="n">quantity_data</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">_inputs</span><span class="p">())</span></div>
 
 
+
+<div class="viewcode-block" id="KineticsKidney">
+<a class="viewcode-back" href="../../../api/dcmri.KineticsKidney.html#dcmri.KineticsKidney">[docs]</a>
 <span class="k">class</span><span class="w"> </span><span class="nc">KineticsKidney</span><span class="p">(</span><span class="n">Module</span><span class="p">):</span>
     <span class="n">_options</span> <span class="o">=</span> <span class="p">{</span>
         <span class="s1">'whole_body'</span><span class="p">:</span> <span class="p">{</span><span class="kc">True</span><span class="p">,</span> <span class="kc">False</span><span class="p">},</span>
@@ -592,9 +597,12 @@
         <span class="k">return</span> <span class="n">o</span>
 
     <span class="k">def</span><span class="w"> </span><span class="nf">_data</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
-        <span class="k">return</span> <span class="n">quantity_data</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">_inputs</span><span class="p">())</span>
+        <span class="k">return</span> <span class="n">quantity_data</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">_inputs</span><span class="p">())</span></div>
 
 
+
+<div class="viewcode-block" id="KineticsKidneys">
+<a class="viewcode-back" href="../../../api/dcmri.KineticsKidneys.html#dcmri.KineticsKidneys">[docs]</a>
 <span class="k">class</span><span class="w"> </span><span class="nc">KineticsKidneys</span><span class="p">(</span><span class="n">Module</span><span class="p">):</span>
     <span class="n">_options</span> <span class="o">=</span> <span class="n">KineticsKidney</span><span class="o">.</span><span class="n">_options</span>
     <span class="n">_default_state</span> <span class="o">=</span> <span class="n">KineticsKidney</span><span class="o">.</span><span class="n">_default_state</span>
@@ -646,7 +654,8 @@
         <span class="k">return</span> <span class="n">o</span>
 
     <span class="k">def</span><span class="w"> </span><span class="nf">_data</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
-        <span class="k">return</span> <span class="n">quantity_data</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">_inputs</span><span class="p">())</span>
+        <span class="k">return</span> <span class="n">quantity_data</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">_inputs</span><span class="p">())</span></div>
+
     
 
 <div class="viewcode-block" id="RelaxivityKidney">

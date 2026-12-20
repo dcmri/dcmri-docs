@@ -6,7 +6,7 @@
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>dcmri.modules_inverse.liver &#8212; dcmri 0.7.0 documentation</title>
+    <title>dcmri.modules_inverse.liver &#8212; dcmri documentation</title>
   
   
   
@@ -159,8 +159,8 @@
       
     
     
-    <img src="../../../_static/dcmri-logo.png" class="logo__image only-light" alt="dcmri 0.7.0 documentation - Home"/>
-    <img src="../../../_static/dcmri-logo.png" class="logo__image only-dark pst-js-only" alt="dcmri 0.7.0 documentation - Home"/>
+    <img src="../../../_static/dcmri-logo.png" class="logo__image only-light" alt="dcmri documentation - Home"/>
+    <img src="../../../_static/dcmri-logo.png" class="logo__image only-dark pst-js-only" alt="dcmri documentation - Home"/>
   
   
 </a></div>
@@ -500,7 +500,7 @@
     <span class="n">_default_state</span> <span class="o">=</span> <span class="n">default_state</span>
 
     <span class="k">def</span><span class="w"> </span><span class="nf">_init</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
-        <span class="bp">self</span><span class="o">.</span><span class="n">_dpars</span> <span class="o">=</span> <span class="n">KineticsLiver</span><span class="p">()</span><span class="o">.</span><span class="n">map</span><span class="p">(</span><span class="n">smap</span><span class="o">=</span><span class="p">{</span><span class="s1">'kinetics'</span><span class="p">:</span><span class="s1">'liver'</span><span class="p">})</span><span class="o">.</span><span class="n">set</span><span class="p">({</span><span class="s1">'whole_body'</span><span class="p">:</span> <span class="kc">True</span><span class="p">})</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">_dpars</span> <span class="o">=</span> <span class="n">KineticsLiver</span><span class="p">()</span><span class="c1">#.map(smap={'kinetics':'liver'})# .set({'whole_body': True})</span>
         <span class="bp">self</span><span class="o">.</span><span class="n">_forward</span> <span class="o">=</span> <span class="n">ForwardModel</span><span class="p">()</span>
 
     <span class="k">def</span><span class="w"> </span><span class="nf">_set</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">state</span><span class="p">:</span><span class="nb">dict</span><span class="o">=</span><span class="kc">None</span><span class="p">):</span>

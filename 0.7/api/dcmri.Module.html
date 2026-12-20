@@ -7,7 +7,7 @@
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="viewport" content="width=device-width, initial-scale=1" />
 
-    <title>dcmri.Module &#8212; dcmri 0.7.0 documentation</title>
+    <title>dcmri.Module &#8212; dcmri documentation</title>
   
   
   
@@ -85,8 +85,8 @@
     <script>DOCUMENTATION_OPTIONS.search_as_you_type = false;</script>
     <link rel="index" title="Index" href="../genindex.html" />
     <link rel="search" title="Search" href="../search.html" />
-    <link rel="next" title="Lexicon" href="../reference/lexicon.html" />
-    <link rel="prev" title="dcmri.Qty" href="dcmri.Qty.html" />
+    <link rel="next" title="dcmri.Qty" href="dcmri.Qty.html" />
+    <link rel="prev" title="Core functions and classes" href="../reference/core.html" />
   <meta name="viewport" content="width=device-width, initial-scale=1"/>
   <meta name="color-scheme" content="light dark"/>
   <meta name="docsearch:language" content="en"/>
@@ -162,8 +162,8 @@
       
     
     
-    <img src="../_static/dcmri-logo.png" class="logo__image only-light" alt="dcmri 0.7.0 documentation - Home"/>
-    <img src="../_static/dcmri-logo.png" class="logo__image only-dark pst-js-only" alt="dcmri 0.7.0 documentation - Home"/>
+    <img src="../_static/dcmri-logo.png" class="logo__image only-light" alt="dcmri documentation - Home"/>
+    <img src="../_static/dcmri-logo.png" class="logo__image only-dark pst-js-only" alt="dcmri documentation - Home"/>
   
   
 </a></div>
@@ -439,15 +439,25 @@
      aria-label="Section Navigation">
   <p class="bd-links__title" role="heading" aria-level="1">Section Navigation</p>
   <div class="bd-toc-item navbar-nav"><ul class="current nav bd-sidenav">
-<li class="toctree-l1 current active has-children"><a class="reference internal" href="../reference/core.html">Core classes</a><details open="open"><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul class="current">
-<li class="toctree-l2"><a class="reference internal" href="dcmri.Qty.html">dcmri.Qty</a></li>
+<li class="toctree-l1 current active has-children"><a class="reference internal" href="../reference/core.html">Core functions and classes</a><details open="open"><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul class="current">
 <li class="toctree-l2 current active"><a aria-current="page" class="current reference internal" href="#">dcmri.Module</a></li>
+<li class="toctree-l2"><a class="reference internal" href="dcmri.Qty.html">dcmri.Qty</a></li>
+<li class="toctree-l2"><a class="reference internal" href="dcmri.all_quantities.html">dcmri.all_quantities</a></li>
+<li class="toctree-l2"><a class="reference internal" href="dcmri.all_groups.html">dcmri.all_groups</a></li>
+<li class="toctree-l2"><a class="reference internal" href="dcmri.all_tissues.html">dcmri.all_tissues</a></li>
+<li class="toctree-l2"><a class="reference internal" href="dcmri.all_compartments.html">dcmri.all_compartments</a></li>
+<li class="toctree-l2"><a class="reference internal" href="dcmri.print_quantities.html">dcmri.print_quantities</a></li>
+<li class="toctree-l2"><a class="reference internal" href="dcmri.all_sequences.html">dcmri.all_sequences</a></li>
+<li class="toctree-l2"><a class="reference internal" href="dcmri.all_contrast_agents.html">dcmri.all_contrast_agents</a></li>
+<li class="toctree-l2"><a class="reference internal" href="dcmri.sequence_channels.html">dcmri.sequence_channels</a></li>
+<li class="toctree-l2"><a class="reference internal" href="dcmri.sequence_readout_pulses.html">dcmri.sequence_readout_pulses</a></li>
+<li class="toctree-l2"><a class="reference internal" href="dcmri.sequence_readout_time.html">dcmri.sequence_readout_time</a></li>
+<li class="toctree-l2"><a class="reference internal" href="dcmri.sequence_repetition_time.html">dcmri.sequence_repetition_time</a></li>
+<li class="toctree-l2"><a class="reference internal" href="dcmri.sequence_acquisition_times.html">dcmri.sequence_acquisition_times</a></li>
 </ul>
 </details></li>
-<li class="toctree-l1"><a class="reference internal" href="../reference/lexicon.html">Lexicon</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../reference/tissues.html">Tissue properties</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../reference/e2e.html">End-to-end models</a></li>
-<li class="toctree-l1"><a class="reference internal" href="../reference/forward.html">End-to-end models: Forward</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../reference/kinetics.html">Tracer-kinetic models</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../reference/relaxivity.html">Relaxivity</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../reference/bloch.html">Magnetization</a></li>
@@ -498,7 +508,7 @@
     <li class="breadcrumb-item"><a href="../reference/index.html" class="nav-link">Reference</a></li>
     
     
-    <li class="breadcrumb-item"><a href="../reference/core.html" class="nav-link">Core classes</a></li>
+    <li class="breadcrumb-item"><a href="../reference/core.html" class="nav-link">Core functions and classes</a></li>
     
     <li class="breadcrumb-item active" aria-current="page"><span class="ellipsis">dcmri.Module</span></li>
   </ul>
@@ -523,6 +533,42 @@
 <dt class="sig sig-object py" id="dcmri.Module">
 <span class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">Module</span></span><a class="reference internal" href="../_modules/dcmri/core/module.html#Module"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#dcmri.Module" title="Link to this definition">#</a></dt>
 <dd><p>Bases: <a class="reference external" href="https://docs.python.org/3/builtins/functions.html#object" title="(in Python v3.15)"><code class="xref py py-class docutils literal notranslate"><span class="pre">object</span></code></a></p>
+<p>Abstract base class for configurable and modular model functions</p>
+<p>See <a class="reference internal" href="../user_guide/modules.html#modules-guide"><span class="std std-ref">🧩 Modules</span></a> for more detail on modules, what they are for
+and how to use them.</p>
+<p class="rubric">Example</p>
+<p>Define a module that adds two numbers:</p>
+<div class="jupyter_cell jupyter_container docutils container">
+<div class="cell_input code_cell docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="kn">import</span><span class="w"> </span><span class="nn">dcmri</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">dc</span>
+
+<span class="k">class</span><span class="w"> </span><span class="nc">Add</span><span class="p">(</span><span class="n">dc</span><span class="o">.</span><span class="n">Module</span><span class="p">):</span>
+    <span class="k">def</span><span class="w"> </span><span class="nf">_inputs</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
+        <span class="k">return</span> <span class="p">{</span><span class="s1">'x_1'</span><span class="p">,</span> <span class="s1">'x_2'</span><span class="p">}</span>
+    <span class="k">def</span><span class="w"> </span><span class="nf">_outputs</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
+        <span class="k">return</span> <span class="p">{</span><span class="s1">'y'</span><span class="p">}</span>
+    <span class="k">def</span><span class="w"> </span><span class="nf">_run</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">data</span><span class="p">):</span>
+        <span class="k">return</span> <span class="p">{</span><span class="s1">'y'</span><span class="p">:</span> <span class="n">data</span><span class="p">[</span><span class="s1">'x_1'</span><span class="p">]</span> <span class="o">+</span> <span class="n">data</span><span class="p">[</span><span class="s1">'x_2'</span><span class="p">]}</span>
+</pre></div>
+</div>
+</div>
+<div class="cell_output docutils container">
+</div>
+</div>
+<p>Run the module on data:</p>
+<div class="jupyter_cell jupyter_container docutils container">
+<div class="cell_input code_cell docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">data</span> <span class="o">=</span> <span class="p">{</span><span class="s1">'x_1'</span><span class="p">:</span> <span class="mi">1</span><span class="p">,</span> <span class="s1">'x_2'</span><span class="p">:</span> <span class="mi">2</span><span class="p">}</span>
+<span class="n">Add</span><span class="p">()</span><span class="o">.</span><span class="n">run</span><span class="p">(</span><span class="n">data</span><span class="p">)</span>
+</pre></div>
+</div>
+</div>
+<div class="cell_output docutils container">
+<div class="output text_plain highlight-none notranslate"><div class="highlight"><pre><span></span>{'y': 3}
+</pre></div>
+</div>
+</div>
+</div>
 </dd></dl>
 
 <p class="rubric">Attributes</p>
@@ -851,20 +897,20 @@ executed, and the results are translated back to external names.</p>
                   
 <div class="prev-next-area">
     <a class="left-prev"
-       href="dcmri.Qty.html"
+       href="../reference/core.html"
        title="previous page">
       <i class="fa-solid fa-angle-left"></i>
       <div class="prev-next-info">
         <p class="prev-next-subtitle">previous</p>
-        <p class="prev-next-title">dcmri.Qty</p>
+        <p class="prev-next-title">Core functions and classes</p>
       </div>
     </a>
     <a class="right-next"
-       href="../reference/lexicon.html"
+       href="dcmri.Qty.html"
        title="next page">
       <div class="prev-next-info">
         <p class="prev-next-subtitle">next</p>
-        <p class="prev-next-title">Lexicon</p>
+        <p class="prev-next-title">dcmri.Qty</p>
       </div>
       <i class="fa-solid fa-angle-right"></i>
     </a>

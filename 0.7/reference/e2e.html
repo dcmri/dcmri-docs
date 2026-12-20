@@ -7,7 +7,7 @@
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="viewport" content="width=device-width, initial-scale=1" />
 
-    <title>End-to-end models &#8212; dcmri 0.7.0 documentation</title>
+    <title>End-to-end models &#8212; dcmri documentation</title>
   
   
   
@@ -85,7 +85,7 @@
     <script>DOCUMENTATION_OPTIONS.search_as_you_type = false;</script>
     <link rel="index" title="Index" href="../genindex.html" />
     <link rel="search" title="Search" href="../search.html" />
-    <link rel="next" title="dcmri.InverseAorta" href="../api/dcmri.InverseAorta.html" />
+    <link rel="next" title="dcmri.Aorta" href="../api/dcmri.Aorta.html" />
     <link rel="prev" title="dcmri.WaterExchangeTissueX" href="../api/dcmri.WaterExchangeTissueX.html" />
   <meta name="viewport" content="width=device-width, initial-scale=1"/>
   <meta name="color-scheme" content="light dark"/>
@@ -162,8 +162,8 @@
       
     
     
-    <img src="../_static/dcmri-logo.png" class="logo__image only-light" alt="dcmri 0.7.0 documentation - Home"/>
-    <img src="../_static/dcmri-logo.png" class="logo__image only-dark pst-js-only" alt="dcmri 0.7.0 documentation - Home"/>
+    <img src="../_static/dcmri-logo.png" class="logo__image only-light" alt="dcmri documentation - Home"/>
+    <img src="../_static/dcmri-logo.png" class="logo__image only-dark pst-js-only" alt="dcmri documentation - Home"/>
   
   
 </a></div>
@@ -439,10 +439,21 @@
      aria-label="Section Navigation">
   <p class="bd-links__title" role="heading" aria-level="1">Section Navigation</p>
   <div class="bd-toc-item navbar-nav"><ul class="current nav bd-sidenav">
-<li class="toctree-l1"><a class="reference internal" href="core.html">Core classes</a></li>
-<li class="toctree-l1"><a class="reference internal" href="lexicon.html">Lexicon</a></li>
+<li class="toctree-l1"><a class="reference internal" href="core.html">Core functions and classes</a></li>
 <li class="toctree-l1"><a class="reference internal" href="tissues.html">Tissue properties</a></li>
 <li class="toctree-l1 current active has-children"><a aria-current="page" class="current reference internal" href="#">End-to-end models</a><details open="open"><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l2"><a class="reference internal" href="../api/dcmri.Aorta.html">dcmri.Aorta</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../api/dcmri.AortaKidneys.html">dcmri.AortaKidneys</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../api/dcmri.AortaPortalLiver.html">dcmri.AortaPortalLiver</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../api/dcmri.AortaLiver.html">dcmri.AortaLiver</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../api/dcmri.AortaLiverDrug.html">dcmri.AortaLiverDrug</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../api/dcmri.AortaLiverSplit.html">dcmri.AortaLiverSplit</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../api/dcmri.AortaLiverSplitDrug.html">dcmri.AortaLiverSplitDrug</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../api/dcmri.CortMed.html">dcmri.CortMed</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../api/dcmri.kidney_upper.html">dcmri.Kidney</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../api/dcmri.liver_upper.html">dcmri.Liver</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../api/dcmri.TissueX.html">dcmri.TissueX</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../api/dcmri.TissueLS.html">dcmri.TissueLS</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../api/dcmri.InverseAorta.html">dcmri.InverseAorta</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../api/dcmri.InverseAortaKidneys.html">dcmri.InverseAortaKidneys</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../api/dcmri.InverseAortaPortalLiver.html">dcmri.InverseAortaPortalLiver</a></li>
@@ -457,7 +468,6 @@
 <li class="toctree-l2"><a class="reference internal" href="../api/dcmri.InverseTissueLS.html">dcmri.InverseTissueLS</a></li>
 </ul>
 </details></li>
-<li class="toctree-l1"><a class="reference internal" href="forward.html">End-to-end models: Forward</a></li>
 <li class="toctree-l1"><a class="reference internal" href="kinetics.html">Tracer-kinetic models</a></li>
 <li class="toctree-l1"><a class="reference internal" href="relaxivity.html">Relaxivity</a></li>
 <li class="toctree-l1"><a class="reference internal" href="bloch.html">Magnetization</a></li>
@@ -526,9 +536,67 @@
                   
   <section id="end-to-end-models">
 <span id="id1"></span><h1>End-to-end models<a class="headerlink" href="#end-to-end-models" title="Link to this heading">#</a></h1>
-<p>Determine parameters directly from signal data.</p>
+<section id="forward">
+<h2>Forward<a class="headerlink" href="#forward" title="Link to this heading">#</a></h2>
+<p>Determine signals direct from tissue parameters</p>
 <section id="whole-body-models">
-<h2>Whole-body models<a class="headerlink" href="#whole-body-models" title="Link to this heading">#</a></h2>
+<h3>Whole-body models<a class="headerlink" href="#whole-body-models" title="Link to this heading">#</a></h3>
+<div class="pst-scrollable-table-container"><table class="autosummary longtable table">
+<tbody>
+<tr class="row-odd"><td><p><a class="reference internal" href="../api/dcmri.Aorta.html#dcmri.Aorta" title="dcmri.Aorta"><code class="xref py py-obj docutils literal notranslate"><span class="pre">Aorta</span></code></a>()</p></td>
+<td><p>Whole-body model for the aorta signal.</p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference internal" href="../api/dcmri.AortaKidneys.html#dcmri.AortaKidneys" title="dcmri.AortaKidneys"><code class="xref py py-obj docutils literal notranslate"><span class="pre">AortaKidneys</span></code></a>()</p></td>
+<td><p>Whole-body model for the aorta and kidneys signal.</p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference internal" href="../api/dcmri.AortaPortalLiver.html#dcmri.AortaPortalLiver" title="dcmri.AortaPortalLiver"><code class="xref py py-obj docutils literal notranslate"><span class="pre">AortaPortalLiver</span></code></a>()</p></td>
+<td><p>Whole-body model for the aorta, portal vein and liver signal.</p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference internal" href="../api/dcmri.AortaLiver.html#dcmri.AortaLiver" title="dcmri.AortaLiver"><code class="xref py py-obj docutils literal notranslate"><span class="pre">AortaLiver</span></code></a>()</p></td>
+<td><p>Whole-body model for the aorta and liver signal.</p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference internal" href="../api/dcmri.AortaLiverDrug.html#dcmri.AortaLiverDrug" title="dcmri.AortaLiverDrug"><code class="xref py py-obj docutils literal notranslate"><span class="pre">AortaLiverDrug</span></code></a>()</p></td>
+<td><p>Whole-body model for the aorta and liver signal acquired over 2 separate acquisitions.</p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference internal" href="../api/dcmri.AortaLiverSplit.html#dcmri.AortaLiverSplit" title="dcmri.AortaLiverSplit"><code class="xref py py-obj docutils literal notranslate"><span class="pre">AortaLiverSplit</span></code></a>()</p></td>
+<td><p>Whole-body model for the aorta and liver signal acquired over 2 separate acquisitions.</p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference internal" href="../api/dcmri.AortaLiverSplitDrug.html#dcmri.AortaLiverSplitDrug" title="dcmri.AortaLiverSplitDrug"><code class="xref py py-obj docutils literal notranslate"><span class="pre">AortaLiverSplitDrug</span></code></a>()</p></td>
+<td><p>Whole-body model for the aorta and liver signal acquired over 2 separate acquisitions.</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+</section>
+<section id="single-tissue-models">
+<h3>Single-tissue models<a class="headerlink" href="#single-tissue-models" title="Link to this heading">#</a></h3>
+<div class="pst-scrollable-table-container"><table class="autosummary longtable table">
+<tbody>
+<tr class="row-odd"><td><p><a class="reference internal" href="../api/dcmri.CortMed.html#dcmri.CortMed" title="dcmri.CortMed"><code class="xref py py-obj docutils literal notranslate"><span class="pre">CortMed</span></code></a>()</p></td>
+<td><p>Whole-body model for the aorta and liver signal.</p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference internal" href="../api/dcmri.kidney_upper.html#dcmri.Kidney" title="dcmri.Kidney"><code class="xref py py-obj docutils literal notranslate"><span class="pre">Kidney</span></code></a>()</p></td>
+<td><p>Whole-body model for the aorta and liver signal.</p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference internal" href="../api/dcmri.liver_upper.html#dcmri.Liver" title="dcmri.Liver"><code class="xref py py-obj docutils literal notranslate"><span class="pre">Liver</span></code></a>()</p></td>
+<td><p>Whole-body model for the aorta and liver signal.</p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference internal" href="../api/dcmri.TissueX.html#dcmri.TissueX" title="dcmri.TissueX"><code class="xref py py-obj docutils literal notranslate"><span class="pre">TissueX</span></code></a>()</p></td>
+<td><p>Whole-body model for the aorta and liver signal.</p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference internal" href="../api/dcmri.TissueLS.html#dcmri.TissueLS" title="dcmri.TissueLS"><code class="xref py py-obj docutils literal notranslate"><span class="pre">TissueLS</span></code></a>()</p></td>
+<td><p>Whole-body model for linear and stationary tissues.</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+</section>
+</section>
+<section id="inverse">
+<h2>Inverse<a class="headerlink" href="#inverse" title="Link to this heading">#</a></h2>
+<p>Determine tissue parameters directly from signal data.</p>
+<section id="id2">
+<h3>Whole-body models<a class="headerlink" href="#id2" title="Link to this heading">#</a></h3>
 <div class="pst-scrollable-table-container"><table class="autosummary longtable table">
 <tbody>
 <tr class="row-odd"><td><p><a class="reference internal" href="../api/dcmri.InverseAorta.html#dcmri.InverseAorta" title="dcmri.InverseAorta"><code class="xref py py-obj docutils literal notranslate"><span class="pre">InverseAorta</span></code></a>()</p></td>
@@ -556,8 +624,8 @@
 </table>
 </div>
 </section>
-<section id="single-tissue-models">
-<h2>Single-tissue models<a class="headerlink" href="#single-tissue-models" title="Link to this heading">#</a></h2>
+<section id="id3">
+<h3>Single-tissue models<a class="headerlink" href="#id3" title="Link to this heading">#</a></h3>
 <div class="pst-scrollable-table-container"><table class="autosummary longtable table">
 <tbody>
 <tr class="row-odd"><td><p><a class="reference internal" href="../api/dcmri.InverseCortMed.html#dcmri.InverseCortMed" title="dcmri.InverseCortMed"><code class="xref py py-obj docutils literal notranslate"><span class="pre">InverseCortMed</span></code></a>()</p></td>
@@ -578,6 +646,7 @@
 </tbody>
 </table>
 </div>
+</section>
 </section>
 </section>
 
@@ -601,11 +670,11 @@
       </div>
     </a>
     <a class="right-next"
-       href="../api/dcmri.InverseAorta.html"
+       href="../api/dcmri.Aorta.html"
        title="next page">
       <div class="prev-next-info">
         <p class="prev-next-subtitle">next</p>
-        <p class="prev-next-title">dcmri.InverseAorta</p>
+        <p class="prev-next-title">dcmri.Aorta</p>
       </div>
       <i class="fa-solid fa-angle-right"></i>
     </a>
@@ -628,8 +697,16 @@
   </div>
   <nav id="pst-page-toc-nav" class="page-toc" aria-labelledby="pst-page-navigation-heading-2">
     <ul class="pst-show_toc_level nav section-nav flex-column">
-<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#whole-body-models">Whole-body models</a></li>
-<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#single-tissue-models">Single-tissue models</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#forward">Forward</a><ul class="nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#whole-body-models">Whole-body models</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#single-tissue-models">Single-tissue models</a></li>
+</ul>
+</li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#inverse">Inverse</a><ul class="nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#id2">Whole-body models</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#id3">Single-tissue models</a></li>
+</ul>
+</li>
 </ul>
   </nav></div>
 

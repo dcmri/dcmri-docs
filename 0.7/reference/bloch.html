@@ -7,7 +7,7 @@
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="viewport" content="width=device-width, initial-scale=1" />
 
-    <title>Magnetization &#8212; dcmri 0.7.0 documentation</title>
+    <title>Magnetization &#8212; dcmri documentation</title>
   
   
   
@@ -162,8 +162,8 @@
       
     
     
-    <img src="../_static/dcmri-logo.png" class="logo__image only-light" alt="dcmri 0.7.0 documentation - Home"/>
-    <img src="../_static/dcmri-logo.png" class="logo__image only-dark pst-js-only" alt="dcmri 0.7.0 documentation - Home"/>
+    <img src="../_static/dcmri-logo.png" class="logo__image only-light" alt="dcmri documentation - Home"/>
+    <img src="../_static/dcmri-logo.png" class="logo__image only-dark pst-js-only" alt="dcmri documentation - Home"/>
   
   
 </a></div>
@@ -439,11 +439,9 @@
      aria-label="Section Navigation">
   <p class="bd-links__title" role="heading" aria-level="1">Section Navigation</p>
   <div class="bd-toc-item navbar-nav"><ul class="current nav bd-sidenav">
-<li class="toctree-l1"><a class="reference internal" href="core.html">Core classes</a></li>
-<li class="toctree-l1"><a class="reference internal" href="lexicon.html">Lexicon</a></li>
+<li class="toctree-l1"><a class="reference internal" href="core.html">Core functions and classes</a></li>
 <li class="toctree-l1"><a class="reference internal" href="tissues.html">Tissue properties</a></li>
 <li class="toctree-l1"><a class="reference internal" href="e2e.html">End-to-end models</a></li>
-<li class="toctree-l1"><a class="reference internal" href="forward.html">End-to-end models: Forward</a></li>
 <li class="toctree-l1"><a class="reference internal" href="kinetics.html">Tracer-kinetic models</a></li>
 <li class="toctree-l1"><a class="reference internal" href="relaxivity.html">Relaxivity</a></li>
 <li class="toctree-l1 current active has-children"><a aria-current="page" class="current reference internal" href="#">Magnetization</a><details open="open"><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
@@ -451,11 +449,6 @@
 <li class="toctree-l2"><a class="reference internal" href="../api/dcmri.MxyReadMz.html">dcmri.MxyReadMz</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../api/dcmri.MzPrep.html">dcmri.MzPrep</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../api/dcmri.MzInflowPrep.html">dcmri.MzInflowPrep</a></li>
-<li class="toctree-l2"><a class="reference internal" href="../api/dcmri.sequence_channels.html">dcmri.sequence_channels</a></li>
-<li class="toctree-l2"><a class="reference internal" href="../api/dcmri.sequence_readout_pulses.html">dcmri.sequence_readout_pulses</a></li>
-<li class="toctree-l2"><a class="reference internal" href="../api/dcmri.sequence_readout_time.html">dcmri.sequence_readout_time</a></li>
-<li class="toctree-l2"><a class="reference internal" href="../api/dcmri.sequence_repetition_time.html">dcmri.sequence_repetition_time</a></li>
-<li class="toctree-l2"><a class="reference internal" href="../api/dcmri.sequence_acquisition_times.html">dcmri.sequence_acquisition_times</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../api/dcmri.Mz_ss_vectorized.html">dcmri.Mz_ss_vectorized</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../api/dcmri.Mz_ss_spgr_vectorized.html">dcmri.Mz_ss_spgr_vectorized</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../api/dcmri.Mz_ss_pr_spgr_vectorized.html">dcmri.Mz_ss_pr_spgr_vectorized</a></li>
@@ -549,8 +542,8 @@
                   
   <section id="magnetization">
 <span id="bloch"></span><h1>Magnetization<a class="headerlink" href="#magnetization" title="Link to this heading">#</a></h1>
-<section id="magnetization-modules">
-<h2>Magnetization - modules<a class="headerlink" href="#magnetization-modules" title="Link to this heading">#</a></h2>
+<section id="modules">
+<h2>Modules<a class="headerlink" href="#modules" title="Link to this heading">#</a></h2>
 <div class="pst-scrollable-table-container"><table class="autosummary longtable table">
 <tbody>
 <tr class="row-odd"><td><p><a class="reference internal" href="../api/dcmri.Magnetization.html#dcmri.Magnetization" title="dcmri.Magnetization"><code class="xref py py-obj docutils literal notranslate"><span class="pre">Magnetization</span></code></a>()</p></td>
@@ -569,31 +562,8 @@
 </table>
 </div>
 </section>
-<section id="sequences-properties">
-<h2>Sequences: properties<a class="headerlink" href="#sequences-properties" title="Link to this heading">#</a></h2>
-<div class="pst-scrollable-table-container"><table class="autosummary longtable table">
-<tbody>
-<tr class="row-odd"><td><p><a class="reference internal" href="../api/dcmri.sequence_channels.html#dcmri.sequence_channels" title="dcmri.sequence_channels"><code class="xref py py-obj docutils literal notranslate"><span class="pre">sequence_channels</span></code></a>(sequence)</p></td>
-<td><p></p></td>
-</tr>
-<tr class="row-even"><td><p><a class="reference internal" href="../api/dcmri.sequence_readout_pulses.html#dcmri.sequence_readout_pulses" title="dcmri.sequence_readout_pulses"><code class="xref py py-obj docutils literal notranslate"><span class="pre">sequence_readout_pulses</span></code></a>(sequence, p)</p></td>
-<td><p></p></td>
-</tr>
-<tr class="row-odd"><td><p><a class="reference internal" href="../api/dcmri.sequence_readout_time.html#dcmri.sequence_readout_time" title="dcmri.sequence_readout_time"><code class="xref py py-obj docutils literal notranslate"><span class="pre">sequence_readout_time</span></code></a>(sequence, p)</p></td>
-<td><p></p></td>
-</tr>
-<tr class="row-even"><td><p><a class="reference internal" href="../api/dcmri.sequence_repetition_time.html#dcmri.sequence_repetition_time" title="dcmri.sequence_repetition_time"><code class="xref py py-obj docutils literal notranslate"><span class="pre">sequence_repetition_time</span></code></a>(sequence, p)</p></td>
-<td><p></p></td>
-</tr>
-<tr class="row-odd"><td><p><a class="reference internal" href="../api/dcmri.sequence_acquisition_times.html#dcmri.sequence_acquisition_times" title="dcmri.sequence_acquisition_times"><code class="xref py py-obj docutils literal notranslate"><span class="pre">sequence_acquisition_times</span></code></a>(sequence, p, tacq)</p></td>
-<td><p></p></td>
-</tr>
-</tbody>
-</table>
-</div>
-</section>
-<section id="sequences-magnetization">
-<h2>Sequences: magnetization<a class="headerlink" href="#sequences-magnetization" title="Link to this heading">#</a></h2>
+<section id="functions">
+<h2>Functions<a class="headerlink" href="#functions" title="Link to this heading">#</a></h2>
 <div class="pst-scrollable-table-container"><table class="autosummary longtable table">
 <tbody>
 <tr class="row-odd"><td><p><a class="reference internal" href="../api/dcmri.Mz_ss_vectorized.html#dcmri.Mz_ss_vectorized" title="dcmri.Mz_ss_vectorized"><code class="xref py py-obj docutils literal notranslate"><span class="pre">Mz_ss_vectorized</span></code></a>(R1_pulses, v, Fw, j_pulses, ...)</p></td>
@@ -624,8 +594,8 @@
 </table>
 </div>
 </section>
-<section id="dynamic-sequences-magnetization-k-space-center">
-<h2>Dynamic sequences: magnetization (k-space center)<a class="headerlink" href="#dynamic-sequences-magnetization-k-space-center" title="Link to this heading">#</a></h2>
+<section id="dynamics-k-space-center">
+<h2>Dynamics (k-space center)<a class="headerlink" href="#dynamics-k-space-center" title="Link to this heading">#</a></h2>
 <div class="pst-scrollable-table-container"><table class="autosummary longtable table">
 <tbody>
 <tr class="row-odd"><td><p><a class="reference internal" href="../api/dcmri.Mz_wrapper_k0.html#dcmri.Mz_wrapper_k0" title="dcmri.Mz_wrapper_k0"><code class="xref py py-obj docutils literal notranslate"><span class="pre">Mz_wrapper_k0</span></code></a>(sequence, mz_prep_sequence, ...)</p></td>
@@ -659,8 +629,8 @@
 </table>
 </div>
 </section>
-<section id="dynamic-sequences-magnetization-all-k-space">
-<h2>Dynamic sequences: magnetization (all k-space)<a class="headerlink" href="#dynamic-sequences-magnetization-all-k-space" title="Link to this heading">#</a></h2>
+<section id="dynamic-all-k-space">
+<h2>Dynamic (all k-space)<a class="headerlink" href="#dynamic-all-k-space" title="Link to this heading">#</a></h2>
 <div class="pst-scrollable-table-container"><table class="autosummary longtable table">
 <tbody>
 <tr class="row-odd"><td><p><a class="reference internal" href="../api/dcmri.Mz_wrapper_k_all.html#dcmri.Mz_wrapper_k_all" title="dcmri.Mz_wrapper_k_all"><code class="xref py py-obj docutils literal notranslate"><span class="pre">Mz_wrapper_k_all</span></code></a>(sequence, mz_prep_sequence, ...)</p></td>
@@ -743,11 +713,10 @@
   </div>
   <nav id="pst-page-toc-nav" class="page-toc" aria-labelledby="pst-page-navigation-heading-2">
     <ul class="pst-show_toc_level nav section-nav flex-column">
-<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#magnetization-modules">Magnetization - modules</a></li>
-<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#sequences-properties">Sequences: properties</a></li>
-<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#sequences-magnetization">Sequences: magnetization</a></li>
-<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#dynamic-sequences-magnetization-k-space-center">Dynamic sequences: magnetization (k-space center)</a></li>
-<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#dynamic-sequences-magnetization-all-k-space">Dynamic sequences: magnetization (all k-space)</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#modules">Modules</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#functions">Functions</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#dynamics-k-space-center">Dynamics (k-space center)</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#dynamic-all-k-space">Dynamic (all k-space)</a></li>
 </ul>
   </nav></div>
 

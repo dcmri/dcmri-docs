@@ -1,6 +1,9 @@
-:title: Home
-:orphan:
-:html_theme.sidebar_secondary.remove:
+Home
+====
+
+.. cssclass:: hidden-title
+
+
 
 .. container:: landing-header-hero
 
@@ -106,7 +109,7 @@
       Basic pharmacokinetic building blocks, including multi-compartment systems and transit models.
 
    .. grid-item-card::
-      :link: utils
+      :link: utilities
       :link-type: ref
 
       📊 **Data Libraries**
@@ -114,7 +117,7 @@
       Built-in access to real data, synthetic profiles, and simulated images to make comparative validation effortless.
 
    .. grid-item-card:: 
-      :link: utils
+      :link: utilities
       :link-type: ref
 
       🛠️ **Mathematical Utilities**

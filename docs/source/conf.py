@@ -66,6 +66,11 @@ autosummary_filename_map = {
     'dcmri.Parker': 'dcmri.aif_parker_upper',
 }
 
+# Settings for plotting in doc strings
+plot_include_source = True
+plot_html_show_source_link = False
+plot_formats = ["png"]
+
 # Settings for sphinx-gallery, see
 # https://sphinx-gallery.github.io/stable/getting_started.html#create-simple-gallery
 sphinx_gallery_conf = {
@@ -169,6 +174,9 @@ source_suffix = ['.rst', '.md']
 # The name of an image file (relative to this directory) to place at the top
 # of the sidebar.
 html_logo = '_static/dcmri-logo.png'
+
+# Title in the browser tab
+html_title = 'dcmri documentation'
 
 # The base URL which points to the root of the HTML documentation. 
 # It is used to indicate the location of document

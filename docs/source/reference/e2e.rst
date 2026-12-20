@@ -6,7 +6,46 @@
 End-to-end models
 *****************
 
-Determine parameters directly from signal data. 
+
+Forward
+*******
+
+Determine signals direct from tissue parameters
+
+Whole-body models
+-----------------
+
+.. autosummary::
+   :toctree: ../api/
+   :template: autosummary.rst
+
+   Aorta
+   AortaKidneys
+   AortaPortalLiver
+   AortaLiver
+   AortaLiverDrug
+   AortaLiverSplit
+   AortaLiverSplitDrug
+   
+
+Single-tissue models
+--------------------
+
+.. autosummary::
+   :toctree: ../api/
+   :template: autosummary.rst
+
+   CortMed
+   Kidney
+   Liver
+   TissueX
+   TissueLS
+
+
+Inverse
+*******
+
+Determine tissue parameters directly from signal data. 
 
 Whole-body models
 -----------------
@@ -36,3 +75,5 @@ Single-tissue models
    InverseLiver
    InverseTissueX
    InverseTissueLS
+
+

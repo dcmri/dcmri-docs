@@ -35,6 +35,9 @@ Kidney
    :toctree: ../api/
    :template: autosummary.rst
 
+   KineticsKidney
+   KineticsKidneys
+   KineticsCortMed
    RelaxivityKidney
    WaterExchangeKidney
 
